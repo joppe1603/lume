@@ -131,6 +131,13 @@ export default function PressPage() {
               <p className="text-[15px] text-[#4A4540] leading-[1.85]">
                 MAUYI is geformuleerd en geproduceerd in Nederland, en richt zich op consumenten die bewuster kiezen — minder producten, betere ingrediënten, meer consistentie.
               </p>
+              <p className="text-[15px] text-[#4A4540] leading-[1.85]">
+                Clamz ontwierp de website rond het Reset Serum. In de{' '}
+                <a href="https://www.clamz.nl/cases/mauyi" className="underline underline-offset-4">
+                  case over het ontwerp van de MAUYI-website
+                </a>{' '}
+                zie je hoe de productpagina, veelgestelde vragen en wachtlijst op elkaar aansluiten.
+              </p>
             </div>
           </section>
 
