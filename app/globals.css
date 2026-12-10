@@ -593,8 +593,8 @@ body::after {
 .ma-cover-photo figcaption { position: absolute; right: 16px; bottom: 10px; font-size: .7rem; color: #4a5054; }
 @media (max-width: 700px) {
   .ma-cover { grid-template-columns: 1fr; }
-  .ma-cover-photo { grid-row: 1; min-height: 0; aspect-ratio: 1.75; }
-  .ma-cover-photo img { object-fit: contain; transform: scale(1.38); }
+  .ma-cover-photo { grid-row: 1; min-height: 0; aspect-ratio: 1.46; }
+  .ma-cover-photo img { object-fit: cover; object-position: 50% 54%; }
   .ma-cover-copy { padding: 1.8rem 6vw 2rem; }
   .ma-cover h1 { font-size: clamp(3rem,12.4vw,4.6rem); margin: .7rem 0 1rem; }
   .ma-cover-links { margin: 1rem 0 .45rem; }
