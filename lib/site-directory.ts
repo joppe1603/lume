@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { getAllPosts } from '@/lib/journal'
 import { JELLY_URL } from '@/lib/jelly'
+import { HUB_URL, competitors, guides } from '@/lib/seo-pages'
 
 type DirectoryPage = { path: string; label: string; index?: false }
 
@@ -11,7 +12,13 @@ export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
     { path: '/ingredients', label: 'De ingrediëntenlijst' },
     { path: '/science', label: 'De formule en geltextuur' },
     { path: '/alternatives', label: 'Een serum kiezen' },
+    { path: '/serumtest', label: 'Serumtest' },
   ] },
+  { title: 'Hyaluronzuur serum', pages: [
+    { path: HUB_URL, label: 'Hyaluronzuur serum kiezen' },
+    ...guides.map(g => ({ path: `${HUB_URL}/${g.slug}`, label: `${g.title} ${g.accent}` })),
+  ] },
+  { title: 'Serums vergelijken', pages: competitors.map(c => ({ path: `/alternatives/${c.slug}`, label: `${c.brand} ${c.product} alternatief` })) },
   { title: 'Over MAUYI', pages: [
     { path: '/', label: 'Home' },
     { path: '/waarom-mauyi', label: 'Het verhaal van MAUYI' },

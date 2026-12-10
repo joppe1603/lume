@@ -3,6 +3,8 @@ import { Inter, Cormorant_Garamond } from 'next/font/google'
 import { SITE_URL as BASE_URL, PRODUCT_IMAGE } from '@/lib/site-metadata'
 import './globals.css'
 import '@/components/jelly/campaign.css'
+import '@/components/mauyi/mauyi.css'
+import RevealRoot from '@/components/mauyi/Reveal'
 import SiteChrome from '@/components/SiteChrome'
 import Providers from '@/components/Providers'
 import CookieBanner from '@/components/CookieBanner'
@@ -97,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${inter.className} antialiased`}>
         <SiteChrome />
+        <RevealRoot />
         <Providers>
           {children}
         </Providers>

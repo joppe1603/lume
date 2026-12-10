@@ -10,6 +10,8 @@ import { SerumFit, SerumRoutine } from './ProductDecision'
 import AvailabilityBar from './AvailabilityBar'
 import './store.css'
 import './decision.css'
+import { Faq, SplitPay, TrustRow } from '@/components/mauyi/Sections'
+import { Drop, Leaf, Shield, Truck } from '@/components/mauyi/icons'
 
 export function Frame({ children }: { children: ReactNode }) {
   return <><Navbar/><div className="j-store">{children}</div><Footer/></>
@@ -31,12 +33,18 @@ export function JellyStore({ sales }: { sales: boolean }) {
       <ProductGallery/>
       <div className="j-intro"><p className="j-kicker">MAUYI · Gezichtsverzorging · 30 ml</p><h1>Jelly <i>Serum</i></h1>
         <p className="j-desc">Een lichte gel voor tussen je reiniger en je crème. Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden.</p>
-        <nav className="ma-product-jumps" aria-label="Op deze productpagina"><a href="#past-het">Past dit serum bij mij?</a><a href="#formule">Formule en gebruik</a><a href="#levering">Bezorging</a></nav>
+        <nav className="ma-product-jumps" aria-label="Op deze productpagina"><Link href="/serumtest?via=product">Past het bij mij? Doe de test</Link><a href="#formule">Formule en gebruik</a><a href="#levering">Bezorging</a></nav>
         <div className="j-price" id="verkrijgbaar"><strong>€{JELLY_PRICE}</strong><span>voor 30 ml · inclusief btw en bezorging in Nederland</span></div>
         {sales ? <PaymentChoice sales/> : <><InterestForm/><details className="ma-preview-buy" id="proefbestelling"><summary>Probeer de checkout met testgegevens</summary><p>Je kunt de betaalkeuzes bekijken en een testbestelling doorlopen. We schrijven niets af en versturen geen pakket.</p><PaymentChoice sales={false}/></details></>}
+        <div className="mx-pdp-trust"><TrustRow/></div>
       </div>
     </section>
-    <div className="j-facts"><span>30 ml <b>Glazen flacon</b></span><span>Textuur <b>Lichte gel</b></span><span>Herkomst <b>Letland</b></span></div>
+    <div className="mx-pdp-usp">
+      <div><Drop/><span>Lichte gel<small>Twee vormen hyaluronzuur</small></span></div>
+      <div><Leaf/><span>30 ml glazen pipet<small>Gemaakt in Letland, EU</small></span></div>
+      <div><Truck/><span>Bezorging inbegrepen<small>Doorgaans ±6 werkdagen</small></span></div>
+      <div><Shield/><span>14 dagen bedenktijd<small>Retour melden per mail</small></span></div>
+    </div>
     <SerumFit/>
     <SerumRoutine/>
     <section className="j-section j-formula" id="formule"><div><p className="j-kicker">De formule</p><h2>Wat zit er <i>in?</i></h2>
@@ -46,12 +54,8 @@ export function JellyStore({ sales }: { sales: boolean }) {
         <details id="bezorging"><summary>Betaling en bezorging</summary><p>{sales ? 'Je kunt bestellen voor levering in Nederland.' : 'Je kunt je nu aanmelden voor het lanceringsbericht.'} De prijs is €52 inclusief bezorging. Bij de start kun je €26 vooraf en €26 na levering betalen, of vrijwillig het volledige bedrag ineens.</p><p>Na bijschrijving en vrijgave bij de leverancier duurt verwerking en bezorging doorgaans zes werkdagen. Je ontvangt de verzendgegevens van MAUYI.</p><Link className="ma-story-link" href="/retourbeleid">Bekijk de verzending en retourvoorwaarden</Link></details>
         <details><summary>Product en verpakking</summary><p>Het serum wordt geproduceerd in Letland. De glazen flacon bevat 30 ml. Op de productbeelden zie je het ontwerp van de flacon en het doosje.</p></details></div>
     </section>
-    <section className="serum-delivery" id="levering"><div><h2>Wat krijg je <i>thuis?</i></h2><p>Eén glazen pipetflacon van 30 ml in een MAUYI-doosje. Je betaalt €52 inclusief bezorging in Nederland.</p>
-      <dl><div><dt>Betalen bij de verkoopstart</dt><dd>Kies €26 vooraf en €26 na levering, of betaal €52 in één keer.</dd></div>
-      <div><dt>Verwerking en verzending</dt><dd>Na bijschrijving geven we je bestelling vrij bij de producent in Letland. Vanaf vrijgave duurt verwerking en bezorging doorgaans zes werkdagen. Je ontvangt je verzendgegevens per e-mail.</dd></div></dl>
-      <Link href="/retourbeleid">Lees alles over bezorging en retourneren</Link></div>
-      <figure><Image src="/jelly/achterzijde.webp" alt="Achterkant van het MAUYI-doosje en de glazen pipetflacon" fill sizes="(max-width:760px) 100vw, 38vw"/></figure>
-    </section>
+    <SplitPay sales={sales} via="product-split"/>
+    <Faq id="productvragen" title="Vragen over het Jelly Serum"/>
     <JournalShelf/>
     <aside className="ma-return-product"><Link className="ma-cover-button" href="#verkrijgbaar">{sales ? "Bekijk de betaalkeuzes" : "Ontvang het lanceringsbericht"}</Link></aside>
     <AvailabilityBar sales={sales}/>

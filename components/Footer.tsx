@@ -3,7 +3,7 @@ import './footer.css'
 
 const groups = {
   Verzorging: [
-    ['Jelly Serum','/products/jelly-serum'],['De routine','/routine'],['Ingrediënten','/ingredients'],['De formule','/science'],['Serums vergelijken','/alternatives']
+    ['Jelly Serum','/products/jelly-serum'],['Serumtest','/serumtest'],['Hyaluronzuur serum','/hyaluronzuur-serum'],['De routine','/routine'],['Ingrediënten','/ingredients'],['De formule','/science'],['Serums vergelijken','/alternatives']
   ],
   MAUYI: [
     ['Journal','/journal'],['Over het merk','/waarom-mauyi'],['Onze filosofie','/philosophy'],['Pers en media','/press']

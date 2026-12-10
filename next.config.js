@@ -49,8 +49,9 @@ const nextConfig = {
       ...['/shop', '/winkel', '/jelly/bestellen'].map(path => ({
         source: path, destination: '/products/jelly-serum' + (path === '/shop' ? '' : '#verkrijgbaar'), permanent: true,
       })),
-      ...['the-ordinary','cerave','la-roche-posay','neutrogena','vichy','paulas-choice','indeed-labs'].flatMap(brand=>
-        ['alternatives','vs'].map(group=>({source:'/'+group+'/'+brand,destination:'/alternatives',permanent:true}))
+      // Brand comparisons live on /alternatives/[brand]; the older /vs/ URLs point there.
+      ...['the-ordinary','cerave','la-roche-posay','neutrogena','vichy','paulas-choice','indeed-labs'].map(brand=>
+        ({source:'/vs/'+brand,destination:'/alternatives/'+brand,permanent:true})
       ),
       ...Object.entries({retinol:'retinol-beginners-gids',bakuchiol:'wat-is-bakuchiol',niacinamide:'niacinamide-serum-gids'}).map(([ingredient,slug])=>({
         source:'/ingredients/'+ingredient,destination:'/journal/'+slug,permanent:true,

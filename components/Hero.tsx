@@ -1,28 +1,22 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { JELLY_URL } from '@/lib/jelly'
+import { ShopButton, TrustRow } from '@/components/mauyi/Sections'
 
-export default function Hero() {
-  return <>
-    <section className="campaign-cover" aria-labelledby="home-title">
-      <div className="campaign-cover-media">
-        <Image src="/jelly/campagne.webp" alt="Campagnebeeld van de MAUYI-pipetflacon op natte steen in het avondlicht" fill sizes="100vw" priority quality={88}/>
+export default function Hero({ sales }: { sales: boolean }) {
+  return <section className="mx-hero" aria-labelledby="home-title">
+    <div className="mx-hero-media">
+      <Image src="/jelly/campagne.webp" alt="De MAUYI-pipetflacon op natte steen in het avondlicht" fill sizes="100vw" priority quality={88}/>
+    </div>
+    <div className="mx-hero-copy">
+      <p className="mx-badge"><span className="mx-pulse" aria-hidden/>{sales ? 'Nu verkrijgbaar' : 'Binnenkort verkrijgbaar'} · Jelly Serum 30 ml</p>
+      <h1 id="home-title">Hydratatie,<br/><em>druppel voor druppel.</em></h1>
+      <p className="mx-hero-intro">Een lichte gel met twee vormen hyaluronzuur en glycerine. Voor het moment tussen je reiniger en je crème.</p>
+      <div className="mx-row">
+        <ShopButton sales={sales} via="homepage" tone="light"/>
+        <Link className="mx-link mx-link-light" href="/serumtest?via=homepage">Past het bij mij? Doe de test</Link>
       </div>
-      <div className="campaign-cover-copy">
-        <p className="campaign-label">MAUYI Jelly Serum <span>·</span> 30 ml</p>
-        <h1 id="home-title">Hydratatie,<br/><em>druppel voor druppel.</em></h1>
-        <p className="campaign-intro">Een lichte gel met hyaluronzuur en glycerine. Voor het moment tussen je reiniger en je crème.</p>
-        <div className="campaign-actions">
-          <Link className="campaign-primary" href={JELLY_URL + '?via=homepage'}>Bekijk het Jelly Serum</Link>
-          <a className="campaign-secondary" href="#de-routine">Zo gebruik je het</a>
-        </div>
-        <p className="campaign-price">€52 · inclusief bezorging in Nederland</p>
-      </div>
-    </section>
-    <nav className="campaign-index" aria-label="Ontdek de verzorging">
-      <a href="#de-formule">De formule</a>
-      <a href="#de-routine">De routine</a>
-      <a href="#het-journal">Het Journal</a>
-    </nav>
-  </>
+      <TrustRow tone="light"/>
+    </div>
+    <a className="mx-scroll" href="#het-serum" aria-label="Scroll naar het serum"><span/></a>
+  </section>
 }

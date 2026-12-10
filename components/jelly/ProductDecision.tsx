@@ -3,11 +3,11 @@ import Link from 'next/link'
 
 export function SerumFit() {
   return <section className="serum-fit" id="past-het" aria-labelledby="past-titel">
-    <div><h2 id="past-titel">Past deze gel <i>bij je?</i></h2>
-      <p>Begin bij wat je al gebruikt en wat je op een etiket zoekt.</p></div>
-    <dl><div><dt>Je wilt een lichte laag onder je crème</dt><dd>De jelly is een waterige gel met glycerine en hyaluronzuur. Breng een dunne laag aan op een schone huid en verdeel daarna je crème.</dd></div>
-      <div><dt>Je kiest bewust voor parfumvrij</dt><dd>Op dit etiket staan parfum en patchoeli-olie. Als je geurstoffen vermijdt, sluit een parfumvrij serum beter aan op je voorkeur.</dd></div>
-      <div><dt>Je vergelijkt de prijs per flacon</dt><dd>Een flacon bevat 30 ml en kost €52 inclusief btw en bezorging in Nederland. Dat is afgerond €1,73 per ml.</dd></div>
+    <div><h2 id="past-titel">Voor wie is <i>de jelly?</i></h2>
+      <p>Eerlijk over wat erin zit, zodat je weet of het bij je past.</p></div>
+    <dl><div><dt>Je wilt een lichte laag onder je crème</dt><dd>Een waterige gel met glycerine, Sodium PCA en twee vormen hyaluronzuur. Dun aanbrengen op een schone huid, daarna je crème.</dd></div>
+      <div><dt>Je houdt van een zachte geur</dt><dd>Parfum en patchoeli-olie geven de jelly een warme, subtiele geur. Vermijd je geurstoffen liever, dan past een parfumvrij serum beter bij je.</dd></div>
+      <div><dt>Je wilt weten wat je smeert</dt><dd>De volledige ingrediëntenlijst staat hieronder. €52 voor 30 ml, inclusief btw en bezorging: afgerond €1,73 per ml.</dd></div>
     </dl>
   </section>
 }
