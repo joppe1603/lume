@@ -6,9 +6,12 @@ const actions = new Set(['interest', 'unsubscribe'])
 export async function POST(request: NextRequest, { params }: { params: { action: string } }) {
   if (!actions.has(params.action)) return new Response(null, { status: 404 })
   const origin = request.headers.get('origin')
-  if ((origin && origin !== request.nextUrl.origin && origin !== 'https://' + request.headers.get('host')) || !request.headers.get('content-type')?.startsWith('application/json')) {
-    return new Response(null, { status: 403 })
+  if (origin) {
+    try {
+      if (new URL(origin).host !== request.headers.get('host')) return new Response(null, {status:403})
+    } catch { return new Response(null, {status:400}) }
   }
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return new Response(null, {status:415})
   try {
     const payload = await request.text()
     if (payload.length > 5000) return new Response(null, { status: 413 })

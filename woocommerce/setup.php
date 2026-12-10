@@ -6,7 +6,7 @@ $options = [
     'woocommerce_specific_allowed_countries'=>['NL'],'woocommerce_ship_to_countries'=>'specific',
     'woocommerce_specific_ship_to_countries'=>['NL'],'woocommerce_ship_to_destination'=>'billing_only',
     'woocommerce_default_customer_address'=>'base','woocommerce_enable_guest_checkout'=>'yes',
-    'woocommerce_enable_signup_and_login_from_checkout'=>'no','woocommerce_enable_coupons'=>'no',
+    'woocommerce_enable_signup_and_login_from_checkout'=>'no','woocommerce_checkout_phone_field'=>'required','woocommerce_enable_coupons'=>'no',
     'woocommerce_calc_taxes'=>'yes','woocommerce_prices_include_tax'=>'yes',
     'woocommerce_tax_display_shop'=>'incl','woocommerce_tax_display_cart'=>'incl',
     'woocommerce_price_decimal_sep'=>',','woocommerce_price_thousand_sep'=>'.',
