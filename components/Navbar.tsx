@@ -24,7 +24,7 @@ export default function Navbar() {
     <div className="mauyi-nav-inner">
       <Link href="/" className="mauyi-wordmark" aria-label="MAUYI, home"><img src="/icon.svg" width="30" height="30" alt=""/>MAUYI</Link>
       <nav className="mauyi-links" aria-label="Hoofdnavigatie">{links.map(l=><Link aria-current={pathname===l.href?'page':undefined} key={l.href} href={l.href}>{l.label}</Link>)}</nav>
-      <div className="mauyi-nav-actions"><Link className="mauyi-shop-link" href={JELLY_URL+'#verkrijgbaar'}>Beschikbaarheid</Link>
+      <div className="mauyi-nav-actions"><Link className="mauyi-shop-link" href={JELLY_URL+'#verkrijgbaar'}>Lanceringsbericht <span aria-hidden="true">↗</span></Link>
       <button ref={button} className="mauyi-menu" onClick={()=>setOpen(!open)} aria-controls="mauyi-mobile-nav" aria-expanded={open} aria-label={open?'Menu sluiten':'Menu openen'}>{open?'Sluit':'Menu'}</button></div>
     </div>
     <nav id="mauyi-mobile-nav" className="mauyi-mobile" hidden={!open} aria-label="Mobiele navigatie">{[...links,{href:'/faq',label:'Klantenservice'}].map(l=><Link onClick={()=>setOpen(false)} key={l.href} href={l.href}>{l.label}<span>↗</span></Link>)}</nav>

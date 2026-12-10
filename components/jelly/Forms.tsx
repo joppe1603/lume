@@ -29,8 +29,8 @@ export function InterestForm() {
     } catch (e) {setError(e instanceof Error ? e.message : 'Aanmelden is niet gelukt.')} finally {setBusy(false)}
   }
   if (done) return <div className="j-confirm" role="status"><strong>Bedankt voor je interesse.</strong><p>We bewaren je aanvraag voor het lanceringsbericht. Bewaar je <a href={cancel}>afmeldlink</a> of mail hallo@mauyi.nl om je af te melden.</p></div>
-  return <form className="j-form" onSubmit={submit}><p>Het serum is in voorbereiding. Ontvang één e-mail zodra je kunt bestellen.</p>
-    <label htmlFor="j-email">E-mailadres</label><div className="j-inputRow"><input id="j-email" name="email" type="email" autoComplete="email" placeholder="jij@voorbeeld.nl" required maxLength={254}/><button className="j-button" disabled={busy}>{busy?'Even geduld…':'Houd me op de hoogte'}</button></div>
+  return <form className="j-form" onSubmit={submit}><p>Je kunt het serum binnenkort bestellen. We sturen je één e-mail zodra het verkrijgbaar is.</p>
+    <label htmlFor="j-email">E-mailadres</label><div className="j-inputRow"><input id="j-email" name="email" type="email" autoComplete="email" placeholder="jij@voorbeeld.nl" required maxLength={254}/><button className="j-button" disabled={busy}>{busy?'Even geduld…':'Mail me bij de lancering'}</button></div>
     <label className="j-check"><input name="consent" type="checkbox" required/> <span>Ik ontvang graag het lanceringsbericht. <Link href="/privacy">Privacybeleid</Link></span></label>
     {error && <p role="alert">{error}</p>}</form>
 }

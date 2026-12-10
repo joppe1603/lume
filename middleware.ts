@@ -6,6 +6,19 @@ const LOGIN_PATH = '/admin/login'
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
 
+  // These storefront shortcuts lead to the WooCommerce screens that own the data.
+  const shopScreens: Record<string, string> = {
+    '/admin': 'admin.php?page=mauyi-fulfilment',
+    '/admin/orders': 'admin.php?page=wc-orders',
+    '/admin/inventory': 'edit.php?post_type=product',
+    '/admin/fulfilment': 'admin.php?page=mauyi-fulfilment',
+    '/admin/jelly-interesse': 'admin.php?page=mauyi-interest',
+  }
+  if (shopScreens[pathname]) {
+    const shop = process.env.MAUYI_WOO_URL || 'https://mauyi-winkel.13-140-207-204.sslip.io'
+    return NextResponse.redirect(new URL('/wp-admin/' + shopScreens[pathname], shop))
+  }
+
   // Only protect /admin/* routes (except the login page itself)
   if (!pathname.startsWith('/admin') || pathname === LOGIN_PATH) {
     return NextResponse.next()

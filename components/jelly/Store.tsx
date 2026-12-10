@@ -5,6 +5,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { JELLY_URL, JELLY_INCI, JELLY_PRICE, jellyGuides } from '@/lib/jelly'
 import { EntrySource, InterestForm } from './Forms'
+import ProductGallery from './ProductGallery'
 import './store.css'
 
 export function Frame({ children }: { children: ReactNode }) {
@@ -24,8 +25,8 @@ function PaymentChoice({ sales }: { sales: boolean }) {
 export function JellyStore({ sales }: { sales: boolean }) {
   return <Frame><main>
     <section className="j-hero">
-      <div className="j-heroPhoto"><Image src="/jelly/flacon-en-doos.webp" alt="MAUYI Jelly Serum met pipetflacon en bedrukt doosje" fill sizes="(max-width:760px) 100vw, 55vw" priority/><small>Voorbeeld van de verpakking</small></div>
-      <div className="j-intro"><p className="j-kicker">Gezichtsverzorging · 30 ml</p><h1>MAUYI<br/><i>Jelly Serum</i></h1>
+      <ProductGallery/>
+      <div className="j-intro"><p className="j-kicker">MAUYI · Gezichtsverzorging · 30 ml</p><h1>Jelly <i>Serum</i></h1>
         <p className="j-desc">Een lichte gel voor tussen je reiniger en je crème. Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden.</p>
         <nav className="ma-product-jumps" aria-label="Op deze productpagina"><a href="#formule">Formule en gebruik</a><Link href="/retourbeleid#bezorging">Verzending</Link></nav>
         <div className="j-price" id="verkrijgbaar"><strong>€{JELLY_PRICE}</strong><span>inclusief btw en bezorging in Nederland</span></div>
@@ -46,7 +47,7 @@ export function JellyStore({ sales }: { sales: boolean }) {
 }
 
 export function JournalShelf(){
-  return <section className="j-section j-journal"><p className="j-kicker">MAUYI Journal</p><div className="ma-shelf-head"><h2>Gidsen voor je <i>routine.</i></h2><Link className="ma-textlink" href="/journal">Naar het Journal →</Link></div><div className="j-cards">{jellyGuides.map(g=><Link key={g.slug} href={'/journal/'+g.slug}><div><Image src={g.image} alt="" fill sizes="(max-width: 760px) 90vw, 44vw"/></div><h3>{g.name} <span aria-hidden="true">↗</span></h3></Link>)}</div></section>
+  return <section id="het-journal" className="j-section j-journal"><p className="j-kicker">MAUYI Journal</p><div className="ma-shelf-head"><h2>Lees je in. <i>Het Journal.</i></h2><Link className="ma-textlink" href="/journal">Naar het Journal →</Link></div><div className="j-cards">{jellyGuides.map(g=><Link key={g.slug} href={'/journal/'+g.slug}><div><Image src={g.image} alt="" fill sizes="(max-width: 760px) 90vw, 44vw"/></div><h3>{g.name} <span aria-hidden="true">↗</span></h3></Link>)}</div></section>
 }
 
 export function GuideCard({slug}:{slug:string}) {

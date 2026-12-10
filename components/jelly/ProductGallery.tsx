@@ -1,0 +1,29 @@
+'use client'
+
+import Image from 'next/image'
+import { useRef, useState } from 'react'
+
+const views = [
+  { src: '/jelly/flacon-en-doos.webp', label: 'Flacon en doos', alt: 'Het verpakkingsontwerp van Selfnamed voor de MAUYI-flacon en het doosje' },
+  { src: '/jelly/campagne.webp', label: 'Campagnebeeld', alt: 'Campagnebeeld van het Jelly Serum op een donkere steen' },
+  { src: '/jelly/textuur.webp', label: 'Textuurbeeld', alt: 'Illustratief textuurbeeld van een pipet boven heldere gel' },
+]
+
+export default function ProductGallery() {
+  const [active, setActive] = useState(0)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const view = views[active]
+  return <section className="product-gallery" aria-label="Productbeelden">
+    <button className={'product-gallery-stage photo-' + active} onClick={() => dialog.current?.showModal()} aria-label={'Vergroot ' + view.label.toLowerCase()}>
+      <Image key={view.src} src={view.src} alt={view.alt} fill sizes="(max-width: 760px) 100vw, 53vw" priority={active===0}/>
+      <span className="product-gallery-zoom" aria-hidden="true">＋</span>
+    </button>
+    <div className="product-gallery-choices" role="group" aria-label="Kies een beeld">
+      {views.map((v, index) => <button key={v.src} aria-pressed={index===active} onClick={()=>setActive(index)}>{v.label}</button>)}
+    </div>
+    <dialog ref={dialog} className="product-gallery-dialog" aria-label={view.label} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+      <button onClick={()=>dialog.current?.close()} autoFocus>Sluiten <span aria-hidden="true">×</span></button>
+      <Image src={view.src} alt={view.alt} width={1200} height={1200} sizes="90vw"/>
+    </dialog>
+  </section>
+}

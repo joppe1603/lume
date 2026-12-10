@@ -8,7 +8,7 @@ export const metadata = pageMetadata(
   '/',
   'Jelly Serum voor dagelijkse hydratatie',
   'Ontdek het MAUYI Jelly Serum met hyaluronzuur en glycerine, de ingrediënten en de routine. 30 ml voor €52 inclusief bezorging in Nederland.',
-  '/jelly/flacon-en-doos.webp',
+  '/jelly/campagne.webp',
 )
 
 export default function Home(){return <><Navbar/><main><Hero/><HeroProductSpotlight/><HomeRoutine/><div className="j-store"><JournalShelf/></div></main><Footer/></>}
