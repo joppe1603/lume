@@ -22,6 +22,8 @@ import PDPScrollProgress from './PDPScrollProgress'
 
 const BASE_URL = 'https://mauyi.nl'
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return getPublicProducts().map((p) => ({ slug: p.slug }))
 }
@@ -32,7 +34,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  if (slug === 'reset-serum') return {title:'Reset Serum · Eerder productconcept',description:'Het oorspronkelijke retinolconcept van MAUYI en de introductie van Jelly Serum.',alternates:{canonical:BASE_URL+'/products/reset-serum'}}
+  if (slug === 'reset-serum') return {
+    title: 'Reset Serum · Productarchief',
+    description: 'Informatie over het eerdere Reset Serum-concept en de huidige MAUYI-formule.',
+    alternates: { canonical: BASE_URL + '/products/reset-serum' },
+    robots: { index: false, follow: true },
+  }
   const product = getProduct(slug)
   if (!product) return {}
   return {

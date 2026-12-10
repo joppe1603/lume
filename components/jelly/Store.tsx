@@ -4,7 +4,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { JELLY_URL, JELLY_INCI, JELLY_PRICE, jellyGuides } from '@/lib/jelly'
-import { jellySalesOpen } from '@/lib/jelly-service'
 import { EntrySource, InterestForm } from './Forms'
 import './store.css'
 
@@ -22,13 +21,13 @@ function PaymentChoice({ sales }: { sales: boolean }) {
   </form>
 }
 
-export async function JellyStore() {
-  const sales = await jellySalesOpen()
+export function JellyStore({ sales }: { sales: boolean }) {
   return <Frame><main>
     <section className="j-hero">
-      <div className="j-heroPhoto"><Image src="/jelly/flacon-en-doos.webp" alt="MAUYI Jelly Serum met pipetflacon en bedrukt doosje" fill sizes="(max-width:760px) 100vw, 55vw" priority/><small>Verpakkingspreview van de producent</small></div>
+      <div className="j-heroPhoto"><Image src="/jelly/flacon-en-doos.webp" alt="MAUYI Jelly Serum met pipetflacon en bedrukt doosje" fill sizes="(max-width:760px) 100vw, 55vw" priority/><small>Voorbeeld van de verpakking</small></div>
       <div className="j-intro"><p className="j-kicker">Gezichtsverzorging · 30 ml</p><h1>MAUYI<br/><i>Jelly Serum</i></h1>
-        <p className="j-desc">Een licht gelserum met prebiotica, hyaluronzuur en Sodium PCA voor je dagelijkse huidverzorging.</p>
+        <p className="j-desc">Een lichte gel voor tussen je reiniger en je crème. Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden.</p>
+        <nav className="ma-product-jumps" aria-label="Op deze productpagina"><a href="#formule">Formule en gebruik</a><Link href="/retourbeleid#bezorging">Verzending</Link></nav>
         <div className="j-price" id="verkrijgbaar"><strong>€{JELLY_PRICE}</strong><span>inclusief btw en bezorging in Nederland</span></div>
         {sales ? <PaymentChoice sales/> : <><InterestForm/><details className="ma-preview-buy" id="proefbestelling"><summary>Probeer de checkout met testgegevens</summary><p>Je kunt de betaalkeuzes bekijken en een testbestelling doorlopen. We schrijven niets af en versturen geen pakket.</p><PaymentChoice sales={false}/></details></>}
       </div>
@@ -38,15 +37,16 @@ export async function JellyStore() {
       <p>Glycerine en Sodium PCA helpen de huid vocht vast te houden. De formule combineert ze met twee vormen van hyaluronzuur en Lactobacillus Ferment Lysate.</p></div>
       <div className="j-details"><details open><summary>Gebruik in je routine</summary><p>Breng het serum aan op een schone huid. Gebruik daarna je gezichtscrème.</p><Link className="ma-story-link" href="/routine">Bekijk de dagelijkse routine →</Link></details>
         <details><summary>Volledige ingrediëntenlijst</summary><p>{JELLY_INCI}.</p><p>Bevat alcohol en parfum. Controleer het etiket als je bepaalde ingrediënten vermijdt.</p><Link className="ma-story-link" href="/ingredients">Lees over de ingrediënten →</Link></details>
-        <details><summary>Betaling en bezorging</summary><p>{sales ? 'Je kunt bestellen voor levering in Nederland.' : 'Het serum is in voorbereiding. Je kunt je vrijblijvend aanmelden voor een bericht zodra de verkoop opent.'} De prijs is €52 inclusief bezorging. Bij de start kun je €26 vooraf en €26 na levering betalen, of vrijwillig het volledige bedrag ineens.</p><p>Na bijschrijving en vrijgave bij de leverancier duurt verwerking en bezorging doorgaans zes werkdagen. Je ontvangt de verzendgegevens van MAUYI.</p></details>
+        <details id="bezorging"><summary>Betaling en bezorging</summary><p>{sales ? 'Je kunt bestellen voor levering in Nederland.' : 'Je kunt je nu aanmelden voor het lanceringsbericht.'} De prijs is €52 inclusief bezorging. Bij de start kun je €26 vooraf en €26 na levering betalen, of vrijwillig het volledige bedrag ineens.</p><p>Na bijschrijving en vrijgave bij de leverancier duurt verwerking en bezorging doorgaans zes werkdagen. Je ontvangt de verzendgegevens van MAUYI.</p><Link className="ma-story-link" href="/retourbeleid">Bekijk de verzending en retourvoorwaarden →</Link></details>
         <details><summary>Product en verpakking</summary><p>Geproduceerd in Letland. EU-verantwoordelijke persoon volgens de leverancier: Nord Beauty SIA, Baložu iela 20A, Rīga, Letland. De afbeeldingen tonen het verpakkingsontwerp.</p></details></div>
     </section>
     <JournalShelf/>
+    <aside className="ma-return-product"><Link className="ma-cover-button" href="#verkrijgbaar">{sales ? "Bekijk de betaalkeuzes" : "Ontvang het lanceringsbericht"} <span aria-hidden="true">↑</span></Link></aside>
   </main></Frame>
 }
 
 export function JournalShelf(){
-  return <section className="j-section j-journal"><p className="j-kicker">MAUYI Journal</p><h2>In je <i>routine.</i></h2><div className="j-cards">{jellyGuides.slice(0,2).map(g=><Link key={g.slug} href={'/journal/'+g.slug}><div><Image src={g.image} alt="" fill sizes="(max-width: 760px) 90vw, 44vw"/></div><h3>{g.name} <span>↗</span></h3></Link>)}</div></section>
+  return <section className="j-section j-journal"><p className="j-kicker">MAUYI Journal</p><div className="ma-shelf-head"><h2>Gidsen voor je <i>routine.</i></h2><Link className="ma-textlink" href="/journal">Naar het Journal →</Link></div><div className="j-cards">{jellyGuides.map(g=><Link key={g.slug} href={'/journal/'+g.slug}><div><Image src={g.image} alt="" fill sizes="(max-width: 760px) 90vw, 44vw"/></div><h3>{g.name} <span aria-hidden="true">↗</span></h3></Link>)}</div></section>
 }
 
 export function GuideCard({slug}:{slug:string}) {

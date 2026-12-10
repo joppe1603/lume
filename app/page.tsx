@@ -1,12 +1,14 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/site-metadata'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import HeroProductSpotlight, { HomeRoutine } from '@/components/HeroProductSpotlight'
 import { JournalShelf } from '@/components/jelly/Store'
 import Footer from '@/components/Footer'
-export const metadata: Metadata = {
-  title:{absolute:'MAUYI — Jelly Serum voor dagelijkse hydratatie'},
-  description:'Ontdek MAUYI Jelly Serum met prebiotica en hyaluronzuur. Bekijk de formule, de dagelijkse routine en het MAUYI Journal. 30 ml, €52 inclusief Nederlandse bezorging.',
-  alternates:{canonical:'https://mauyi.nl'},
-}
+export const metadata = pageMetadata(
+  '/',
+  'Jelly Serum voor dagelijkse hydratatie',
+  'Ontdek het MAUYI Jelly Serum met hyaluronzuur en glycerine, de ingrediënten en de routine. 30 ml voor €52 inclusief bezorging in Nederland.',
+  '/jelly/flacon-en-doos.webp',
+)
+
 export default function Home(){return <><Navbar/><main><Hero/><HeroProductSpotlight/><HomeRoutine/><div className="j-store"><JournalShelf/></div></main><Footer/></>}

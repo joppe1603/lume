@@ -12,16 +12,16 @@ const footerLinks: Record<string, { label: string; href: string }[]> = {
     {label:'De formule',href:'/science'}, {label:'Journal',href:'/journal'},
   ],
   'Service': [
-    {label:'Veelgestelde vragen',href:'/faq'}, {label:'Winkelmand',href:'/kassa/winkelmand'},
-    {label:'Retourbeleid',href:'/retourbeleid'}, {label:'Contact',href:'/community'},
+    {label:'Veelgestelde vragen',href:'/faq'},
+    {label:'Verzending en retourneren',href:'/retourbeleid'}, {label:'Contact',href:'/community'},
   ],
   'Juridisch': [
     { label: 'Privacybeleid',      href: '/privacy' },
     { label: 'Algemene voorwaarden', href: '/voorwaarden' },
-    { label: 'Retourbeleid',        href: '/retourbeleid' },
-    { label: 'Cookiebeleid',       href: '/privacy#cookies' },
+    { label: 'Sitemap', href: '/sitemap' },
+
     { label: 'Pers & Media',       href: '/press' },
-    { label: 'Contact',            href: 'mailto:hallo@mauyi.nl' },
+
   ],
 }
 
@@ -72,7 +72,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-stone-400 text-sm leading-relaxed mb-6 font-light">
-              Nederlandse huidverzorging. Ontdek ons Jelly Serum en lees in het Journal hoe je het in je dagelijkse routine gebruikt.
+              Een lichte gel voor tussen je reiniger en je crème. Lees over de ingrediënten en vind je routine in het MAUYI Journal.
             </p>
 
             <Link href="/products/jelly-serum" className="text-sm text-[#D8BD8F] underline underline-offset-4">Ontdek het Jelly Serum</Link>
@@ -117,13 +117,13 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-stone-600 font-light">
-            © {new Date().getFullYear()} MAUYI B.V.
+            © {new Date().getFullYear()} MAUYI
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Privacy</Link>
             <Link href="/voorwaarden" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Voorwaarden</Link>
             <Link href="/retourbeleid" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Retour</Link>
-            <Link href="/privacy#cookies" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Cookies</Link>
+            <Link href="/sitemap" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Sitemap</Link>
           </div>
         </div>
 

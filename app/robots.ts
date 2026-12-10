@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const BASE_URL = 'https://mauyi.nl'
+import { SITE_URL } from '@/lib/site-metadata'
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,10 +8,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin/', '/thanks', '/unsubscribe', '/api/', '/checkout', '/kassa', '/order-confirmed'],
+        disallow: ['/admin', '/api/', '/kassa', '/orders/', '/order-confirmed', '/thanks', '/unsubscribe', '/jelly/afmelden'],
       },
     ],
-    sitemap: `${BASE_URL}/sitemap.xml`,
-    host: BASE_URL,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   }
 }

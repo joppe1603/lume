@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import './editorial.css'
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { Frame } from './Store'

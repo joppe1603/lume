@@ -542,3 +542,62 @@ body::after {
 @media(max-width:1023px){.m-hero{display:flex;align-items:flex-end;min-height:0;padding-top:clamp(195px,38vw,320px)}.m-hero>div.absolute.inset-x-0{height:clamp(220px,41vw,370px)}.m-hero-copy{padding-block:16px 54px}.m-hero .absolute.bottom-8{display:none}.m-hero h1{font-size:clamp(45px,9vw,67px)!important}}
 .ma-title{font:550 clamp(2.5rem,4.7vw,4.3rem)/1.02 var(--font-cormorant),Georgia,serif;letter-spacing:-.043em;color:#201d19;margin:14px 0 22px}.ma-title em{color:#84683d}.ma-body{font-size:16px;line-height:1.75;color:#575149;max-width:53ch}.ma-ingredient-list{margin:22px 0}.ma-ingredient-list>div{border-top:1px solid #e8e1d6;padding:10px 0}.ma-ingredient-list dt{font-weight:550;font-size:15px}.ma-ingredient-list dd{font-size:14px;color:#625b50}.ma-textlink{display:inline-block;font-size:14px;font-weight:550;margin-top:12px;border-bottom:1px solid #ae9262;padding-bottom:3px}.ma-routine{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:6vw;padding:clamp(50px,7vw,105px) max(6vw,calc((100vw - 1180px)/2));background:#f5f0e7}.ma-product-card{display:flex;align-items:center;gap:22px;border-block:1px solid #d3c7b5;padding:20px 0}.ma-product-card img{width:88px;height:118px;object-fit:cover}.ma-product-card h3{font:600 clamp(24px,3vw,38px)/1.1 var(--font-cormorant),Georgia,serif;margin:8px 0}.ma-product-card b{margin-left:auto}.ma-product-card p{color:#655c52;font-size:14px}
 @media(max-width:700px){.ma-routine{grid-template-columns:1fr;padding:48px 6vw;gap:26px}}
+
+.ma-breadcrumbs {
+  background: #fcfaf6;
+  color: #5a5046;
+  border-bottom: 1px solid #e8e2d9;
+  font-size: .79rem;
+}
+.ma-breadcrumbs ol {
+  max-width: 1340px;
+  margin: auto;
+  padding: .6rem clamp(20px,5vw,75px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.ma-breadcrumbs li { display: flex; align-items: center; gap: .55rem; }
+.ma-breadcrumbs li > span[aria-hidden] { color: #8d8170; }
+.ma-breadcrumbs a { text-decoration: underline; text-underline-offset: .2em; }
+.ma-breadcrumbs [aria-current] { color: #312a22; }
+@media (max-width: 850px) {
+  .mauyi-shop-link { display: inline-flex; align-items: center; min-height: 36px; font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.ma-cover {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  background: #f6f1e8;
+  color: #302b23;
+}
+.ma-cover-copy { align-self: center; padding: clamp(42px,6.6vw,112px); }
+.ma-cover h1 {
+  font: 500 clamp(3.3rem,5.8vw,6.5rem)/.97 var(--font-cormorant),Georgia,serif;
+  letter-spacing: -.055em;
+  max-width: 10em;
+  margin: 20px 0;
+}
+.ma-cover h1 em { display: block; color: #795e38; font-weight: 400; }
+.ma-cover-copy > p:not(.section-label) { max-width: 36ch; line-height: 1.65; }
+.ma-cover-copy .section-label { color: #715835; }
+.ma-cover-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 25px 0 12px; }
+.ma-cover-button, .ma-cover-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; }
+.ma-cover-button { gap: 24px; background: #322c23; color: #fffaf1; padding: 12px 19px; border-radius: 6px; }
+.ma-cover-button:hover { background: #584733; }
+.ma-cover-link { text-decoration: underline; text-underline-offset: .35em; }
+.ma-cover-price { font-size: .82rem; color: #655b50; }
+.ma-cover-photo { position: relative; min-height: clamp(420px,46vw,680px); background: #e8ebee; overflow: hidden; }
+.ma-cover-photo img { object-fit: cover; object-position: 50% 56%; }
+.ma-cover-photo figcaption { position: absolute; right: 16px; bottom: 10px; font-size: .7rem; color: #4a5054; }
+@media (max-width: 700px) {
+  .ma-cover { grid-template-columns: 1fr; }
+  .ma-cover-photo { grid-row: 1; min-height: 0; aspect-ratio: 1.75; }
+  .ma-cover-photo img { object-fit: contain; transform: scale(1.38); }
+  .ma-cover-copy { padding: 1.8rem 6vw 2rem; }
+  .ma-cover h1 { font-size: clamp(3rem,12.4vw,4.6rem); margin: .7rem 0 1rem; }
+  .ma-cover-links { margin: 1rem 0 .45rem; }
+}
+.ma-skip { position: fixed; top: .5rem; left: .5rem; padding: .6rem 1rem; background: #fff; color: #242019; z-index: 110; transform: translateY(-160%); }
+.ma-skip:focus { transform: none; }

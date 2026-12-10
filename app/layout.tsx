@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter, Cormorant_Garamond } from 'next/font/google'
+import { SITE_URL as BASE_URL, PRODUCT_IMAGE } from '@/lib/site-metadata'
 import './globals.css'
 import SiteChrome from '@/components/SiteChrome'
 import Providers from '@/components/Providers'
@@ -18,8 +19,6 @@ const cormorant = Cormorant_Garamond({
   weight: ['300', '400', '500', '600', '700'],
 })
 
-const BASE_URL = 'https://mauyi.nl'
-
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
@@ -27,9 +26,9 @@ export const metadata: Metadata = {
     template: '%s | MAUYI',
   },
   description: 'MAUYI Jelly Serum en het journal over dagelijkse huidverzorging.',
-  authors: [{ name: 'MAUYI B.V.', url: BASE_URL }],
-  creator: 'MAUYI B.V.',
-  publisher: 'MAUYI B.V.',
+  authors: [{ name: 'MAUYI', url: BASE_URL }],
+  creator: 'MAUYI',
+  publisher: 'MAUYI',
   icons: {
     icon: '/icon.svg',
     shortcut: '/icon.svg',
@@ -43,13 +42,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
-    url: BASE_URL,
     siteName: 'MAUYI',
     title: 'MAUYI Jelly Serum',
     description: 'Een lichte gel met prebiotica en hyaluronzuur.',
-    images: ['/jelly/hero.webp'],
+    images: [PRODUCT_IMAGE],
   },
-  twitter: {card:'summary_large_image',title:'MAUYI Jelly Serum',images:['/jelly/hero.webp']},
+  twitter: { card: 'summary_large_image', images: [PRODUCT_IMAGE] },
 }
 
 const organizationSchema = {
@@ -64,7 +62,6 @@ const organizationSchema = {
     height: 512,
   },
   description: 'Dagelijkse huidverzorging en het MAUYI Journal.',
-  foundingLocation: { '@type': 'Place', addressCountry: 'NL', addressLocality: 'Nederland' },
   knowsAbout: ['hyaluronzuur', 'huidverzorging', 'gelserum', 'dagelijkse hydratatie'],
   contactPoint: { '@type': 'ContactPoint', email: 'hallo@mauyi.nl', contactType: 'customer service' },
   sameAs: ['https://www.instagram.com/mauyiskincare', 'https://www.tiktok.com/@mauyi'],

@@ -24,11 +24,31 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...Object.entries({
+        'hoe-te-gebruiken': 'retinol-beginners-gids',
+        'voor-beginners': 'retinol-beginners-gids',
+        'bijwerkingen': 'retinol-bijwerkingen-gevoelige-huid',
+        'voor-gevoelige-huid': 'retinol-bijwerkingen-gevoelige-huid',
+        'voor-acne-littekens': 'acne-littekens-verminderen',
+        'voor-pigmentatie': 'pigmentvlekken-verminderen-serum',
+        'voor-hyperpigmentatie': 'pigmentvlekken-verminderen-serum',
+        'voor-grote-porieen': 'porieen-verkleinen-tips',
+        'voor-droge-huid': 'droge-huid-routine-verzorging',
+        'voor-zonschade': 'zonnebescherming-skincare-routine',
+      }).map(([topic, slug]) => ({
+        source: `/products/reset-serum/${topic}`, destination: `/journal/${slug}`, permanent: true,
+      })),
+      ...['voor-rimpels', 'voor-ongelijke-huidtextuur', 'voor-30-plus', 'voor-40-plus', 'voor-50-plus',
+        'voor-combinatiehuid', 'voor-vette-huid', 'voor-mannen', 'voor-dofheid'].map(topic => ({
+        source: `/products/reset-serum/${topic}`, destination: '/products/reset-serum', permanent: true,
+      })),
       {
-        source: '/products/reset-serum/:topic+',
-        destination: '/products/reset-serum',
-        permanent: true,
+        source: '/journal/niacinamide-bijwerkingen-gevoelige-huid-rustig-gebruik',
+        destination: '/journal/niacinamide-gevoelige-huid', permanent: true,
       },
+      ...['/shop', '/winkel', '/jelly/bestellen'].map(path => ({
+        source: path, destination: '/products/jelly-serum' + (path === '/shop' ? '' : '#verkrijgbaar'), permanent: true,
+      })),
       ...['the-ordinary','cerave','la-roche-posay','neutrogena','vichy','paulas-choice','indeed-labs'].flatMap(brand=>
         ['alternatives','vs'].map(group=>({source:'/'+group+'/'+brand,destination:'/alternatives',permanent:true}))
       ),
@@ -45,6 +65,10 @@ const nextConfig = {
   },
   async headers() {
     return [
+      ...['/instagram-:name.html', '/packaging-mockup.html'].map(source => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      })),
       {
         source: '/(.*)',
         headers: securityHeaders,

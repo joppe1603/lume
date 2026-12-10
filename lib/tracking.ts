@@ -243,6 +243,7 @@ export async function buildFingerprint() {
 
 export async function trackEvent(event: TrackingEvent) {
   const consent = getConsent()
+  if (!consent.analytics && !consent.marketing) return
   const attribution = consent.analytics || consent.marketing ? getAttributionContext() : {}
   const payload = {
     anonymous_id: getAnonymousId(),

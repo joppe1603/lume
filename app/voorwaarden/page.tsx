@@ -41,7 +41,7 @@ export default function VoorwaardenPage() {
             <section>
               <h2 className="text-[18px] font-semibold text-[#1A1A1A] mb-3">1. Wie zijn wij</h2>
               <p>
-                MAUYI B.V., gevestigd in Nederland, ingeschreven bij de Kamer van Koophandel. Bereikbaar via{' '}
+                Voor vragen over MAUYI en de winkel kun je contact opnemen met Clamz via{' '}
                 <a href="mailto:hallo@mauyi.nl" className="text-[#C9A96E] underline underline-offset-2">hallo@mauyi.nl</a>.
               </p>
             </section>

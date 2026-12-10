@@ -66,6 +66,7 @@ async function getDynamicPost(slug: string): Promise<DynamicPost | null> {
       .select('*')
       .eq('slug', slug)
       .eq('cms_status', 'published')
+      .abortSignal(AbortSignal.timeout(4500))
       .single()
     return data ?? null
   } catch {
@@ -83,21 +84,22 @@ export async function generateMetadata({
 
   if (post) {
     return {
-      title: post.seo.title,
+      title: post.seo.title.replace(/ \| MAUYI Journal$/, ''),
       description: post.seo.description,
       alternates: { canonical: `${BASE_URL}/journal/${slug}` },
       openGraph: {
-        title: post.seo.title,
+        title: post.seo.title.replace(/ \| MAUYI Journal$/, ''),
         description: post.seo.description,
         url: `${BASE_URL}/journal/${slug}`,
         type: 'article',
         publishedTime: post.dateISO,
+        modifiedTime: post.updatedISO ?? post.dateISO,
         authors: ['MAUYI'],
         images: [{ url: `${BASE_URL}${post.image}`, width: 1200, alt: post.title }],
       },
       twitter: {
         card: 'summary_large_image',
-        title: post.seo.title,
+        title: post.seo.title.replace(/ \| MAUYI Journal$/, ''),
         description: post.seo.description,
         images: [`${BASE_URL}${post.image}`],
       },
@@ -108,7 +110,7 @@ export async function generateMetadata({
   if (!dyn) return {}
   const title = dyn.meta_title ?? dyn.title
   const description = dyn.meta_description ?? dyn.excerpt
-  const image = dyn.image_url ?? `${BASE_URL}/journal-serum.jpg`
+  const image = dyn.image_url ?? `${BASE_URL}/editorial-skin.jpg`
   return {
     title,
     description,
@@ -235,7 +237,7 @@ export default async function JournalPostPage({
     if (!dyn) notFound()
 
     const date = new Date(dyn.published_at).toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' })
-    const image = dyn.image_url ?? '/journal-serum.jpg'
+    const image = dyn.image_url ?? '/editorial-skin.jpg'
     const related = getRelatedPosts(slug, dyn.category)
     const faqItems = extractFaqItems(dyn.html)
     const articleSchema = {
@@ -243,12 +245,12 @@ export default async function JournalPostPage({
       '@type': 'Article',
       headline: dyn.title,
       description: dyn.meta_description ?? dyn.excerpt,
-      image: dyn.image_url ?? `${BASE_URL}/journal-serum.jpg`,
+      image: dyn.image_url ?? `${BASE_URL}/editorial-skin.jpg`,
       url: `${BASE_URL}/journal/${slug}`,
       datePublished: dyn.published_at,
       dateModified: dyn.published_at,
       inLanguage: 'nl-NL',
-      keywords: ['retinol', 'niacinamide', 'bakuchiol', 'huidverzorging', 'MAUYI', dyn.category].filter(Boolean).join(', '),
+      articleSection: dyn.category,
       author: { '@type': 'Organization', name: 'MAUYI', url: BASE_URL },
       publisher: { '@type': 'Organization', name: 'MAUYI', url: BASE_URL, logo: { '@type': 'ImageObject', url: `${BASE_URL}/logo.png` } },
       mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/journal/${slug}` },
@@ -283,12 +285,12 @@ export default async function JournalPostPage({
         <main className="bg-[#FAF8F5] min-h-screen">
           <div className="bg-white border-b border-stone-100">
             <div className="max-w-3xl mx-auto px-6 sm:px-8 py-4">
-              <nav className="flex items-center gap-2 text-xs text-[#9A9590]">
+              <nav aria-label="Broodkruimelpad" className="flex items-center gap-2 text-xs text-[#655d55]">
                 <Link href="/" className="hover:text-[#C9A96E] transition-colors">Home</Link>
-                <span className="text-stone-300">/</span>
+                <span aria-hidden="true" className="text-stone-300">/</span>
                 <Link href="/journal" className="hover:text-[#C9A96E] transition-colors">Journal</Link>
-                <span className="text-stone-300">/</span>
-                <span className="text-[#1A1A1A] font-medium line-clamp-1">{dyn.title}</span>
+                <span aria-hidden="true" className="text-stone-300">/</span>
+                <span aria-current="page" className="text-[#1A1A1A] font-medium line-clamp-1">{dyn.title}</span>
               </nav>
             </div>
           </div>
@@ -379,9 +381,9 @@ export default async function JournalPostPage({
     image: `${BASE_URL}${post.image}`,
     url: `${BASE_URL}/journal/${slug}`,
     datePublished: post.dateISO,
-    dateModified: post.dateISO,
+    dateModified: post.updatedISO ?? post.dateISO,
     inLanguage: 'nl-NL',
-    keywords: ['retinol', 'niacinamide', 'bakuchiol', 'huidverzorging', 'MAUYI', post.category].filter(Boolean).join(', '),
+    articleSection: post.category,
     author: { '@type': 'Organization', name: 'MAUYI', url: BASE_URL },
     publisher: {
       '@type': 'Organization',
@@ -415,12 +417,12 @@ export default async function JournalPostPage({
         {/* Breadcrumb */}
         <div className="bg-white border-b border-stone-100">
           <div className="max-w-3xl mx-auto px-6 sm:px-8 py-4">
-            <nav className="flex items-center gap-2 text-xs text-[#9A9590]">
+            <nav aria-label="Broodkruimelpad" className="flex items-center gap-2 text-xs text-[#655d55]">
               <Link href="/" className="hover:text-[#C9A96E] transition-colors">Home</Link>
-              <span className="text-stone-300">/</span>
+              <span aria-hidden="true" className="text-stone-300">/</span>
               <Link href="/journal" className="hover:text-[#C9A96E] transition-colors">Journal</Link>
-              <span className="text-stone-300">/</span>
-              <span className="text-[#1A1A1A] font-medium line-clamp-1">{post.title}</span>
+              <span aria-hidden="true" className="text-stone-300">/</span>
+              <span aria-current="page" className="text-[#1A1A1A] font-medium line-clamp-1">{post.title}</span>
             </nav>
           </div>
         </div>
@@ -448,7 +450,7 @@ export default async function JournalPostPage({
             <div className="flex items-center gap-4 text-[12px] text-[#9A9590]">
               <span>MAUYI Journal</span>
               <span>·</span>
-              <span>{post.date}</span>
+              <span>{post.updatedISO ? 'Bijgewerkt op ' + new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.updatedISO)) : post.date}</span>
               <span>·</span>
               <span>{post.readTime} lezen</span>
             </div>
@@ -470,6 +472,10 @@ export default async function JournalPostPage({
           <div className="space-y-5">
             {post.body.map((section, i) => renderSection(section, i))}
           </div>
+
+          {post.source && <p className="mt-8 border-t border-stone-200 pt-4 text-sm">
+            <a className="underline underline-offset-4" href={post.source.url}>{post.source.label}</a>
+          </p>}
 
           {/* Newsletter signup */}
           {jellyGuides.some(guide => guide.slug === slug) ? <GuideCard slug={slug}/> : <aside className="my-12 border-y py-6"><Link href="/routine" className="underline underline-offset-4">Bekijk de dagelijkse routine van MAUYI →</Link></aside> }

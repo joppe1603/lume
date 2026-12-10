@@ -45,7 +45,7 @@ export default function PrivacyPage() {
               <section>
               <h2 className="text-[18px] font-semibold text-[#1A1A1A] mb-3">1. Wie zijn wij</h2>
               <p>
-                MAUYI B.V. (hierna: &ldquo;MAUYI&rdquo;, &ldquo;wij&rdquo;, &ldquo;ons&rdquo;) is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in dit privacybeleid. Wij zijn bereikbaar via{' '}
+                Clamz, de onderneming achter MAUYI, is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in dit privacybeleid. Wij zijn bereikbaar via{' '}
                 <a href="mailto:hallo@mauyi.nl" className="text-[#C9A96E] underline underline-offset-2">hallo@mauyi.nl</a>.
               </p>
             </section>
@@ -109,7 +109,7 @@ export default function PrivacyPage() {
               </p>
             </section>
 
-            <section>
+            <section id="cookies">
               <h2 className="text-[18px] font-semibold text-[#1A1A1A] mb-3">6. Cookies</h2>
               <p>
                 Onze website gebruikt cookies en vergelijkbare technieken. Je kunt kiezen welke categorieën je accepteert via de cookiebanner die verschijnt bij je eerste bezoek.

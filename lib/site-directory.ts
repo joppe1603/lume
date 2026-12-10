@@ -1,0 +1,54 @@
+import { createClient } from '@supabase/supabase-js'
+import { getAllPosts } from '@/lib/journal'
+import { JELLY_URL } from '@/lib/jelly'
+
+type DirectoryPage = { path: string; label: string; index?: false }
+
+export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
+  { title: 'Serum en routine', pages: [
+    { path: JELLY_URL, label: 'Jelly Serum · 30 ml' },
+    { path: '/routine', label: 'Het serum gebruiken' },
+    { path: '/ingredients', label: 'De ingrediëntenlijst' },
+    { path: '/science', label: 'De formule en geltextuur' },
+    { path: '/alternatives', label: 'Een serum kiezen' },
+  ] },
+  { title: 'Over MAUYI', pages: [
+    { path: '/', label: 'Home' },
+    { path: '/waarom-mauyi', label: 'Het verhaal van MAUYI' },
+    { path: '/philosophy', label: 'Onze filosofie' },
+    { path: '/press', label: 'Pers en beeldmateriaal' },
+  ] },
+  { title: 'Service', pages: [
+    { path: '/faq', label: 'Veelgestelde vragen' },
+    { path: '/community', label: 'Contact' },
+    { path: '/retourbeleid', label: 'Verzending en retourneren' },
+    { path: '/privacy', label: 'Privacybeleid', index: false },
+    { path: '/voorwaarden', label: 'Algemene voorwaarden', index: false },
+  ] },
+]
+
+type ArticleLink = { slug: string; title: string; lastModified?: string }
+
+export async function publishedArticleLinks(): Promise<ArticleLink[]> {
+  // The article route renders a local entry first when a CMS slug also exists locally.
+  const bySlug = new Map<string, ArticleLink>(getAllPosts().map(post => [
+    post.slug, { slug: post.slug, title: post.title, lastModified: post.updatedISO ?? post.dateISO },
+  ]))
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (url && key) {
+    const client = createClient(url, key)
+    const batchSize = 1000
+    for (let start = 0; ; start += batchSize) {
+      const { data, error } = await client.from('journal_posts')
+        .select('slug, title').eq('cms_status', 'published')
+        .order('slug').range(start, start + batchSize - 1).abortSignal(AbortSignal.timeout(4500))
+      if (error || !data) break
+      for (const post of data) {
+        if (post.slug && post.title && !bySlug.has(post.slug)) bySlug.set(post.slug, post)
+      }
+      if (data.length < batchSize) break
+    }
+  }
+  return Array.from(bySlug.values()).sort((a, b) => a.title.localeCompare(b.title, 'nl'))
+}

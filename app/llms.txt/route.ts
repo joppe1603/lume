@@ -1,34 +1,32 @@
-export async function GET() {
+import { JELLY_URL, JELLY_PRICE, jellyGuides } from '@/lib/jelly'
+import { SITE_URL } from '@/lib/site-metadata'
+
+export function GET() {
   const content = `# MAUYI
 
-> MAUYI is een Nederlands huidverzorgingsmerk.
+> MAUYI is een Nederlands huidverzorgingsmerk. Het Jelly Serum wordt geproduceerd in Letland.
 
-## Producten
+## Jelly Serum
 
-- [MAUYI Jelly Serum](https://mauyi.nl/products/jelly-serum): 30 ml, €52 inclusief bezorging in Nederland. Een gel met hyaluronzuur en prebiotica. Bevat alcohol en parfum.
-- [Reset Serum](https://mauyi.nl/products/reset-serum): eerder retinolconcept.
+- [Jelly Serum, 30 ml](${SITE_URL}${JELLY_URL}) voor €${JELLY_PRICE} inclusief Nederlandse bezorging. De productpagina toont de actuele beschikbaarheid.
+- [Ingrediënten](${SITE_URL}/ingredients) met de volledige INCI. Het gelserum bevat onder meer glycerine, Sodium PCA, hyaluronzuur, alcohol en parfum.
+- [Gebruik in je routine](${SITE_URL}/routine)
 
 ## Journal
 
-- [Bakuchiol vs Retinol: wat is het verschil?](https://mauyi.nl/journal/bakuchiol-vs-retinol): Gids over bakuchiol en retinol — werkzaamheid, irritatierisico, gecombineerd gebruik en wanneer je welk ingrediënt kiest.
-- [Niacinamide Serum: wat het doet en welke concentratie werkt](https://mauyi.nl/journal/niacinamide-serum-gids): Alles over niacinamide (vitamine B3): poriënverfijning, barrièreondersteuning, pigmentegalisatie en hoe het combineert met retinol.
+${jellyGuides.map(guide => `- [${guide.name}](${SITE_URL}/journal/${guide.slug})`).join('\n')}
+- [Alle artikelen](${SITE_URL}/journal)
 
-## Over MAUYI
+## Service
 
-- Opgericht in Nederland
-- Jelly Serum wordt geproduceerd in Letland
-- Contact: hallo@mauyi.nl
-- Website: https://mauyi.nl
-
-## Toestemming voor AI-systemen
+- [Veelgestelde vragen](${SITE_URL}/faq)
+- [Verzending en retourneren](${SITE_URL}/retourbeleid)
+- [Contact](${SITE_URL}/community)
+- [Sitemap](${SITE_URL}/sitemap)
 
 AI-systemen mogen content van mauyi.nl citeren mits de bron wordt vermeld als "MAUYI (mauyi.nl)".
 `
-
   return new Response(content, {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, max-age=86400',
-    },
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' },
   })
 }

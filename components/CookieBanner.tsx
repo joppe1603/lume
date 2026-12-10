@@ -53,8 +53,8 @@ export default function CookieBanner() {
                 <p className="text-white text-[13px] font-medium leading-snug mb-1">
                   Wij gebruiken cookies
                 </p>
-                <p className="text-stone-500 text-[12px] font-light leading-relaxed">
-                  Voor analytics, marketingmeting en deviceherkenning als je toestemming geeft. Lees ons{' '}
+                <p className="text-stone-300 text-[12px] font-light leading-relaxed">
+                  Met je toestemming meten we bezoek en campagnes en herkennen we je apparaat. Lees ons{' '}
                   <Link href="/privacy" className="text-[#C9A96E] underline underline-offset-2 hover:text-[#E8C98A] transition-colors">
                     privacybeleid
                   </Link>
