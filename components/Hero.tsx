@@ -13,16 +13,16 @@ export default function Hero() {
         <h1 id="home-title">Hydratatie,<br/><em>druppel voor druppel.</em></h1>
         <p className="campaign-intro">Een lichte gel met hyaluronzuur en glycerine. Voor het moment tussen je reiniger en je crème.</p>
         <div className="campaign-actions">
-          <Link className="campaign-primary" href={JELLY_URL + '?via=homepage'}>Ontdek het serum <span aria-hidden="true">→</span></Link>
-          <a className="campaign-secondary" href="#de-routine">Zo gebruik je het <span aria-hidden="true">↓</span></a>
+          <Link className="campaign-primary" href={JELLY_URL + '?via=homepage'}>Ontdek het serum</Link>
+          <a className="campaign-secondary" href="#de-routine">Zo gebruik je het</a>
         </div>
         <p className="campaign-price">€52 · inclusief bezorging in Nederland</p>
       </div>
     </section>
     <nav className="campaign-index" aria-label="Ontdek de verzorging">
-      <a href="#de-formule">De formule <span aria-hidden="true">↓</span></a>
-      <a href="#de-routine">De routine <span aria-hidden="true">↓</span></a>
-      <a href="#het-journal">Het Journal <span aria-hidden="true">↓</span></a>
+      <a href="#de-formule">De formule</a>
+      <a href="#de-routine">De routine</a>
+      <a href="#het-journal">Het Journal</a>
     </nav>
   </>
 }

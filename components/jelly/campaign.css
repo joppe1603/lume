@@ -37,9 +37,7 @@
 .campaign-primary, .campaign-secondary, .campaign-ink-link {
   display: inline-flex; align-items: center; gap: 1.15rem; min-height: 46px; font-size: .88rem; font-weight: 500;
 }
-.campaign-primary { background: #faf2e1; color: #2c2118; border-radius: 100px; padding: .8rem 1.4rem; }
-.campaign-primary span, .campaign-secondary span, .campaign-ink-link span { display: inline-block; transition: transform .22s ease; }
-.campaign-primary:hover span, .campaign-ink-link:hover span { transform: translateX(4px); }
+.campaign-primary { background: #faf2e1; color: #2c2118; border-radius: 4px; padding: .8rem 1.4rem; }
 .campaign-secondary { text-decoration: underline; text-underline-offset: .35em; }
 .campaign-price { font-size: .77rem; margin-top: .9rem; color: #eee2d1; }
 .campaign-index { display: flex; justify-content: center; gap: clamp(2rem,8vw,10rem); padding: .25rem 5vw; border-bottom: 1px solid var(--ma-rule); background: var(--ma-paper); }
@@ -78,7 +76,7 @@
 .product-gallery-dialog img { max-width: 84vw; max-height: 76dvh; width: auto; height: auto; object-fit: contain; }
 .product-gallery-dialog button { margin-left: auto; display: flex; align-items: center; gap: .5rem; min-height: 40px; text-decoration: underline; }
 .j-intro { background: var(--ma-paper); }
-.j-store .j-form .j-button, .j-store .ma-pay-choice .j-button { border-radius: 100px; background: #362c22; color: #fff8eb; }
+.j-store .j-form .j-button, .j-store .ma-pay-choice .j-button { border-radius: 4px; background: #362c22; color: #fff8eb; }
 .j-store .j-inputRow input { border-radius: 5px; background: #fffdf9; }
 .j-journal { background: #f0e9df; }
 .ma-story-next, .ma-journal-next { background: #342c23; }
@@ -112,8 +110,7 @@
     @keyframes ma-ritual-shift { from { transform: scale(1.09) translateY(-2%); } to { transform: scale(1.09) translateY(2%); } }
   }
 }
-.mauyi-site-header .mauyi-shop-link { background: #392e24; color: #fff8ec; border-radius: 100px; padding-inline: 1.15rem; }
-.mauyi-shop-link span { margin-left: .3rem; }
+.mauyi-site-header .mauyi-shop-link { background: #392e24; color: #fff8ec; border-radius: 4px; padding-inline: 1.15rem; }
 .mauyi-site-header .mauyi-wordmark { font-size: 1.65rem; }
 .ma-story .ma-story-head { background: #f3eadc; }
 .ma-story-head figure { overflow: hidden; }
@@ -135,4 +132,28 @@
   .campaign-cover-copy { padding-top: clamp(263px,72vw,390px); }
   .campaign-cover h1 { font-size: clamp(3.05rem,11.8vw,5.1rem); }
   .campaign-actions { gap: .35rem 1rem; }
+}
+/* One action shape from campaign to checkout; secondary navigation stays typographic. */
+.campaign-primary,.j-store .j-form .j-button,.j-store .ma-pay-choice .j-button,.j-store .ma-cover-button,.j-store .j-button,.ma-story .ma-story-body>.ma-story-link {
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.72rem 1.35rem;
+  border:1px solid transparent;border-radius:4px;font-size:.91rem;line-height:1.35;font-weight:550;letter-spacing:0;text-decoration:none;
+}
+.j-store .j-form .j-button,.j-store .ma-pay-choice .j-button,.j-store .ma-cover-button,.j-store .j-button,.ma-story .ma-story-body>.ma-story-link {background:#382d24;color:#fff9ed}
+.campaign-primary:hover {background:#fffaf0;color:#282018}
+.j-store .j-button:enabled:hover,.j-store .ma-cover-button:hover,.ma-story .ma-story-body>.ma-story-link:hover {background:#554234;color:#fff9ed;text-decoration:none}
+.campaign-ritual .campaign-primary:hover {background:#554234;color:#fff9ed}
+.mauyi-site-header .mauyi-shop-link,.mauyi-site-header .mauyi-shop-link:hover {display:inline-flex;align-items:center;background:transparent;color:#423326;border-radius:0;padding:0;min-height:44px;text-decoration:underline;text-decoration-color:#9c8063;text-underline-offset:.36em}
+.product-gallery .product-gallery-choices {background:#f6efe5;gap:clamp(.3rem,1vw,.85rem);padding:.6rem clamp(.65rem,1.2vw,1.2rem)}
+.product-gallery .product-gallery-choices button {display:flex;align-items:center;justify-content:flex-start;gap:.55rem;min-height:48px;padding:.3rem;color:#48392e;text-align:left;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;line-height:1.25}
+.product-gallery .product-gallery-choices button[aria-pressed=true] {border-bottom-color:#60472f;font-weight:650}
+.product-gallery-choices img {width:clamp(28px,3vw,44px);height:clamp(32px,3vw,44px);object-fit:cover;border-radius:2px}
+.product-gallery .product-gallery-zoom {inset:.85rem .85rem auto auto;width:auto;height:auto;min-height:30px;padding:.3rem .6rem;border-radius:3px;background:#fff9eff0;font-size:.77rem}
+.product-gallery-stage:focus-visible {outline-offset:-4px}
+.campaign-cover a:focus-visible {outline:2px solid #fff9ed;outline-offset:4px}
+@media(min-width:851px){.mauyi-site-header .mauyi-shop-link {margin-left:.5rem}}
+@media(max-width:370px){.product-gallery .product-gallery-choices button{gap:.3rem;font-size:.72rem}}
+@media(max-width:480px){
+  .product-gallery .product-gallery-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .product-gallery .product-gallery-choices button {display:grid;justify-items:center;justify-content:center;gap:.3rem;min-width:0;text-align:center;padding:.1rem .1rem .45rem;font-size:.74rem}
+  .product-gallery-choices img {width:48px;height:34px}
 }

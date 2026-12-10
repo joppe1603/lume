@@ -1,0 +1,24 @@
+.ma-directory {background:#faf6ee;color:#342a22;padding:clamp(1.7rem,5vw,4.7rem) max(5vw,calc((100vw - 76rem)/2)) clamp(3rem,7vw,7rem)}
+.directory-intro {display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-bottom:clamp(1.4rem,3vw,2.7rem)}
+.directory-intro h1,.directory-product strong,.directory-groups h2 {font-family:var(--font-cormorant),Georgia,serif;font-weight:500;line-height:1.04}
+.directory-intro h1 {font-size:clamp(3rem,6.1vw,6.4rem);letter-spacing:-.055em}
+.directory-intro h1 i {color:#755339}.directory-intro p {line-height:1.6;margin-top:.75rem;color:#615043}
+.directory-product {display:flex;align-items:center;gap:1rem;background:#ede2d2;padding-right:1.5rem}
+.directory-product img {width:5.25rem;height:5.75rem;object-fit:cover}
+.directory-product span {display:grid;gap:.45rem}.directory-product strong {font-size:1.75rem}
+.directory-product small,.directory-nav a {text-decoration:underline;text-underline-offset:.25em}
+.directory-tools {border-block:1px solid #cdbfae;padding:1.15rem 0;display:grid;grid-template-columns: minmax(9rem,1fr) minmax(16rem,2.8fr);align-items:center;gap:0 2rem}
+.directory-tools label {font-weight:600}
+.directory-search {display:flex;align-items:stretch;background:#fffdf9;border:1px solid #9a8874;border-radius:4px;max-width:39rem}
+.directory-search input {width:100%;min-width:0;background:transparent;color:inherit;padding:.75rem .9rem;font:inherit;min-height:46px}
+.directory-search button {padding:0 1rem;text-decoration:underline;color:#533c2a}
+.directory-status {grid-column:2;font-size:.86rem;color:#5d4c3e}.directory-status:not(:empty) {margin-top:.55rem}
+.directory-layout {display:grid;grid-template-columns:minmax(9rem,1fr) minmax(0,2.8fr);gap:2rem;padding-top:clamp(1.6rem,4vw,3.8rem)}
+.directory-nav ul {position:sticky;top:6rem;list-style:none;padding:0}.directory-nav a {display:inline-flex;align-items:center;min-height:44px;color:#62503d}
+.directory-groups section {scroll-margin-top:6rem}.directory-groups section+section {margin-top:clamp(2rem,4vw,3.5rem)}
+.directory-groups h2 {font-size:clamp(2rem,3.5vw,3.2rem);letter-spacing:-.035em;margin-bottom:.6rem}
+.directory-groups ul {padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.7rem}
+.directory-groups li {border-bottom:1px solid #d5c8b7}.directory-groups a {display:flex;align-items:center;min-height:48px;padding:.65rem 0;line-height:1.45}
+.directory-groups a:hover,.directory-product:hover small {text-decoration:underline;text-underline-offset:.25em}
+.ma-directory :is(a,input,button):focus-visible {outline:2px solid #795434;outline-offset:2px}
+@media(max-width:700px){.directory-intro {display:block}.directory-product {display:none}.directory-tools,.directory-layout {grid-template-columns:minmax(0,1fr);gap:.5rem}.directory-status{grid-column:1}.directory-nav ul {display:flex;flex-wrap:wrap;gap:0 1rem}.directory-nav{border-bottom:1px solid #d5c8b7;padding-bottom:.5rem;margin-bottom:1rem}.directory-layout{padding-top:.6rem}.directory-groups ul {grid-template-columns:minmax(0,1fr)}}

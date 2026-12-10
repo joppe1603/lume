@@ -20,9 +20,9 @@ export default function Editorial({ category, title, accent, intro, image, alt, 
     <header className="ma-story-head"><div><p className="j-kicker">{category}</p><h1>{title} <i>{accent}</i></h1><p>{intro}</p></div>
       <figure><Image src={image} alt={alt} fill sizes="(max-width: 700px) 100vw, 45vw" priority/></figure></header>
     <div className="ma-story-body">{children}</div>
-    <aside className="ma-story-next"><Link href={next.href}>{next.label} <span aria-hidden="true">→</span></Link></aside>
+    <aside className="ma-story-next"><Link href={next.href}>{next.label}</Link></aside>
   </main></Frame>
 }
 export function ProductLink({via}:{via:string}) {
-  return <Link className="ma-story-link" href={JELLY_URL+'?via='+via}>Ontdek het Jelly Serum <span aria-hidden="true">→</span></Link>
+  return <Link className="ma-story-link" href={JELLY_URL+'?via='+via}>Ontdek het Jelly Serum</Link>
 }

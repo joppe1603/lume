@@ -21,6 +21,6 @@ export default function RetourbeleidPage() {
     <section id="terugbetaling"><h2>Je geld terug</h2>
       <p>Bij herroeping van de hele bestelling betalen we het ontvangen bedrag inclusief eventuele standaardbezorgkosten binnen 14 dagen na je melding terug via de oorspronkelijke betaalmethode. We mogen wachten tot we het pakket of een bewijs van verzending hebben ontvangen. Bewaar dus je verzendbewijs.</p>
     </section>
-    <section><h2>Beschadigd of verkeerd geleverd?</h2><p>Mail je bestelnummer en beschrijf wat er is misgegaan. Bij een verkeerde levering of een defect nemen wij de nodige retourkosten voor onze rekening. Een foto kan ons helpen het probleem te beoordelen.</p><a className="ma-story-link" href="mailto:hallo@mauyi.nl?subject=Vraag%20over%20mijn%20levering">Meld een probleem met je levering →</a></section>
+    <section><h2>Beschadigd of verkeerd geleverd?</h2><p>Mail je bestelnummer en beschrijf wat er is misgegaan. Bij een verkeerde levering of een defect nemen wij de nodige retourkosten voor onze rekening. Een foto kan ons helpen het probleem te beoordelen.</p><a className="ma-story-link" href="mailto:hallo@mauyi.nl?subject=Vraag%20over%20mijn%20levering">Meld een probleem met je levering</a></section>
   </Editorial>
 }

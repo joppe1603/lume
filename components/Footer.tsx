@@ -45,7 +45,7 @@ export default function Footer() {
     </nav>)}</div>
     <div className="brand-footer-legal"><span>© {new Date().getFullYear()} MAUYI</span>
       <Link href="/privacy">Privacy</Link><Link href="/voorwaarden">Voorwaarden</Link><Link href="/sitemap">Sitemap</Link>
-      <a className="brand-footer-credit" href="https://clamz.nl/gemaakt-door-clamz?utm_source=mauyi&utm_medium=footer-credit&utm_campaign=made-by-clamz" target="_blank" rel="noopener">Website door Clamz ↗</a>
+      <a className="brand-footer-credit" href="https://clamz.nl/gemaakt-door-clamz?utm_source=mauyi&utm_medium=footer-credit&utm_campaign=made-by-clamz" target="_blank" rel="noopener">Website door Clamz</a>
     </div>
   </footer>
 }

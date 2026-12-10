@@ -37,16 +37,16 @@ export default function JournalArticle({slug,title,category,excerpt,date,readTim
           {headings?.length ? <nav className="reading-contents" aria-label="In dit artikel">
             <h2 className="reading-label">In dit artikel</h2>
             <ul>{headings.map(item=><li key={item.id}><a href={'#'+item.id}>{item.label}</a></li>)}</ul>
-          </nav> : <Link className="reading-back" href="/journal">← Alle gidsen</Link>}
+          </nav> : <Link className="reading-back" href="/journal">Alle gidsen</Link>}
         </aside>
         <div className="reading-body">{children}
           {jellyGuides.some(g=>g.slug===slug) ? <GuideCard slug={slug}/> :
-            <aside className="reading-routine"><Link href="/routine">Zo gebruik je een serum in je routine <span aria-hidden="true">→</span></Link></aside>}
+            <aside className="reading-routine"><Link href="/routine">Zo gebruik je een serum in je routine</Link></aside>}
         </div>
       </div>
     </article>
     {related.length > 0 && <section className="reading-more" aria-labelledby="meer-lezen">
-      <div className="reading-more-head"><h2 id="meer-lezen">Verder lezen</h2><Link href="/journal">Alle gidsen <span aria-hidden="true">↗</span></Link></div>
+      <div className="reading-more-head"><h2 id="meer-lezen">Verder lezen</h2><Link href="/journal">Alle gidsen</Link></div>
       <div className="reading-more-grid">{related.map(item=><Link key={item.slug} href={'/journal/'+item.slug}>
         <div className="reading-thumb"><Image src={item.image} alt="" fill sizes="(max-width: 640px) 28vw, 30vw"/></div>
         <div><small>{item.category} · {item.readTime} lezen</small><h3>{item.title}</h3></div>

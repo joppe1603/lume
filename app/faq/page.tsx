@@ -27,7 +27,7 @@ export default function FAQPage() {
     image="/editorial-skin.jpg" alt="Huid van dichtbij in zacht daglicht" next={{href:'/community',label:'Stel je vraag aan MAUYI'}}>
     <nav className="ma-story-jumps" aria-label="Kies een onderwerp">{topics.map(topic => <a key={topic.id} href={'#'+topic.id}>{topic.title}</a>)}</nav>
     {topics.map(topic => <section key={topic.id} id={topic.id}><h2>{topic.title}</h2>
-      {topic.questions.map(({q,a,href,label}) => <details key={q}><summary>{q}</summary><p>{a} <Link href={href}>{label} →</Link></p></details>)}
+      {topic.questions.map(({q,a,href,label}) => <details key={q}><summary>{q}</summary><p>{a} <Link href={href}>{label}</Link></p></details>)}
     </section>)}
   </Editorial>
 }

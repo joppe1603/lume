@@ -14,7 +14,7 @@ export default function HeroProductSpotlight() {
       <div><dt>Glycerine en Sodium PCA</dt><dd>Twee vochtbinders die je ook afzonderlijk op de ingrediëntenlijst ziet staan.</dd></div>
       <div><dt>Fermentlysaat</dt><dd>Op het doosje herken je dit ingrediënt aan de naam Lactobacillus Ferment Lysate.</dd></div>
     </dl>
-    <Link href="/ingredients" className="campaign-ink-link">Lees de volledige ingrediëntenlijst <span aria-hidden="true">↗</span></Link>
+    <Link href="/ingredients" className="campaign-ink-link">Lees de volledige ingrediëntenlijst</Link>
   </section>
 }
 
@@ -25,8 +25,8 @@ export function HomeRoutine() {
       <p className="campaign-label">De dagelijkse routine</p>
       <h2>Na je reiniger.<br/><em>Vóór je crème.</em></h2>
       <p>Verdeel de gel zachtjes over je schone gezicht. Breng daarna je vertrouwde gezichtscrème aan. Gebruik je het serum in de ochtend, sluit dan af met zonbescherming.</p>
-      <Link href="/routine" className="campaign-primary">Bekijk de routine <span aria-hidden="true">→</span></Link>
-      <Link href={JELLY_URL+'?via=homepage'} className="campaign-ink-link">Bekijk de flacon en het etiket <span aria-hidden="true">↗</span></Link>
+      <Link href="/routine" className="campaign-primary">Bekijk de routine</Link>
+      <Link href={JELLY_URL+'?via=homepage'} className="campaign-ink-link">Bekijk de flacon en het etiket</Link>
     </div>
   </section>
 }

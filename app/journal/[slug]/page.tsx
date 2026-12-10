@@ -184,7 +184,7 @@ function renderSection(section: Section, i: number) {
             href={cl.href}
             className="shrink-0 text-[13px] font-semibold text-[#C9A96E] hover:underline underline-offset-2 whitespace-nowrap"
           >
-            {cl.label} →
+            {cl.label}
           </Link>
         </div>
       )

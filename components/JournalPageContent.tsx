@@ -30,11 +30,11 @@ export default function JournalPageContent({ posts }: { posts: JournalListing[] 
       <div>
         <h1>MAUYI <i>Journal</i></h1>
         <p>Welke stap komt na je reiniger? Wat staat er op je serumetiket? Lees de gidsen over ingrediënten, hydratatie en je dagelijkse routine.</p>
-        <a href="#artikelen" className="ma-text-link">Bekijk alle gidsen ↓</a>
+        <a href="#artikelen" className="ma-text-link">Bekijk alle gidsen</a>
       </div>
       {featured && <Link className="ma-feature-story" href={'/journal/' + featured.slug}>
         <Image src={featured.image} alt="" fill priority sizes="(max-width: 720px) 100vw, 48vw" />
-        <span><small>Uitgelicht</small><strong>Wat doet hyaluronzuur?</strong><u>Lees de gids →</u></span>
+        <span><small>Uitgelicht</small><strong>Wat doet hyaluronzuur?</strong><u>Lees de gids</u></span>
       </Link>}
     </header>
     <section className="ma-library-list" id="artikelen" aria-labelledby="alle-gidsen">
@@ -54,6 +54,6 @@ export default function JournalPageContent({ posts }: { posts: JournalListing[] 
         </Link>)}
       </div> : <div className="ma-library-empty"><p>Geen gids gevonden. Probeer een ander woord of bekijk het hele Journal.</p><button className="ma-text-link" onClick={()=>{setCategory(''); setQuery('')}}>Toon alle gidsen</button></div>}
     </section>
-    <aside className="ma-journal-next"><Link href="/routine">Hoe gebruik je het Jelly Serum? <span aria-hidden="true">→</span></Link></aside>
+    <aside className="ma-journal-next"><Link href="/routine">Hoe gebruik je het Jelly Serum?</Link></aside>
   </main>
 }

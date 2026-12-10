@@ -18,7 +18,7 @@ function PaymentChoice({ sales }: { sales: boolean }) {
       <label><input type="radio" name="plan" value="deposit" defaultChecked/><span><strong>€26 nu</strong><small>€26 na levering</small></span></label>
       <label><input type="radio" name="plan" value="full"/><span><strong>€52 ineens</strong><small>Volledige betaling</small></span></label>
     </fieldset>
-    <button className="j-button">{sales ? 'Verder naar afrekenen' : 'Open de testcheckout'} <span aria-hidden="true">→</span></button>
+    <button className="j-button">{sales ? 'Verder naar afrekenen' : 'Open de testcheckout'}</button>
   </form>
 }
 
@@ -36,18 +36,18 @@ export function JellyStore({ sales }: { sales: boolean }) {
     <div className="j-facts"><span>30 ml <b>Glazen flacon</b></span><span>Textuur <b>Lichte gel</b></span><span>Herkomst <b>Letland</b></span></div>
     <section className="j-section j-formula" id="formule"><div><p className="j-kicker">De formule</p><h2>Wat zit er <i>in?</i></h2>
       <p>Glycerine en Sodium PCA helpen de huid vocht vast te houden. De formule combineert ze met twee vormen van hyaluronzuur en Lactobacillus Ferment Lysate.</p></div>
-      <div className="j-details"><details open><summary>Gebruik in je routine</summary><p>Breng het serum aan op een schone huid. Gebruik daarna je gezichtscrème.</p><Link className="ma-story-link" href="/routine">Bekijk de dagelijkse routine →</Link></details>
-        <details><summary>Volledige ingrediëntenlijst</summary><p>{JELLY_INCI}.</p><p>Bevat alcohol en parfum. Controleer het etiket als je bepaalde ingrediënten vermijdt.</p><Link className="ma-story-link" href="/ingredients">Lees over de ingrediënten →</Link></details>
-        <details id="bezorging"><summary>Betaling en bezorging</summary><p>{sales ? 'Je kunt bestellen voor levering in Nederland.' : 'Je kunt je nu aanmelden voor het lanceringsbericht.'} De prijs is €52 inclusief bezorging. Bij de start kun je €26 vooraf en €26 na levering betalen, of vrijwillig het volledige bedrag ineens.</p><p>Na bijschrijving en vrijgave bij de leverancier duurt verwerking en bezorging doorgaans zes werkdagen. Je ontvangt de verzendgegevens van MAUYI.</p><Link className="ma-story-link" href="/retourbeleid">Bekijk de verzending en retourvoorwaarden →</Link></details>
+      <div className="j-details"><details open><summary>Gebruik in je routine</summary><p>Breng het serum aan op een schone huid. Gebruik daarna je gezichtscrème.</p><Link className="ma-story-link" href="/routine">Bekijk de dagelijkse routine</Link></details>
+        <details><summary>Volledige ingrediëntenlijst</summary><p>{JELLY_INCI}.</p><p>Bevat alcohol en parfum. Controleer het etiket als je bepaalde ingrediënten vermijdt.</p><Link className="ma-story-link" href="/ingredients">Lees over de ingrediënten</Link></details>
+        <details id="bezorging"><summary>Betaling en bezorging</summary><p>{sales ? 'Je kunt bestellen voor levering in Nederland.' : 'Je kunt je nu aanmelden voor het lanceringsbericht.'} De prijs is €52 inclusief bezorging. Bij de start kun je €26 vooraf en €26 na levering betalen, of vrijwillig het volledige bedrag ineens.</p><p>Na bijschrijving en vrijgave bij de leverancier duurt verwerking en bezorging doorgaans zes werkdagen. Je ontvangt de verzendgegevens van MAUYI.</p><Link className="ma-story-link" href="/retourbeleid">Bekijk de verzending en retourvoorwaarden</Link></details>
         <details><summary>Product en verpakking</summary><p>Het serum wordt geproduceerd in Letland. De glazen flacon bevat 30 ml. Op de productbeelden zie je het ontwerp van de flacon en het doosje.</p></details></div>
     </section>
     <JournalShelf/>
-    <aside className="ma-return-product"><Link className="ma-cover-button" href="#verkrijgbaar">{sales ? "Bekijk de betaalkeuzes" : "Ontvang het lanceringsbericht"} <span aria-hidden="true">↑</span></Link></aside>
+    <aside className="ma-return-product"><Link className="ma-cover-button" href="#verkrijgbaar">{sales ? "Bekijk de betaalkeuzes" : "Ontvang het lanceringsbericht"}</Link></aside>
   </main></Frame>
 }
 
 export function JournalShelf(){
-  return <section id="het-journal" className="j-section j-journal"><p className="j-kicker">MAUYI Journal</p><div className="ma-shelf-head"><h2>Huidverzorging <i>uitgelegd.</i></h2><Link className="ma-textlink" href="/journal">Naar het Journal →</Link></div><div className="j-cards">{jellyGuides.map(g=><Link key={g.slug} href={'/journal/'+g.slug}><div><Image src={g.image} alt="" fill sizes="(max-width: 760px) 90vw, 44vw"/></div><h3>{g.name} <span aria-hidden="true">↗</span></h3></Link>)}</div></section>
+  return <section id="het-journal" className="j-section j-journal"><p className="j-kicker">MAUYI Journal</p><div className="ma-shelf-head"><h2>Huidverzorging <i>uitgelegd.</i></h2><Link className="ma-textlink" href="/journal">Naar het Journal</Link></div><div className="j-cards">{jellyGuides.map(g=><Link key={g.slug} href={'/journal/'+g.slug}><div><Image src={g.image} alt="" fill sizes="(max-width: 760px) 90vw, 44vw"/></div><h3>{g.name}</h3></Link>)}</div></section>
 }
 
 export function GuideCard({slug}:{slug:string}) {
@@ -57,7 +57,7 @@ export function GuideCard({slug}:{slug:string}) {
       <div className="journal-serum-photo"><Image src="/jelly/flacon-en-doos.webp" alt="" fill sizes="(max-width: 760px) 28vw, 190px"/></div>
       <div><h2>Jelly Serum</h2><p>Een lichte gel met hyaluronzuur voor tussen je reiniger en je crème.</p>
         <p className="journal-serum-price">30 ml · €{JELLY_PRICE} inclusief bezorging in Nederland</p>
-        <span>Bekijk het serum <span aria-hidden="true">→</span></span></div>
+        <span>Bekijk het serum</span></div>
     </Link>
   </aside>
 }
