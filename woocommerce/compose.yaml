@@ -37,6 +37,7 @@ services:
       - wp:/var/www/html
       - ./memory.ini:/usr/local/etc/php/conf.d/mauyi-memory.ini:ro
       - ./mu:/var/www/html/wp-content/mu-plugins:ro
+      - ./secrets:/run/mauyi-secrets:ro
     networks: [private, frontend]
     mem_limit: 550m
 volumes:
