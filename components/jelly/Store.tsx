@@ -26,7 +26,7 @@ export async function JellyStore() {
   const sales = await jellySalesOpen()
   return <Frame><main>
     <section className="j-hero">
-      <div className="j-heroPhoto"><Image src="/jelly/product.webp" alt="Ontwerp van de glazen MAUYI Jelly Serum-flacon" fill sizes="(max-width:760px) 100vw, 55vw" priority/><small>Verpakkingsvisualisatie</small></div>
+      <div className="j-heroPhoto"><Image src="/jelly/flacon-en-doos.webp" alt="MAUYI Jelly Serum met pipetflacon en bedrukt doosje" fill sizes="(max-width:760px) 100vw, 55vw" priority/><small>Verpakkingspreview van de producent</small></div>
       <div className="j-intro"><p className="j-kicker">Gezichtsverzorging · 30 ml</p><h1>MAUYI<br/><i>Jelly Serum</i></h1>
         <p className="j-desc">Een licht gelserum met prebiotica, hyaluronzuur en Sodium PCA voor je dagelijkse huidverzorging.</p>
         <div className="j-price" id="verkrijgbaar"><strong>€{JELLY_PRICE}</strong><span>inclusief btw en bezorging in Nederland</span></div>
@@ -52,7 +52,7 @@ export function JournalShelf(){
 export function GuideCard({slug}:{slug:string}) {
   if (!jellyGuides.some(g=>g.slug===slug)) return null
   return <aside className="my-12 border-y border-stone-300 py-6"><Link href={JELLY_URL+'?via='+slug} className="flex items-center gap-5">
-    <Image src="/jelly/product.webp" alt="" width={84} height={105} className="object-cover rounded-sm"/>
+    <Image src="/jelly/flacon-en-doos.webp" alt="" width={84} height={105} className="object-cover rounded-sm"/>
     <div><h2 className="text-xl font-medium">MAUYI Jelly Serum</h2><p className="text-sm text-stone-600">Gel met hyaluronzuur · 30 ml · €52 inclusief bezorging</p><span className="text-sm underline underline-offset-4">Bekijk het serum →</span></div>
   </Link></aside>
 }
