@@ -92,7 +92,7 @@ export default function Navbar() {
 
               {/* Desktop nav */}
               <div className="hidden md:flex items-center gap-0.5">
-                {navLink('/products/reset-serum', 'Reset Serum')}
+                {navLink('/products/jelly-serum', 'Jelly Serum')}
 
                 {/* Ontdekken mega */}
                 <div className="relative group">
@@ -153,8 +153,8 @@ export default function Navbar() {
                     </motion.span>
                   )}
                 </button>
-                <Link href="/launch#waitlist" className="btn-gold px-5 py-2.5 rounded-xl text-sm font-medium cursor-pointer">
-                  Wachtlijst
+                <Link href="/products/jelly-serum" className="btn-gold px-5 py-2.5 rounded-xl text-sm font-medium cursor-pointer">
+                  Bekijk het serum
                 </Link>
               </div>
 
@@ -201,9 +201,9 @@ export default function Navbar() {
                 Product
               </motion.p>
               <motion.div variants={mobileLinkVariants}>
-                <Link href="/products/reset-serum" onClick={() => setMobileOpen(false)} className="block px-4 py-2.5 text-sm font-medium text-stone-800 hover:text-[#C9A96E] hover:bg-[#FAF8F5] rounded-xl cursor-pointer transition-all">
-                  Reset Serum
-                  <span className="block text-xs text-stone-400 font-normal mt-0.5">Retinol 0.3% · Niacinamide 10% · Hyaluronzuur</span>
+                <Link href="/products/jelly-serum" onClick={() => setMobileOpen(false)} className="block px-4 py-2.5 text-sm font-medium text-stone-800 hover:text-[#C9A96E] hover:bg-[#FAF8F5] rounded-xl cursor-pointer transition-all">
+                  Jelly Serum
+                  <span className="block text-xs text-stone-400 font-normal mt-0.5">Prebiotica · Hyaluronzuur · 30 ml</span>
                 </Link>
               </motion.div>
 
@@ -221,8 +221,8 @@ export default function Navbar() {
               ))}
 
               <motion.div variants={mobileLinkVariants} className="pt-4 border-t border-stone-100 mt-3 flex flex-col gap-2">
-                <Link href="/launch#waitlist" onClick={() => setMobileOpen(false)} className="btn-gold block text-center py-3.5 rounded-2xl text-sm font-medium cursor-pointer">
-                  Zet me op de wachtlijst
+                <Link href="/products/jelly-serum" onClick={() => setMobileOpen(false)} className="btn-gold block text-center py-3.5 rounded-2xl text-sm font-medium cursor-pointer">
+                  Bekijk het Jelly Serum
                 </Link>
                 <Link href="/launch" onClick={() => setMobileOpen(false)} className="btn-outline block text-center py-3 rounded-2xl text-sm font-medium cursor-pointer">
                   Over de lancering

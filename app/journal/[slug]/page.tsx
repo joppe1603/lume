@@ -1,3 +1,5 @@
+import { jellyGuides } from '@/lib/jelly'
+import { GuideCard } from '@/components/jelly/Store'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -330,7 +332,7 @@ export default async function JournalPostPage({
               className="prose-journal"
               dangerouslySetInnerHTML={{ __html: sanitizeHtml(dyn.html) }}
             />
-            <JournalNewsletterBlock slug={slug} />
+            {jellyGuides.some(guide => guide.slug === slug) ? <GuideCard slug={slug}/> : <JournalNewsletterBlock slug={slug}/> }
             {related.length > 0 && (
               <div className="mt-16 pt-10 border-t border-stone-200">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-6">
@@ -484,7 +486,7 @@ export default async function JournalPostPage({
           </div>
 
           {/* Newsletter signup */}
-          <JournalNewsletterBlock slug={slug} />
+          {jellyGuides.some(guide => guide.slug === slug) ? <GuideCard slug={slug}/> : <JournalNewsletterBlock slug={slug}/> }
 
           {/* Related articles */}
           {related.length > 0 && (

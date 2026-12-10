@@ -1,11 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useCart } from '@/contexts/CartContext'
-import { getAnonymousId, getSessionId, trackEvent } from '@/lib/tracking'
 
 const FREE_SHIPPING_THRESHOLD = 75
 
@@ -15,21 +14,11 @@ const ROUTINE_SUGGESTIONS: { slug: string; name: string; price: number; size: st
 export default function SlideCart() {
   const { state, dispatch, total, itemCount } = useCart()
   const { isOpen, items } = state
-  const [isCheckingOut, setIsCheckingOut] = useState(false)
-  const [trackingIds, setTrackingIds] = useState({ anonymousId: '', sessionId: '' })
-
   // Lock body scroll
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
   }, [isOpen])
-
-  useEffect(() => {
-    setTrackingIds({
-      anonymousId: getAnonymousId(),
-      sessionId: getSessionId(),
-    })
-  }, [])
 
   const suggestion = ROUTINE_SUGGESTIONS.find(
     (s) => !items.some((item) => item.slug === s.slug)
@@ -38,30 +27,6 @@ export default function SlideCart() {
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - total)
   const progress = Math.min((total / FREE_SHIPPING_THRESHOLD) * 100, 100)
   const freeShipping = total >= FREE_SHIPPING_THRESHOLD
-
-  const shippingCost = freeShipping ? 0 : 4.99
-  const orderTotal = total + shippingCost
-
-  function trackFormCheckoutStart() {
-    setIsCheckingOut(true)
-    void trackEvent({
-      event_name: 'shopify_checkout_started',
-      properties: {
-        source: 'slide_cart_form',
-        total,
-        shipping_cost: shippingCost,
-        order_total: orderTotal,
-        item_count: itemCount,
-        items: items.map((item) => ({
-          product_slug: item.slug,
-          product_name: item.name,
-          price: item.price,
-          quantity: item.quantity,
-          subscription: Boolean(item.subscription),
-        })),
-      },
-    })
-  }
 
   return (
     <AnimatePresence>
@@ -323,47 +288,8 @@ export default function SlideCart() {
                   </div>
                 </div>
 
-                {/* Checkout CTA — form POST for reliable mobile redirect */}
-                <form
-                  method="POST"
-                  action="/api/shopify-checkout"
-                  onSubmit={trackFormCheckoutStart}
-                >
-                  <input
-                    type="hidden"
-                    name="lines"
-                    value={JSON.stringify(
-                      items
-                        .filter((i) => i.shopifyVariantId)
-                        .map((i) => ({ merchandiseId: i.shopifyVariantId, quantity: i.quantity }))
-                    )}
-                  />
-                  <input type="hidden" name="anonymousId" value={trackingIds.anonymousId} />
-                  <input type="hidden" name="sessionId" value={trackingIds.sessionId} />
-                  <input
-                    type="hidden"
-                    name="cartSnapshot"
-                    value={JSON.stringify({
-                      total,
-                      shippingCost,
-                      orderTotal,
-                      itemCount,
-                      items: items.map((item) => ({
-                        slug: item.slug,
-                        name: item.name,
-                        price: item.price,
-                        quantity: item.quantity,
-                      })),
-                    })}
-                  />
-                  <button
-                    type="submit"
-                    disabled={isCheckingOut}
-                    className="btn-gold w-full py-[1.05rem] rounded-2xl font-medium text-[15px] tracking-[0.01em] flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
-                  >
-                    {isCheckingOut ? 'Laden…' : `Afrekenen · €${freeShipping ? total : orderTotal.toFixed(2).replace('.', ',')}`}
-                  </button>
-                </form>
+                {/* Items saved by the previous shop belong to the archived assortment. */}
+                <Link href="/products/jelly-serum" onClick={()=>dispatch({type:'CLOSE'})} className="btn-gold block text-center py-4 rounded-xl">Bekijk het huidige serum</Link>
 
                 <button
                   onClick={() => dispatch({ type: 'CLOSE' })}

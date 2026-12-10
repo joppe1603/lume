@@ -4,7 +4,6 @@ import './globals.css'
 import SiteChrome from '@/components/SiteChrome'
 import Providers from '@/components/Providers'
 import CookieBanner from '@/components/CookieBanner'
-import NewsletterPopup from '@/components/NewsletterPopup'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,11 +23,10 @@ const BASE_URL = 'https://mauyi.nl'
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'MAUYI — Wetenschappelijk Geformuleerde Huidverzorging Nederland',
+    default: 'MAUYI — Jelly Serum',
     template: '%s | MAUYI',
   },
-  description:
-    'MAUYI Reset Serum: Retinol 0.3% + Niacinamide 10% + Bakuchiol in één parfumvrije formule voor gevoelige huid. Wetenschappelijk geformuleerde huidverzorging. €58, gratis verzending.',
+  description: 'MAUYI Jelly Serum en het journal over dagelijkse huidverzorging.',
   authors: [{ name: 'MAUYI B.V.', url: BASE_URL }],
   creator: 'MAUYI B.V.',
   publisher: 'MAUYI B.V.',
@@ -47,24 +45,11 @@ export const metadata: Metadata = {
     locale: 'nl_NL',
     url: BASE_URL,
     siteName: 'MAUYI',
-    title: 'MAUYI — Wetenschappelijk Geformuleerde Huidverzorging Nederland',
-    description:
-      'Reset Serum: Retinol 0.3% + Niacinamide 10% + Bakuchiol. Parfumvrij, voor gevoelige huid. €58.',
-    images: [
-      {
-        url: '/reset-serum-new.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'MAUYI Reset Serum — Retinol 0.3% + Niacinamide 10% + Bakuchiol',
-      },
-    ],
+    title: 'MAUYI Jelly Serum',
+    description: 'Een lichte gel met prebiotica en hyaluronzuur.',
+    images: ['/jelly/hero.webp'],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'MAUYI — Retinol Serum Nederland | Wetenschappelijk Geformuleerd',
-    description: 'Reset Serum: Retinol 0.3% + Niacinamide 10% + Bakuchiol. Parfumvrij, voor gevoelige huid. €58.',
-    images: ['/reset-serum-new.jpg'],
-  },
+  twitter: {card:'summary_large_image',title:'MAUYI Jelly Serum',images:['/jelly/hero.webp']},
 }
 
 const organizationSchema = {
@@ -78,7 +63,7 @@ const organizationSchema = {
     width: 512,
     height: 512,
   },
-  description: 'MAUYI is een Nederlands premium skincare merk dat zich richt op minimale, wetenschappelijk onderbouwde formules voor de gevoelige huid. Het vlaggenschipproduct is het MAUYI Reset Serum: een combinatie van Retinol 0.3%, Niacinamide 10% en Bakuchiol in één parfumvrije, alcoholvrije formule.',
+  description: 'Dagelijkse huidverzorging en het MAUYI Journal.',
   foundingLocation: { '@type': 'Place', addressCountry: 'NL', addressLocality: 'Nederland' },
   knowsAbout: ['retinol', 'niacinamide', 'bakuchiol', 'gevoelige huid', 'huidbarrière', 'anti-aging skincare', 'parfumvrije huidverzorging'],
   contactPoint: { '@type': 'ContactPoint', email: 'hallo@mauyi.nl', contactType: 'customer service' },
@@ -90,7 +75,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'MAUYI',
   url: BASE_URL,
-  description: 'Wetenschappelijk geformuleerde huidverzorging voor gevoelige huid. Retinol, Niacinamide en Bakuchiol in parfumvrije formules.',
+  description: 'Dagelijkse huidverzorging en het MAUYI Journal.',
   inLanguage: 'nl-NL',
   publisher: {
     '@type': 'Organization',
@@ -117,7 +102,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           {children}
         </Providers>
-        <NewsletterPopup />
         <CookieBanner />
       </body>
     </html>

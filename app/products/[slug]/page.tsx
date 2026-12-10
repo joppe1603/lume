@@ -1,3 +1,4 @@
+import ResetArchive from '@/components/jelly/ResetArchive'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -31,6 +32,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
+  if (slug === 'reset-serum') return {title:'Reset Serum · Eerder productconcept',description:'Het oorspronkelijke retinolconcept van MAUYI en de introductie van Jelly Serum.',alternates:{canonical:BASE_URL+'/products/reset-serum'}}
   const product = getProduct(slug)
   if (!product) return {}
   return {
@@ -66,6 +68,7 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
+  if (slug === 'reset-serum') return <ResetArchive/>
   const product = getProduct(slug)
   if (!product || product.hidden) notFound()
 

@@ -1,0 +1,46 @@
+'use client'
+import { useState, FormEvent } from 'react'
+import Link from 'next/link'
+
+async function request(action: string, values: object) {
+  const res = await fetch('/api/jelly/'+action, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(values)})
+  const data = await res.json()
+  if (!res.ok || !data.ok) throw new Error(data.message || data.error || 'Probeer het later opnieuw.')
+  return data
+}
+
+export function InterestForm() {
+  const [busy, setBusy] = useState(false)
+  const [error,setError] = useState('')
+  const [done,setDone] = useState(false)
+  const [cancel,setCancel] = useState('')
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (busy) return
+    const data = new FormData(e.currentTarget)
+    setBusy(true); setError('')
+    try {
+      const result = await request('interest', {email:data.get('email'),consent:data.get('consent') === 'on',source:new URLSearchParams(location.search).get('via') || 'product'})
+      let original: string | null = null
+      try { if (sessionStorage.getItem('jelly-email') === data.get('email')) original = sessionStorage.getItem('jelly-token') } catch {}
+      const token = original || result.token
+      setCancel('/jelly/afmelden#'+token); setDone(true)
+      try { sessionStorage.setItem('jelly-email', String(data.get('email')));sessionStorage.setItem('jelly-token',token) } catch {}
+    } catch (e) {setError(e instanceof Error ? e.message : 'Aanmelden is niet gelukt.')} finally {setBusy(false)}
+  }
+  if (done) return <div className="j-confirm" role="status"><strong>Bedankt voor je interesse.</strong><p>We bewaren je aanvraag voor het lanceringsbericht. Bewaar je <a href={cancel}>afmeldlink</a> of mail hallo@mauyi.nl om je af te melden.</p></div>
+  return <form className="j-form" onSubmit={submit}><p>Het serum is in voorbereiding. Ontvang één e-mail zodra je kunt bestellen.</p>
+    <label htmlFor="j-email">E-mailadres</label><div className="j-inputRow"><input id="j-email" name="email" type="email" autoComplete="email" placeholder="jij@voorbeeld.nl" required maxLength={254}/><button className="j-button" disabled={busy}>{busy?'Even geduld…':'Houd me op de hoogte'}</button></div>
+    <label className="j-check"><input name="consent" type="checkbox" required/> <span>Ik ontvang graag het lanceringsbericht. <Link href="/privacy">Privacybeleid</Link></span></label>
+    {error && <p role="alert">{error}</p>}</form>
+}
+
+export function Unsubscribe() {
+  const [message,setMessage] = useState('');const [busy,setBusy] = useState(false)
+  async function remove() {
+    setBusy(true)
+    try {await request('unsubscribe',{token:location.hash.slice(1)});setMessage('De afmeldlink is verwerkt. Voor hulp kun je mailen naar hallo@mauyi.nl.')}
+    catch(e){setMessage(e instanceof Error?e.message:'Afmelden is niet gelukt.')} finally{setBusy(false)}
+  }
+  return <><button className="j-button" disabled={busy} onClick={remove}>Meld me af</button><p role="status">{message}</p></>
+}

@@ -1,0 +1,41 @@
+services:
+  database:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: mauyi
+      MARIADB_USER: mauyi
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db:/var/lib/mysql
+    networks: [private]
+    mem_limit: 480m
+  shop:
+    image: wordpress:php8.3-apache
+    container_name: mauyi-woo-shop
+    restart: unless-stopped
+    depends_on: [database]
+    environment:
+      WORDPRESS_DB_HOST: database
+      WORDPRESS_DB_USER: mauyi
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: mauyi
+      WORDPRESS_CONFIG_EXTRA: |
+        define('DISALLOW_FILE_EDIT', true);
+        define('FORCE_SSL_ADMIN', true);
+        define('WP_ENVIRONMENT_TYPE', 'staging');
+    volumes:
+      - wp:/var/www/html
+      - ./memory.ini:/usr/local/etc/php/conf.d/mauyi-memory.ini:ro
+      - ./mu:/var/www/html/wp-content/mu-plugins:ro
+    networks: [private, frontend]
+    mem_limit: 550m
+volumes:
+  db:
+  wp:
+networks:
+  private: {}
+  frontend:
+    external: true
+    name: clamz-automation_frontend

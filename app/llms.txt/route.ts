@@ -1,11 +1,12 @@
 export async function GET() {
   const content = `# MAUYI
 
-> MAUYI is een Nederlands huidverzorgingsmerk dat wetenschappelijk geformuleerde producten maakt voor gevoelige huid. Alle formules zijn parfumvrij en gebaseerd op klinisch bewezen actieve ingrediënten.
+> MAUYI is een Nederlands huidverzorgingsmerk.
 
 ## Producten
 
-- [Reset Serum](https://mauyi.nl/products/reset-serum): Retinol 0.3% + Niacinamide 10% + Bakuchiol 0.5% avondserum voor celvernieuwing, poriënverfijning en barrièreversterking. Geschikt voor gevoelige huid. €58, gratis verzending.
+- [MAUYI Jelly Serum](https://mauyi.nl/products/jelly-serum): 30 ml, €52 inclusief bezorging in Nederland. Een gel met hyaluronzuur en prebiotica. Bevat alcohol en parfum.
+- [Reset Serum](https://mauyi.nl/products/reset-serum): eerder retinolconcept.
 
 ## Journal
 
@@ -16,8 +17,6 @@ export async function GET() {
 
 - Opgericht in Nederland
 - Formules gebaseerd op gepubliceerde klinische studies
-- Geen parfum, geen onnodige vulstoffen
-- Geschikt voor gevoelige en reactieve huid
 - Contact: hallo@mauyi.nl
 - Website: https://mauyi.nl
 

@@ -1,7 +1,6 @@
 'use client'
 
 import { createContext, useContext, useReducer, useEffect, useState, ReactNode } from 'react'
-import { createShopifyCheckout } from '@/lib/shopify'
 import { track } from '@vercel/analytics'
 import { trackEvent } from '@/lib/tracking'
 
@@ -161,69 +160,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const itemCount = state.items.reduce((sum, item) => sum + item.quantity, 0)
 
   async function initiateCheckout() {
-    const lines = state.items
-      .filter((item) => item.shopifyVariantId)
-      .map((item) => ({
-        merchandiseId: item.shopifyVariantId!,
-        quantity: item.quantity,
-      }))
-
-    if (lines.length === 0) {
-      // Cart items missing variantId — likely stale localStorage. Clear and reload.
-      localStorage.removeItem('mauyi-cart')
-      window.location.reload()
-      return
-    }
-
-    track('checkout_started', {
-      items: state.items.map((i) => i.name).join(', '),
-      total,
-      item_count: itemCount,
-    })
-    void trackEvent({
-      event_name: 'shopify_checkout_started',
-      properties: {
-        total,
-        item_count: itemCount,
-        items: state.items.map((item) => ({
-          product_slug: item.slug,
-          product_name: item.name,
-          price: item.price,
-          quantity: item.quantity,
-          subscription: Boolean(item.subscription),
-        })),
-      },
-    })
     setIsCheckingOut(true)
-    try {
-      const { cartId, checkoutUrl } = await createShopifyCheckout(lines)
-      void trackEvent({
-        event_name: 'shopify_checkout_created',
-        properties: {
-          shopify_cart_id: cartId,
-          checkout_host: new URL(checkoutUrl).host,
-          total,
-          item_count: itemCount,
-        },
-      })
-      // Use anchor click for reliable navigation on iOS Safari
-      const a = document.createElement('a')
-      a.href = checkoutUrl
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-    } catch (err) {
-      console.error('Shopify checkout error:', err)
-      void trackEvent({
-        event_name: 'shopify_checkout_failed',
-        properties: {
-          reason: err instanceof Error ? err.message : 'unknown',
-          total,
-          item_count: itemCount,
-        },
-      })
-      setIsCheckingOut(false)
-    }
+    window.location.assign('/products/jelly-serum')
   }
 
   return (

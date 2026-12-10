@@ -41,7 +41,8 @@ export default function PrivacyPage() {
           {/* Content */}
           <div className="prose prose-stone max-w-none space-y-10 text-[15px] leading-[1.85] text-[#4A4540]">
 
-            <section>
+            <section className="mb-8"><h2 className="text-xl mb-2">Jelly Serum</h2><p>Voor het eenmalige lanceringsbericht bewaren we je e-mailadres, aanmeldmoment en de gids van waaruit je je aanmeldde. Je kunt je afmelden via je afmeldlink of via hallo@mauyi.nl. De aanmeldingen staan apart van de eerdere Reset-wachtlijst. Bij bestelling verwerkt onze WooCommerce-winkel je bestel- en adresgegevens. Voor betaling gaan de benodigde betaalgegevens naar Mollie en voor bezorging delen we je aflevergegevens met onze leverancier en vervoerder.</p></section>
+              <section>
               <h2 className="text-[18px] font-semibold text-[#1A1A1A] mb-3">1. Wie zijn wij</h2>
               <p>
                 MAUYI B.V. (hierna: &ldquo;MAUYI&rdquo;, &ldquo;wij&rdquo;, &ldquo;ons&rdquo;) is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in dit privacybeleid. Wij zijn bereikbaar via{' '}

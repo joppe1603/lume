@@ -177,6 +177,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 1,
     },
+    { url: BASE_URL + '/products/jelly-serum', changeFrequency: 'weekly', priority: 0.95 },
     ...productEntries,
     ...useCaseEntries,
     {

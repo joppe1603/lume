@@ -1,7 +1,5 @@
 'use client'
 
-import { useState, useRef } from 'react'
-import { motion } from 'framer-motion'
 import Link from 'next/link'
 const footerLinks: Record<string, { label: string; href: string }[]> = {
   'Ontdekken': [
@@ -24,7 +22,8 @@ const footerLinks: Record<string, { label: string; href: string }[]> = {
     { label: 'MAUYI vs La Roche-Posay', href: '/vs/la-roche-posay' },
   ],
   'Producten': [
-    { label: 'Reset Serum',        href: '/products/reset-serum' },
+    { label: 'Jelly Serum', href: '/products/jelly-serum' },
+    { label: 'Reset Serum (concept)',        href: '/products/reset-serum' },
     { label: 'Lancering volgen',   href: '/launch' },
   ],
   'Juridisch': [
@@ -59,33 +58,6 @@ const socialLinks = [
 ]
 
 export default function Footer() {
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle')
-  const lastSubmit = useRef(0)
-
-  async function handleSubscribe(e: React.FormEvent) {
-    e.preventDefault()
-    if (Date.now() - lastSubmit.current < 2000) return
-    lastSubmit.current = Date.now()
-
-    if (!email) return
-    setStatus('loading')
-
-    const res = await fetch('/api/waitlist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.trim().toLowerCase(), source: 'footer-newsletter' }),
-    })
-
-    if (!res.ok) {
-      setStatus('error')
-      return
-    }
-
-    setStatus('done')
-    setEmail('')
-  }
-
   return (
     <footer id="footer" className="bg-[#0F0E0C] text-white scroll-mt-28">
       <div className="border-t border-white/10" />
@@ -114,46 +86,7 @@ export default function Footer() {
               MAUYI is een Nederlands huidverzorgingsmerk geformuleerd op wetenschap. Eerlijk over wat werkt, eerlijk over wat nog komt.
             </p>
 
-            {/* Waitlist signup in footer */}
-            <div>
-              <p className="text-[12px] font-semibold text-stone-300 mb-3 uppercase tracking-wider">Ontvang de eerste batch-notitie</p>
-              {status === 'done' ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center gap-2 text-[#C9A96E] text-sm"
-                >
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                    <circle cx="7" cy="7" r="6" fill="rgba(201,169,110,0.15)"/>
-                    <path d="M4 7L6 9L10 5" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Je staat op de lijst.
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex gap-2">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="jouw@email.com"
-                    required
-                    disabled={status === 'loading'}
-                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-stone-600 focus:outline-none focus:border-[#C9A96E]/60 transition-colors min-w-0 disabled:opacity-60"
-                  />
-                  <button
-                    type="submit"
-                    disabled={status === 'loading'}
-                    aria-label="Inschrijven voor wachtlijst"
-                    className="bg-[#C9A96E] hover:bg-[#D4B47A] text-[#1A1A1A] px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors shrink-0 disabled:opacity-60"
-                  >
-                    {status === 'loading' ? '...' : 'OK'}
-                  </button>
-                </form>
-              )}
-              {status === 'error' && (
-                <p className="text-red-400 text-[11px] mt-1.5 font-light">Er ging iets mis. Probeer het opnieuw.</p>
-              )}
-            </div>
+            <Link href="/products/jelly-serum" className="text-sm text-[#D8BD8F] underline underline-offset-4">Ontdek het Jelly Serum</Link>
 
             {/* Social links */}
             <div className="flex gap-3 mt-6">
@@ -195,7 +128,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-stone-600 font-light">
-            © {new Date().getFullYear()} MAUYI B.V. · Gemaakt in Nederland
+            © {new Date().getFullYear()} MAUYI B.V.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Privacy</Link>

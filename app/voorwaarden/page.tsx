@@ -63,14 +63,14 @@ export default function VoorwaardenPage() {
             <section>
               <h2 className="text-[18px] font-semibold text-[#1A1A1A] mb-3">4. Prijzen en betaling</h2>
               <p>
-                Alle prijzen zijn in euro&apos;s en inclusief BTW. Wij accepteren betaling via iDEAL, creditcard en andere methoden aangeboden in de checkout. Betaling vindt direct plaats bij het plaatsen van de bestelling.
+                Alle prijzen zijn in euro&apos;s en inclusief BTW. Bij het Jelly Serum kun je €26 vooraf betalen en €26 na levering, of vrijwillig €52 ineens. WooCommerce toont de beschikbare betaalmethoden.
               </p>
             </section>
 
             <section>
               <h2 className="text-[18px] font-semibold text-[#1A1A1A] mb-3">5. Levering</h2>
               <p>
-                Wij leveren binnen Nederland. Bestellingen worden verwerkt en verzonden op werkdagen. De levertijd is doorgaans 2–5 werkdagen na betaling. Zodra je bestelling is verzonden ontvang je een bevestiging per e-mail.
+                Wij leveren binnen Nederland. Bestellingen worden verwerkt en verzonden op werkdagen. Voor Jelly Serum start de verwerking na bijschrijving en vrijgave. Verwerking en bezorging duren daarna doorgaans zes werkdagen. Zodra je bestelling is verzonden ontvang je een bevestiging per e-mail.
               </p>
             </section>
 

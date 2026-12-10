@@ -1,0 +1,1 @@
+</main><footer class="mauyi-footer"><span>MAUYI</span><nav><a href="https://mauyi.nl/privacy">Privacy</a><a href="https://mauyi.nl/retourbeleid">Retour</a><a href="mailto:hallo@mauyi.nl">Contact</a></nav></footer><?php wp_footer(); ?></body></html>
