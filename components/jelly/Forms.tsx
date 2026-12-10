@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState, FormEvent } from 'react'
 import Link from 'next/link'
+import { entryVia, gaEvent } from '@/lib/analytics'
 
 async function request(action: string, values: object) {
   const res = await fetch('/api/jelly/'+action, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(values)})
@@ -20,7 +21,11 @@ export function InterestForm({ source, intro = 'Je kunt het serum binnenkort bes
     const data = new FormData(e.currentTarget)
     setBusy(true); setError('')
     try {
-      const result = await request('interest', {email:data.get('email'),consent:data.get('consent') === 'on',source:source || new URLSearchParams(location.search).get('via') || 'product'})
+      // The landing ?via= tag (ads, journal, comparisons) wins; otherwise the form's own placement.
+      const placement = source || new URLSearchParams(location.search).get('via') || 'product'
+      const via = entryVia()
+      const result = await request('interest', {email:data.get('email'),consent:data.get('consent') === 'on',source:via || placement})
+      gaEvent('generate_lead', { method: 'launch_list', form_placement: placement, via: via || placement, page_path: location.pathname })
       let original: string | null = null
       try { if (sessionStorage.getItem('jelly-email') === data.get('email')) original = sessionStorage.getItem('jelly-token') } catch {}
       const token = original || result.token

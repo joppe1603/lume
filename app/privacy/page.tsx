@@ -135,7 +135,7 @@ export default function PrivacyPage() {
                 Wij maken gebruik van <strong className="text-[#1A1A1A] font-medium">Supabase</strong> voor opslag van wachtlijst-, order-, consent- en trackinggegevens. Supabase verwerkt gegevens in overeenstemming met de AVG en gebruikt waar nodig standaard contractbepalingen. Meer informatie: <a href="https://supabase.com/privacy" className="text-[#C9A96E] underline underline-offset-2" target="_blank" rel="noreferrer">supabase.com/privacy</a>.
               </p>
               <p className="mt-3">
-                Voor betalingen gebruiken wij Mollie. Voor e-mailcommunicatie kunnen wij Resend gebruiken. Voor hosting en technische analytics gebruiken wij Vercel. Wij delen gegevens niet met derden voor verkoop, en beperken iedere verwerking tot wat nodig is voor de genoemde doeleinden of waarvoor jij toestemming hebt gegeven.
+                Voor betalingen gebruiken wij Mollie. Voor e-mailcommunicatie kunnen wij Resend gebruiken. Voor hosting en technische analytics gebruiken wij Vercel. Met jouw toestemming voor analytics gebruiken wij ook Google Analytics 4 om bezoeken en aanmeldingen te meten, met ingekort IP-adres en zonder advertentiecookies. Wij delen gegevens niet met derden voor verkoop, en beperken iedere verwerking tot wat nodig is voor de genoemde doeleinden of waarvoor jij toestemming hebt gegeven.
               </p>
             </section>
 

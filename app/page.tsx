@@ -10,7 +10,7 @@ import Footer from '@/components/Footer'
 export const metadata = pageMetadata(
   '/',
   'MAUYI Jelly Serum met hyaluronzuur · Lichte gel voor elke dag',
-  'Het MAUYI Jelly Serum: een lichte gel met twee vormen hyaluronzuur, glycerine en fermentlysaat. 30 ml voor €52 inclusief bezorging. Betaal €26 nu en €26 na levering.',
+  'Hyaluronzuur serum als lichte gel: twee vormen hyaluronzuur, glycerine en fermentlysaat. 30 ml, €52 incl. bezorging. Betaal €26 nu, €26 na levering.',
   '/jelly/campagne.webp',
 )
 
