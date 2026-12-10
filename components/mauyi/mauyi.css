@@ -299,13 +299,6 @@
 .mx-bridge svg { grid-column: 2; grid-row: 1 / span 2; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: var(--mx-ink); color: #fff8ec; }
 .mx-bridge .mx-link { background: none; text-decoration: underline; text-underline-offset: .3em; line-height: 1.5; }
 
-/* ——— Brand mark ——— */
-.mx-logo { display: inline-flex; align-items: center; gap: .55rem; font: 500 1.45rem/1 var(--mx-display); letter-spacing: .3em; color: var(--mx-ink); }
-.mx-logo > span { margin-right: -.3em; }
-.mx-moon { color: var(--mx-gold); flex: none; }
-.mauyi-site-header .mauyi-wordmark { gap: 0; }
-@media (max-width: 850px) { .mx-logo { font-size: 1.2rem; letter-spacing: .24em; gap: .4rem; } .mx-logo .mx-moon { width: 18px; height: 18px; } }
-
 /* ——— Hero: light editorial split ——— */
 .mx-lux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100svh - 104px), 860px); background: var(--mx-paper); color: var(--mx-ink); }
 .mx-lux-copy { align-self: center; padding: clamp(2.5rem, 6vw, 6rem) clamp(1.4rem, 4vw, 4.5rem) clamp(2.5rem, 6vw, 6rem) var(--mx-gutter); max-width: 720px; justify-self: end; width: 100%; }
