@@ -1,4 +1,9 @@
-import Link from 'next/link'
-import { Frame } from '@/components/jelly/Store'
-export const metadata={title:'Pers & media',description:'Productinformatie en perscontact voor MAUYI Jelly Serum.',alternates:{canonical:'https://mauyi.nl/press'}}
-export default function Press(){return <Frame><main className="j-page"><p className="j-kicker">MAUYI</p><h1>Pers &amp; media</h1><p>MAUYI bereidt de introductie voor van Jelly Serum. De glazen flacon bevat 30 ml gel met prebiotica, hyaluronzuur en Sodium PCA. De formule wordt gemaakt in Letland en bevat alcohol en parfum.</p><p><Link className="underline" href="/products/jelly-serum">Bekijk het product en de ingrediënten</Link></p><p>Persvragen kun je sturen naar <a className="underline" href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a>.</p></main></Frame>}
+import Editorial, { ProductLink } from '@/components/jelly/Editorial'
+export const metadata = { title: "Pers en contact", description: "Productgegevens en contact voor redactionele aanvragen over MAUYI.", alternates: { canonical: "https://mauyi.nl/press" } }
+export default function Page() {
+  return <Editorial category="Pers en contact" title="MAUYI voor" accent="de pers." intro="Productgegevens en contact voor redactionele aanvragen over MAUYI." image="/jelly/product.webp" alt="Verpakkingsontwerp van het MAUYI Jelly Serum" next={{href:"/waarom-mauyi",label:"Lees over MAUYI"}}>
+    <section><h2>Het product</h2><p>MAUYI Jelly Serum is een gelserum met hyaluronzuur, glycerine en Sodium PCA. De glazen flacon bevat 30 ml en de beoogde consumentenprijs is €52 inclusief bezorging in Nederland.</p></section>
+    <section><h2>Beeld en persvragen</h2><p>Mail ons via <a className="underline" href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a>. Vermeld bij een vraag over een bestelling ook je bestelnummer.</p></section>
+    <ProductLink via="press"/>
+  </Editorial>
+}

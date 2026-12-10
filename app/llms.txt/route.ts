@@ -10,13 +10,13 @@ export async function GET() {
 
 ## Journal
 
-- [Bakuchiol vs Retinol: wat is het verschil?](https://mauyi.nl/journal/bakuchiol-vs-retinol): Klinische vergelijking van bakuchiol en retinol — werkzaamheid, irritatierisico, gecombineerd gebruik en wanneer je welk ingrediënt kiest.
+- [Bakuchiol vs Retinol: wat is het verschil?](https://mauyi.nl/journal/bakuchiol-vs-retinol): Gids over bakuchiol en retinol — werkzaamheid, irritatierisico, gecombineerd gebruik en wanneer je welk ingrediënt kiest.
 - [Niacinamide Serum: wat het doet en welke concentratie werkt](https://mauyi.nl/journal/niacinamide-serum-gids): Alles over niacinamide (vitamine B3): poriënverfijning, barrièreondersteuning, pigmentegalisatie en hoe het combineert met retinol.
 
 ## Over MAUYI
 
 - Opgericht in Nederland
-- Formules gebaseerd op gepubliceerde klinische studies
+- Jelly Serum wordt geproduceerd in Letland
 - Contact: hallo@mauyi.nl
 - Website: https://mauyi.nl
 

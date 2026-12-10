@@ -25,6 +25,18 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/products/reset-serum/:topic+',
+        destination: '/products/reset-serum',
+        permanent: true,
+      },
+      ...['the-ordinary','cerave','la-roche-posay','neutrogena','vichy','paulas-choice','indeed-labs'].flatMap(brand=>
+        ['alternatives','vs'].map(group=>({source:'/'+group+'/'+brand,destination:'/alternatives',permanent:true}))
+      ),
+      ...Object.entries({retinol:'retinol-beginners-gids',bakuchiol:'wat-is-bakuchiol',niacinamide:'niacinamide-serum-gids'}).map(([ingredient,slug])=>({
+        source:'/ingredients/'+ingredient,destination:'/journal/'+slug,permanent:true,
+      })),
+      { source:'/launch',destination:'/products/jelly-serum#verkrijgbaar',permanent:true },
+      {
         source: '/why-lume',
         destination: '/waarom-mauyi',
         permanent: true,

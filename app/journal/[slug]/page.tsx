@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import JournalNewsletterBlock from '@/components/JournalNewsletterBlock'
+
 import { getPost, getAllPosts } from '@/lib/journal'
 import type { Section, FaqItem, ComparisonLink } from '@/lib/journal'
 
@@ -164,20 +164,6 @@ function renderSection(section: Section, i: number) {
           </p>
         </div>
       )
-    case 'cta':
-      return (
-        <div key={i} className="my-2 bg-[#1A1A1A] rounded-2xl px-6 py-6">
-          <p className="text-[14px] text-stone-300 leading-relaxed font-light mb-4">
-            {section.content as string}
-          </p>
-          <Link
-            href="/products/reset-serum"
-            className="inline-flex items-center gap-2 text-[13px] font-medium text-[#C9A96E] hover:underline underline-offset-2"
-          >
-            Bekijk Reset Serum →
-          </Link>
-        </div>
-      )
     case 'comparison': {
       const cl = section.content as ComparisonLink
       return (
@@ -332,7 +318,7 @@ export default async function JournalPostPage({
               className="prose-journal"
               dangerouslySetInnerHTML={{ __html: sanitizeHtml(dyn.html) }}
             />
-            {jellyGuides.some(guide => guide.slug === slug) ? <GuideCard slug={slug}/> : <JournalNewsletterBlock slug={slug}/> }
+            {jellyGuides.some(guide => guide.slug === slug) ? <GuideCard slug={slug}/> : <aside className="my-12 border-y py-6"><Link href="/routine" className="underline underline-offset-4">Bekijk de dagelijkse routine van MAUYI →</Link></aside> }
             {related.length > 0 && (
               <div className="mt-16 pt-10 border-t border-stone-200">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-6">
@@ -486,7 +472,7 @@ export default async function JournalPostPage({
           </div>
 
           {/* Newsletter signup */}
-          {jellyGuides.some(guide => guide.slug === slug) ? <GuideCard slug={slug}/> : <JournalNewsletterBlock slug={slug}/> }
+          {jellyGuides.some(guide => guide.slug === slug) ? <GuideCard slug={slug}/> : <aside className="my-12 border-y py-6"><Link href="/routine" className="underline underline-offset-4">Bekijk de dagelijkse routine van MAUYI →</Link></aside> }
 
           {/* Related articles */}
           {related.length > 0 && (

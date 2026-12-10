@@ -22,6 +22,14 @@ services:
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
       WORDPRESS_DB_NAME: mauyi
       WORDPRESS_CONFIG_EXTRA: |
+        if (isset($$_SERVER['HTTP_X_MAUYI_MOUNT']) && $$_SERVER['HTTP_X_MAUYI_MOUNT'] === 'kassa') {
+            define('MAUYI_MOUNTED', true);
+            define('WP_HOME', 'https://mauyi.nl/kassa');
+            define('WP_SITEURL', WP_HOME);
+            $$_SERVER['HTTP_HOST'] = 'mauyi.nl';
+            $$_SERVER['HTTPS'] = 'on';
+            $$_SERVER['REQUEST_URI'] = '/kassa' . $$_SERVER['REQUEST_URI'];
+        }
         define('DISALLOW_FILE_EDIT', true);
         define('FORCE_SSL_ADMIN', true);
         define('WP_ENVIRONMENT_TYPE', 'staging');

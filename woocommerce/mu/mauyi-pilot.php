@@ -43,10 +43,10 @@ add_action('rest_api_init', function () {
             $count = (int) get_transient($bucket);
             if ($count >= 150) return new WP_Error('busy', 'Probeer het over een uur opnieuw.', ['status'=>429]);
             $source = sanitize_key($input['source'] ?? 'product');
-            $allowed = ['product', 'hyaluronzuur-serum-gids', 'huidverzorging-routine-ochtend-avond', 'huidbarriere-herstellen'];
+
             $token = bin2hex(random_bytes(26));
             $table = $wpdb->prefix . 'mauyi_interest';
-            $ok = $wpdb->query($wpdb->prepare("INSERT INTO $table (email, source, created_at, cancel_hash) VALUES (%s,%s,UTC_TIMESTAMP(),%s) ON DUPLICATE KEY UPDATE id=id", $email, in_array($source, $allowed, true) ? $source : 'product', hash('sha256', $token)));
+            $ok = $wpdb->query($wpdb->prepare("INSERT INTO $table (email, source, created_at, cancel_hash) VALUES (%s,%s,UTC_TIMESTAMP(),%s) ON DUPLICATE KEY UPDATE id=id", $email, mauyi_entry_source($source), hash('sha256', $token)));
             if ($ok === false) return new WP_Error('storage', 'Opslaan is niet gelukt. Probeer het later opnieuw.', ['status' => 503]);
             if ($ok === 1) set_transient($bucket, $count+1, 2*HOUR_IN_SECONDS);
             return ['ok' => true, 'token' => $token];
@@ -88,7 +88,12 @@ add_filter('woocommerce_available_payment_gateways', function ($gateways) {
     }
     return $gateways;
 });
+function mauyi_entry_source($source) {
+    $allowed = ['homepage','routine','ingredients','faq','science','community','press','philosophy','waarom-mauyi','alternatives','hyaluronzuur-serum-gids','huidverzorging-routine-ochtend-avond','huidbarriere-herstellen'];
+    return in_array($source,$allowed,true) ? $source : 'product';
+}
 add_action('woocommerce_checkout_create_order', function ($order) {
+    if (WC()->session) $order->update_meta_data('_mauyi_herkomst', WC()->session->get('mauyi_source', 'product'));
     if (!mauyi_is_open()) $order->update_meta_data('_mauyi_testorder', 'yes');
 });
 add_filter('wp_robots', function ($robots) {
@@ -118,9 +123,44 @@ add_filter('gettext_deposits-partial-payments-for-woocommerce', function ($trans
 
 add_action('woocommerce_admin_order_data_after_order_details', function ($order) {
     if ($order->get_parent_id()) return;
+    if ($order->get_meta('_mauyi_herkomst')) echo '<p><strong>Ingang op MAUYI</strong> '.esc_html($order->get_meta('_mauyi_herkomst')).'</p>';
     echo '<div class="order_data_column" style="width:100%;margin-top:16px"><h4>MAUYI · Handmatige verzending</h4>';
     if (!mauyi_is_open() || $order->get_meta('_mauyi_testorder') === 'yes') {
         echo '<p>Testorder. Plaats hiervoor geen leveranciersorder.</p></div>';return;
     }
     echo '<p>Controleer de bijschrijving op de zakelijke rekening. Vergelijk het ontvangen bedrag met de definitieve leveranciersprijs inclusief verzending en eventuele btw. Geef de order daarna handmatig vrij bij Selfnamed. Bewaar de leveranciersreferentie als privénotitie en stuur de tracking als klantnotitie. Vraag het openstaande deel pas na levering op via de betaalinstructie van de WooCommerce-deelorder.</p></div>';
 });
+
+add_action('template_redirect', function () {
+    if (!defined('MAUYI_MOUNTED')) return;
+    remove_action('template_redirect','redirect_canonical');
+    $path = rtrim((string)wp_parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH),'/');
+    if ($path === '/kassa' && empty($_GET) && $_SERVER['REQUEST_METHOD'] === 'GET') {
+        wp_safe_redirect(wc_get_cart_url());exit;
+    }
+    if ($path === '/kassa/start') {
+        $choice = sanitize_key(wp_unslash($_POST['plan'] ?? ''));
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($choice,['deposit','full'],true)) {
+            wp_safe_redirect('https://mauyi.nl/products/jelly-serum');exit;
+        }
+        $product_id = wc_get_product_id_by_sku('MAU-JELLY-30');
+        $product = wc_get_product($product_id);
+        if (!$product || !$product->is_purchasable() || !$product->is_in_stock()) {
+            wp_die('Dit serum is momenteel niet beschikbaar.', '', ['response'=>409]);
+        }
+        // The shop sells one bottle per order. A repeated selection updates its payment plan.
+        foreach (WC()->cart->get_cart() as $key=>$item) {
+            if ((int)$item['product_id'] === (int)$product_id) WC()->cart->remove_cart_item($key);
+        }
+        $_POST['awcdp_deposit_option'] = $_REQUEST['awcdp_deposit_option'] = $choice === 'deposit' ? 'yes' : 'no';
+        if (!WC()->cart->add_to_cart($product_id,1)) wp_die('Het toevoegen is niet gelukt.', '', ['response'=>409]);
+        WC()->session->set('mauyi_source', mauyi_entry_source(sanitize_key(wp_unslash($_POST['via'] ?? 'product'))));
+        WC()->cart->calculate_totals();
+        WC()->cart->set_session();
+        wp_safe_redirect(wc_get_checkout_url(),303);exit;
+    }
+}, 0);
+
+add_filter('woocommerce_return_to_shop_redirect',function(){ return 'https://mauyi.nl/products/jelly-serum'; });
+add_filter('woocommerce_cart_item_permalink',function($link){ return 'https://mauyi.nl/products/jelly-serum'; });
+add_filter('woocommerce_breadcrumb_defaults',function($args){$args['home']='MAUYI';return $args;});

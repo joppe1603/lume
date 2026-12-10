@@ -65,7 +65,7 @@ const organizationSchema = {
   },
   description: 'Dagelijkse huidverzorging en het MAUYI Journal.',
   foundingLocation: { '@type': 'Place', addressCountry: 'NL', addressLocality: 'Nederland' },
-  knowsAbout: ['retinol', 'niacinamide', 'bakuchiol', 'gevoelige huid', 'huidbarrière', 'anti-aging skincare', 'parfumvrije huidverzorging'],
+  knowsAbout: ['hyaluronzuur', 'huidverzorging', 'gelserum', 'dagelijkse hydratatie'],
   contactPoint: { '@type': 'ContactPoint', email: 'hallo@mauyi.nl', contactType: 'customer service' },
   sameAs: ['https://www.instagram.com/mauyiskincare', 'https://www.tiktok.com/@mauyi'],
 }

@@ -6,7 +6,7 @@ import { motion } from 'framer-motion'
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#0A0908]">
+    <section className="relative m-hero flex items-center overflow-hidden bg-[#0A0908]">
 
       {/* Grain */}
       <svg
@@ -31,13 +31,13 @@ export default function Hero() {
       />
 
       {/* Full-bleed product image — right panel desktop */}
-      <div className="absolute inset-y-0 right-0 w-[55%] hidden lg:block z-0">
+      <div className="absolute inset-y-0 right-0 w-[61%] hidden lg:block z-0">
         <Image
-          src="/reset-serum-new.jpg"
-          alt="MAUYI Reset Serum"
+          src="/jelly/hero.webp"
+          alt="MAUYI Jelly Serum, glazen flacon en doosje"
           fill
           className="object-cover object-center"
-          sizes="55vw"
+          sizes="61vw"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0A0908] via-[#0A0908]/52 to-transparent" />
@@ -45,12 +45,12 @@ export default function Hero() {
       </div>
 
       {/* Mobile image — top */}
-      <div className="absolute inset-x-0 top-0 h-[44vh] lg:hidden z-0">
+      <div className="absolute inset-x-0 top-0 h-[44%] lg:hidden z-0">
         <Image
-          src="/reset-serum-new.jpg"
-          alt="MAUYI Reset Serum"
+          src="/jelly/hero.webp"
+          alt="MAUYI Jelly Serum, glazen flacon en doosje"
           fill
-          className="object-cover object-top"
+          className="object-cover object-center"
           sizes="100vw"
           priority
         />
@@ -58,7 +58,7 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-44 pb-28 lg:py-0">
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 m-hero-copy lg:py-0">
         <div className="max-w-[500px]">
 
           {/* Headline */}
@@ -73,7 +73,7 @@ export default function Hero() {
               fontFamily: 'var(--font-cormorant)',
             }}
           >
-            Retinol Serum
+            Jelly Serum
             <br />
             <em
               style={{
@@ -84,7 +84,7 @@ export default function Hero() {
                 fontStyle: 'italic',
               }}
             >
-              voor gevoelige huid.
+              voor dagelijkse hydratatie.
             </em>
           </motion.h1>
 
@@ -93,10 +93,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="text-stone-500 font-light leading-[1.8] mb-12 tracking-wide"
+            className="text-stone-300 font-normal leading-[1.8] mb-7 tracking-wide"
             style={{ fontSize: 'clamp(0.8rem, 1.1vw, 0.9rem)', letterSpacing: '0.06em' }}
           >
-            RETINOL 0.3% · BAKUCHIOL · NIACINAMIDE 10% · HYALURONZUUR · PANTHENOL
+            Een lichte gel met prebiotica en hyaluronzuur.
+            30 ml · €52 inclusief bezorging in Nederland.
           </motion.p>
 
           {/* CTAs */}
@@ -107,24 +108,25 @@ export default function Hero() {
             className="flex flex-wrap gap-3"
           >
             <Link
-              href="/products/reset-serum"
+              href="/products/jelly-serum?via=homepage"
               className="btn-gold inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-medium text-[14px] tracking-[0.04em]"
             >
-              Reset Serum
+              Ontdek het serum
               <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M2 7h10M8 3l4 4-4 4" />
               </svg>
             </Link>
             <Link
-              href="/launch#waitlist"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-medium text-[14px] text-stone-400 border border-white/10 hover:border-[#C9A96E]/35 hover:text-[#C9A96E] transition-all duration-300 tracking-[0.02em]"
+              href="/routine"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-medium text-[14px] text-stone-200 border border-white/35 hover:border-[#C9A96E]/35 hover:text-[#C9A96E] transition-all duration-300 tracking-[0.02em]"
             >
-              Word als eerste uitgenodigd
+              Bekijk de routine
             </Link>
           </motion.div>
         </div>
       </div>
 
+      <span className="absolute right-4 bottom-3 text-white/85 text-[10px] z-10 bg-black/55 px-2 py-1 rounded">Verpakkingsvisualisatie</span>
       {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}

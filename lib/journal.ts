@@ -104,14 +104,6 @@ const POSTS: JournalPost[] = [
         content: 'De meest interessante ontwikkeling is de combinatie van beide. Bakuchiol is aangetoond de irritatie van retinol te verminderen wanneer ze samen worden gebruikt — het versterkt de retinol-activiteit terwijl het de drempelwaarde voor bijwerkingen verhoogt. Dat maakt een gebalanceerde formule met beide ingrediënten wetenschappelijk onderbouwder dan een keuze voor slechts één.',
       },
       {
-        type: 'cta',
-        content: 'Reset Serum combineert Retinol 0.3% met Bakuchiol 0.5% — precies om die reden. Effectief voor celvernieuwing, zonder de irritatie die retinol-beginners doorgaans tegenhouden.',
-      },
-      {
-        type: 'comparison',
-        content: { text: 'Gebruik je The Ordinary retinol en zoek je iets dat makkelijker werkt?', href: '/alternatives/the-ordinary', label: 'The Ordinary alternatief' },
-      },
-      {
         type: 'h2',
         content: 'Conclusie',
       },
@@ -193,14 +185,6 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content: 'De logica van "meer is beter" klopt niet in huidverzorging. Een serum met Retinol 0.3%, Niacinamide 10% en Bakuchiol doet wat drie aparte producten beloven — zonder de interacties, zonder de overbelasting, en met minder kans op bijwerkingen. Dat is geen beperking. Dat is een betere formulering.',
-      },
-      {
-        type: 'comparison',
-        content: { text: 'Gebruik je losse The Ordinary producten en wil je weten of er een eenvoudiger alternatief bestaat?', href: '/alternatives/the-ordinary', label: 'The Ordinary alternatief bekijken' },
-      },
-      {
-        type: 'cta',
-        content: 'Reset Serum is ontworpen om drie stappen te vervangen: celvernieuwing (retinol), barrièreondersteuning (niacinamide) en kalmering (bakuchiol) in één avondserum.',
       },
       {
         type: 'h2',
@@ -305,14 +289,6 @@ const POSTS: JournalPost[] = [
           '12 weken: significante verbetering in celvernieuwing en huidkwaliteit',
           '6 maanden+: langetermijneffecten op collageenproductie',
         ],
-      },
-      {
-        type: 'cta',
-        content: 'Reset Serum bevat Retinol 0.3% — de ideale beginconcentratie — samen met Niacinamide 10% en Bakuchiol 0.5% die de irritatie opvangen. Ontworpen voor een inloopperiode die soepel verloopt.',
-      },
-      {
-        type: 'comparison',
-        content: { text: 'Kom je van The Ordinary retinol? Lees wat het verschil is met een gecombineerde formule.', href: '/alternatives/the-ordinary', label: 'The Ordinary alternatief' },
       },
       {
         type: 'faq',
@@ -422,10 +398,6 @@ const POSTS: JournalPost[] = [
         content: 'Wacht tot de huid geen trekkerigheid of roodheid meer vertoont na reinigen. Begin daarna opnieuw met één actief tegelijk, in een lage concentratie, 2–3x per week. Start met niacinamide — dat is het veiligst voor een herstellende barrière. Retinol kan daarna worden toegevoegd, gebufferd door de niacinamide die de irritatie opvangt.',
       },
       {
-        type: 'cta',
-        content: 'Reset Serum combineert Niacinamide 10% met Bakuchiol en Retinol 0.3% — precies de combinatie die celvernieuwing stimuleert terwijl de barrière beschermd blijft. Geschikt ook voor huid in herstelperiode.',
-      },
-      {
         type: 'faq',
         content: [
           { q: 'Hoe weet ik of mijn huidbarrière beschadigd is?', a: 'Signalen zijn trekkerigheid na het wassen, roodheid, verhoogde gevoeligheid, schilfering en een brandend gevoel bij het aanbrengen van producten. Als je huid op meerdere producten reageert, is de barrière waarschijnlijk beschadigd.' },
@@ -524,10 +496,6 @@ const POSTS: JournalPost[] = [
           'Combinaties om te vermijden — niacinamide heeft geen problematische interacties met gangbare ingrediënten; veilig naast vitamine C, AHA/BHA, peptiden en SPF',
           'Verwachte resultaten — poriën en textuur na 4–6 weken, pigmentvlekken na 8–12 weken bij consequent gebruik',
         ],
-      },
-      {
-        type: 'cta',
-        content: 'Reset Serum bevat Niacinamide 10% — samen met Retinol 0.3% en Bakuchiol. Zo werkt barrièrebescherming en celvernieuwing tegelijk, in één parfumvrije formule voor de avond.',
       },
       {
         type: 'h2',
@@ -635,10 +603,6 @@ const POSTS: JournalPost[] = [
         ],
       },
       {
-        type: 'cta',
-        content: 'MAUYI Reset Serum bevat Niacinamide 10% — een stabiele antioxidant die overdag én \'s avonds de huidbarrière versterkt. Combineer het \'s ochtends met vitamine C voor maximale bescherming.',
-      },
-      {
         type: 'faq',
         content: [
           { q: 'Welke concentratie vitamine C serum is het effectiefst?', a: '10-20% L-ascorbinezuur is klinisch het meest onderbouwd voor zichtbare resultaten. Begin met 10% bij gevoelige huid. Hogere concentraties zijn niet altijd effectiever en verhogen het irritatierisico.' },
@@ -729,10 +693,6 @@ const POSTS: JournalPost[] = [
           'Combineer met niacinamide voor betere barrièreondersteuning',
           'Niet combineren met zeer lage pH-producten (zoals hoge L-ascorbinezuur) — wacht dan 15–20 minuten',
         ],
-      },
-      {
-        type: 'cta',
-        content: 'MAUYI Reset Serum bevat Niacinamide 10%, dat de ceramideproductie stimuleert en vochtverlies vermindert — een fundamentelere aanpak dan oppervlakkige hydratatie. Combineer met een hyaluronzuur toner voor maximale vochthuishouding.',
       },
       {
         type: 'h2',
@@ -842,10 +802,6 @@ const POSTS: JournalPost[] = [
         content: 'Veel minder dan je denkt. Een effectieve routine kan bestaan uit drie stappen: reinigen, actief serum en SPF (ochtend) of moisturizer (avond). Meer producten betekenen niet betere resultaten — het verhoogt het risico op ingrediëntenconflicten en irritatie. Begin met het minimum en voeg alleen toe wat bewezen effect heeft.',
       },
       {
-        type: 'cta',
-        content: 'Reset Serum vervangt drie aparte stappen: celvernieuwing (retinol 0.3%), barrièreondersteuning (niacinamide 10%) en kalmering (bakuchiol 0.5%) in één avondserum. Eenvoudiger en effectiever dan een complexe meerstaps routine.',
-      },
-      {
         type: 'faq',
         content: [
           { q: 'Wat is de beste basisroutine voor de ochtend?', a: 'Reinigen (of alleen water bij droge huid), vitamine C serum, moisturizer en SPF 30+. Dit zijn de vier meest effectieve stappen voor bescherming en helderheid overdag.' },
@@ -935,10 +891,6 @@ const POSTS: JournalPost[] = [
           '8–12 weken: celvernieuwing door retinol zichtbaar in textuur, fijne lijntjes en huidkleur',
           '3–6 maanden: cumulatief resultaat van beide ingrediënten; aanzienlijk egaler en jonger aandoende huid',
         ],
-      },
-      {
-        type: 'cta',
-        content: 'Reset Serum combineert Retinol 0.3%, Niacinamide 10% en Bakuchiol 0.5% in één parfumvrije avondformule. Geen volgorde, geen conflict — gewoon beide ingrediënten in de concentraties die klinisch werken.',
       },
       {
         type: 'h2',
@@ -1052,10 +1004,6 @@ const POSTS: JournalPost[] = [
         ],
       },
       {
-        type: 'cta',
-        content: 'Reset Serum combineert Niacinamide 10% en Retinol 0.3% — de twee effectiefste ingrediënten voor het verminderen van pigmentvlekken in één parfumvrije avondformule. Combineer \'s ochtends met vitamine C en SPF voor maximaal resultaat.',
-      },
-      {
         type: 'faq',
         content: [
           { q: 'Wat veroorzaakt pigmentvlekken in het gezicht?', a: 'Overmatige melanineaanmaak door UV-straling (zonnevlekken), hormonale schommelingen (melasma), acne-ontsteking (post-inflammatoire hyperpigmentatie) of genetische aanleg. Alle vormen reageren op dezelfde ingrediënten maar vragen verschillende behandeltijden.' },
@@ -1159,10 +1107,6 @@ const POSTS: JournalPost[] = [
         content: 'Ja, in de meeste gevallen. De sleutel is niet de concentratie of de frequentie bij de start, maar de voorbereiding: versterk eerst de huidbarrière (2–4 weken niacinamide zonder retinol), start dan laag en langzaam. De meeste mensen met gevoelige huid verdragen retinol uitstekend na een goed voorbereide introductie.',
       },
       {
-        type: 'cta',
-        content: 'Reset Serum combineert Retinol 0.3% met Niacinamide 10% en Bakuchiol 0.5% — precies de drie-ingrediënten combinatie die irritatie minimaliseert en effectiviteit maximaliseert. Ontworpen voor consistent gebruik, ook bij gevoelige huid.',
-      },
-      {
         type: 'h2',
         content: 'Conclusie',
       },
@@ -1255,10 +1199,6 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content: 'Combineer niacinamide met retinol: niacinamide reguleert talg en vermindert direct de poriézichtbaarheid, retinol verhoogt celvernieuwing en stimuleert collageen voor een strakker "omhulsel" rondom de porie. Beide ingrediënten versterken elkaars werking zonder conflicten.',
-      },
-      {
-        type: 'cta',
-        content: 'Reset Serum combineert Niacinamide 10% met Retinol 0.3% — de twee effectiefste ingrediënten voor poriënverfijning in één parfumvrije avondformule. Verwacht na 4–6 weken zichtbaar verschil.',
       },
       {
         type: 'h2',
@@ -1365,10 +1305,6 @@ const POSTS: JournalPost[] = [
         ],
       },
       {
-        type: 'cta',
-        content: 'MAUYI Reset Serum past in stap 3 van elke avondroutine: na reiniging en toner, voor je moisturizer. Retinol 0.3% + Niacinamide 10% + Bakuchiol in één stap — geen stapeling van aparte producten nodig.',
-      },
-      {
         type: 'faq',
         content: [
           { q: 'In welke volgorde gebruik je skincare producten?', a: 'De algemene regel is dun-naar-dik: reiniger, toner (optioneel), serum, oogcrème (optioneel), moisturizer, SPF (ochtend). Actieve stoffen zoals retinol komen altijd vóór de moisturizer.' },
@@ -1465,10 +1401,6 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content: 'Combineer retinol \'s avonds met vitamine C \'s ochtends. Voeg niacinamide toe voor barrièreondersteuning. Draag overdag altijd SPF — UV-straling is de snelste weg naar collageenafbraak en maakt alle andere inspanningen deels teniet.',
-      },
-      {
-        type: 'cta',
-        content: 'MAUYI Reset Serum bevat Retinol 0.3% voor collageenstimulatie, Niacinamide 10% voor barrièreondersteuning en Bakuchiol als antioxidant-synergie — de drie meest effectieve collageenondersteunende stoffen in één avondformule.',
       },
       {
         type: 'faq',
@@ -1589,10 +1521,6 @@ const POSTS: JournalPost[] = [
         ],
       },
       {
-        type: 'cta',
-        content: 'Reset Serum bevat Niacinamide 10% — samen met Bakuchiol 0.5% en Retinol 0.3% in een parfumvrije formule. De combinatie is specifiek geschikt voor gevoelige huid: bakuchiol kalmeert, niacinamide versterkt de barrière en retinol vernieuwt op de laagste effectieve dosis.',
-      },
-      {
         type: 'faq',
         content: [
           { q: 'Is niacinamide geschikt voor gevoelige huid?', a: 'Ja. Niacinamide is een van de best getolereerde actieve ingrediënten in huidverzorging en wordt consequent aanbevolen voor gevoelige, reactieve en rosacea-gevoelige huid. Er is geen inloopperiode nodig.' },
@@ -1709,14 +1637,6 @@ const POSTS: JournalPost[] = [
         ],
       },
       {
-        type: 'cta',
-        content: 'Reset Serum bevat Bakuchiol 0.5% en Niacinamide 10% — beide ingrediënten die breed worden geaccepteerd als veilig tijdens de zwangerschap — naast Retinol 0.3%. Voor gebruik tijdens zwangerschap: bespreek het met je zorgverlener en overweeg een retinol-vrije routine in die periode.',
-      },
-      {
-        type: 'comparison',
-        content: { text: 'Wil je het volledige verschil tussen bakuchiol en retinol begrijpen?', href: '/journal/bakuchiol-vs-retinol', label: 'Bakuchiol vs retinol lezen' },
-      },
-      {
         type: 'faq',
         content: [
           { q: 'Mag je bakuchiol gebruiken tijdens zwangerschap?', a: 'Bakuchiol wordt door dermatologen breed geaccepteerd als alternatief voor retinol tijdens zwangerschap. Het heeft geen bekende teratogene eigenschappen en een andere chemische structuur dan vitamine A-derivaten. Bespreek altijd je routine met je verloskundige of arts.' },
@@ -1820,14 +1740,6 @@ const POSTS: JournalPost[] = [
           'Mensen die retinol al gebruiken — als aanvulling: bakuchiol versterkt de retinol-activiteit en vermindert irritatie',
           'Dagelijkse gebruikers — bakuchiol kan overdag worden gebruikt, retinol niet',
         ],
-      },
-      {
-        type: 'cta',
-        content: 'Reset Serum combineert Bakuchiol 0.5% met Retinol 0.3% en Niacinamide 10% — precies om de synergistische werking te benutten: bakuchiol versterkt de retinol-activiteit en absorbeert de irritatie, niacinamide beschermt de barrière.',
-      },
-      {
-        type: 'comparison',
-        content: { text: 'Wil je de volledige vergelijking tussen bakuchiol en retinol lezen?', href: '/journal/bakuchiol-vs-retinol', label: 'Bakuchiol vs retinol' },
       },
       {
         type: 'faq',
@@ -1944,10 +1856,6 @@ const POSTS: JournalPost[] = [
         ],
       },
       {
-        type: 'cta',
-        content: 'MAUYI Reset Serum combineert Retinol 0.3% (celvernieuwing en collageenstimulatie) met Niacinamide 10% (pigmentremming en kalmering) — de twee meest effectieve ingrediënten voor post-acne herstel, in één parfumvrije formule die ook gevoelige huid verdraagt.',
-      },
-      {
         type: 'faq',
         content: [
           { q: 'Wat is het verschil tussen een acnelitteken en een post-acne vlek?', a: 'Rode of bruine vlekken na acne zijn post-inflammatoire hyperpigmentatie (PIH) — geen echte littekens. Ze verdwijnen met de juiste ingrediënten. Echte acnelittekens zijn structurele huidveranderingen (verdiepingen of verhogingen) die moeilijker te behandelen zijn.' },
@@ -2050,14 +1958,6 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content: 'SPF hoort altijd als allerlaatste stap van de ochtendroutine. Zelfs een kleine hoeveelheid makeup daarna verstoort de beschermende film. De correcte volgorde: reinigen → serum → moisturizer → SPF. Niets daarna.',
-      },
-      {
-        type: 'comparison',
-        content: { text: 'Hoe combineer je SPF met retinol en niacinamide in één complete routine?', href: '/journal/huidverzorging-routine-ochtend-avond', label: 'Lees de routine gids' },
-      },
-      {
-        type: 'cta',
-        content: 'MAUYI Reset Serum gebruik je \'s avonds — zodat jij \'s ochtends vrij bent voor vitamine C en SPF. Retinol 0.3% + Niacinamide 10% + Bakuchiol in één avondstap, zonder interferentie met zonnebescherming.',
       },
       {
         type: 'faq',
@@ -2191,14 +2091,6 @@ const POSTS: JournalPost[] = [
           'Producten met alcohol denat — drogen de huid verder uit',
           'Vergeten af te sluiten na hyaluronzuur — zonder moisturizer zuigt HA vocht uit de diepere huidlagen',
         ],
-      },
-      {
-        type: 'comparison',
-        content: { text: 'Wil je weten welke ingrediënten je huidbarrière herstellen na schade?', href: '/journal/huidbarriere-herstellen', label: 'Lees over huidbarrière herstel' },
-      },
-      {
-        type: 'cta',
-        content: 'MAUYI Reset Serum bevat Niacinamide 10% voor barrièreondersteuning en Bakuchiol 0.5% als zachter alternatief voor retinol — geschikt voor droge en gevoelige huid die toch wil profiteren van actieve verzorging.',
       },
       {
         type: 'faq',

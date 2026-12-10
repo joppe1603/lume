@@ -1,5 +1,5 @@
 'use client'
-import { useState, FormEvent } from 'react'
+import { useEffect, useState, FormEvent } from 'react'
 import Link from 'next/link'
 
 async function request(action: string, values: object) {
@@ -43,4 +43,10 @@ export function Unsubscribe() {
     catch(e){setMessage(e instanceof Error?e.message:'Afmelden is niet gelukt.')} finally{setBusy(false)}
   }
   return <><button className="j-button" disabled={busy} onClick={remove}>Meld me af</button><p role="status">{message}</p></>
+}
+
+export function EntrySource() {
+  const [source,setSource] = useState('product')
+  useEffect(()=>setSource(new URLSearchParams(location.search).get('via') || 'product'),[])
+  return <input type="hidden" name="via" value={source}/>
 }

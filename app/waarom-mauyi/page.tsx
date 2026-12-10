@@ -1,20 +1,10 @@
-import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import WaaromMauyiContent from './WaaromMauyiContent'
-
-export const metadata: Metadata = {
-  title: 'Waarom MAUYI | Huidverzorging zonder compromis',
-  description: 'MAUYI bestaat omdat de huidverzorgingsindustrie te ingewikkeld is geworden. Lees onze filosofie, onze principes en wat we bewust weglaten.',
-  alternates: { canonical: 'https://mauyi.nl/waarom-mauyi' },
-}
-
-export default function WaaromMauyiPage() {
-  return (
-    <>
-      <Navbar />
-      <WaaromMauyiContent />
-      <Footer />
-    </>
-  )
+import Editorial, { ProductLink } from '@/components/jelly/Editorial'
+export const metadata = { title: "Over MAUYI", description: "MAUYI is een Nederlands huidverzorgingsmerk. Onze eerste uitgave is een licht gelserum voor wie één hydraterende stap wil toevoegen aan een bestaande routine.", alternates: { canonical: "https://mauyi.nl/waarom-mauyi" } }
+export default function Page() {
+  return <Editorial category="Over MAUYI" title="Verzorging voor" accent="elke dag." intro="MAUYI is een Nederlands huidverzorgingsmerk. Onze eerste uitgave is een licht gelserum voor wie één hydraterende stap wil toevoegen aan een bestaande routine." image="/editorial-skin.jpg" alt="Huid in zacht daglicht" next={{href:"/philosophy",label:"Lees over onze filosofie"}}>
+    <section><h2>Waarom een gelserum?</h2><p>De lichte textuur laat zich verdelen vóór je dag- of nachtcrème. Zo kun je je vertrouwde producten blijven gebruiken.</p></section>
+    <section><h2>Van formule tot flacon</h2><p>Het Jelly Serum wordt geproduceerd in Letland en komt in een glazen flacon van 30 ml. Bij het product vind je de volledige ingrediëntenlijst en uitleg over gebruik.</p></section>
+    <section><h2>De prijs op de productpagina</h2><p>Een flacon kost €52 inclusief btw en bezorging in Nederland. Je ziet bij het serum ook de actuele beschikbaarheid.</p></section>
+    <ProductLink via="waarom-mauyi"/>
+  </Editorial>
 }

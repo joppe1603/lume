@@ -267,32 +267,9 @@ export default function JournalPageContent({ dynamicPosts = [] }: { dynamicPosts
         </div>
       </section>
 
-      {/* Newsletter */}
-      <section className="py-20 bg-[#0F0E0C]">
-        <div className="max-w-xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="section-label mb-4" style={{ color: '#C9A96E' }}>Nieuw in je inbox</p>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-4 leading-[1.1]">
-              Huidwetenschap zonder gedoe.
-            </h2>
-            <p className="text-stone-400 font-light mb-8">Tweemaandelijks. Geen spam. Altijd leesbaar.</p>
-            <form className="flex gap-2" onSubmit={e => e.preventDefault()}>
-              <input
-                type="email"
-                placeholder="jouw@email.com"
-                className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-[#C9A96E] transition-colors min-w-0"
-              />
-              <button type="submit" className="btn-gold px-5 py-3 rounded-xl text-sm font-medium shrink-0">
-                Aanmelden
-              </button>
-            </form>
-          </motion.div>
-        </div>
+      <section className="bg-[#171613] px-6 py-16 text-center text-white">
+        <h2 className="text-4xl mb-5">Van de gids naar je routine.</h2>
+        <Link href="/routine" className="underline underline-offset-4 text-[#dbc498]">Ontdek de routine van MAUYI →</Link>
       </section>
     </main>
   )

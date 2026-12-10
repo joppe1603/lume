@@ -1,30 +1,36 @@
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { JELLY_URL, JELLY_INCI, JELLY_PRICE, jellyGuides } from '@/lib/jelly'
 import { jellySalesOpen } from '@/lib/jelly-service'
-import { InterestForm } from './Forms'
+import { EntrySource, InterestForm } from './Forms'
 import './store.css'
 
 export function Frame({ children }: { children: ReactNode }) {
-  return <div className="j-store">
-    <header className="j-header"><Link href="/" className="j-brand" aria-label="MAUYI, home"><span aria-hidden="true">◯</span> MAUYI</Link>
-      <nav aria-label="Hoofdnavigatie"><Link href={JELLY_URL}>Het serum</Link><Link href="/journal">Journal</Link></nav></header>
-    {children}
-    <footer className="j-footer"><Link className="j-brand" href="/">MAUYI</Link><nav aria-label="Service"><Link href="/privacy">Privacy</Link><Link href="/retourbeleid">Retour</Link><Link href="/voorwaarden">Voorwaarden</Link><a href="mailto:hallo@mauyi.nl">Contact</a></nav></footer>
-  </div>
+  return <><Navbar/><div className="j-store">{children}</div><Footer/></>
 }
 
-export async function JellyStore({ home = false }: { home?: boolean }) {
+function PaymentChoice({ sales }: { sales: boolean }) {
+  return <form className="ma-pay-choice" action="/kassa/start" method="post"><EntrySource/>
+    <fieldset><legend>Hoe wil je betalen?</legend>
+      <label><input type="radio" name="plan" value="deposit" defaultChecked/><span><strong>€26 nu</strong><small>€26 na levering</small></span></label>
+      <label><input type="radio" name="plan" value="full"/><span><strong>€52 ineens</strong><small>Volledige betaling</small></span></label>
+    </fieldset>
+    <button className="j-button">{sales ? 'Verder naar afrekenen' : 'Open de testcheckout'} <span aria-hidden="true">→</span></button>
+  </form>
+}
+
+export async function JellyStore() {
   const sales = await jellySalesOpen()
   return <Frame><main>
-    <section className={'j-hero ' + (home ? 'j-home' : '')}>
-      <div className="j-heroPhoto"><Image src={home ? '/jelly/hero.webp' : '/jelly/product.webp'} alt="Ontwerp van de glazen MAUYI Jelly Serum-flacon" fill sizes="(max-width: 760px) 100vw, 56vw" priority /><small>Verpakkingsvisualisatie</small></div>
-      <div className="j-intro"><p className="j-kicker">Gezichtsverzorging · 30 ml</p><h1>{home ? <>Hydratatie in<br/>een lichte <i>gel.</i></> : <>MAUYI<br/><i>Jelly Serum</i></>}</h1>
-        {home && <h2 className="j-name">MAUYI Jelly Serum</h2>}
+    <section className="j-hero">
+      <div className="j-heroPhoto"><Image src="/jelly/product.webp" alt="Ontwerp van de glazen MAUYI Jelly Serum-flacon" fill sizes="(max-width:760px) 100vw, 55vw" priority/><small>Verpakkingsvisualisatie</small></div>
+      <div className="j-intro"><p className="j-kicker">Gezichtsverzorging · 30 ml</p><h1>MAUYI<br/><i>Jelly Serum</i></h1>
         <p className="j-desc">Een licht gelserum met prebiotica, hyaluronzuur en Sodium PCA voor je dagelijkse huidverzorging.</p>
-        <div className="j-price"><strong>€{JELLY_PRICE}</strong><span>inclusief btw en bezorging in Nederland</span></div>
-        {home ? <Link className="j-button" href={JELLY_URL}>Ontdek het Jelly Serum <span aria-hidden="true">↗</span></Link> : sales ? <Link className="j-button" href="/jelly/bestellen">Bestellen <span aria-hidden="true">→</span></Link> : <InterestForm/>}
+        <div className="j-price" id="verkrijgbaar"><strong>€{JELLY_PRICE}</strong><span>inclusief btw en bezorging in Nederland</span></div>
+        {sales ? <PaymentChoice sales/> : <><InterestForm/><details className="ma-preview-buy" id="proefbestelling"><summary>Probeer de checkout met testgegevens</summary><p>Je kunt de betaalkeuzes bekijken en een testbestelling doorlopen. We schrijven niets af en versturen geen pakket.</p><PaymentChoice sales={false}/></details></>}
       </div>
     </section>
     <div className="j-facts"><span>30 ml <b>Glazen flacon</b></span><span>Textuur <b>Lichte gel</b></span><span>Herkomst <b>Letland</b></span></div>
@@ -35,8 +41,12 @@ export async function JellyStore({ home = false }: { home?: boolean }) {
         <details><summary>Betaling en bezorging</summary><p>{sales ? 'Je kunt bestellen voor levering in Nederland.' : 'Het serum is in voorbereiding. Je kunt je vrijblijvend aanmelden voor een bericht zodra de verkoop opent.'} De prijs is €52 inclusief bezorging. Bij de start kun je €26 vooraf en €26 na levering betalen, of vrijwillig het volledige bedrag ineens.</p><p>Na bijschrijving en vrijgave bij de leverancier duurt verwerking en bezorging doorgaans zes werkdagen. Je ontvangt de verzendgegevens van MAUYI.</p></details>
         <details><summary>Product en verpakking</summary><p>Geproduceerd in Letland. EU-verantwoordelijke persoon volgens de leverancier: Nord Beauty SIA, Baložu iela 20A, Rīga, Letland. De afbeeldingen tonen het verpakkingsontwerp.</p></details></div>
     </section>
-    <section className="j-section j-journal"><p className="j-kicker">MAUYI Journal</p><h2>In je <i>routine.</i></h2><div className="j-cards">{jellyGuides.slice(0,2).map(g=><Link key={g.slug} href={'/journal/'+g.slug}><div><Image src={g.image} alt="" fill sizes="(max-width: 760px) 90vw, 44vw"/></div><h3>{g.name} <span>↗</span></h3></Link>)}</div></section>
+    <JournalShelf/>
   </main></Frame>
+}
+
+export function JournalShelf(){
+  return <section className="j-section j-journal"><p className="j-kicker">MAUYI Journal</p><h2>In je <i>routine.</i></h2><div className="j-cards">{jellyGuides.slice(0,2).map(g=><Link key={g.slug} href={'/journal/'+g.slug}><div><Image src={g.image} alt="" fill sizes="(max-width: 760px) 90vw, 44vw"/></div><h3>{g.name} <span>↗</span></h3></Link>)}</div></section>
 }
 
 export function GuideCard({slug}:{slug:string}) {

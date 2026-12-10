@@ -1,20 +1,12 @@
-import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import IngredientsPageContent from '@/components/IngredientsPageContent'
-
-export const metadata: Metadata = {
-  title: 'Ingrediënten & Wetenschap — Retinol, Niacinamide, Bakuchiol',
-  description: 'De wetenschap achter MAUYI ingrediënten: retinol, niacinamide 10%, bakuchiol en ceramiden. Wat elk ingrediënt doet, welke concentraties werken en waarom ze samen effectiever zijn.',
-  alternates: { canonical: 'https://mauyi.nl/ingredients' },
-}
-
-export default function IngredientsPage() {
-  return (
-    <>
-      <Navbar />
-      <IngredientsPageContent />
-      <Footer />
-    </>
-  )
+import Editorial, { ProductLink } from '@/components/jelly/Editorial'
+import { JELLY_INCI } from '@/lib/jelly'
+export const metadata = { title: "De ingrediënten", description: "De textuur, de vochtbinders en de geur van het Jelly Serum, uitgelegd aan de hand van de ingrediëntenlijst.", alternates: { canonical: "https://mauyi.nl/ingredients" } }
+export default function Page() {
+  return <Editorial category="De ingrediënten" title="Wat zit er" accent="in de flacon?" intro="De textuur, de vochtbinders en de geur van het Jelly Serum, uitgelegd aan de hand van de ingrediëntenlijst." image="/editorial-ingredienten.jpg" alt="Detail van een huidverzorgingstextuur" next={{href:"/journal/hyaluronzuur-serum-gids",label:"Lees de gids over hyaluronzuur"}}>
+    <section><h2>Glycerine en Sodium PCA</h2><p>Deze vochtbindende ingrediënten helpen water vast te houden in de bovenste huidlaag. Op het etiket vind je ze als Glycerin en Sodium PCA.</p></section>
+    <section><h2>Twee vormen van hyaluronzuur</h2><p>Hydrolyzed Hyaluronic Acid en Sodium Hyaluronate zijn de twee vormen in deze formule. Samen met de andere vochtbinders geven ze het serum zijn hydraterende karakter.</p></section>
+    <section><h2>Geltextuur en geur</h2><p>Cellulose Gum en Algin geven de formule structuur. Je vindt ook Lactobacillus Ferment Lysate op het etiket. De formule bevat alcohol, parfum en patchoeli-olie.</p></section>
+    <section><h2>De volledige ingrediëntenlijst</h2><p>{JELLY_INCI}.</p></section>
+    <ProductLink via="ingredients"/>
+  </Editorial>
 }

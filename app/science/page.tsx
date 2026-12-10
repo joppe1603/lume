@@ -1,20 +1,9 @@
-import type { Metadata } from 'next'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import ScienceContent from './ScienceContent'
-
-export const metadata: Metadata = {
-  title: 'Wetenschap — Hoe MAUYI Formuleert',
-  description: 'De wetenschap achter MAUYI huidverzorging. Waarom retinol 0.3%, niacinamide 10% en bakuchiol samen werken — en waarom elke concentratie een bewuste, klinisch onderbouwde keuze is.',
-  alternates: { canonical: 'https://mauyi.nl/science' },
-}
-
-export default function SciencePage() {
-  return (
-    <>
-      <Navbar />
-      <ScienceContent />
-      <Footer />
-    </>
-  )
+import Editorial, { ProductLink } from '@/components/jelly/Editorial'
+export const metadata = { title: "De formule", description: "Hoe lees je de ingrediëntenlijst van het Jelly Serum? Begin bij de basis, de textuur en de stoffen die water helpen vasthouden.", alternates: { canonical: "https://mauyi.nl/science" } }
+export default function Page() {
+  return <Editorial category="De formule" title="Achter de" accent="geltextuur." intro="Hoe lees je de ingrediëntenlijst van het Jelly Serum? Begin bij de basis, de textuur en de stoffen die water helpen vasthouden." image="/editorial-texture.jpg" alt="Detail van een geltextuur" next={{href:"/ingredients",label:"Lees de volledige ingrediëntenlijst"}}>
+    <section><h2>De basis</h2><p>Water staat als eerste op de lijst, gevolgd door alcohol, glycerine en Sodium PCA. De lijst geeft de ingrediënten weer. Exacte percentages zijn voor dit serum niet gepubliceerd.</p></section>
+    <section><h2>Wat de gel vorm geeft</h2><p>Cellulose Gum en Algin dragen bij aan de consistentie. Hydrolyzed Hyaluronic Acid en Sodium Hyaluronate zijn de twee vormen van hyaluronzuur op het etiket.</p></section>
+    <ProductLink via="science"/>
+  </Editorial>
 }

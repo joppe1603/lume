@@ -2,29 +2,18 @@
 
 import Link from 'next/link'
 const footerLinks: Record<string, { label: string; href: string }[]> = {
-  'Ontdekken': [
-    { label: 'Waarom MAUYI',    href: '/waarom-mauyi' },
-    { label: 'Wetenschap',     href: '/science' },
-    { label: 'Filosofie',      href: '/philosophy' },
-    { label: 'Ingrediënten',   href: '/ingredients' },
-    { label: 'FAQ',            href: '/faq' },
+  'Verzorging': [
+    {label:'Jelly Serum',href:'/products/jelly-serum'},
+    {label:'De routine',href:'/routine'}, {label:'Ingrediënten',href:'/ingredients'},
+    {label:'Serums vergelijken',href:'/alternatives'},
   ],
-  'Vergelijken': [
-    { label: 'The Ordinary alternatief', href: '/alternatives/the-ordinary' },
-    { label: 'CeraVe alternatief',       href: '/alternatives/cerave' },
-    { label: 'La Roche-Posay alternatief', href: '/alternatives/la-roche-posay' },
-    { label: 'Neutrogena alternatief',   href: '/alternatives/neutrogena' },
-    { label: 'Vichy alternatief',        href: '/alternatives/vichy' },
-    { label: "Paula's Choice alternatief", href: '/alternatives/paulas-choice' },
-    { label: 'Indeed Labs alternatief',  href: '/alternatives/indeed-labs' },
-    { label: 'MAUYI vs The Ordinary',    href: '/vs/the-ordinary' },
-    { label: 'MAUYI vs CeraVe',         href: '/vs/cerave' },
-    { label: 'MAUYI vs La Roche-Posay', href: '/vs/la-roche-posay' },
+  'MAUYI': [
+    {label:'Over het merk',href:'/waarom-mauyi'}, {label:'Onze filosofie',href:'/philosophy'},
+    {label:'De formule',href:'/science'}, {label:'Journal',href:'/journal'},
   ],
-  'Producten': [
-    { label: 'Jelly Serum', href: '/products/jelly-serum' },
-    { label: 'Reset Serum (concept)',        href: '/products/reset-serum' },
-    { label: 'Lancering volgen',   href: '/launch' },
+  'Service': [
+    {label:'Veelgestelde vragen',href:'/faq'}, {label:'Winkelmand',href:'/kassa/winkelmand'},
+    {label:'Retourbeleid',href:'/retourbeleid'}, {label:'Contact',href:'/community'},
   ],
   'Juridisch': [
     { label: 'Privacybeleid',      href: '/privacy' },
@@ -83,7 +72,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-stone-400 text-sm leading-relaxed mb-6 font-light">
-              MAUYI is een Nederlands huidverzorgingsmerk geformuleerd op wetenschap. Eerlijk over wat werkt, eerlijk over wat nog komt.
+              Nederlandse huidverzorging. Ontdek ons Jelly Serum en lees in het Journal hoe je het in je dagelijkse routine gebruikt.
             </p>
 
             <Link href="/products/jelly-serum" className="text-sm text-[#D8BD8F] underline underline-offset-4">Ontdek het Jelly Serum</Link>
