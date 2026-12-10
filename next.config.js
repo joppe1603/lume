@@ -56,6 +56,15 @@ const nextConfig = {
       ...Object.entries({retinol:'retinol-beginners-gids',bakuchiol:'wat-is-bakuchiol',niacinamide:'niacinamide-serum-gids'}).map(([ingredient,slug])=>({
         source:'/ingredients/'+ingredient,destination:'/journal/'+slug,permanent:true,
       })),
+      // Overlapping hyaluronic guides fold into the Journal articles that already hold the rankings.
+      ...Object.entries({
+        '/hyaluronzuur-serum/wat-doet-hyaluronzuur': '/journal/hyaluronzuur-serum-gids',
+        '/hyaluronzuur-serum/skincare-volgorde': '/journal/skincare-routine-volgorde',
+        '/hyaluronzuur-serum/droge-huid': '/journal/droge-huid-routine-verzorging',
+        '/journal/rustige-huidvriendelijke-volgorde-skincare-ochtendroutine': '/journal/skincare-routine-volgorde',
+        '/journal/hyaluronzuur-serum-hoge-concentratie-gevoelige-huid': '/hyaluronzuur-serum',
+        '/journal/hyaluronzuur-vette-huid-rustige-hydratatie': '/hyaluronzuur-serum/vette-huid',
+      }).map(([source, destination]) => ({ source, destination, permanent: true })),
       { source:'/launch',destination:'/products/jelly-serum#verkrijgbaar',permanent:true },
       {
         source: '/why-lume',

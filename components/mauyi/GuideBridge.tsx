@@ -6,11 +6,10 @@ import { Arrow } from './icons'
 const rules: [RegExp, string][] = [
   [/retinol|bakuchiol/, 'met-retinol'],
   [/niacinamide/, 'met-niacinamide'],
-  [/droge|vochtarm/, 'droge-huid'],
-  [/volgorde|routine|opbouwen/, 'skincare-volgorde'],
+  [/droge|vochtarm/, 'vochtarme-huid'],
+  [/volgorde|routine|opbouwen/, 'ochtend-of-avond'],
   [/vitamine-?c|spf|zon/, 'ochtend-of-avond'],
   [/porie|acne|puist|vet/, 'vette-huid'],
-  [/hyaluron/, 'wat-doet-hyaluronzuur'],
 ]
 
 export default function GuideBridge({ slug }: { slug: string }) {

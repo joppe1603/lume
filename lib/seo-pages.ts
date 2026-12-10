@@ -28,7 +28,7 @@ export const guides: SeoGuide[] = [
     keyword: 'wanneer hyaluronzuur gebruiken',
     title: 'Hyaluronzuur: ochtend',
     accent: 'of avond?',
-    metaTitle: 'Hyaluronzuur ochtend of avond gebruiken? Zo past het in je routine',
+    metaTitle: 'Hyaluronzuur ochtend of avond gebruiken?',
     description: 'Hyaluronzuur kun je ochtend én avond gebruiken. Lees wanneer het het meest oplevert, op welke huid je het aanbrengt en waar het in je volgorde hoort.',
     answer: 'Allebei. Hyaluronzuur is geen actief ingrediënt dat je moet doseren zoals retinol of zuren, dus je kunt het twee keer per dag gebruiken. In de ochtend breng je het aan vóór je crème en zonbescherming, in de avond vóór je nachtcrème.',
     sections: [
@@ -56,43 +56,11 @@ export const guides: SeoGuide[] = [
     image: '/jelly/ritueel.webp',
   },
   {
-    slug: 'droge-huid',
-    keyword: 'serum droge huid',
-    title: 'Hyaluronzuur bij',
-    accent: 'een droge huid',
-    metaTitle: 'Hyaluronzuur serum voor een droge huid: wat het wel en niet doet',
-    description: 'Helpt hyaluronzuur tegen een droge huid? Het verschil tussen droog en vochtarm, waarom je altijd een crème nodig hebt en hoe je laagt.',
-    answer: 'Hyaluronzuur helpt een huid die te weinig vocht vasthoudt. Een droge huid mist vaak ook vet. Daarom werkt een hyaluronzuurserum bij een droge huid alleen goed met een voedende crème erover.',
-    sections: [
-      { h: 'Droog of vochtarm: twee verschillende dingen', p: [
-        'Een vochtarme huid trekt, voelt strak na het douchen en ziet er soms dof uit, maar kan tegelijk glimmen op je T-zone. Een droge huid maakt van zichzelf weinig talg aan: schilfertjes, ruwe plekken, een huid die het hele jaar door om crème vraagt.',
-        'Hyaluronzuur, glycerine en Sodium PCA zijn vochtbinders. Ze helpen bij het eerste. Voor het tweede heb je vetten nodig, zoals ceramiden, squalaan of sheaboter in je crème.',
-      ] },
-      { h: 'Zo laag je bij een droge huid', p: [
-        'Reinig mild, zonder schuimende reiniger als je huid daarvan trekt. Breng het serum aan op een licht vochtige huid. Gebruik daarna een rijkere crème dan je gewend bent, vooral in de winter.',
-        'Merk je dat je huid na een paar weken nog steeds schilfert, dan zit het probleem eerder in je crème of je reiniger dan in je serum.',
-      ] },
-      { h: 'Waar je op let bij een droge, gevoelige huid', p: [
-        'Een droge huid is vaak ook prikkelbaarder. Alcohol en geurstoffen kunnen dan gaan prikken. Het Jelly Serum bevat allebei. Heb je eczeem of een huid die snel rood wordt, kies dan een parfumvrij serum.',
-      ] },
-    ],
-    fit: {
-      yes: ['Je huid voelt strak maar je verdraagt geurstoffen goed', 'Je wilt een lichte gel onder een rijke crème'],
-      no: ['Je hebt eczeem of een huid die snel prikt', 'Je zoekt één product dat ook vet levert: neem dan een rijke crème'],
-    },
-    faq: [
-      { q: 'Kan hyaluronzuur je huid juist uitdrogen?', a: 'Dat gebeurt soms als je het zonder crème gebruikt in droge lucht. Sluit hyaluronzuur daarom altijd af met een crème.' },
-      { q: 'Is een serum genoeg voor een droge huid?', a: 'Nee. Een serum levert vocht, een droge huid heeft ook vet nodig. Gebruik daarom altijd een crème erover.' },
-      { q: 'Hoe vaak gebruik ik het bij een droge huid?', a: 'Ochtend en avond, steeds gevolgd door een crème. In de winter kun je overdag een rijkere crème kiezen.' },
-    ],
-    image: '/jelly/textuur.webp',
-  },
-  {
     slug: 'met-niacinamide',
     keyword: 'hyaluronzuur en niacinamide combineren',
     title: 'Hyaluronzuur en niacinamide',
     accent: 'combineren',
-    metaTitle: 'Hyaluronzuur en niacinamide combineren: volgorde en tips',
+    metaTitle: 'Hyaluronzuur en niacinamide combineren',
     description: 'Mag je hyaluronzuur en niacinamide samen gebruiken? Ja. Lees in welke volgorde, wanneer je moet opletten en hoe je je routine kort houdt.',
     answer: 'Ja, die combinatie is veilig en populair. Gebruik eerst het dunste product en daarna het dikkere. Bij twee waterige serums maakt de volgorde weinig uit. Wacht wel even tot de eerste laag is ingetrokken.',
     sections: [
@@ -123,7 +91,7 @@ export const guides: SeoGuide[] = [
     keyword: 'hyaluronzuur en retinol',
     title: 'Hyaluronzuur en retinol',
     accent: 'samen gebruiken',
-    metaTitle: 'Hyaluronzuur en retinol samen gebruiken: zo voorkom je een trekkerige huid',
+    metaTitle: 'Hyaluronzuur en retinol samen: volgorde en tips',
     description: 'Retinol droogt uit, hyaluronzuur helpt vocht vasthouden. Lees hoe je ze combineert, in welke volgorde en waarom de crème het belangrijkste is.',
     answer: 'Ze vullen elkaar goed aan. Retinol gebruik je ’s avonds en kan uitdrogen. Een hydraterende gel ervoor of erna, plus een crème, maakt de opbouwperiode vaak een stuk prettiger.',
     sections: [
@@ -154,7 +122,7 @@ export const guides: SeoGuide[] = [
     keyword: 'serum onder make-up',
     title: 'Serum onder',
     accent: 'je make-up',
-    metaTitle: 'Hyaluronzuur serum onder make-up: zo voorkom je pilling',
+    metaTitle: 'Serum onder make-up: zo voorkom je pilling',
     description: 'Een hyaluronzuur-gel onder je foundation? Zo gebruik je de juiste hoeveelheid, hoe lang je wacht en wat je doet als je make-up gaat rollen.',
     answer: 'Een lichte gel onder make-up werkt prima als je weinig gebruikt en even wacht. De meeste pilling komt door te veel lagen of te weinig wachttijd, niet door het serum zelf.',
     sections: [
@@ -185,7 +153,7 @@ export const guides: SeoGuide[] = [
     keyword: 'serum voor mannen',
     title: 'Hyaluronzuur serum',
     accent: 'voor mannen',
-    metaTitle: 'Hyaluronzuur serum voor mannen: simpel, licht, na het scheren?',
+    metaTitle: 'Hyaluronzuur serum voor mannen: simpel en licht',
     description: 'Een serum voor mannen hoeft niet ingewikkeld te zijn. Wat hyaluronzuur doet, hoe je het gebruikt na het scheren en waarom een gel prettig is.',
     answer: 'De mannenhuid heeft dezelfde basis nodig: reinigen, hydrateren, beschermen. Een lichte gel met hyaluronzuur is een makkelijke eerste stap. Breng hem niet direct na het scheren aan als er alcohol in zit.',
     sections: [
@@ -215,7 +183,7 @@ export const guides: SeoGuide[] = [
     keyword: 'serum of crème verschil',
     title: 'Serum of crème:',
     accent: 'wat is het verschil?',
-    metaTitle: 'Serum of crème: wat is het verschil en heb je allebei nodig?',
+    metaTitle: 'Serum of crème: wat is het verschil?',
     description: 'Een serum is licht en geconcentreerd, een crème sluit af. Lees wat het verschil is, in welke volgorde je ze gebruikt en wanneer je er één kunt overslaan.',
     answer: 'Een serum is een lichte, waterige of gelachtige laag met een paar gerichte ingrediënten. Een crème bevat meer vetten en sluit je huid af. Je gebruikt ze samen: eerst het serum, dan de crème.',
     sections: [
@@ -241,76 +209,11 @@ export const guides: SeoGuide[] = [
     image: '/jelly/achterzijde.webp',
   },
   {
-    slug: 'wat-doet-hyaluronzuur',
-    keyword: 'wat doet hyaluronzuur',
-    title: 'Wat doet',
-    accent: 'hyaluronzuur?',
-    metaTitle: 'Wat doet hyaluronzuur voor je huid? Werking in gewone taal',
-    description: 'Hyaluronzuur bindt water in de bovenste huidlaag. Wat dat betekent voor je huid, wat het niet doet en hoe je het etiket leest.',
-    answer: 'Hyaluronzuur is een stof die water vasthoudt. Je huid maakt het zelf aan. In een serum helpt het de bovenste huidlaag vocht vast te houden, waardoor je huid soepeler voelt en minder trekt.',
-    sections: [
-      { h: 'Hoe het werkt', p: [
-        'Hyaluronzuur is een lange suikerketen die water aan zich bindt. In je huid zit het tussen de cellen en zorgt het voor stevigheid en vocht.',
-        'Smeer je het op, dan blijft het grotendeels in de bovenste laag. Daar houdt het water vast. Dat merk je direct: je huid voelt zachter en minder strak.',
-      ] },
-      { h: 'Wat het niet doet', p: [
-        'Hyaluronzuur in een serum vult geen rimpels op zoals een injectie bij de cosmetisch arts. Het effect zit in de oppervlakte: een gehydrateerde huid ziet er gladder uit, zolang je het blijft gebruiken.',
-        'Het vervangt ook geen crème. Zonder afsluitende laag verdampt een deel van het vocht.',
-      ] },
-      { h: 'Op het etiket', p: [
-        'Zoek naar Sodium Hyaluronate (de meest gebruikte vorm), Hydrolyzed Hyaluronic Acid (kleinere stukjes) of Sodium Hyaluronate Crosspolymer. Het Jelly Serum bevat de eerste twee.',
-        'Hyaluronzuur staat meestal laag op de lijst. Dat is normaal: het werkt al in kleine hoeveelheden. Glycerine en Sodium PCA staan vaak hoger en doen een groot deel van het vochtwerk.',
-      ] },
-    ],
-    fit: {
-      yes: ['Je zoekt een eenvoudige hydraterende stap', 'Je houdt van een gel met meerdere vochtbinders'],
-      no: ['Je verwacht een opvullend effect zoals bij een injectie', 'Je vermijdt parfum'],
-    },
-    faq: [
-      { q: 'Is hyaluronzuur hetzelfde als hyaluron?', a: 'Ja. Hyaluron is een verkorte naam. Op het etiket zie je meestal Sodium Hyaluronate.' },
-      { q: 'Hoe snel merk je effect?', a: 'Direct na het aanbrengen voelt je huid zachter. Dat effect houdt aan zolang je het blijft gebruiken met een crème erover.' },
-      { q: 'Is hyaluronzuur veilig?', a: 'Hyaluronzuur zelf wordt door de meeste huidtypes goed verdragen. Let wel op de andere ingrediënten in het product, zoals parfum.' },
-    ],
-    image: '/jelly/textuur.webp',
-  },
-  {
-    slug: 'skincare-volgorde',
-    keyword: 'skincare volgorde',
-    title: 'Skincare volgorde:',
-    accent: 'ochtend en avond',
-    metaTitle: 'Skincare volgorde: welke stap eerst? Ochtend- en avondroutine',
-    description: 'In welke volgorde gebruik je reiniger, serum, crème en SPF? Een simpele regel, een ochtend- en avondschema en wat je kunt overslaan.',
-    answer: 'Van dun naar dik. Reinigen, dan waterige producten zoals serum, dan crème. In de ochtend eindig je met zonbescherming. ’s Avonds komt een actief serum zoals retinol na het reinigen en vóór je crème.',
-    sections: [
-      { h: 'Ochtend', p: [
-        '1. Reiniger of alleen water. 2. Serum, bijvoorbeeld vitamine C of een hydraterende gel. 3. Crème. 4. SPF 30 of hoger.',
-        'Gebruik je twee serums? Eerst het actieve, dan het hydraterende.',
-      ] },
-      { h: 'Avond', p: [
-        '1. Make-up en SPF verwijderen. 2. Reinigen. 3. Actief serum zoals retinol of een exfoliant (niet elke avond). 4. Hydraterend serum. 5. Crème.',
-      ] },
-      { h: 'Wat je kunt overslaan', p: [
-        'Toner, essence en een aparte oogcrème zijn optioneel. Een routine met drie stappen die je echt volhoudt, werkt beter dan zeven stappen die je na een week laat liggen.',
-        'Niet overslaan: reinigen, een crème en overdag SPF.',
-      ] },
-    ],
-    fit: {
-      yes: ['Je wilt een hydraterende stap tussen reiniger en crème', 'Je zoekt iets wat ochtend en avond past'],
-      no: ['Je zoekt een reiniger of SPF: het Jelly Serum is een serum', 'Je vermijdt parfum'],
-    },
-    faq: [
-      { q: 'Komt serum voor of na de crème?', a: 'Voor de crème. Altijd van dun naar dik.' },
-      { q: 'Komt SPF voor of na de crème?', a: 'Na de crème, als laatste stap van je ochtendroutine.' },
-      { q: 'Hoe lang wacht ik tussen stappen?', a: 'Een halve tot een hele minuut is genoeg. Bij retinol wachten sommige mensen langer.' },
-    ],
-    image: '/jelly/ritueel.webp',
-  },
-  {
     slug: 'vochtarme-huid',
     keyword: 'vochtarme huid',
     title: 'Een vochtarme huid:',
     accent: 'herkennen en verzorgen',
-    metaTitle: 'Vochtarme huid herkennen en verzorgen (ook als je huid glimt)',
+    metaTitle: 'Vochtarme huid herkennen en verzorgen',
     description: 'Strak na het douchen maar toch glimmen? Dan is je huid misschien vochtarm. Zo herken je het en zo verzorg je het met vochtbinders en een crème.',
     answer: 'Een vochtarme huid heeft te weinig water, niet per se te weinig vet. Je herkent het aan een strak gevoel, fijne lijntjes die verdwijnen na het smeren en een huid die toch kan glimmen. Vochtbinders zoals hyaluronzuur en glycerine helpen, met een lichte crème erover.',
     sections: [
@@ -342,7 +245,7 @@ export const guides: SeoGuide[] = [
     keyword: 'huidverzorging winter',
     title: 'Huidverzorging',
     accent: 'in de winter',
-    metaTitle: 'Huidverzorging in de winter: zo pas je je routine aan',
+    metaTitle: 'Huidverzorging in de winter: 3 aanpassingen',
     description: 'Kou buiten, droge verwarming binnen. Zo pas je je routine aan in de winter: mildere reiniger, een vochtlaag en een rijkere crème.',
     answer: 'In de winter verliest je huid sneller vocht door koude buitenlucht en droge verwarming. Pas drie dingen aan: reinig milder, voeg een hydraterend serum toe en kies een rijkere crème. SPF blijft nodig.',
     sections: [
@@ -373,7 +276,7 @@ export const guides: SeoGuide[] = [
     keyword: 'serum vette huid',
     title: 'Hyaluronzuur bij',
     accent: 'een vette huid',
-    metaTitle: 'Hyaluronzuur serum voor een vette huid: hydrateren zonder te glimmen',
+    metaTitle: 'Hyaluronzuur bij een vette huid: zonder te glimmen',
     description: 'Een vette huid heeft ook vocht nodig. Waarom een lichte gel met hyaluronzuur goed past bij een glimmende huid en hoe je hem combineert.',
     answer: 'Ja, een vette huid kan hyaluronzuur goed gebruiken. Vet en vocht zijn twee verschillende dingen. Een lichte gel geeft vocht zonder extra vet, waardoor je huid minder hoeft te compenseren.',
     sections: [
@@ -404,7 +307,7 @@ export const guides: SeoGuide[] = [
     keyword: 'gel serum',
     title: 'Wat is',
     accent: 'een gel serum?',
-    metaTitle: 'Gel serum: wat is het en wanneer kies je een gel boven een serum?',
+    metaTitle: 'Gel serum: wat is het en voor wie past het?',
     description: 'Een gel serum is een serum met een stevigere, geleiachtige textuur. Waar die textuur vandaan komt, voor wie het prettig is en hoe je het gebruikt.',
     answer: 'Een gel serum is een serum met een geleiachtige textuur. Die komt van verdikkers zoals algin of cellulosegom. Het voelt frisser en steviger dan een waterig serum en verdeelt makkelijk over je hele gezicht.',
     sections: [

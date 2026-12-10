@@ -10,7 +10,7 @@ export function generateStaticParams() { return competitors.map(c => ({ brand: c
 export function generateMetadata({ params }: { params: { brand: string } }) {
   const c = competitorBySlug(params.brand)
   return c ? pageMetadataOwnImage(`/alternatives/${c.slug}`,
-    `${c.brand} ${c.product} alternatief? Eerlijk vergeleken met MAUYI`,
+    `${c.brand} alternatief: eerlijk vergeleken | MAUYI`,
     `${c.brand} ${c.product} of het MAUYI Jelly Serum? Textuur, parfum en prijs per ml naast elkaar, plus wanneer je beter voor ${c.brand} kiest.`) : {}
 }
 
