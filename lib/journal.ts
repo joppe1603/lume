@@ -568,7 +568,7 @@ const POSTS: JournalPost[] = [
     date: "Juni 2026",
     dateISO: "2026-06-08",
     updatedISO: '2026-12-10',
-    image: "/journal-hyaluronzuur.jpg",
+    image: "/jelly/textuur.webp",
     seo: {
       title: "Wat doet een serum met hyaluronzuur?",
       description: "Wat betekent Sodium Hyaluronate op een etiket? Lees hoe je de verschillende namen herkent en waar een hydraterend serum in je routine past.",
@@ -618,7 +618,7 @@ const POSTS: JournalPost[] = [
     date: "Juni 2026",
     dateISO: "2026-06-10",
     updatedISO: '2026-12-10',
-    image: "/journal-routine.jpg",
+    image: "/jelly/ritueel.webp",
     seo: {
       title: "Huidverzorging in de ochtend en avond: waar past je serum?",
       description: "Een voorbeeldroutine met reiniger, serum en crème. Bekijk de volgorde en zie wat je in de ochtend toevoegt.",

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
 import Editorial, { ProductLink } from '@/components/jelly/Editorial'
-export const metadata = pageMetadata('/science', 'De formule en geltextuur van het Jelly Serum', 'Hoe lees je de ingrediëntenlijst van het Jelly Serum? Begin bij de basis, de textuur en de stoffen die water helpen vasthouden.', '/editorial-texture.jpg')
+export const metadata = pageMetadata('/science', 'De formule en geltextuur van het Jelly Serum', 'Hoe lees je de ingrediëntenlijst van het Jelly Serum? Begin bij de basis, de textuur en de stoffen die water helpen vasthouden.', '/jelly/textuur.webp')
 export default function Page() {
   return <Editorial category="De formule" title="Achter de" accent="geltextuur." intro="Hoe lees je de ingrediëntenlijst van het Jelly Serum? Begin bij de basis, de textuur en de stoffen die water helpen vasthouden." image="/jelly/textuur.webp" alt="Redactioneel detail van een pipet en heldere gel" next={{href:"/ingredients",label:"Lees de volledige ingrediëntenlijst"}}>
     <section><h2>De basis</h2><p>Water staat als eerste op de lijst, gevolgd door alcohol, glycerine en Sodium PCA. Op het etiket staat hun naam. De producent publiceert geen percentages voor deze formule.</p></section>

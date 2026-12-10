@@ -5,7 +5,7 @@ import { getAllPosts } from '@/lib/journal'
 import { pageMetadata } from '@/lib/site-metadata'
 
 export const revalidate = 60
-export const metadata = pageMetadata('/journal', 'Journal over huidverzorging en ingrediënten', 'Zoek in de gidsen over hyaluronzuur, de huidbarrière en de volgorde van je ochtend- en avondroutine.', '/journal-hyaluronzuur.jpg')
+export const metadata = pageMetadata('/journal', 'Journal over huidverzorging en ingrediënten', 'Zoek in de gidsen over hyaluronzuur, de huidbarrière en de volgorde van je ochtend- en avondroutine.', '/jelly/textuur.webp')
 
 async function getPublishedPosts(): Promise<JournalListing[]> {
   const posts = getAllPosts().map(({slug, title, excerpt, category, readTime, image}) => ({slug, title, excerpt, category, readTime, image}))

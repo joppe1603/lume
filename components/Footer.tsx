@@ -1,28 +1,16 @@
-'use client'
-
 import Link from 'next/link'
-const footerLinks: Record<string, { label: string; href: string }[]> = {
-  'Verzorging': [
-    {label:'Jelly Serum',href:'/products/jelly-serum'},
-    {label:'De routine',href:'/routine'}, {label:'Ingrediënten',href:'/ingredients'},
-    {label:'Serums vergelijken',href:'/alternatives'},
-  ],
-  'MAUYI': [
-    {label:'Over het merk',href:'/waarom-mauyi'}, {label:'Onze filosofie',href:'/philosophy'},
-    {label:'De formule',href:'/science'}, {label:'Journal',href:'/journal'},
-  ],
-  'Service': [
-    {label:'Veelgestelde vragen',href:'/faq'},
-    {label:'Verzending en retourneren',href:'/retourbeleid'}, {label:'Contact',href:'/community'},
-  ],
-  'Juridisch': [
-    { label: 'Privacybeleid',      href: '/privacy' },
-    { label: 'Algemene voorwaarden', href: '/voorwaarden' },
-    { label: 'Sitemap', href: '/sitemap' },
+import './footer.css'
 
-    { label: 'Pers & Media',       href: '/press' },
-
+const groups = {
+  Verzorging: [
+    ['Jelly Serum','/products/jelly-serum'],['De routine','/routine'],['Ingrediënten','/ingredients'],['De formule','/science'],['Serums vergelijken','/alternatives']
   ],
+  MAUYI: [
+    ['Journal','/journal'],['Over het merk','/waarom-mauyi'],['Onze filosofie','/philosophy'],['Pers en media','/press']
+  ],
+  Service: [
+    ['Veelgestelde vragen','/faq'],['Verzending en retourneren','/retourbeleid'],['Contact','/community']
+  ]
 }
 
 const socialLinks = [
@@ -47,102 +35,17 @@ const socialLinks = [
 ]
 
 export default function Footer() {
-  return (
-    <footer id="footer" className="bg-[#0F0E0C] text-white scroll-mt-28">
-      <div className="border-t border-white/10" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-10">
-
-          {/* Brand column */}
-          <div className="col-span-2">
-            <Link href="/" className="flex items-center gap-2.5 mb-5 group">
-              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden className="transition-transform duration-300 group-hover:rotate-12">
-                <circle cx="15" cy="15" r="13" fill="#C9A96E"/>
-                <circle cx="19" cy="15" r="10" fill="#0F0E0C"/>
-                <circle cx="15" cy="15" r="13" fill="url(#footerLogoGloss)" fillOpacity="0.12"/>
-                <defs>
-                  <radialGradient id="footerLogoGloss" cx="35%" cy="30%" r="60%">
-                    <stop offset="0%" stopColor="white"/>
-                    <stop offset="100%" stopColor="white" stopOpacity="0"/>
-                  </radialGradient>
-                </defs>
-              </svg>
-              <span className="text-2xl font-semibold tracking-[0.18em] text-white font-[family-name:var(--font-cormorant)] leading-none">MAUYI</span>
-            </Link>
-
-            <p className="text-stone-400 text-sm leading-relaxed mb-6 font-light">
-              Een lichte gel voor tussen je reiniger en je crème. Lees over de ingrediënten en vind je routine in het MAUYI Journal.
-            </p>
-
-            <Link href="/products/jelly-serum" className="text-sm text-[#D8BD8F] underline underline-offset-4">Ontdek het Jelly Serum</Link>
-
-            {/* Social links */}
-            <div className="flex gap-3 mt-6">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-9 h-9 bg-white/5 hover:bg-[#C9A96E]/15 rounded-xl flex items-center justify-center text-stone-500 hover:text-[#C9A96E] transition-all"
-                >
-                  {social.icon}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Link columns */}
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
-              <h4 className="text-[10px] font-bold uppercase tracking-[0.18em] text-stone-500 mb-4">{category}</h4>
-              <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-stone-400 hover:text-[#C9A96E] transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-stone-600 font-light">
-            © {new Date().getFullYear()} MAUYI
-          </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Privacy</Link>
-            <Link href="/voorwaarden" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Voorwaarden</Link>
-            <Link href="/retourbeleid" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Retour</Link>
-            <Link href="/sitemap" className="text-sm text-stone-600 hover:text-stone-400 transition-colors">Sitemap</Link>
-          </div>
-        </div>
-
-        {/* Made by Clamz */}
-        <div className="mt-6 flex justify-center sm:justify-start">
-          <a
-            href="https://clamz.nl/gemaakt-door-clamz?utm_source=mauyi&utm_medium=footer-credit&utm_campaign=made-by-clamz"
-            target="_blank"
-            rel="noopener"
-            aria-label="Website gemaakt door Clamz"
-            className="group inline-flex items-center gap-1.5 text-sm text-stone-600 transition-opacity hover:opacity-80"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden fill="currentColor" style={{ color: '#FF6A3D' }} className="h-3.5 w-3.5">
-              <path d="M12 1.5 13.9 9.4 22 12l-8.1 2.6L12 22.5 10.1 14.6 2 12l8.1-2.6L12 1.5Z" />
-            </svg>
-            <span>Website door <span className="font-semibold" style={{ color: '#FF6A3D' }}>Clamz</span></span>
-          </a>
-        </div>
-      </div>
-    </footer>
-  )
+  return <footer id="footer" className="brand-footer">
+    <div className="brand-footer-main"><div className="brand-footer-brand">
+      <Link href="/" aria-label="MAUYI homepage" className="brand-footer-word">MAUYI</Link>
+      <div className="brand-footer-social">{socialLinks.map(social=><a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label}>{social.icon}</a>)}</div>
+    </div>
+    {Object.entries(groups).map(([name,links])=><nav key={name} aria-label={name+' in de footer'}>
+      <h2>{name}</h2><ul>{links.map(([label,href])=><li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+    </nav>)}</div>
+    <div className="brand-footer-legal"><span>© {new Date().getFullYear()} MAUYI</span>
+      <Link href="/privacy">Privacy</Link><Link href="/voorwaarden">Voorwaarden</Link><Link href="/sitemap">Sitemap</Link>
+      <a className="brand-footer-credit" href="https://clamz.nl/gemaakt-door-clamz?utm_source=mauyi&utm_medium=footer-credit&utm_campaign=made-by-clamz" target="_blank" rel="noopener">Website door Clamz ↗</a>
+    </div>
+  </footer>
 }

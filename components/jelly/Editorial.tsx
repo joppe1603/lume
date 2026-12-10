@@ -16,7 +16,7 @@ type Story = {
   next: {href: string, label: string}
 }
 export default function Editorial({ category, title, accent, intro, image, alt, children, next }: Story) {
-  return <Frame><main className="ma-story">
+  return <Frame><main className="ma-story" data-service={category === 'Klantenservice' || undefined}>
     <header className="ma-story-head"><div><p className="j-kicker">{category}</p><h1>{title} <i>{accent}</i></h1><p>{intro}</p></div>
       <figure><Image src={image} alt={alt} fill sizes="(max-width: 700px) 100vw, 45vw" priority/></figure></header>
     <div className="ma-story-body">{children}</div>

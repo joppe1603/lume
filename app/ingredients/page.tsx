@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/site-metadata'
 import Editorial, { ProductLink } from '@/components/jelly/Editorial'
 import { JELLY_INCI } from '@/lib/jelly'
-export const metadata = pageMetadata('/ingredients', 'Ingrediënten van het Jelly Serum en de volledige INCI-lijst', 'De textuur, de vochtbinders en de geur van het Jelly Serum, uitgelegd aan de hand van de ingrediëntenlijst.', '/editorial-texture.jpg')
+export const metadata = pageMetadata('/ingredients', 'Ingrediënten van het Jelly Serum en de volledige INCI-lijst', 'De textuur, de vochtbinders en de geur van het Jelly Serum, uitgelegd aan de hand van de ingrediëntenlijst.', '/jelly/textuur.webp')
 export default function Page() {
   return <Editorial category="De ingrediënten" title="Wat zit er" accent="in de flacon?" intro="De textuur, de vochtbinders en de geur van het Jelly Serum, uitgelegd aan de hand van de ingrediëntenlijst." image="/jelly/textuur.webp" alt="Redactioneel detail van een pipet en heldere gel" next={{href:"/journal/hyaluronzuur-serum-gids",label:"Lees de gids over hyaluronzuur"}}>
     <section><h2>Glycerine en Sodium PCA</h2><p>Deze vochtbindende ingrediënten helpen water vast te houden in de bovenste huidlaag. Op het etiket vind je ze als Glycerin en Sodium PCA.</p></section>

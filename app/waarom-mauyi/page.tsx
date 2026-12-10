@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
 import Editorial, { ProductLink } from '@/components/jelly/Editorial'
-export const metadata = pageMetadata('/waarom-mauyi', 'Over MAUYI en het Jelly Serum', 'MAUYI is een Nederlands huidverzorgingsmerk. Onze eerste uitgave is een licht gelserum voor wie één hydraterende stap wil toevoegen aan een bestaande routine.', '/editorial-skin.jpg')
+export const metadata = pageMetadata('/waarom-mauyi', 'Over MAUYI en het Jelly Serum', 'MAUYI is een Nederlands huidverzorgingsmerk. Onze eerste uitgave is een licht gelserum voor wie één hydraterende stap wil toevoegen aan een bestaande routine.', '/jelly/campagne.webp')
 export default function Page() {
   return <Editorial category="Over MAUYI" title="Verzorging voor" accent="elke dag." intro="MAUYI is een Nederlands huidverzorgingsmerk. Onze eerste uitgave is een licht gelserum voor wie één hydraterende stap wil toevoegen aan een bestaande routine." image="/jelly/campagne.webp" alt="Campagnebeeld van de MAUYI-flacon op een natte steen" next={{href:"/philosophy",label:"Lees over onze filosofie"}}>
     <section><h2>Waarom een gelserum?</h2><p>De lichte textuur laat zich verdelen vóór je dag- of nachtcrème. Zo kun je je vertrouwde producten blijven gebruiken.</p></section>

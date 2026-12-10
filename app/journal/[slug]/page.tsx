@@ -1,12 +1,13 @@
-import { jellyGuides } from '@/lib/jelly'
-import { GuideCard } from '@/components/jelly/Store'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
+import { unified } from 'unified'
+import parse from 'rehype-parse'
+import sanitize, { defaultSchema } from 'rehype-sanitize'
+import stringify from 'rehype-stringify'
+import JournalArticle from '@/components/JournalArticle'
 import { notFound } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
+
 
 import { getPost, getAllPosts } from '@/lib/journal'
 import type { Section, FaqItem, ComparisonLink } from '@/lib/journal'
@@ -52,7 +53,15 @@ function sanitizeHtml(html: string): string {
     }
   )
 
-  return result
+  return String(unified().use(parse, {fragment:true}).use(sanitize, {
+    ...defaultSchema,
+    attributes: {
+      ...defaultSchema.attributes,
+      div: [['className','faq-cards','faq-card']],
+      p: [['className','faq-q','faq-a']],
+    },
+  }).use(stringify).processSync(result))
+
 }
 
 async function getDynamicPost(slug: string): Promise<DynamicPost | null> {
@@ -131,7 +140,7 @@ function renderSection(section: Section, i: number) {
   switch (section.type) {
     case 'h2':
       return (
-        <h2 key={i} className="text-[22px] font-semibold text-[#1A1A1A] mt-10 mb-4 leading-snug">
+        <h2 key={i} id={'sectie-'+i} className="text-[22px] font-semibold text-[#1A1A1A] mt-10 mb-4 leading-snug">
           {section.content as string}
         </h2>
       )
@@ -183,7 +192,7 @@ function renderSection(section: Section, i: number) {
     case 'faq':
       return (
         <div key={i} className="mt-10 mb-2">
-          <h2 className="text-[22px] font-semibold text-[#1A1A1A] mb-6 leading-snug">Veelgestelde vragen</h2>
+          <h2 id={'sectie-'+i} className="text-[22px] font-semibold text-[#1A1A1A] mb-6 leading-snug">Veelgestelde vragen</h2>
           <div className="space-y-4">
             {(section.content as FaqItem[]).map((item, j) => (
               <div key={j} className="bg-white rounded-xl border border-stone-100 px-5 py-4">
@@ -278,84 +287,12 @@ export default async function JournalPostPage({
 
     return (
       <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-        {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-        <Navbar />
-        <main className="bg-[#FAF8F5] min-h-screen">
-          <div className="bg-white border-b border-stone-100">
-            <div className="max-w-3xl mx-auto px-6 sm:px-8 py-4">
-              <nav aria-label="Broodkruimelpad" className="flex items-center gap-2 text-xs text-[#655d55]">
-                <Link href="/" className="hover:text-[#C9A96E] transition-colors">Home</Link>
-                <span aria-hidden="true" className="text-stone-300">/</span>
-                <Link href="/journal" className="hover:text-[#C9A96E] transition-colors">Journal</Link>
-                <span aria-hidden="true" className="text-stone-300">/</span>
-                <span aria-current="page" className="text-[#1A1A1A] font-medium line-clamp-1">{dyn.title}</span>
-              </nav>
-            </div>
-          </div>
-          <article className="max-w-3xl mx-auto px-6 sm:px-8 py-16">
-            <div className="mb-8">
-              <div className="flex items-center gap-3 mb-5">
-                <div className="w-5 h-px bg-[#C9A96E]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#C9A96E]">{dyn.category}</span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1A1A1A] leading-[1.1] mb-5" style={{ fontFamily: 'var(--font-cormorant)' }}>
-                {dyn.title}
-              </h1>
-              <p className="text-[16px] text-[#6B6560] font-light leading-relaxed mb-6">{dyn.excerpt}</p>
-              <div className="flex items-center gap-4 text-[12px] text-[#9A9590]">
-                <span>MAUYI Journal</span>
-                <span>·</span>
-                <span>{date}</span>
-                <span>·</span>
-                <span>{dyn.read_time} lezen</span>
-              </div>
-            </div>
-            <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-stone-100 mb-12">
-              <Image src={image} alt={dyn.image_alt ?? dyn.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 768px" priority unoptimized={image.startsWith('http')} />
-            </div>
-            {/* HTML content from n8n/AI */}
-            <div
-              className="prose-journal"
-              dangerouslySetInnerHTML={{ __html: sanitizeHtml(dyn.html) }}
-            />
-            {jellyGuides.some(guide => guide.slug === slug) ? <GuideCard slug={slug}/> : <aside className="my-12 border-y py-6"><Link href="/routine" className="underline underline-offset-4">Bekijk de dagelijkse routine van MAUYI →</Link></aside> }
-            {related.length > 0 && (
-              <div className="mt-16 pt-10 border-t border-stone-200">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-6">
-                  Gerelateerde artikelen
-                </p>
-                <div className="grid gap-4 sm:grid-cols-3">
-                  {related.map((r) => (
-                    <Link
-                      key={r.slug}
-                      href={`/journal/${r.slug}`}
-                      className="group block bg-white rounded-xl p-5 hover:shadow-md transition-shadow"
-                    >
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#C9A96E] mb-2 block">
-                        {r.category}
-                      </span>
-                      <h3 className="text-[14px] font-medium text-[#1A1A1A] leading-snug group-hover:text-[#C9A96E] transition-colors line-clamp-3">
-                        {r.title}
-                      </h3>
-                      <p className="text-[12px] text-[#9A9590] mt-2">{r.readTime} lezen</p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-            <div className="mt-10 pt-8 border-t border-stone-200">
-              <Link href="/journal" className="inline-flex items-center gap-2 text-[13px] text-[#9A9590] hover:text-[#C9A96E] transition-colors">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M10 6H2M6 2L2 6l4 4" />
-                </svg>
-                Terug naar Journal
-              </Link>
-            </div>
-          </article>
-        </main>
-        <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }} />
+        {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }} />}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
+        <JournalArticle slug={slug} title={dyn.title} category={dyn.category} excerpt={dyn.excerpt} date={date} readTime={dyn.read_time} image={image} imageAlt={dyn.image_alt ?? ''} related={related}>
+          <div className="prose-journal" dangerouslySetInnerHTML={{ __html: sanitizeHtml(dyn.html) }}/>
+        </JournalArticle>
       </>
     )
   }
@@ -407,118 +344,19 @@ export default async function JournalPostPage({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
-      <Navbar />
-
-      <main className="bg-[#FAF8F5] min-h-screen">
-
-        {/* Breadcrumb */}
-        <div className="bg-white border-b border-stone-100">
-          <div className="max-w-3xl mx-auto px-6 sm:px-8 py-4">
-            <nav aria-label="Broodkruimelpad" className="flex items-center gap-2 text-xs text-[#655d55]">
-              <Link href="/" className="hover:text-[#C9A96E] transition-colors">Home</Link>
-              <span aria-hidden="true" className="text-stone-300">/</span>
-              <Link href="/journal" className="hover:text-[#C9A96E] transition-colors">Journal</Link>
-              <span aria-hidden="true" className="text-stone-300">/</span>
-              <span aria-current="page" className="text-[#1A1A1A] font-medium line-clamp-1">{post.title}</span>
-            </nav>
-          </div>
-        </div>
-
-        {/* Article */}
-        <article className="max-w-3xl mx-auto px-6 sm:px-8 py-16">
-
-          {/* Meta */}
-          <div className="mb-8">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-5 h-px bg-[#C9A96E]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#C9A96E]">
-                {post.category}
-              </span>
-            </div>
-            <h1
-              className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1A1A1A] leading-[1.1] mb-5"
-              style={{ fontFamily: 'var(--font-cormorant)' }}
-            >
-              {post.title}
-            </h1>
-            <p className="text-[16px] text-[#6B6560] font-light leading-relaxed mb-6">
-              {post.excerpt}
-            </p>
-            <div className="flex items-center gap-4 text-[12px] text-[#9A9590]">
-              <span>MAUYI Journal</span>
-              <span>·</span>
-              <span>{post.updatedISO ? 'Bijgewerkt op ' + new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.updatedISO)) : post.date}</span>
-              <span>·</span>
-              <span>{post.readTime} lezen</span>
-            </div>
-          </div>
-
-          {/* Hero image */}
-          <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-stone-100 mb-12">
-            <Image
-              src={post.image}
-              alt={post.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 768px"
-              priority
-            />
-          </div>
-
-          {/* Body */}
-          <div className="space-y-5">
-            {post.body.map((section, i) => renderSection(section, i))}
-          </div>
-
-          {post.source && <p className="mt-8 border-t border-stone-200 pt-4 text-sm">
-            <a className="underline underline-offset-4" href={post.source.url}>{post.source.label}</a>
-          </p>}
-
-          {/* Newsletter signup */}
-          {jellyGuides.some(guide => guide.slug === slug) ? <GuideCard slug={slug}/> : <aside className="my-12 border-y py-6"><Link href="/routine" className="underline underline-offset-4">Bekijk de dagelijkse routine van MAUYI →</Link></aside> }
-
-          {/* Related articles */}
-          {related.length > 0 && (
-            <div className="mt-16 pt-10 border-t border-stone-200">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9A96E] mb-6">
-                Gerelateerde artikelen
-              </p>
-              <div className="grid gap-4 sm:grid-cols-3">
-                {related.map((r) => (
-                  <Link
-                    key={r.slug}
-                    href={`/journal/${r.slug}`}
-                    className="group block bg-white rounded-xl p-5 hover:shadow-md transition-shadow"
-                  >
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#C9A96E] mb-2 block">
-                      {r.category}
-                    </span>
-                    <h3 className="text-[14px] font-medium text-[#1A1A1A] leading-snug group-hover:text-[#C9A96E] transition-colors line-clamp-3">
-                      {r.title}
-                    </h3>
-                    <p className="text-[12px] text-[#9A9590] mt-2">{r.readTime} lezen</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Back */}
-          <div className="mt-10 pt-8 border-t border-stone-200">
-            <Link href="/journal" className="inline-flex items-center gap-2 text-[13px] text-[#9A9590] hover:text-[#C9A96E] transition-colors">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M10 6H2M6 2L2 6l4 4" />
-              </svg>
-              Terug naar Journal
-            </Link>
-          </div>
-        </article>
-      </main>
-
-      <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c') }} />
+      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }} />}
+      <JournalArticle slug={slug} title={post.title} category={post.category} excerpt={post.excerpt}
+        date={post.updatedISO ? 'Bijgewerkt op ' + new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.updatedISO)) : post.date}
+        readTime={post.readTime} image={post.image} related={related}
+        headings={post.body.flatMap((section,i) => section.type === 'h2' || section.type === 'faq'
+          ? [{id:'sectie-'+i,label:section.type === 'faq' ? 'Veelgestelde vragen' : String(section.content)}] : [])}>
+        <div className="reading-prose space-y-5">{post.body.map(renderSection)}</div>
+        {post.source && <p className="mt-8 border-t border-stone-200 pt-4 text-sm">
+          <a className="underline underline-offset-4" href={post.source.url}>{post.source.label}</a>
+        </p>}
+      </JournalArticle>
     </>
   )
 }
