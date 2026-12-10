@@ -161,9 +161,19 @@ add_action('template_redirect', function () {
     }
 }, 0);
 
+// WooCommerce also generates customer links from admin, email and background jobs.
+function mauyi_checkout_link($url) {
+    if (defined('MAUYI_MOUNTED')) return $url;
+    $parts = wp_parse_url($url);
+    if (empty($parts['path']) || !str_starts_with($parts['path'], '/afrekenen/')) return $url;
+    return 'https://mauyi.nl/kassa'.rtrim($parts['path'],'/').(isset($parts['query']) ? '?'.$parts['query'] : '');
+}
+add_filter('woocommerce_get_checkout_payment_url','mauyi_checkout_link');
+add_filter('woocommerce_get_checkout_order_received_url','mauyi_checkout_link');
+
 // Keep old public storefront bookmarks connected to the brand, including payment return links.
 add_action('template_redirect', function () {
-    if (defined('MAUYI_MOUNTED') || $_SERVER['REQUEST_METHOD'] !== 'GET' || isset($_GET['wc-api']) || isset($_GET['wc-ajax']) || is_user_logged_in()) return;
+    if (defined('MAUYI_MOUNTED') || $_SERVER['REQUEST_METHOD'] !== 'GET' || isset($_GET['wc-api']) || isset($_GET['wc-ajax']) || (is_preview() && current_user_can('edit_products'))) return;
     if (is_product() || is_shop() || is_front_page()) {
         wp_redirect('https://mauyi.nl/products/jelly-serum',302);exit;
     }
