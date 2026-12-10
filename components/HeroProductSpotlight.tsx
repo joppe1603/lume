@@ -30,3 +30,16 @@ export function HomeRoutine() {
     </div>
   </section>
 }
+
+export function HomeSerumChoice() {
+  return <section className="home-serum-choice" aria-labelledby="home-choice-title">
+    <div><h2 id="home-choice-title">Eerst weten of het <i>bij je past?</i></h2>
+      <p>Het Jelly Serum is een lichte gel met hyaluronzuur en glycerine. Gebruik je liever geurvrije verzorging? Op het etiket staan ook alcohol, parfum en patchoeli-olie.</p>
+      <Link href="/alternatives" className="campaign-ink-link">Zo vergelijk je twee serums</Link></div>
+    <div className="home-choice-product">
+      <Image src="/jelly/flacon-en-doos.webp" alt="Het MAUYI Jelly Serum met doosje" width={140} height={180} sizes="110px"/>
+      <div><h3>Jelly Serum</h3><p>30 ml · €52 inclusief bezorging in Nederland</p>
+        <Link className="campaign-primary" href={JELLY_URL+'?via=homepage#verkrijgbaar'}>Bekijk prijs en beschikbaarheid</Link></div>
+    </div>
+  </section>
+}

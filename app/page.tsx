@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/site-metadata'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
-import HeroProductSpotlight, { HomeRoutine } from '@/components/HeroProductSpotlight'
+import HeroProductSpotlight, { HomeRoutine, HomeSerumChoice } from '@/components/HeroProductSpotlight'
 import { JournalShelf } from '@/components/jelly/Store'
 import Footer from '@/components/Footer'
 export const metadata = pageMetadata(
@@ -11,4 +11,4 @@ export const metadata = pageMetadata(
   '/jelly/campagne.webp',
 )
 
-export default function Home(){return <><Navbar/><main><Hero/><HeroProductSpotlight/><HomeRoutine/><div className="j-store"><JournalShelf/></div></main><Footer/></>}
+export default function Home(){return <><Navbar/><main><Hero/><HeroProductSpotlight/><HomeRoutine/><HomeSerumChoice/><div className="j-store"><JournalShelf/></div></main><Footer/></>}

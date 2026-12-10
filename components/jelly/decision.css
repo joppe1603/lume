@@ -1,0 +1,29 @@
+.serum-fit,.serum-routine,.serum-delivery {color:#352c24;scroll-margin-top:6rem}
+.serum-fit h2,.serum-routine h2,.serum-delivery h2 {font:500 clamp(2.4rem,4.7vw,5.2rem)/1.01 var(--font-cormorant),Georgia,serif;letter-spacing:-.043em;margin:0 0 1.1rem}
+.serum-fit h2 i,.serum-routine h2 i,.serum-delivery h2 i {color:#775539;font-weight:400}
+.serum-fit {background:#faf5eb;padding:clamp(2.5rem,6vw,6.5rem) 6vw;display:grid;grid-template-columns:1fr 1.25fr;gap:6vw}
+.serum-fit dl>div,.serum-delivery dl>div {padding:1rem 0;border-top:1px solid #cdbfae}
+.serum-fit dt,.serum-delivery dt {font-weight:600;margin-bottom:.3rem}
+.serum-fit dd,.serum-delivery dd,.serum-fit p,.serum-delivery p {line-height:1.72;max-width:58ch}
+.serum-routine,.serum-delivery {display:grid;grid-template-columns:.94fr 1.06fr;background:#ebe0d0}
+.serum-routine-photo,.serum-delivery figure {position:relative;min-height:20rem}
+.serum-routine-photo img,.serum-delivery figure img {object-fit:cover}
+.serum-routine-copy,.serum-delivery>div {align-self:center;padding:clamp(2rem,4.5vw,5rem)}
+.serum-routine ol {list-style:decimal;padding-left:1.25rem}.serum-routine li {padding:.3rem 0 .45rem .3rem;line-height:1.65}
+.serum-routine a,.serum-delivery a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.serum-delivery {grid-template-columns:1.3fr .8fr;background:#f7f1e7}
+.serum-delivery dl {margin-top:1.15rem}
+.serum-delivery figure {margin:0;background:#e8e9eb}
+.product-gallery-stage.packaging img {object-fit:contain;background:#e9eaec}
+.product-gallery-stage.editorial img {object-fit:cover}
+.serum-mobile-action {display:none}
+@media(max-width:760px){
+.serum-fit,.serum-routine,.serum-delivery {grid-template-columns:minmax(0,1fr)}
+.serum-fit {gap:1.1rem}.serum-routine-photo {aspect-ratio:1.65;min-height:0}
+.serum-delivery figure {aspect-ratio:1.7;min-height:0}.serum-delivery figure img {object-fit:contain}
+.serum-mobile-action {position:fixed;inset:auto 0 0;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.55rem 4vw max(.55rem,env(safe-area-inset-bottom));border-top:1px solid #c5b5a2;background:#fff9ef;color:#30251d}
+.serum-mobile-action span {display:grid}.serum-mobile-action small {font-size:.77rem}
+.serum-mobile-action a {display:inline-flex;min-height:44px;align-items:center;background:#382d24;color:#fff9ed;font-size:.85rem;font-weight:600;padding:.5rem .85rem;border-radius:4px}
+body:has([aria-label="Cookie-instellingen"],dialog[open]) .serum-mobile-action {display:none}
+}
+@media(max-width:480px){.j-store .product-gallery .product-gallery-choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:.15rem}.product-gallery-choices button span {overflow-wrap:anywhere}}

@@ -71,7 +71,18 @@ add_action('admin_menu', function () {
         $table = $wpdb->prefix . 'mauyi_interest';
         $page = max(1, absint($_GET['paged'] ?? 1));
         $rows = $wpdb->get_results($wpdb->prepare("SELECT email,source,created_at FROM $table ORDER BY id DESC LIMIT 50 OFFSET %d", ($page-1)*50));
-        echo '<div class="wrap"><h1>Interesse in Jelly Serum</h1><p>Eenmalige toestemming voor het lanceringsbericht. Datum en tijd in UTC.</p><table class="widefat"><tr><th>E-mail</th><th>Herkomst</th><th>Aanmelding</th></tr>';
+        $sources = $wpdb->get_results("SELECT source,COUNT(*) AS total FROM $table WHERE created_at >= UTC_TIMESTAMP() - INTERVAL 30 DAY GROUP BY source ORDER BY total DESC,source ASC");
+        echo '<div class="wrap"><h1>Interesse in Jelly Serum</h1><h2>Aanmeldingen per ingang</h2><p>Actieve aanvragen die in de afgelopen 30 dagen zijn aangemaakt. Elke aanmelding telt één keer, bij de eerste geregistreerde ingang.</p>';
+        if ($sources) {
+            echo '<table class="widefat striped"><thead><tr><th>Ingang</th><th>Aanmeldingen</th></tr></thead><tbody>';
+            foreach ($sources as $item) {
+                echo '<tr><td>'.esc_html($item->source).'</td><td>'.esc_html($item->total).'</td></tr>';
+            }
+            echo '</tbody></table>';
+        } else {
+            echo '<p>Nog geen actieve aanmeldingen uit deze periode.</p>';
+        }
+        echo '<h2>Aanmeldingen</h2><p>Eenmalige toestemming voor het lanceringsbericht. Datum en tijd in UTC.</p><table class="widefat"><tr><th>E-mail</th><th>Herkomst</th><th>Aanmelding</th></tr>';
         foreach ($rows as $row) echo '<tr><td>'.esc_html($row->email).'</td><td>'.esc_html($row->source).'</td><td>'.esc_html($row->created_at).'</td></tr>';
         echo '</table>';
         echo wp_kses_post(paginate_links(['base'=>add_query_arg('paged','%#%'),'format'=>'','current'=>$page,'total'=>(int) ceil($wpdb->get_var("SELECT COUNT(*) FROM $table")/50)]));

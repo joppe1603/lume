@@ -157,3 +157,13 @@
   .product-gallery .product-gallery-choices button {display:grid;justify-items:center;justify-content:center;gap:.3rem;min-width:0;text-align:center;padding:.1rem .1rem .45rem;font-size:.74rem}
   .product-gallery-choices img {width:48px;height:34px}
 }
+
+.home-serum-choice {display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:6vw;background:#faf5eb;color:#382d24;padding:clamp(2.5rem,5vw,5.5rem) 6vw}
+.home-serum-choice h2,.home-serum-choice h3 {font-family:var(--ma-display);font-weight:500;line-height:1.03;letter-spacing:-.04em}
+.home-serum-choice h2 {font-size:clamp(2.35rem,4.2vw,4.5rem)}.home-serum-choice h2 i {color:#755339}
+.home-serum-choice p {line-height:1.65;margin:.9rem 0;max-width:57ch}
+.home-choice-product {display:grid;grid-template-columns:.6fr 1.4fr;align-items:center;gap:1.3rem;padding:1.3rem;background:#ede2d3}
+.home-choice-product img {width:100%;height:auto}.home-choice-product h3 {font-size:clamp(1.8rem,3vw,3rem)}
+.home-choice-product .campaign-primary {background:#382d24;color:#fff9ed;border-radius:4px;padding:.7rem 1rem}
+.home-choice-product .campaign-primary:hover {background:#554234}
+@media(max-width:760px){.home-serum-choice{grid-template-columns:minmax(0,1fr);gap:1.2rem}.home-choice-product{grid-template-columns:minmax(0,.5fr) minmax(0,1.5fr);padding:.9rem;gap:.8rem}}

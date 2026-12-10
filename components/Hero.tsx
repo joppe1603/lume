@@ -13,7 +13,7 @@ export default function Hero() {
         <h1 id="home-title">Hydratatie,<br/><em>druppel voor druppel.</em></h1>
         <p className="campaign-intro">Een lichte gel met hyaluronzuur en glycerine. Voor het moment tussen je reiniger en je crème.</p>
         <div className="campaign-actions">
-          <Link className="campaign-primary" href={JELLY_URL + '?via=homepage'}>Ontdek het serum</Link>
+          <Link className="campaign-primary" href={JELLY_URL + '?via=homepage'}>Bekijk het Jelly Serum</Link>
           <a className="campaign-secondary" href="#de-routine">Zo gebruik je het</a>
         </div>
         <p className="campaign-price">€52 · inclusief bezorging in Nederland</p>
