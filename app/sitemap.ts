@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { createClient } from '@supabase/supabase-js'
 import { getAllPosts } from '@/lib/journal'
-import { getPublicProducts } from '@/lib/products'
+import { JELLY_URL } from '@/lib/jelly'
 
 const BASE_URL = 'https://mauyi.nl'
 
@@ -24,7 +24,6 @@ async function getDynamicPostSlugs(): Promise<{ slug: string; published_at: stri
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = getAllPosts()
-  const products = getPublicProducts()
   const dynamicPosts = await getDynamicPostSlugs()
 
   const staticSlugs = new Set(posts.map((p) => p.slug))
@@ -46,17 +45,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
   ]
 
-  const productEntries: MetadataRoute.Sitemap = products.map((product) => ({
-    url: `${BASE_URL}/products/${product.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.95,
-  }))
-
   const paths = ['', '/routine', '/ingredients', '/waarom-mauyi', '/faq', '/science', '/philosophy', '/community', '/alternatives', '/journal', '/press', '/privacy', '/voorwaarden', '/retourbeleid']
   return [
     ...paths.map(path=>({url:BASE_URL+path,priority:path ? 0.65 : 1})),
-    ...productEntries,
+    {url:BASE_URL+JELLY_URL, changeFrequency:'weekly', priority:0.95},
+    {url:BASE_URL+'/products/reset-serum', priority:0.2},
     ...journalEntries,
   ]
 }
