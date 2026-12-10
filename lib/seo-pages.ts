@@ -208,7 +208,7 @@ export const guides: SeoGuide[] = [
       { q: 'Kan ik het als aftershave gebruiken?', a: 'Liever niet direct na het scheren als er alcohol in zit. Wacht even of gebruik een parfumvrije aftershave-balsem.' },
       { q: 'Hoeveel heb ik nodig?', a: 'Een dunne laag voor je hele gezicht, met een baard iets meer.' },
     ],
-    image: '/jelly/flacon-en-doos.webp',
+    image: '/jelly/hero.webp',
   },
   {
     slug: 'serum-of-creme',
@@ -397,7 +397,7 @@ export const guides: SeoGuide[] = [
       { q: 'Kan ik de crème overslaan bij een vette huid?', a: 'Liever niet. Kies een lichte gel-crème zodat het vocht in je huid blijft.' },
       { q: 'Veroorzaakt hyaluronzuur puistjes?', a: 'Hyaluronzuur zelf staat daar niet om bekend. Reageer je toch, kijk dan naar de andere ingrediënten in het product.' },
     ],
-    image: '/jelly/flacon-en-doos.webp',
+    image: '/jelly/hero.webp',
   },
   {
     slug: 'gel-serum',

@@ -2,7 +2,8 @@ import { pageMetadata } from '@/lib/site-metadata'
 import { jellySalesOpen } from '@/lib/jelly-service'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
-import { Faq, FinalCta, Formula, Ritual, SplitPay, Spotlight, Ticker } from '@/components/mauyi/Sections'
+import { Faq, FinalCta, Formula, PromiseStrip, QuizBand, Ritual, SplitPay, Spotlight } from '@/components/mauyi/Sections'
+import StickyBuy from '@/components/mauyi/StickyBuy'
 import { JournalShelf } from '@/components/jelly/Store'
 import Footer from '@/components/Footer'
 
@@ -19,9 +20,10 @@ export default async function Home() {
     <Navbar/>
     <main>
       <Hero sales={sales}/>
-      <Ticker/>
+      <PromiseStrip/>
       <div id="het-serum"><Spotlight sales={sales}/></div>
       <Formula/>
+      <QuizBand/>
       <Ritual sales={sales}/>
       <SplitPay sales={sales} via="home-split"/>
       <Faq/>
@@ -29,5 +31,6 @@ export default async function Home() {
       <FinalCta sales={sales} via="home-final"/>
     </main>
     <Footer/>
+    <StickyBuy sales={sales} via="home" href={sales ? undefined : '#home-title'}/>
   </>
 }

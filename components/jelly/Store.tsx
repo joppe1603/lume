@@ -31,7 +31,7 @@ export function JellyStore({ sales }: { sales: boolean }) {
   return <Frame><main>
     <section className="j-hero">
       <ProductGallery/>
-      <div className="j-intro"><p className="j-kicker">MAUYI · Gezichtsverzorging · 30 ml</p><h1>Jelly <i>Serum</i></h1>
+      <div className="j-intro"><p className="j-kicker">Hyaluronzuur serum · Gelserum · 30 ml</p><h1>Jelly <i>Serum</i></h1>
         <p className="j-desc">Een lichte gel voor tussen je reiniger en je crème. Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden.</p>
         <nav className="ma-product-jumps" aria-label="Op deze productpagina"><Link href="/serumtest?via=product">Past het bij mij? Doe de test</Link><a href="#formule">Formule en gebruik</a><a href="#levering">Bezorging</a></nav>
         <div className="j-price" id="verkrijgbaar"><strong>€{JELLY_PRICE}</strong><span>voor 30 ml · inclusief btw en bezorging in Nederland</span></div>
@@ -70,7 +70,7 @@ export function GuideCard({slug}:{slug:string}) {
   if (!jellyGuides.some(g=>g.slug===slug)) return null
   return <aside className="journal-serum">
     <Link href={JELLY_URL+'?via='+slug}>
-      <div className="journal-serum-photo"><Image src="/jelly/flacon-en-doos.webp" alt="" fill sizes="(max-width: 760px) 28vw, 190px"/></div>
+      <div className="journal-serum-photo"><Image src="/jelly/product.webp" alt="" fill sizes="(max-width: 760px) 28vw, 190px"/></div>
       <div><h2>Jelly Serum</h2><p>Een lichte gel met hyaluronzuur voor tussen je reiniger en je crème.</p>
         <p className="journal-serum-price">30 ml · €{JELLY_PRICE} inclusief bezorging in Nederland</p>
         <span>Bekijk het serum</span></div>

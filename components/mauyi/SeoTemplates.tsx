@@ -33,7 +33,7 @@ function Shell({ children }: { children: ReactNode }) {
 
 function ProductCard({ sales, via }: { sales: boolean, via: string }) {
   return <aside className="sx-product" aria-label="Het MAUYI Jelly Serum">
-    <div className="sx-product-img"><Image src="/jelly/flacon-en-doos.webp" alt="MAUYI Jelly Serum, pipetflacon met doosje" fill sizes="160px"/></div>
+    <div className="sx-product-img"><Image src="/jelly/product.webp" alt="MAUYI Jelly Serum pipetflacon" fill sizes="160px"/></div>
     <div>
       <p className="mx-kicker">Van MAUYI</p>
       <h2>Jelly Serum</h2>

@@ -33,7 +33,7 @@ export function Ticker() {
 export function Spotlight({ sales }: { sales: boolean }) {
   return <section className="mx-spot" aria-labelledby="spot-title">
     <div className="mx-spot-media" data-reveal>
-      <Image src="/jelly/flacon-en-doos.webp" alt="De MAUYI Jelly Serum pipetflacon naast het doosje" fill sizes="(max-width: 860px) 100vw, 50vw"/>
+      <Image src="/jelly/product.webp" alt="De MAUYI Jelly Serum pipetflacon op een zonnige achtergrond" fill sizes="(max-width: 860px) 100vw, 50vw"/>
       <span className="mx-chip mx-chip-a"><Drop size={14}/>Hyaluronzuur</span>
       <span className="mx-chip mx-chip-b"><Leaf size={14}/>Fermentlysaat</span>
       <span className="mx-chip mx-chip-c"><Spark/>30 ml</span>
@@ -147,7 +147,7 @@ export function Faq({ id = 'vragen', title = 'Vragen die je misschien hebt' }: {
 }
 
 export function FinalCta({ sales, via }: { sales: boolean, via: string }) {
-  return <section className="mx-final" aria-labelledby="final-title">
+  return <section className="mx-final" aria-labelledby="final-title" data-hide-sticky>
     <div className="mx-final-media"><Image src="/jelly/campagne.webp" alt="" fill sizes="100vw"/></div>
     <div className="mx-final-copy">
       <p className="mx-kicker" data-reveal>MAUYI Jelly Serum</p>
@@ -156,6 +156,37 @@ export function FinalCta({ sales, via }: { sales: boolean, via: string }) {
         ? <ShopButton sales={sales} via={via} tone="light"/>
         : <div className="mx-signup"><InterestForm source={via} id={via + '-email'} intro="Het Jelly Serum is binnenkort te bestellen. Laat je e-mailadres achter: je krijgt één bericht op de dag dat het kan."/></div>}</div>
       <div data-reveal style={d(200)}><TrustRow tone="light"/></div>
+    </div>
+  </section>
+}
+
+const promises = [
+  ['Een formule die je kunt lezen', 'Volledige INCI op de pagina, ook alcohol en parfum'],
+  ['Gemaakt in de EU', 'Geproduceerd in Letland, in een glazen pipetflacon'],
+  ['De helft na levering', `€${JELLY_HALF} bij bestelling, €${JELLY_HALF} als het binnen is`],
+  ['14 dagen bedenktijd', 'Niet wat je zocht? Meld het per mail'],
+]
+export function PromiseStrip() {
+  return <section className="mx-promise" aria-label="Wat je van MAUYI kunt verwachten">
+    <ul>{promises.map(([t, p], i) => <li key={t} data-reveal style={d(i * 70)}><strong>{t}</strong><span>{p}</span></li>)}</ul>
+  </section>
+}
+
+export function QuizBand({ via = 'home-quiz' }: { via?: string }) {
+  return <section className="mx-quiz" aria-labelledby="quiz-title">
+    <div className="mx-quiz-inner">
+      <div>
+        <p className="mx-kicker" data-reveal>De serumtest</p>
+        <h2 id="quiz-title" data-reveal style={d(60)}>Past een gel bij<br/><em>jouw huid?</em></h2>
+        <p data-reveal style={d(120)}>Vier vragen over je huid, je routine en geur. Je krijgt een eerlijk advies, ook als het Jelly Serum niet bij je past.</p>
+        <div data-reveal style={d(180)}><Link className="mx-btn mx-btn-light" href={`/serumtest?via=${via}`}><span>Start de test · 30 seconden</span><Arrow/></Link></div>
+      </div>
+      <ol data-reveal style={d(160)}>
+        <li>Hoe voelt je huid na het reinigen?</li>
+        <li>Wat gebruik je nu na je reiniger?</li>
+        <li>Hoe sta je tegenover geurstoffen?</li>
+        <li>Welke textuur vind je prettig?</li>
+      </ol>
     </div>
   </section>
 }

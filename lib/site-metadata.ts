@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const SITE_URL = 'https://mauyi.nl'
-export const PRODUCT_IMAGE = '/jelly/flacon-en-doos.webp'
+export const PRODUCT_IMAGE = '/jelly/hero.webp'
 
 export function pageMetadata(path: string, title: string, description: string, image = PRODUCT_IMAGE): Metadata {
   const url = new URL(path, SITE_URL).href
