@@ -161,6 +161,19 @@ add_action('template_redirect', function () {
     }
 }, 0);
 
+// Keep old public storefront bookmarks connected to the brand, including payment return links.
+add_action('template_redirect', function () {
+    if (defined('MAUYI_MOUNTED') || $_SERVER['REQUEST_METHOD'] !== 'GET' || isset($_GET['wc-api']) || isset($_GET['wc-ajax']) || is_user_logged_in()) return;
+    if (is_product() || is_shop() || is_front_page()) {
+        wp_redirect('https://mauyi.nl/products/jelly-serum',302);exit;
+    }
+    if (is_checkout() || is_cart()) {
+        $path = (string)wp_parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
+        $query = (string)wp_parse_url($_SERVER['REQUEST_URI'],PHP_URL_QUERY);
+        wp_redirect('https://mauyi.nl/kassa'.rtrim($path,'/').($query ? '?'.$query : ''),302);exit;
+    }
+}, 1);
+
 add_filter('woocommerce_return_to_shop_redirect',function(){ return 'https://mauyi.nl/products/jelly-serum'; });
 add_filter('woocommerce_cart_item_permalink',function($link){ return 'https://mauyi.nl/products/jelly-serum'; });
 add_filter('woocommerce_breadcrumb_defaults',function($args){$args['home']='MAUYI';return $args;});
