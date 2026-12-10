@@ -9,7 +9,7 @@ async function request(action: string, values: object) {
   return data
 }
 
-export function InterestForm() {
+export function InterestForm({ source, intro = 'Je kunt het serum binnenkort bestellen. We sturen je één e-mail zodra het verkrijgbaar is.', id = 'j-email' }: { source?: string, intro?: string, id?: string } = {}) {
   const [busy, setBusy] = useState(false)
   const [error,setError] = useState('')
   const [done,setDone] = useState(false)
@@ -20,7 +20,7 @@ export function InterestForm() {
     const data = new FormData(e.currentTarget)
     setBusy(true); setError('')
     try {
-      const result = await request('interest', {email:data.get('email'),consent:data.get('consent') === 'on',source:new URLSearchParams(location.search).get('via') || 'product'})
+      const result = await request('interest', {email:data.get('email'),consent:data.get('consent') === 'on',source:source || new URLSearchParams(location.search).get('via') || 'product'})
       let original: string | null = null
       try { if (sessionStorage.getItem('jelly-email') === data.get('email')) original = sessionStorage.getItem('jelly-token') } catch {}
       const token = original || result.token
@@ -29,8 +29,8 @@ export function InterestForm() {
     } catch (e) {setError(e instanceof Error ? e.message : 'Aanmelden is niet gelukt.')} finally {setBusy(false)}
   }
   if (done) return <div className="j-confirm" role="status"><strong>Bedankt voor je interesse.</strong><p>We bewaren je aanvraag voor het lanceringsbericht. Bewaar je <a href={cancel}>afmeldlink</a> of mail hallo@mauyi.nl om je af te melden.</p></div>
-  return <form className="j-form" onSubmit={submit}><p>Je kunt het serum binnenkort bestellen. We sturen je één e-mail zodra het verkrijgbaar is.</p>
-    <label htmlFor="j-email">E-mailadres</label><div className="j-inputRow"><input id="j-email" name="email" type="email" autoComplete="email" placeholder="jij@voorbeeld.nl" required maxLength={254}/><button className="j-button" disabled={busy}>{busy?'Even geduld…':'Mail me bij de lancering'}</button></div>
+  return <form className="j-form" onSubmit={submit}><p>{intro}</p>
+    <label htmlFor={id}>E-mailadres</label><div className="j-inputRow"><input id={id} name="email" type="email" autoComplete="email" placeholder="jij@voorbeeld.nl" required maxLength={254}/><button className="j-button" disabled={busy}>{busy?'Even geduld…':'Mail me bij de lancering'}</button></div>
     <label className="j-check"><input name="consent" type="checkbox" required/> <span>Ik ontvang graag het lanceringsbericht. <Link href="/privacy">Privacybeleid</Link></span></label>
     {error && <p role="alert">{error}</p>}</form>
 }

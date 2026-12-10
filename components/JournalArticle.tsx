@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Frame, GuideCard } from './jelly/Store'
+import GuideBridge from './mauyi/GuideBridge'
 import { jellyGuides } from '@/lib/jelly'
 import type { getAllPosts } from '@/lib/journal'
 import './journal-article.css'
@@ -41,7 +42,7 @@ export default function JournalArticle({slug,title,category,excerpt,date,readTim
         </aside>
         <div className="reading-body">{children}
           {jellyGuides.some(g=>g.slug===slug) ? <GuideCard slug={slug}/> :
-            <aside className="reading-routine"><Link href="/routine">Zo gebruik je een serum in je routine</Link></aside>}
+            <GuideBridge slug={slug}/>}
         </div>
       </div>
     </article>

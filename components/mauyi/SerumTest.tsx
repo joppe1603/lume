@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { JELLY_URL, JELLY_PRICE } from '@/lib/jelly'
 import { HUB_URL } from '@/lib/seo-pages'
 import { Arrow, Check } from './icons'
+import { InterestForm } from '@/components/jelly/Forms'
 
 type Option = { v: string, label: string, hint?: string }
 const questions: { id: string, q: string, options: Option[] }[] = [
@@ -94,10 +95,11 @@ export default function SerumTest({ sales }: { sales: boolean }) {
       <h2 ref={heading} tabIndex={-1}>{result.title} <em>{result.accent}</em></h2>
       <p>{result.body}</p>
       <ul>{result.tips.map(t => <li key={t}><Check/>{t}</li>)}</ul>
+      {result.fits && !sales && <div className="mx-signup mx-signup-light"><InterestForm source={'serumtest-' + result.key} id="qz-email" intro="Het Jelly Serum is binnenkort te bestellen. Wil je één bericht als het zover is?"/></div>}
       <div className="qz-actions">
-        {result.fits
+        {result.fits && sales
           ? <Link className="mx-btn mx-btn-dark" href={`${JELLY_URL}?via=serumtest-${result.key}#verkrijgbaar`}><span>{sales ? `Bestel het Jelly Serum · €${JELLY_PRICE}` : 'Meld je aan voor de lancering'}</span><Arrow/></Link>
-          : result.link && <Link className="mx-btn mx-btn-dark" href={result.link[0] + '?via=serumtest'}><span>{result.link[1]}</span><Arrow/></Link>}
+          : !result.fits && result.link && <Link className="mx-btn mx-btn-dark" href={result.link[0] + '?via=serumtest'}><span>{result.link[1]}</span><Arrow/></Link>}
         {result.fits && result.link && <Link className="mx-link" href={result.link[0]}>{result.link[1]}</Link>}
       </div>
       <button type="button" className="qz-back" onClick={() => { setAnswers({}); setStep(0) }}>Test opnieuw doen</button>

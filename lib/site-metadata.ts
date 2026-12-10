@@ -18,3 +18,8 @@ export function pageMetadata(path: string, title: string, description: string, i
     twitter: { card: 'summary_large_image', title: brandedTitle, description, images: [image] },
   }
 }
+
+/** Same as pageMetadata, with the preview image taken from the route's own opengraph-image file. */
+export function pageMetadataOwnImage(path: string, title: string, description: string): Metadata {
+  return pageMetadata(path, title, description, `${path}/opengraph-image`)
+}

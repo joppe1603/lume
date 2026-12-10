@@ -240,6 +240,195 @@ export const guides: SeoGuide[] = [
     ],
     image: '/jelly/achterzijde.webp',
   },
+  {
+    slug: 'wat-doet-hyaluronzuur',
+    keyword: 'wat doet hyaluronzuur',
+    title: 'Wat doet',
+    accent: 'hyaluronzuur?',
+    metaTitle: 'Wat doet hyaluronzuur voor je huid? Werking in gewone taal',
+    description: 'Hyaluronzuur bindt water in de bovenste huidlaag. Wat dat betekent voor je huid, wat het niet doet en hoe je het etiket leest.',
+    answer: 'Hyaluronzuur is een stof die water vasthoudt. Je huid maakt het zelf aan. In een serum helpt het de bovenste huidlaag vocht vast te houden, waardoor je huid soepeler voelt en minder trekt.',
+    sections: [
+      { h: 'Hoe het werkt', p: [
+        'Hyaluronzuur is een lange suikerketen die water aan zich bindt. In je huid zit het tussen de cellen en zorgt het voor stevigheid en vocht.',
+        'Smeer je het op, dan blijft het grotendeels in de bovenste laag. Daar houdt het water vast. Dat merk je direct: je huid voelt zachter en minder strak.',
+      ] },
+      { h: 'Wat het niet doet', p: [
+        'Hyaluronzuur in een serum vult geen rimpels op zoals een injectie bij de cosmetisch arts. Het effect zit in de oppervlakte: een gehydrateerde huid ziet er gladder uit, zolang je het blijft gebruiken.',
+        'Het vervangt ook geen crème. Zonder afsluitende laag verdampt een deel van het vocht.',
+      ] },
+      { h: 'Op het etiket', p: [
+        'Zoek naar Sodium Hyaluronate (de meest gebruikte vorm), Hydrolyzed Hyaluronic Acid (kleinere stukjes) of Sodium Hyaluronate Crosspolymer. Het Jelly Serum bevat de eerste twee.',
+        'Hyaluronzuur staat meestal laag op de lijst. Dat is normaal: het werkt al in kleine hoeveelheden. Glycerine en Sodium PCA staan vaak hoger en doen een groot deel van het vochtwerk.',
+      ] },
+    ],
+    fit: {
+      yes: ['Je zoekt een eenvoudige hydraterende stap', 'Je houdt van een gel met meerdere vochtbinders'],
+      no: ['Je verwacht een opvullend effect zoals bij een injectie', 'Je vermijdt parfum'],
+    },
+    faq: [
+      { q: 'Is hyaluronzuur hetzelfde als hyaluron?', a: 'Ja. Hyaluron is een verkorte naam. Op het etiket zie je meestal Sodium Hyaluronate.' },
+      { q: 'Hoe snel merk je effect?', a: 'Direct na het aanbrengen voelt je huid zachter. Dat effect houdt aan zolang je het blijft gebruiken met een crème erover.' },
+      { q: 'Is hyaluronzuur veilig?', a: 'Hyaluronzuur zelf wordt door de meeste huidtypes goed verdragen. Let wel op de andere ingrediënten in het product, zoals parfum.' },
+    ],
+    image: '/jelly/textuur.webp',
+  },
+  {
+    slug: 'skincare-volgorde',
+    keyword: 'skincare volgorde',
+    title: 'Skincare volgorde:',
+    accent: 'ochtend en avond',
+    metaTitle: 'Skincare volgorde: welke stap eerst? Ochtend- en avondroutine',
+    description: 'In welke volgorde gebruik je reiniger, serum, crème en SPF? Een simpele regel, een ochtend- en avondschema en wat je kunt overslaan.',
+    answer: 'Van dun naar dik. Reinigen, dan waterige producten zoals serum, dan crème. In de ochtend eindig je met zonbescherming. ’s Avonds komt een actief serum zoals retinol na het reinigen en vóór je crème.',
+    sections: [
+      { h: 'Ochtend', p: [
+        '1. Reiniger of alleen water. 2. Serum, bijvoorbeeld vitamine C of een hydraterende gel. 3. Crème. 4. SPF 30 of hoger.',
+        'Gebruik je twee serums? Eerst het actieve, dan het hydraterende.',
+      ] },
+      { h: 'Avond', p: [
+        '1. Make-up en SPF verwijderen. 2. Reinigen. 3. Actief serum zoals retinol of een exfoliant (niet elke avond). 4. Hydraterend serum. 5. Crème.',
+      ] },
+      { h: 'Wat je kunt overslaan', p: [
+        'Toner, essence en een aparte oogcrème zijn optioneel. Een routine met drie stappen die je echt volhoudt, werkt beter dan zeven stappen die je na een week laat liggen.',
+        'Niet overslaan: reinigen, een crème en overdag SPF.',
+      ] },
+    ],
+    fit: {
+      yes: ['Je wilt een hydraterende stap tussen reiniger en crème', 'Je zoekt iets wat ochtend en avond past'],
+      no: ['Je zoekt een reiniger of SPF: het Jelly Serum is een serum', 'Je vermijdt parfum'],
+    },
+    faq: [
+      { q: 'Komt serum voor of na de crème?', a: 'Voor de crème. Altijd van dun naar dik.' },
+      { q: 'Komt SPF voor of na de crème?', a: 'Na de crème, als laatste stap van je ochtendroutine.' },
+      { q: 'Hoe lang wacht ik tussen stappen?', a: 'Een halve tot een hele minuut is genoeg. Bij retinol wachten sommige mensen langer.' },
+    ],
+    image: '/jelly/ritueel.webp',
+  },
+  {
+    slug: 'vochtarme-huid',
+    keyword: 'vochtarme huid',
+    title: 'Een vochtarme huid:',
+    accent: 'herkennen en verzorgen',
+    metaTitle: 'Vochtarme huid herkennen en verzorgen (ook als je huid glimt)',
+    description: 'Strak na het douchen maar toch glimmen? Dan is je huid misschien vochtarm. Zo herken je het en zo verzorg je het met vochtbinders en een crème.',
+    answer: 'Een vochtarme huid heeft te weinig water, niet per se te weinig vet. Je herkent het aan een strak gevoel, fijne lijntjes die verdwijnen na het smeren en een huid die toch kan glimmen. Vochtbinders zoals hyaluronzuur en glycerine helpen, met een lichte crème erover.',
+    sections: [
+      { h: 'Zo herken je het', p: [
+        'Je huid trekt na het wassen, maar je T-zone glimt halverwege de dag. Foundation zakt in fijne lijntjes. In de winter of na een vlucht is het erger.',
+        'Een vochtarme huid is een toestand, geen huidtype. Ook een vette huid kan vochtarm zijn.',
+      ] },
+      { h: 'Wat helpt', p: [
+        'Een milde reiniger die niet uitdroogt. Een serum met vochtbinders op een licht vochtige huid. Een crème die past bij je huidtype: licht als je snel glimt, rijker als je huid ook droog is.',
+        'Drink je weinig, dan helpt water drinken je hele lijf, maar je huid merkt het minder dan je zou hopen. Verzorging van buitenaf doet meer.',
+      ] },
+      { h: 'Wat het erger maakt', p: [
+        'Heet douchen, schuimende reinigers, te vaak scrubben en verwarmde, droge lucht. Een luchtbevochtiger in de slaapkamer kan in de winter echt verschil maken.',
+      ] },
+    ],
+    fit: {
+      yes: ['Je huid trekt maar glimt ook', 'Je wilt een lichte gel in plaats van een rijke olie'],
+      no: ['Je huid reageert op geurstoffen', 'Je zoekt alleen een rijke crème voor een zeer droge huid'],
+    },
+    faq: [
+      { q: 'Wat is het verschil tussen droog en vochtarm?', a: 'Een droge huid maakt weinig talg aan. Een vochtarme huid heeft te weinig water. Je kunt allebei tegelijk hebben.' },
+      { q: 'Kan een vette huid vochtarm zijn?', a: 'Ja. Juist dan is een lichte gel met vochtbinders prettig, omdat die geen extra vet toevoegt.' },
+      { q: 'Helpt meer water drinken?', a: 'Een beetje, maar verzorging met vochtbinders en een crème heeft meer direct effect op je huid.' },
+    ],
+    image: '/jelly/textuur.webp',
+  },
+  {
+    slug: 'winter',
+    keyword: 'huidverzorging winter',
+    title: 'Huidverzorging',
+    accent: 'in de winter',
+    metaTitle: 'Huidverzorging in de winter: zo pas je je routine aan',
+    description: 'Kou buiten, droge verwarming binnen. Zo pas je je routine aan in de winter: mildere reiniger, een vochtlaag en een rijkere crème.',
+    answer: 'In de winter verliest je huid sneller vocht door koude buitenlucht en droge verwarming. Pas drie dingen aan: reinig milder, voeg een hydraterend serum toe en kies een rijkere crème. SPF blijft nodig.',
+    sections: [
+      { h: 'Drie aanpassingen', p: [
+        'Reiniger: kies een milde, niet-schuimende variant, zeker ’s ochtends. Serum: een vochtlaag met hyaluronzuur of glycerine op een licht vochtige huid. Crème: een stap rijker dan in de zomer.',
+      ] },
+      { h: 'Binnen en buiten', p: [
+        'Centrale verwarming droogt de lucht uit. Een luchtbevochtiger of een bak water op de verwarming helpt. Buiten beschermt een sjaal je wangen tegen wind.',
+        'Ga je skiën of ben je lang buiten in de sneeuw? Dan is SPF extra belangrijk: sneeuw weerkaatst zonlicht.',
+      ] },
+      { h: 'Minder is vaak beter', p: [
+        'Scrubs en zuren kunnen een winterhuid extra prikkelen. Gebruik ze minder vaak. Merk je schilfers, laat exfoliëren dan een week weg en focus op vocht en een goede crème.',
+      ] },
+    ],
+    fit: {
+      yes: ['Je huid trekt in de winter en je verdraagt geur goed', 'Je wilt een vochtlaag onder een rijkere wintercrème'],
+      no: ['Je huid is in de winter rood en prikkelbaar: kies dan parfumvrij', 'Je zoekt alleen een crème'],
+    },
+    faq: [
+      { q: 'Moet ik in de winter een andere crème gebruiken?', a: 'Vaak wel een iets rijkere. Je serum kun je meestal blijven gebruiken.' },
+      { q: 'Heb ik in de winter SPF nodig?', a: 'Ja. Ook in de winter is er UV-straling, zeker bij sneeuw.' },
+      { q: 'Helpt hyaluronzuur in droge lucht?', a: 'Ja, als je er een crème over gebruikt. Zonder crème kan het vocht in droge lucht weer verdampen.' },
+    ],
+    image: '/jelly/campagne.webp',
+  },
+  {
+    slug: 'vette-huid',
+    keyword: 'serum vette huid',
+    title: 'Hyaluronzuur bij',
+    accent: 'een vette huid',
+    metaTitle: 'Hyaluronzuur serum voor een vette huid: hydrateren zonder te glimmen',
+    description: 'Een vette huid heeft ook vocht nodig. Waarom een lichte gel met hyaluronzuur goed past bij een glimmende huid en hoe je hem combineert.',
+    answer: 'Ja, een vette huid kan hyaluronzuur goed gebruiken. Vet en vocht zijn twee verschillende dingen. Een lichte gel geeft vocht zonder extra vet, waardoor je huid minder hoeft te compenseren.',
+    sections: [
+      { h: 'Waarom een vette huid vocht nodig heeft', p: [
+        'Wie snel glimt, gaat vaak strenger reinigen en slaat de crème over. Een huid die uitdroogt kan daarop reageren met strakheid en irritatie. Een lichte vochtlaag houdt het in balans.',
+      ] },
+      { h: 'Zo gebruik je het', p: [
+        'Reinig met een milde gel. Breng een dunne laag serum aan. Kies daarna een lichte gel-crème of een vloeibare crème. In de ochtend een SPF met matte afwerking.',
+        'Heb je last van onzuiverheden? Een serum met niacinamide of salicylzuur kun je ervoor gebruiken.',
+      ] },
+      { h: 'Gel of serum', p: [
+        'Een gel voelt fris en laat geen film achter. Voor een vette huid is dat vaak prettiger dan een rijke serumolie.',
+      ] },
+    ],
+    fit: {
+      yes: ['Je glimt snel maar je huid trekt na het wassen', 'Je wilt een lichte, frisse textuur'],
+      no: ['Je zoekt een serum tegen puistjes: het Jelly Serum bevat geen salicylzuur of niacinamide', 'Je vermijdt parfum'],
+    },
+    faq: [
+      { q: 'Maakt hyaluronzuur een vette huid vetter?', a: 'Nee. Hyaluronzuur bindt water, geen vet. Kies er wel een lichte crème bij.' },
+      { q: 'Kan ik de crème overslaan bij een vette huid?', a: 'Liever niet. Kies een lichte gel-crème zodat het vocht in je huid blijft.' },
+      { q: 'Veroorzaakt hyaluronzuur puistjes?', a: 'Hyaluronzuur zelf staat daar niet om bekend. Reageer je toch, kijk dan naar de andere ingrediënten in het product.' },
+    ],
+    image: '/jelly/flacon-en-doos.webp',
+  },
+  {
+    slug: 'gel-serum',
+    keyword: 'gel serum',
+    title: 'Wat is',
+    accent: 'een gel serum?',
+    metaTitle: 'Gel serum: wat is het en wanneer kies je een gel boven een serum?',
+    description: 'Een gel serum is een serum met een stevigere, geleiachtige textuur. Waar die textuur vandaan komt, voor wie het prettig is en hoe je het gebruikt.',
+    answer: 'Een gel serum is een serum met een geleiachtige textuur. Die komt van verdikkers zoals algin of cellulosegom. Het voelt frisser en steviger dan een waterig serum en verdeelt makkelijk over je hele gezicht.',
+    sections: [
+      { h: 'Waar de jelly-textuur vandaan komt', p: [
+        'In het Jelly Serum zorgen algin (uit zeewier) en cellulosegom voor de geleiachtige textuur. Ze maken het serum niet vet, alleen dikker. Daardoor druppelt het niet van je vingers.',
+      ] },
+      { h: 'Voor wie een gel prettig is', p: [
+        'Voor wie van een fris gevoel houdt, snel glimt, of een serum zoekt dat onder make-up niet zwaar voelt. Een gel is ook makkelijk te doseren: één pipet is genoeg voor je hele gezicht.',
+      ] },
+      { h: 'Gel, serum of gel-crème', p: [
+        'Een waterig serum is dunner en trekt sneller in. Een gel serum zit ertussenin. Een gel-crème is eigenlijk een lichte dagcrème. Gel serum en gel-crème kun je dus prima combineren.',
+      ] },
+    ],
+    fit: {
+      yes: ['Je houdt van een frisse, geleiachtige textuur', 'Je wilt een serum dat je makkelijk doseert'],
+      no: ['Je zoekt een olie of rijke textuur', 'Je vermijdt parfum'],
+    },
+    faq: [
+      { q: 'Is een gel serum beter dan een gewoon serum?', a: 'Niet beter, wel anders. Kies de textuur die je prettig vindt, zodat je het elke dag gebruikt.' },
+      { q: 'Gebruik ik een gel serum voor of na mijn crème?', a: 'Voor je crème, na het reinigen.' },
+      { q: 'Waarom heet het Jelly Serum zo?', a: 'Door de geleiachtige textuur van algin en cellulosegom.' },
+    ],
+    image: '/jelly/textuur.webp',
+  },
 ]
 
 export type Competitor = {

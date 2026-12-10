@@ -8,6 +8,7 @@ import { SITE_URL } from '@/lib/site-metadata'
 import { HUB_URL, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
 import { ShopButton, TrustRow } from './Sections'
 import { Check, Plus } from './icons'
+import StickyBuy from './StickyBuy'
 import './seo.css'
 
 const cap = (t: string) => t[0].toUpperCase() + t.slice(1)
@@ -84,6 +85,7 @@ export function GuidePage({ guide, sales }: { guide: SeoGuide, sales: boolean })
       <div className="sx-side"><ProductCard sales={sales} via={via}/></div>
     </div>
     <Related current={guide.slug}/>
+    <StickyBuy sales={sales} via={via}/>
   </Shell>
 }
 
@@ -127,6 +129,7 @@ export function CompetitorPage({ c, sales }: { c: Competitor, sales: boolean }) 
     <nav className="sx-related" aria-label="Andere vergelijkingen"><h2>Andere vergelijkingen</h2><ul>
       {competitors.filter(x => x.slug !== c.slug).map(x => <li key={x.slug}><Link href={`/alternatives/${x.slug}`}>{x.brand} alternatief</Link></li>)}
     </ul></nav>
+    <StickyBuy sales={sales} via={'vs-' + c.slug}/>
   </Shell>
 }
 
@@ -171,5 +174,6 @@ export function HubPage({ sales }: { sales: boolean }) {
       </article>
       <div className="sx-side"><ProductCard sales={sales} via="hub"/><TrustRow/></div>
     </div>
+    <StickyBuy sales={sales} via="hub"/>
   </Shell>
 }

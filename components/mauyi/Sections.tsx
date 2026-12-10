@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import { JELLY_URL, JELLY_PRICE, JELLY_HALF, JELLY_PRICE_PER_ML, jellyFaq } from '@/lib/jelly'
 import { Arrow, Check, Drop, Label, Leaf, Plus, Shield, Spark, Split, Truck } from './icons'
+import { InterestForm } from '@/components/jelly/Forms'
 
 const d = (ms: number) => ({ '--d': ms + 'ms' }) as CSSProperties
 
@@ -151,7 +152,9 @@ export function FinalCta({ sales, via }: { sales: boolean, via: string }) {
     <div className="mx-final-copy">
       <p className="mx-kicker" data-reveal>MAUYI Jelly Serum</p>
       <h2 id="final-title" data-reveal style={d(60)}>Jouw routine,<br/><em>een druppel lichter.</em></h2>
-      <div data-reveal style={d(140)}><ShopButton sales={sales} via={via} tone="light"/></div>
+      <div data-reveal style={d(140)}>{sales
+        ? <ShopButton sales={sales} via={via} tone="light"/>
+        : <div className="mx-signup"><InterestForm source={via} id={via + '-email'} intro="Het Jelly Serum is binnenkort te bestellen. Laat je e-mailadres achter: je krijgt één bericht op de dag dat het kan."/></div>}</div>
       <div data-reveal style={d(200)}><TrustRow tone="light"/></div>
     </div>
   </section>
