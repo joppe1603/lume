@@ -15,7 +15,7 @@ export default function ProductGallery() {
   const dialog = useRef<HTMLDialogElement>(null)
   const view = views[active]
   return <section className="product-gallery" aria-label="Productbeelden">
-    <button className={'product-gallery-stage' + (active < 2 ? ' packaging' : ' editorial')} onClick={() => dialog.current?.showModal()} aria-label={'Vergroot ' + view.label.toLowerCase()}>
+    <button className={'product-gallery-stage' + (active < 2 ? ' packaging' : ' editorial')} onClick={() => dialog.current?.showModal()} aria-label={view.label+' vergroten'}>
       <Image key={view.src} src={view.src} alt={view.alt} fill sizes="(max-width: 760px) 100vw, 53vw" priority={active===0}/>
       <span className="product-gallery-zoom" aria-hidden="true">Vergroten</span>
     </button>
