@@ -1,0 +1,44 @@
+.ma-orders, .ma-orders p { overflow-wrap: anywhere; }
+.ma-orders .ma-report-counts dd { font-size: clamp(24px, 2.5vw, 35px); }
+.ma-orders .ma-estimate { margin: 20px 0 0; background: var(--wash); padding: 0 clamp(16px,2.4vw,30px); }
+.ma-orders .ma-estimate summary { padding: 17px 0; cursor: pointer; font-size: 15px; font-weight: 600; }
+.ma-orders .ma-estimate p { margin-top: 0; }
+.ma-orders .ma-estimate[open] { padding-bottom: 20px; }
+.ma-orders > section { margin: 0 0 16px; }
+.ma-order { scroll-margin-block-start: 60px; }
+.ma-order header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 7px 17px; }
+.ma-order header h2 { margin: 0; }
+.ma-order header a { color: var(--ink); text-decoration-thickness: 1px; }
+.ma-order header strong { font-size: 15px; }
+.ma-order form { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 21px; }
+.ma-orders .ma-funds { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr); gap: 18px; align-items: end; }
+.ma-orders label { font-size: 14px; line-height: 1.4; font-weight: 500; display: block; min-width: 0; }
+.ma-orders input:not([type=hidden]) { display: block; min-height: 44px; margin: 6px 0 0; width: 100%; max-width: 100%; font-size: 16px; border: 1px solid #728891; padding-inline: 12px; border-radius: 2px; background-color: white; color: var(--ink); }
+.ma-orders :is(input,summary):focus-visible { outline: 2px solid #166188; outline-offset: 3px; }
+.ma-orders output { font-size: 14px; font-weight: 600; background: #dceaf0; display: block; line-height: 1.4; padding: 12px 15px; }
+.ma-orders output[data-level="short"] { color: #842b1c; background: #fee9df; }
+.ma-orders output[data-level="covered"] { color: #154e39; background: #dff2e8; }
+.ma-order form > label { max-width: 640px; margin-bottom: 18px; }
+.ma-order .ma-funds + label { margin-top: 18px; }
+.ma-order .ma-order-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.ma-order .ma-copy { padding: 12px 21px; }
+.ma-order .ma-copy:enabled:hover { background-color: #23536a; }
+.ma-order .ma-copy:disabled { opacity: 1; background: #536871; cursor: not-allowed; }
+@media (max-width: 990px) {
+  .ma-orders .ma-funds { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+  .ma-orders output { grid-column: 1 / -1; }
+}
+@media (max-width: 610px) {
+  .ma-orders .ma-funds { grid-template-columns: minmax(0,1fr); }
+  .ma-order .ma-copy { width: 100%; }
+  .ma-orders .ma-period { column-gap: 16px; }
+  .ma-orders label, .ma-orders .ma-period a, .ma-orders .ma-report-counts dt { font-size: 13px; }
+}
+
+.ma-order .ma-order-actions .ma-copy:not(:only-child):first-child { color: var(--ink); background: white; border: 1px solid var(--ink); }
+.ma-order .ma-order-actions .ma-copy:not(:only-child):first-child:hover { background: var(--wash); }
+@media (max-width: 550px) {
+  .ma-orders .ma-report-counts { grid-template-columns: minmax(0,1fr); }
+  .ma-orders .ma-report-counts > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 10px; padding: 12px 14px; }
+  .ma-orders .ma-report-counts dd { font-size: 22px; white-space: nowrap; margin: 0; }
+}

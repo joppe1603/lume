@@ -47,13 +47,29 @@ function mauyi_fulfilment_paid($order) {
 }
 
 function mauyi_collected_cents($order) {
-    if (!$order->has_status('partially-paid')) return (int)round(100*(float)$order->get_total());
+    $total = (int) round(100 * (float) $order->get_total());
+    $parts = wc_get_orders(['type'=>'awcdp_payment', 'parent'=>$order->get_id(), 'status'=>'any', 'limit'=>-1]);
+    if (!$parts) return $order->has_status('partially-paid') ? 0 : $total;
     $paid = 0;
-    $parts = wc_get_orders(['type'=>'awcdp_payment', 'parent'=>$order->get_id(), 'status'=>['processing','completed'], 'limit'=>-1]);
     foreach ($parts as $part) {
-        $paid += (int)round(100*((float)$part->get_total() - (float)$part->get_total_refunded()));
+        if ((int) $part->get_parent_id() !== (int) $order->get_id()) continue;
+        if (!$part->has_status(['processing', 'completed'])) continue;
+        $amount = (int) round(100 * ((float) $part->get_total() - (float) $part->get_total_refunded()));
+        $paid += max(0, $amount);
     }
-    return $paid;
+    return min($total, $paid);
+}
+
+function mauyi_verified_coverage($row, $collected) {
+    $cost = (int) $row->cost_cents;
+    $net = (int) $row->received_cents;
+    return $cost > 0 && $net >= $cost && $net <= $collected && trim((string) $row->evidence) !== '';
+}
+
+function mauyi_assessment_matches($row, $data) {
+    return mauyi_money_cents($data['received'] ?? '') === (int) $row->received_cents
+        && mauyi_money_cents($data['cost'] ?? '') === (int) $row->cost_cents
+        && sanitize_text_field($data['evidence'] ?? '') === (string) $row->evidence;
 }
 
 function mauyi_fulfilment_capture($order_id, $rehearsal = false) {
@@ -130,7 +146,12 @@ function mauyi_job_transition($id, $action, array $data) {
             break;
         case 'reserve':
             $previous = ['ready'];
-            if ((int)$row->cost_cents <= 0 || (int)$row->cost_cents > (int)$row->received_cents) return new WP_Error('funds','Onvoldoende dekking.');
+            if (!mauyi_verified_coverage($row, mauyi_collected_cents($order))) {
+                return new WP_Error('funds', 'De betaling dekt de bestelling niet meer. Controleer de nettobijschrijving en eventuele terugbetalingen.');
+            }
+            if (!mauyi_assessment_matches($row, $data)) {
+                return new WP_Error('assessment', 'De bedragen of referentie zijn gewijzigd. Controleer de dekking opnieuw.');
+            }
             $changes = ['state'=>'reserved'];
             break;
         case 'reference':
@@ -155,7 +176,7 @@ function mauyi_job_transition($id, $action, array $data) {
     if (!in_array($row->state, $previous, true)) return new WP_Error('state','Deze stap is al verwerkt of nog niet beschikbaar.');
     // Check the previous state and amounts in the same update. A simultaneous click cannot reserve twice.
     $changes['updated_at'] = current_time('mysql', true);
-    $saved = $wpdb->update($table, $changes, ['order_id'=>$id,'state'=>$row->state,'cost_cents'=>$row->cost_cents,'received_cents'=>$row->received_cents]);
+    $saved = $wpdb->update($table, $changes, ['order_id'=>$id,'state'=>$row->state,'cost_cents'=>$row->cost_cents,'received_cents'=>$row->received_cents,'evidence'=>$row->evidence]);
     if ($saved !== 1) return new WP_Error('conflict','De order is gewijzigd of de leveranciersreferentie is al in gebruik. Vernieuw het overzicht.');
     if ($action === 'reserve' && ($test || get_option('mauyi_selfnamed_dispatch_enabled') === 'yes')) {
         as_enqueue_async_action('mauyi_dispatch_reserved', ['order_id'=>$id], 'mauyi', true);
@@ -185,7 +206,7 @@ function mauyi_job_labels() {
 add_action('admin_post_mauyi_fulfilment', function () {
     if (!current_user_can('manage_woocommerce')) wp_die('Geen toegang.', '', ['response'=>403]);
     $id = isset($_POST['order_id']) && is_string($_POST['order_id']) ? absint($_POST['order_id']) : 0;
-    check_admin_referer('mauyi_fulfilment_' . $id);
+    check_admin_referer('mauyi_fulfilment_' . $id, 'mauyi_token_' . $id);
     $data = [];
     foreach (['step', 'received', 'cost', 'evidence', 'reference', 'tracking'] as $field) {
         if (isset($_POST[$field]) && is_string($_POST[$field])) {
@@ -194,56 +215,20 @@ add_action('admin_post_mauyi_fulfilment', function () {
     }
     $result = mauyi_job_transition($id, sanitize_key($data['step'] ?? ''), $data);
     if (is_wp_error($result)) wp_die(esc_html($result->get_error_message()), '', ['response'=>409,'back_link'=>true]);
-    wp_safe_redirect(admin_url('admin.php?page=mauyi-fulfilment'));
+    $order = wc_get_order($id);
+    $view = $order && $order->get_meta('_mauyi_testorder') === 'yes' ? 'proef' : ($result === 'delivered' ? 'geleverd' : 'open');
+    wp_safe_redirect(mauyi_order_desk_link($view) . '#ma-order-' . $id);
     exit;
 });
 
 add_action('admin_menu', function () {
-    add_submenu_page('woocommerce','Orderverwerking','Orderverwerking','manage_woocommerce','mauyi-fulfilment','mauyi_fulfilment_page');
-});
-
-function mauyi_fulfilment_page() {
-    global $wpdb;
-    $table = mauyi_jobs_table();
-    $page = max(1,absint($_GET['paged'] ?? 1));
-    $rows = $wpdb->get_results($wpdb->prepare("SELECT * FROM $table ORDER BY updated_at DESC,order_id DESC LIMIT 25 OFFSET %d",($page-1)*25));
-    echo '<div class="wrap"><h1>MAUYI · Orderverwerking</h1><p>De werkbank volgt één flacon per hoofdorder. Controleer de nettobijschrijving en de Nederlandse leveranciersprijs inclusief verzending en btw. Een reservering verstuurt nog geen bestelling.</p>';
-    $ready = class_exists('Selfnamed\Model\Setup') && (new Selfnamed\Model\Setup())->is_ready();
-    echo '<p><strong>Selfnamed</strong> '.($ready ? 'Winkel gekoppeld' : 'Winkel nog niet gekoppeld').' · <strong>Automatisch versturen</strong> '.(mauyi_is_open() && get_option('mauyi_selfnamed_dispatch_enabled') === 'yes' && $ready ? 'ingeschakeld' : 'uit').'</p>';
-    if (!$rows) echo '<p>Er staan nog geen orders klaar voor verwerking.</p>';
-    foreach ($rows as $row) {
-        $order = wc_get_order($row->order_id);
-        if (!$order) continue;
-        $id = (int)$row->order_id;
-        echo '<section class="card" style="max-width:760px"><h2><a href="'.esc_url($order->get_edit_order_url()).'">Order '.esc_html($id).'</a> · '.esc_html(mauyi_job_labels()[$row->state]).'</h2>';
-        if ($row->rehearsal) echo '<p><strong>Proeforder · simulatie zonder verzending of incasso</strong></p>';
-        echo '<p>Bijgeschreven €'.esc_html(number_format($row->received_cents/100,2,',','.')).' · leverancier €'.esc_html(number_format($row->cost_cents/100,2,',','.')).'</p>';
-        if ($row->supplier_ref) echo '<p>Leveranciersreferentie: '.esc_html($row->supplier_ref).'</p>';
-        if ($row->tracking) echo '<p>Verzendgegevens: '.esc_html($row->tracking).'</p>';
-        if (!mauyi_fulfilment_paid($order)) {echo '<p>Verwerking geblokkeerd door betaalstatus of terugbetaling.</p></section>';continue;}
-        echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'">';
-        wp_nonce_field('mauyi_fulfilment_'.$id);
-        echo '<input type="hidden" name="action" value="mauyi_fulfilment"><input type="hidden" name="order_id" value="'.esc_attr($id).'">';
-        if (in_array($row->state,['waiting','held','ready'],true)) {
-            foreach (['received'=>'Nettobijschrijving (€)','cost'=>'Leverancierstotaal (€)','evidence'=>'Uitbetalingsreferentie'] as $name=>$label) {
-                echo '<p><label>'.esc_html($label).' <input name="'.esc_attr($name).'" maxlength="120"></label></p>';
-            }
-            echo '<button name="step" value="assess" class="button">Controleer dekking</button> ';
-            if ($row->state==='ready') echo '<button name="step" value="reserve" class="button button-primary">Reserveer voor één leveranciersorder</button>';
-        } elseif (in_array($row->state,['reserved','attempted'],true)) {
-            echo '<p>Controleer bij een onderbreking eerst of Selfnamed deze order al ontvangen heeft.</p><label>Leveranciersreferentie <input name="reference" maxlength="120" required></label> <button class="button" name="step" value="reference">Leg bestelling vast</button>';
-        } elseif ($row->state==='ordered') {
-            echo '<label>Vervoerder en verzendcode <input name="tracking" maxlength="180" required></label> <button class="button" name="step" value="shipped">Verzending registreren</button>';
-        } elseif ($row->state==='shipped') {
-            echo '<button class="button" name="step" value="delivered">Bevestig daadwerkelijke levering</button>';
-        } elseif ($row->state==='delivered') {
-            echo '<p>Controleer de openstaande deelbetaling in de hoofdorder.</p>';
-        }
-        echo '</form></section>';
+    $screen = add_submenu_page('woocommerce', 'Orderverwerking', 'Orderverwerking', 'manage_woocommerce', 'mauyi-fulfilment', 'mauyi_order_desk_page');
+    if ($screen) {
+        add_action('admin_enqueue_scripts', static function ($hook) use ($screen) {
+            if ($hook === $screen) mauyi_order_desk_assets();
+        });
     }
-    echo wp_kses_post(paginate_links(['base'=>add_query_arg('paged','%#%'),'format'=>'','current'=>$page,'total'=>(int)ceil($wpdb->get_var("SELECT COUNT(*) FROM $table")/25)]));
-    echo '</div>';
-}
+});
 
 // The supplier plugin also exposes a separate manual sync button. Allow an order POST
 // only from this worker, for the one order whose available cash an operator verified.
@@ -268,7 +253,7 @@ function mauyi_dispatch_reserved($order_id) {
     $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE order_id=%d", $id));
     $order = mauyi_fulfilment_order($id);
     if (!$row || $row->state !== 'reserved' || !$order || $order->get_id() !== $id || !mauyi_fulfilment_paid($order)) return;
-    if ((int)$row->cost_cents <= 0 || (int)$row->received_cents < (int)$row->cost_cents) return;
+    if (!mauyi_verified_coverage($row, mauyi_collected_cents($order))) return;
     $test = $order->get_meta('_mauyi_testorder') === 'yes';
     if ($test !== (bool)$row->rehearsal) return;
     if (!$test) {
@@ -284,7 +269,10 @@ function mauyi_dispatch_reserved($order_id) {
         if ($order->get_shipping_country() !== 'NL' || !$order->get_shipping_address_1() || !$order->get_shipping_postcode()) return;
     }
 
-    $claimed = $wpdb->update($table, ['state'=>'attempted','updated_at'=>current_time('mysql',true)], ['order_id'=>$id,'state'=>'reserved']);
+    $claimed = $wpdb->update($table, ['state'=>'attempted','updated_at'=>current_time('mysql',true)], [
+        'order_id'=>$id, 'state'=>'reserved', 'received_cents'=>$row->received_cents,
+        'cost_cents'=>$row->cost_cents, 'evidence'=>$row->evidence,
+    ]);
     if ($claimed !== 1) return;
     if ($test) {
         mauyi_job_transition($id, 'reference', ['reference'=>'SIM-'.$id]);
