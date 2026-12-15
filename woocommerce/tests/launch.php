@@ -52,7 +52,16 @@ try {
         $check($url['scheme']==='https' && $url['host']==='mauyi.nl' && $url['path']==='/products/jelly-serum','Landing page');
         $check(($args['set'] ?? 'single')===$pack && ($args['extra'] ?? 'none')===$extras && mauyi_entry_source($args['via'])===$args['via'],'Selection URL');
         $check(!str_contains($mail['link'],'@') && !str_contains($mail['text'],$seed) && $total === $mail['total'],'Total');
-        $check(str_contains($mail['text'],'€'.$total) && str_contains($mail['payment'],'€'.($total/2).' na levering'),'Payment terms');
+        $check(str_contains($mail['text'],'€'.$total),'Payment total');
+        $drafts = [$mail,$second];
+        foreach (array_keys(mauyi_followup_types()) as $kind) $drafts[] = mauyi_followup_message($kind,$key);
+        foreach ($drafts as $draft) {
+            $check($draft['payment'] === 'Je betaalt het hele bedrag in één keer.','Full payment');
+            foreach (['html','txt'] as $format) {
+                $body = html_entity_decode(strip_tags($draft[$format]),ENT_QUOTES | ENT_HTML5,'UTF-8');
+                $check(str_contains($body,$draft['payment']) && !preg_match('/aanbetaling|helft|na levering|restbedrag|Billink/iu',$body),'Single payment in '.$format);
+            }
+        }
         $_GET=['periode'=>7,'ingang'=>$seed,'keuze'=>$key];
         ob_start();mauyi_interest_report();$html=ob_get_clean();
         $check(!str_contains($html,'notice-error') && substr_count($html,$seed.'-'.$key.'@example.invalid')===1 && substr_count($html,'@example.invalid')===1,'Exclusive registration');

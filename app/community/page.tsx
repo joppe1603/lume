@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { Seller } from '@/components/jelly/Merchant'
+import { returnNotice } from '@/lib/merchant'
 import Editorial from '@/components/jelly/Editorial'
 import { pageMetadata } from '@/lib/site-metadata'
 
@@ -51,11 +53,14 @@ export default function ContactPage() {
           Naar persinformatie
         </Link>
       </section>
-      <section>
-        <h2>Wie zit er achter MAUYI?</h2>
+      <section id="verkoper">
+        <h2>Wie is de verkoper?</h2>
+        <Seller />
+        <p>{returnNotice}</p>
         <p>
-          MAUYI is een merk van Clamz uit Alphen aan den Rijn. Clamz staat bij de Kamer van Koophandel
-          ingeschreven onder nummer 42225744.
+          <Link className="text-link" href="/herroepen">
+            Aankoop herroepen
+          </Link>
         </p>
         <a className="text-link" href="https://clamz.nl/contact">
           Bedrijfsgegevens van Clamz

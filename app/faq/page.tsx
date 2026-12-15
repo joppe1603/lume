@@ -1,3 +1,4 @@
+import { jellySalesOpen } from '@/lib/jelly-service'
 import Link from 'next/link'
 import { Plus } from '@/components/mauyi/icons'
 import Editorial from '@/components/jelly/Editorial'
@@ -7,7 +8,7 @@ const description =
   'Vind antwoord op vragen over de ingrediënten, het gebruik, de prijs, bezorging en beschikbaarheid van het MAUYI Jelly Serum.'
 export const metadata = pageMetadata('/faq', 'Veelgestelde vragen over het Jelly Serum', description)
 
-const topics = [
+const salesTopics = [
   {
     title: 'Het serum',
     id: 'serum',
@@ -61,14 +62,8 @@ const topics = [
         label: 'Bekijk de drie stappen',
       },
       {
-        q: 'Wanneer kan ik bestellen?',
-        a: 'Bij het serum zie je de actuele beschikbaarheid. Tijdens de voorbereiding kun je je inschrijven voor één e-mail zodra de verkoop begint.',
-        href: '/products/jelly-serum#verkrijgbaar',
-        label: 'Bekijk de beschikbaarheid',
-      },
-      {
-        q: 'Hoe werkt de aanbetaling?',
-        a: 'Je kunt de helft bij bestelling en de helft na levering betalen. Dat is twee keer €26 voor één flacon of twee keer €47 voor het duo. Je mag ook meteen het hele bedrag betalen.',
+        q: 'Hoe reken ik af?',
+        a: 'Betaal in één keer met iDEAL of achteraf via Billink. Na akkoord krijg je bij verzending één factuur van Billink. Je hebt 14 dagen om te betalen.',
         href: '/voorwaarden',
         label: 'Lees de verkoopvoorwaarden',
       },
@@ -80,13 +75,13 @@ const topics = [
     questions: [
       {
         q: 'Hoe lang duurt de bezorging?',
-        a: 'Na bijschrijving van je betaling en vrijgave bij de producent duren verwerking en bezorging doorgaans zes werkdagen. Je krijgt de verzendgegevens per e-mail.',
+        a: 'Selfnamed verzendt vanuit Letland. Reken op circa zes werkdagen vanaf verwerking. We leveren uiterlijk 30 dagen na de koop.',
         href: '/retourbeleid#bezorging',
         label: 'Lees over bezorging',
       },
       {
         q: 'Hoe meld ik een retour aan?',
-        a: 'Mail MAUYI binnen 14 dagen na ontvangst. Vermeld je naam en bestelnummer. We sturen je het retouradres en de instructies.',
+        a: 'Kies Aankoop herroepen onderaan de pagina of laat ons binnen 14 dagen na ontvangst weten dat je van de koop afziet. Je hebt daarna nog 14 dagen om terug te sturen.',
         href: '/retourbeleid#retourneren',
         label: 'Bekijk de retourinstructies',
       },
@@ -94,7 +89,38 @@ const topics = [
   },
 ]
 
-export default function FAQPage() {
+export default async function FAQPage() {
+  const sales = await jellySalesOpen()
+  const topics = sales
+    ? salesTopics
+    : [
+        salesTopics[0],
+        {
+          title: 'Beschikbaarheid',
+          id: 'bestellen',
+          questions: [
+            {
+              q: 'Kan ik al bestellen?',
+              a: 'De kassa is nog gesloten. Je kunt het Jelly Serum en de bijbehorende sets alvast bekijken. De overige collectie bestaat uit voorbeelden.',
+              href: '/shop',
+              label: 'Bekijk de collectie',
+            },
+          ],
+        },
+        {
+          title: 'Bezorging en service',
+          id: 'service',
+          questions: [
+            {
+              q: 'Wanneer gaat de levertijd in?',
+              a: 'De levertijd begint bij de koop. Voorlopig kun je nog geen bestelling plaatsen. De bezorginformatie geldt bij de start van de serumverkoop.',
+              href: '/retourbeleid#bezorging',
+              label: 'Lees over bezorging',
+            },
+            salesTopics[2].questions[1],
+          ],
+        },
+      ]
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -109,7 +135,11 @@ export default function FAQPage() {
   return (
     <Editorial
       title="Veelgestelde vragen"
-      intro="Kies een onderwerp of mail ons als je vraag er niet bij staat."
+      intro={
+        sales
+          ? 'Kies een onderwerp of mail ons als je vraag er niet bij staat.'
+          : 'Je kunt de collectie bekijken. Bestellen is nog niet mogelijk.'
+      }
       actions={
         <nav className="story-nav" aria-label="Kies een onderwerp">
           {topics.map((topic) => (

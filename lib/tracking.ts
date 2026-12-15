@@ -22,11 +22,13 @@ const ANON_KEY = 'mauyi-anonymous-id'
 const SESSION_KEY = 'mauyi-session-id'
 const SESSION_STARTED_KEY = 'mauyi-session-started'
 const ATTRIBUTION_KEY = 'mauyi-attribution'
-const CONSENT_VERSION = '2026-07-01'
+const CONSENT_VERSION = '2026-12-15-basic'
 
 function createId(prefix: string) {
   const cryptoObj = globalThis.crypto
-  const id = cryptoObj?.randomUUID ? cryptoObj.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+  const id = cryptoObj?.randomUUID
+    ? cryptoObj.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2)}`
   return `${prefix}_${id}`
 }
 
@@ -58,45 +60,53 @@ export function defaultConsent(): ConsentState {
 }
 
 export function fullConsent(): ConsentState {
-  return {
-    necessary: true,
-    analytics: true,
-    marketing: true,
-    fingerprinting: true,
-    version: CONSENT_VERSION,
-    updatedAt: new Date().toISOString(),
-  }
+  return { ...defaultConsent(), analytics: true }
 }
 
-export function getConsent(): ConsentState {
-  const stored = readStorage(CONSENT_KEY)
-  if (!stored) return defaultConsent()
-
-  if (stored === 'all') return fullConsent()
-  if (stored === 'necessary') return defaultConsent()
-
+function localChoice(): ConsentState | null {
+  const raw = readStorage(CONSENT_KEY)
+  if (!raw) return null
   try {
-    const parsed = JSON.parse(stored) as Partial<ConsentState>
-    return {
-      necessary: true,
-      analytics: Boolean(parsed.analytics),
-      marketing: Boolean(parsed.marketing),
-      fingerprinting: Boolean(parsed.fingerprinting),
-      version: parsed.version ?? CONSENT_VERSION,
-      updatedAt: parsed.updatedAt ?? new Date().toISOString(),
-    }
+    const saved = JSON.parse(raw) as ConsentState
+    const age = Date.now() - Date.parse(saved.updatedAt)
+    if (
+      saved.version !== CONSENT_VERSION ||
+      typeof saved.analytics !== 'boolean' ||
+      !Number.isFinite(age) ||
+      age < 0 ||
+      age >= 180 * 86400000
+    )
+      return null
+    return { ...defaultConsent(), analytics: saved.analytics, updatedAt: saved.updatedAt }
   } catch {
-    return defaultConsent()
+    return null
   }
 }
-
-export function hasStoredConsent() {
-  return readStorage(CONSENT_KEY) !== null
+export function getConsent(): ConsentState {
+  return localChoice() || defaultConsent()
 }
-
+export function hasStoredConsent() {
+  return localChoice() !== null
+}
+export function clearOptionalStorage() {
+  try {
+    for (const key of [ANON_KEY, ATTRIBUTION_KEY]) localStorage.removeItem(key)
+    for (const key of Object.keys(sessionStorage)) {
+      if (
+        key === SESSION_KEY ||
+        key === 'mauyi-entry-via' ||
+        key.startsWith(SESSION_STARTED_KEY) ||
+        key.startsWith('ma-flow-')
+      )
+        sessionStorage.removeItem(key)
+    }
+  } catch {}
+}
 export function setConsent(consent: ConsentState) {
-  writeStorage(CONSENT_KEY, JSON.stringify(consent))
-  window.dispatchEvent(new CustomEvent('mauyi:consent-updated', { detail: consent }))
+  const clean = consent.analytics ? fullConsent() : defaultConsent()
+  writeStorage(CONSENT_KEY, JSON.stringify(clean))
+  if (!clean.analytics) clearOptionalStorage()
+  window.dispatchEvent(new CustomEvent('mauyi:consent-updated', { detail: clean }))
 }
 
 export function getAnonymousId() {
@@ -130,7 +140,8 @@ export function getDeviceContext() {
     platform: nav.platform,
     cookieEnabled: nav.cookieEnabled,
     hardwareConcurrency: nav.hardwareConcurrency,
-    deviceMemory: 'deviceMemory' in nav ? (nav as Navigator & { deviceMemory?: number }).deviceMemory : undefined,
+    deviceMemory:
+      'deviceMemory' in nav ? (nav as Navigator & { deviceMemory?: number }).deviceMemory : undefined,
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     screen: `${window.screen.width}x${window.screen.height}`,
     viewport: `${window.innerWidth}x${window.innerHeight}`,
@@ -140,7 +151,9 @@ export function getDeviceContext() {
 }
 
 export function privatePage(path: string) {
-  return /^\/(?:jelly\/afmelden|orders|order-confirmed|thanks|checkout|kassa|unsubscribe|admin)(?:\/|$)/.test(path)
+  return /^\/(?:herroepen|jelly\/afmelden|orders|order-confirmed|thanks|checkout|kassa|unsubscribe|admin)(?:\/|$)/.test(
+    path,
+  )
 }
 
 function pageWithoutHash() {
@@ -153,7 +166,7 @@ export function getAttributionContext() {
   const stored = readStorage(ATTRIBUTION_KEY)
   let parsedStored: Record<string, unknown> | null = null
   try {
-    parsedStored = stored ? JSON.parse(stored) as Record<string, unknown> : null
+    parsedStored = stored ? (JSON.parse(stored) as Record<string, unknown>) : null
   } catch {
     parsedStored = null
   }
@@ -192,7 +205,9 @@ export function getAttributionContext() {
 async function sha256(value: string) {
   const encoded = new TextEncoder().encode(value)
   const digest = await crypto.subtle.digest('SHA-256', encoded)
-  return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, '0')).join('')
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('')
 }
 
 function getCanvasSignal() {
@@ -252,55 +267,10 @@ export async function buildFingerprint() {
 // Limit requests if the optional event store is temporarily unavailable.
 let retryEventsAfter = 0
 
-export async function trackEvent(event: TrackingEvent) {
-  if (Date.now() < retryEventsAfter) return
-  const consent = getConsent()
-  if ((!consent.analytics && !consent.marketing) || privatePage(location.pathname)) return
-  const attribution = consent.analytics || consent.marketing ? getAttributionContext() : {}
-  const payload = {
-    anonymous_id: getAnonymousId(),
-    session_id: getSessionId(),
-    event_name: event.event_name,
-    page_url: event.page_url ?? pageWithoutHash(),
-    page_path: event.page_path ?? window.location.pathname,
-    referrer: event.referrer ?? document.referrer,
-    properties: event.properties ?? {},
-    attribution,
-    consent,
-    device: consent.analytics || consent.fingerprinting ? getDeviceContext() : {},
-  }
-
-  try {
-    const response = await fetch('/api/tracking/events', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      keepalive: true,
-      body: JSON.stringify({ events: [payload] }),
-    })
-    if (!response.ok || (await response.json()).persisted === false) retryEventsAfter = Date.now() + 60_000
-  } catch {
-    retryEventsAfter = Date.now() + 60_000
-  }
-}
-
-export async function syncConsent(consent: ConsentState) {
-  try {
-    await fetch('/api/tracking/consent', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      keepalive: true,
-      body: JSON.stringify({
-        anonymous_id: getAnonymousId(),
-        session_id: getSessionId(),
-        consent,
-        device: getDeviceContext(),
-      }),
-    })
-  } catch {
-    // Consent is still stored locally; retry happens on a future visit/event.
-  }
-}
-
+// First-sale pilot only counts selected aggregate steps in WooCommerce.
+// Keep compatibility with older storefront components without sending beacons.
+export async function trackEvent(_event: TrackingEvent) {}
+export async function syncConsent(_consent: ConsentState) {}
 export function markSessionStarted() {
   try {
     const sessionId = getSessionId()

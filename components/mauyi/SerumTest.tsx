@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { JELLY_URL, JELLY_PRICE } from '@/lib/jelly'
 import { Check } from './icons'
-import { LaunchButton } from './LaunchPanel'
 import RoutineCard from './RoutineCard'
 import { countStep } from '@/lib/jelly-flow'
 import './quiz.css'
@@ -214,16 +213,6 @@ export default function SerumTest({ sales }: { sales: boolean }) {
                 <Link className="action" href={result.link}>
                   {result.label}
                 </Link>
-                {result.fits &&
-                  (sales ? (
-                    <Link className="text-link" href={result.link + '#verkrijgbaar'}>
-                      Kies je betaling
-                    </Link>
-                  ) : (
-                    <LaunchButton source="serumtest" className="text-link">
-                      Geef me een seintje
-                    </LaunchButton>
-                  ))}
               </div>
             </div>
           )}

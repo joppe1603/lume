@@ -6,7 +6,7 @@ import UnsubscribeContent from './UnsubscribeContent'
 
 export const metadata: Metadata = {
   title: 'Uitschrijven | MAUYI',
-  description: 'Schrijf je uit van de MAUYI wachtlijst.',
+  description: 'Meld je af voor eerdere aanmeldingen bij MAUYI.',
   robots: { index: false, follow: false },
 }
 

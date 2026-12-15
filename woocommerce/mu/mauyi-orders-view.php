@@ -81,14 +81,19 @@ function mauyi_order_desk_page() {
                 <span>MAUYI &nbsp; / &nbsp; Jelly Serum</span>
                 <h1>Orderverwerking</h1>
             </div>
+            <a href="<?php echo esc_url(admin_url('admin.php?page=mauyi-withdrawals')); ?>">Herroepingen</a>
             <a href="<?php echo esc_url(admin_url('admin.php?page=mauyi-interest')); ?>">Naar aanmeldingen</a>
         </header>
         <dl class="ma-report-counts">
             <div><dt>Kassa</dt><dd><?php echo $open ? 'Live' : 'Testmodus'; ?></dd></div>
             <div><dt>Selfnamed</dt><dd><?php echo $linked ? 'Gekoppeld' : 'Controle nodig'; ?></dd></div>
-            <div><dt>Na vrijgave</dt><dd><?php echo $send_enabled ? 'Automatisch' : 'Handmatig'; ?></dd></div>
+            <div><dt>Orderverwerking</dt><dd><?php echo function_exists('ma_auto_mode') && ma_auto_mode() ? (ma_auto_active() ? 'Automatisch' : 'Gepauzeerd') : 'Handmatig'; ?></dd></div>
         </dl>
-        <p>Controleer alle producten en de bijschrijving op de bankrekening. Vergelijk dat met het bedrag dat Selfnamed voor die order rekent, inclusief bezorging, toeslagen en btw.</p>
+        <?php if (function_exists('ma_auto_mode') && ma_auto_mode()) : ?>
+            <p>De winkel controleert betaling, bijschrijving en kosten. Alleen uitzonderingen vragen aandacht. Plaats geen tweede bestelling bij Selfnamed.</p>
+        <?php else : ?>
+            <p>Controleer de bijschrijving en de totale kosten bij Selfnamed, inclusief bezorging, toeslagen en btw.</p>
+        <?php endif; ?>
         <details class="ma-estimate">
             <summary>Dekking berekenen zonder bestelling</summary>
             <p>Probeer hier een scenario. De bedragen blijven in dit venster. Een positief verschil zegt alleen of je nu genoeg hebt voor de leverancier.</p>
@@ -131,6 +136,8 @@ function mauyi_order_card($row, $send_enabled, $open, $linked) {
         && ($order->get_meta('_mauyi_testorder') === 'yes') === $test && ($test || $open);
     $collectable = $valid ? mauyi_collected_cents($order) : 0;
     $covered = mauyi_verified_coverage($row, $collectable);
+    $automatic = !$test && function_exists('ma_auto_mode') && ma_auto_mode();
+    $problem = $order && function_exists('ma_auto_issues') ? (ma_auto_issues()[$order->get_meta('_ma_sale_issue')] ?? '') : '';
     if (!$valid) $status = 'Geblokkeerd';
     elseif (!$covered && in_array($row->state, ['ready','reserved'], true)) $status = 'Controleer de betaling';
     ?>
@@ -143,7 +150,7 @@ function mauyi_order_card($row, $send_enabled, $open, $linked) {
                     Order <?php echo $id; ?>
                 <?php endif; ?>
             </h2>
-            <strong><?php echo esc_html($status); ?></strong>
+            <strong><?php echo esc_html($problem?:$status); ?></strong>
         </header>
         <?php if ($test) : ?><p>Simulatie zonder productie, verzending of incasso.</p><?php endif; ?>
         <?php if (!$valid) : ?>
@@ -169,7 +176,9 @@ function mauyi_order_card($row, $send_enabled, $open, $linked) {
                     <?php wp_nonce_field('mauyi_fulfilment_' . $id, 'mauyi_token_' . $id, false); ?>
                     <input type="hidden" name="action" value="mauyi_fulfilment">
                     <input type="hidden" name="order_id" value="<?php echo $id; ?>">
-                    <?php if (in_array($row->state, ['waiting','held','ready'], true)) : ?>
+                    <?php if ($automatic && in_array($row->state, ['waiting','held','ready','reserved'], true)) : ?>
+                        <p>Automatische controle. Bij een afwijking blijft de bestelling staan. Corrigeer de oorzaak voordat je de controle opnieuw laat lopen.</p>
+                    <?php elseif (in_array($row->state, ['waiting','held','ready'], true)) : ?>
                         <?php mauyi_order_values($net, $cost, $collectable); ?>
                         <label>Uitbetalingsreferentie
                             <input name="evidence" required maxlength="120" autocomplete="off" value="<?php echo esc_attr($row->evidence); ?>">

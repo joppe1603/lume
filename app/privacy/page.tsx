@@ -1,272 +1,184 @@
+import { jellySalesOpen } from '@/lib/jelly-service'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
-import '@/components/legal.css'
 import { CookieSettings } from '@/components/CookieBanner'
-
+import { Seller } from '@/components/jelly/Merchant'
+import '@/components/legal.css'
 export const metadata: Metadata = {
-  title: 'Privacybeleid',
-  description: 'Hoe MAUYI omgaat met jouw persoonsgegevens.',
-  robots: { index: false, follow: false },
+  title: 'Privacy en cookies',
+  description:
+    'Waarom Clamz gegevens verwerkt als je de winkel van MAUYI gebruikt en hoe je je rechten uitoefent.',
+  robots: { index: false, follow: true },
 }
-
-const lastUpdated = '15 december 2026'
-
-export default function PrivacyPage() {
+export default async function Privacy() {
+  const sales = await jellySalesOpen()
   return (
     <Frame>
       <main className="legal-page">
         <header>
-          <h1>Privacybeleid</h1>
-          <p>Laatst bijgewerkt op {lastUpdated}</p>
+          <h1>Privacy en cookies</h1>
+          <p>Versie van 15 december 2026 voor mauyi.nl</p>
         </header>
         <div>
           <section>
-            <h2>Aanmelden en bestellen</h2>
+            <h2>Wie beheert je gegevens?</h2>
+            <Seller privacy />
+          </section>
+          <section>
+            <h2>{sales ? 'Als je bestelt' : 'Gegevens bij een toekomstige bestelling'}</h2>
+            {!sales && (
+              <p>
+                <strong>De kassa is gesloten.</strong> Je kunt nu geen bestelling plaatsen. Via de kassa
+                verzamelen we daarom geen nieuwe bestel- of betaalgegevens. Hieronder lees je hoe we bij de
+                start van de serumverkoop met deze gegevens willen omgaan.
+              </p>
+            )}
             <p>
-              Voor het eenmalige lanceringsbericht bewaren we in WooCommerce je e-mailadres, het
-              aanmeldmoment, de pagina of campagne waar je binnenkwam en het gebruikte formulier. Als je bij
-              de aanmelding een aantal flacons of extra producten koos, bewaren we die selectie om je in die
-              ene e-mail naar je gekozen combinatie te verwijzen. De tekst van je etiketcheck, de antwoorden
-              op de serumtest en je persoonlijke routinekaart blijven op je eigen apparaat. Je kunt je
-              afmelden via je afmeldlink of via hallo@mauyi.nl. De aanmeldingen staan apart van de eerdere
-              Reset-wachtlijst. Bij bestelling verwerkt onze WooCommerce-winkel je bestel- en adresgegevens.
-              Voor betaling gaan de benodigde betaalgegevens naar Mollie en voor bezorging delen we je
-              aflevergegevens met onze leverancier en vervoerder.
+              {sales ? 'Je kunt zonder account bestellen.' : 'Bij de start kun je zonder account bestellen.'}{' '}
+              Wij gebruiken je naam, adres, e-mailadres, telefoonnummer,
+              gekozen artikelen, ordernummer, bedragen, betaalstatus en verzendgegevens om de koop uit te
+              voeren. Je factuuradres is ook je afleveradres. Zonder de benodigde aflever- en contactgegevens
+              kunnen wij de bestelling niet bezorgen. Je hoeft geen toestemming voor reclame of statistieken
+              te geven.
+            </p>
+            <p>
+              WooCommerce verwerkt de order in onze eigen winkelomgeving. Voor betalingen delen we de
+              benodigde bestel-, betaal- en contactgegevens met{' '}
+              <a href="https://www.mollie.com/nl/legal/privacy">Mollie</a>. Mollie bepaalt zelf hoe het
+              betalingen, fraudecontroles en wettelijke verplichtingen afhandelt. De winkel ontvangt de
+              betalingsreferentie en de status. De volledige kaartgegevens of inloggegevens van je bank
+              krijgen wij niet.
+            </p>
+            <p>
+              Alleen als je achteraf wilt betalen, krijgt{' '}
+              <a href="https://www.billink.nl/privacy-statement">Billink</a> via Mollie de gegevens voor je
+              aanvraag, zoals je naam, contactgegevens, adres, artikelen en bedrag. Wij delen die om je
+              gekozen betaling uit te voeren. Billink is zelf verantwoordelijk voor de beoordeling,
+              facturering en inning. Het kan daarvoor ook je identiteit en kredietwaardigheid bij andere
+              bronnen controleren. Lees in de privacyverklaring van Billink hoe je hierover een vraag stelt of
+              je rechten uitoefent.
+            </p>
+            <p>
+              Selfnamed verzorgt de productie, pakbon en verzending vanuit Letland. De koppeling geeft het
+              bestelnummer, de besteldatum, artikelen, aantallen, bedragen, btw, valuta, gekozen verzend- en
+              betaalwijze, naam, e-mail, telefoonnummer en factuur- en afleveradres door. De vervoerder
+              gebruikt de bezorg- en contactgegevens om het pakket bij je af te leveren en de verzending te
+              volgen. Je antwoorden op de serumtest, je etiket en je winkelgedrag gaan niet mee.
+            </p>
+            <p>
+              Voor het versturen van bestelberichten gebruikt Clamz Resend. Deze dienst verwerkt daarvoor je
+              e-mailadres, berichtinhoud en technische gegevens over de bezorging. Voor een herroeping
+              verwerken wij je melding, naam, orderkenmerk, contactadres en ontvangsttijd om je rechten uit te
+              voeren en de ontvangst te bevestigen.
             </p>
           </section>
           <section>
-            <h2>Je keuze bewaren en herinneringen</h2>
+            <h2>Als je iets vraagt of bewaart</h2>
             <p>
-              Kies je ‘Bewaar mijn keuze’, dan slaat deze browser alleen de producten en de vervaldatum op. Na
-              30 dagen vervalt je keuze en bij je volgende bezoek ruimen we die op. Je kunt je keuze ook
-              eerder verwijderen. Hiervoor hebben we geen e-mailadres nodig.
+              Als je contact opneemt, verwerken wij de naam, contactgegevens en informatie die je zelf
+              meestuurt om je vraag te beantwoorden. Dat doen we voor de uitvoering of voorbereiding van de
+              koop, voor wettelijke verplichtingen bij klachten of vanwege ons gerechtvaardigde belang om
+              andere vragen te beantwoorden. Stuur geen medische gegevens of kopie van je identiteitsbewijs
+              mee.
             </p>
             <p>
-              Zodra we herinneringen aanbieden, kies je er apart voor. Je kunt je selectie de volgende dag
-              laten mailen of bij de kassa één herinnering vragen als je niet bestelt. Die komt na ongeveer
-              drie uur of de volgende ochtend. Een nieuwe bestelling met hetzelfde adres stopt die
-              herinnering. Je kunt ook kiezen voor één seintje om opnieuw te bestellen na 6, 8 of 12 weken
-              vanaf de bevestigde bezorging. Een inschrijving voor de lancering geeft hiervoor geen
-              toestemming.
+              Je serumtest, routinekaart en ingeplakte ingrediënten blijven op je apparaat. ‘Bewaar mijn
+              keuze’ onthoudt de combinatie en vervaldatum in je browser. Je kunt je keuze zelf verwijderen.
+              Na 30 dagen vervalt die vanzelf en ruimen we haar bij een volgend bezoek op.
             </p>
             <p>
-              Voor de herinnering gebruiken we je e-mailadres, productkeuze, tijdstip van toestemming en waar
-              nodig het bestelnummer. Je kunt dit verzoek intrekken met de afmeldlink of via hallo@mauyi.nl.
-              Na afmelding of overdracht aan onze maildienst wissen we het adres uit de wachtrij. De
-              technische registratie met een gehashte controlecode wordt daarna bij de dagelijkse opschoning
-              na 30 dagen verwijderd. Zonder bevestiging van bezorging vervalt het verzoek na 90 dagen. De
-              administratie van je bestelling staat hier los van.
+              We sturen alleen een keuze-, winkelmand- of herhaalherinnering als die optie beschikbaar is en
+              je er apart om vraagt. Wij gebruiken dan het e-mailadres, tijdstip van toestemming, productkeuze
+              en zo nodig het bestelnummer en de leverdatum. Je kunt je verzoek intrekken via de link of per
+              e-mail. Een nieuwe bestelling stopt een eerdere keuze- of winkelmandherinnering.
             </p>
           </section>
-          <section>
-            <h2>1. Wie zijn wij</h2>
-            <p>
-              Clamz, de onderneming achter MAUYI, is verantwoordelijk voor de verwerking van persoonsgegevens
-              zoals beschreven in dit privacybeleid. Wij zijn bereikbaar via{' '}
-              <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a>.
-            </p>
-          </section>
-
-          <section>
-            <h2>2. Welke gegevens verzamelen wij</h2>
-            <p>Welke gegevens we verzamelen, hangt af van hoe je MAUYI gebruikt.</p>
-            <ul>
-              {[
-                { label: 'E-mailadres', desc: 'Wanneer je je inschrijft voor de wachtlijst of nieuwsbrief.' },
-                {
-                  label: 'Bestelgegevens',
-                  desc: 'Naam, e-mailadres, adres, producten en orderstatus wanneer je een bestelling plaatst.',
-                },
-                {
-                  label: 'Herkomst- en campagnedata',
-                  desc: 'Pagina, referrer en UTM-parameters zodat wij begrijpen hoe mensen MAUYI vinden.',
-                },
-                {
-                  label: 'Gebruiksdata op onze website',
-                  desc: 'Bezochte pagina’s, klikken, formulierstappen en links naar andere websites. De antwoorden in de serumtest en wat je in de zoekbalk typt blijven in je browser.',
-                },
-                {
-                  label: 'Technische gegevens',
-                  desc: 'IP-hash, user agent, browser, apparaat, schermgrootte, taal, tijdzone en foutmeldingen.',
-                },
-                {
-                  label: 'Apparaatherkenning',
-                  desc: 'We gebruiken browser- en apparaatsignalen, zoals grafische kenmerken van je browser, alleen met toestemming of waar strikt noodzakelijk voor beveiliging. Waar mogelijk slaan we deze op als hashes.',
-                },
-                {
-                  label: 'Toestemmingsgegevens',
-                  desc: 'Welke cookie- en trackingkeuzes je hebt gemaakt, wanneer en voor welke versie van dit beleid.',
-                },
-              ].map((item) => (
-                <li key={item.label}>
-                  <span>
-                    <strong>{item.label}</strong> · {item.desc}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p>
-              Wij volgen niet wat je buiten MAUYI op andere websites zoekt of bekijkt. Betaalgegevens worden
-              verwerkt door onze betaalprovider. MAUYI bewaart zelf geen volledige kaart- of bankgegevens.
-            </p>
-          </section>
-
-          <section>
-            <h2>3. Waarom verwerken wij jouw gegevens</h2>
-            <p>Waar we je gegevens voor gebruiken hangt af van je bezoek.</p>
-            <ul>
-              {[
-                'Het verwerken van wachtlijstinschrijvingen, bestellingen en klantenservice.',
-                'Het meten en verbeteren van pagina’s, formulieren, checkout en campagnes.',
-                'Het voorkomen van spam, fraude, misbruik, scraping en technische storingen.',
-                'Het tonen en meten van relevante marketing wanneer je daarvoor toestemming hebt gegeven.',
-              ].map((item, i) => (
-                <li key={i}>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <p>Wij sturen geen ongewenste commerciële e-mails en verkopen jouw gegevens nooit aan derden.</p>
-          </section>
-
-          <section>
-            <h2>4. Grondslag voor verwerking</h2>
-            <p>
-              Wij verwerken gegevens op basis van toestemming, uitvoering van een overeenkomst,
-              gerechtvaardigd belang voor beveiliging en verbetering van onze website, of een wettelijke
-              verplichting. Marketing, analytics en apparaatherkenning gebruiken wij alleen wanneer jij
-              daarvoor toestemming geeft, tenzij een beperkte verwerking strikt noodzakelijk is voor
-              beveiliging of fraudepreventie.
-            </p>
-          </section>
-
-          <section>
-            <h2>5. Bewaartermijn</h2>
-            <p>
-              Wachtlijst- en nieuwsbriefgegevens bewaren wij totdat je je afmeldt of de lijst niet langer
-              actief is. Ordergegevens bewaren wij zolang dat nodig is voor levering, klantenservice en
-              wettelijke administratieplichten. Losse meetgegevens bewaren wij in principe maximaal 12
-              maanden. Samengevoegde statistieken kunnen langer bewaard blijven. Ruwe fingerprintcomponenten
-              vermijden wij waar mogelijk of verwijderen wij binnen 30 dagen. Hashes en risicosignalen bewaren
-              wij maximaal 12 maanden, tenzij misbruiksonderzoek langer nodig maakt.
-            </p>
-          </section>
-
           <section id="cookies">
-            <h2>6. Cookies</h2>
-            <p>Je kunt je keuze hier opnieuw instellen.</p>
+            <h2>Cookies en je keuze</h2>
+            <p>
+              De winkel gebruikt noodzakelijke cookies en browseropslag voor de winkelmand, je betaalbezoek,
+              je eigen bewaarde selectie en je cookiekeuze. De winkelmand van WooCommerce heeft een sessie die
+              in principe na twee dagen afloopt. Je kunt zelf je browsergegevens wissen.
+            </p>
+            <p>
+              Alleen als je statistieken toestaat, tellen wij in WooCommerce stappen zoals een
+              productweergave, de etiketcheck of een klik naar de kassa. De telling bevat een datum, kanaal en
+              stap. Het tabblad onthoudt tijdelijk de eerste campagnelink en welke stappen al zijn geteld. De
+              bron kan dan ook bij je bestelling staan. De telling bevat geen antwoorden, e-mailadressen of
+              ingeplakte tekst. We gebruiken in deze winkelversie geen advertentiepixels of
+              apparaatvingerafdrukken.
+            </p>
+            <p>
+              Je cookiekeuze blijft maximaal 180 dagen geldig. Daarna staan statistieken weer uit. Trek
+              toestemming in via de knop hieronder of ‘Cookiekeuze’ onderaan de site. Dat verandert niets aan
+              het gebruik van gegevens dat daarvoor rechtmatig was.
+            </p>
             <CookieSettings />
+          </section>
+          <section>
+            <h2>Opslag en beveiliging</h2>
             <p>
-              Onze website gebruikt cookies en vergelijkbare technieken. Je kunt kiezen welke categorieën je
-              accepteert via de cookiebanner die verschijnt bij je eerste bezoek.
+              Vercel verzorgt de website. Onze hostingpartijen en technische dienstverleners verwerken onder
+              andere het IP-adres, tijdstip, opgevraagde pagina en technische foutinformatie. Ons
+              gerechtvaardigd belang is een werkende en veilige winkel, het voorkomen van misbruik en het
+              afhandelen van incidenten. We gebruiken hiervoor geen geautomatiseerde besluitvorming met
+              juridische of vergelijkbaar ingrijpende gevolgen.
             </p>
+            <p>
+              Voor zover dienstverleners in onze opdracht werken, maken wij afspraken over vertrouwelijkheid,
+              beveiliging en verwijdering. Sommige leveranciers, waaronder Vercel en Resend, kunnen gegevens
+              buiten de Europese Economische Ruimte verwerken, ook in de Verenigde Staten. Voor zulke
+              doorgiften is een toepasselijk adequaatheidsbesluit of een passende waarborg nodig, zoals
+              Europese standaardcontractbepalingen met waar nodig aanvullende maatregelen. Je kunt ons vragen
+              welke waarborg geldt en een kopie daarvan opvragen.
+            </p>
+            <p>
+              We gebruiken oude inschrijvingen in Supabase niet voor deze winkel. Voor inzage of verwijdering
+              kun je <Link href="/community">Clamz bereiken</Link>.
+            </p>
+          </section>
+          <section>
+            <h2>Hoe lang bewaren we gegevens?</h2>
             <ul>
-              {[
-                {
-                  label: 'Noodzakelijke cookies',
-                  desc: 'Altijd actief. Vereist voor het correct functioneren van de website, winkelwagen, beveiliging en het opslaan van jouw voorkeuren.',
-                },
-                {
-                  label: 'Analytische cookies',
-                  desc: 'Alleen met jouw toestemming. Helpen ons begrijpen welke pagina’s, klikken en formulieren goed werken.',
-                },
-                {
-                  label: 'Marketingcookies',
-                  desc: 'Alleen met jouw toestemming. Helpen campagnes te meten en relevante advertenties of doelgroepen te maken via toegestane platformen.',
-                },
-                {
-                  label: 'Apparaatherkenning',
-                  desc: 'Alleen met jouw toestemming, behalve beperkte noodzakelijke beveiligingssignalen. Helpt terugkerende apparaten, fraude en misbruik te herkennen.',
-                },
-              ].map((item) => (
-                <li key={item.label}>
-                  <span>
-                    <strong>{item.label}</strong> · {item.desc}
-                  </span>
-                </li>
-              ))}
+              <li>
+                Fiscaal noodzakelijke factuur- en betaalgegevens bewaren wij in beginsel zeven jaar op grond
+                van de fiscale bewaarplicht. Als een bijzondere wettelijke termijn geldt, volgen we die.
+              </li>
+              <li>
+                Andere order-, leverings- en retourgegevens gebruiken we zolang dat nodig is om de koop, een
+                klacht of een wettelijke garantie af te handelen. We beoordelen na afronding welke gegevens
+                nog nodig zijn. Voor een concreet geschil bewaren we alleen het noodzakelijke bewijs zolang de
+                vordering kan worden behandeld.
+              </li>
+              <li>
+                Losse servicevragen bewaren we tot de afhandeling. Beveiligingsinformatie bewaren we zolang
+                nodig voor onderzoek en herstel. Bij een lopend incident of wettelijke verplichting kan dat
+                langer zijn.
+              </li>
+              <li>
+                Een herinneringsadres verdwijnt uit de verzendwachtrij bij afmelding of overdracht aan de
+                maildienst. Technische herinneringsregistraties worden na 30 dagen opgeruimd. Zonder
+                bevestigde levering vervalt een verzoek na 90 dagen.
+              </li>
             </ul>
           </section>
-
           <section>
-            <h2>7. Derde partijen</h2>
+            <h2>Je rechten</h2>
             <p>
-              Wij maken gebruik van <strong>Supabase</strong> voor opslag van wachtlijst-, order-, consent- en
-              trackinggegevens. Supabase verwerkt gegevens in overeenstemming met de AVG en gebruikt waar
-              nodig standaard contractbepalingen. Meer informatie vind je op{' '}
-              <a href="https://supabase.com/privacy" target="_blank" rel="noreferrer">
-                supabase.com/privacy
-              </a>
-              .
+              Je mag vragen om inzage, correctie, verwijdering, beperking of overdracht van gegevens als de
+              voorwaarden daarvoor zijn vervuld. Je kunt toestemming op elk moment intrekken en bezwaar maken
+              tegen verwerking op grond van een gerechtvaardigd belang. Bezwaar tegen direct marketing
+              respecteren wij altijd. Een wettelijke bewaarplicht kan verwijdering beperken.
             </p>
             <p>
-              Voor betalingen gebruiken wij Mollie. Voor e-mailcommunicatie kunnen wij Resend gebruiken. Voor
-              hosting en bezoekstatistieken gebruiken we Vercel. Met je toestemming tellen we in WooCommerce
-              per dag en kanaal hoe vaak bezoekers bijvoorbeeld een set bekijken, de test afronden of een
-              deellink gebruiken. Deze telling bevat geen klantnummer of e-mailadres. Om dubbel tellen te
-              beperken, onthoudt het tabblad lokaal welke stappen al zijn geteld. Als Google Analytics 4 is
-              ingeschakeld, meten we daarmee bezoeken en aanmeldingen na je toestemming. Daarbij staan
-              advertentiecookies uit. Wij delen gegevens niet met derden voor verkoop, en beperken iedere
-              verwerking tot wat nodig is voor de genoemde doeleinden of waarvoor jij toestemming hebt
-              gegeven.
+              Mail <a href="mailto:info@clamz.nl">info@clamz.nl</a>. We controleren zo nodig of het verzoek
+              van jou komt. We antwoorden binnen één maand. Bij complexe of talrijke verzoeken kan dat
+              maximaal twee maanden langer duren. In dat geval leggen we binnen de eerste maand uit waarom. Je
+              kunt ook een klacht indienen bij de{' '}
+              <a href="https://autoriteitpersoonsgegevens.nl/">Autoriteit Persoonsgegevens</a>.
             </p>
           </section>
-
-          <section>
-            <h2>8. Jouw rechten</h2>
-            <p>De AVG geeft je onder meer de volgende rechten.</p>
-            <ul>
-              {[
-                'Recht op inzage in jouw gegevens.',
-                'Recht op correctie van onjuiste gegevens.',
-                'Recht op verwijdering van jouw gegevens.',
-                'Recht op beperking van de verwerking.',
-                'Recht op overdraagbaarheid van gegevens.',
-                'Recht om bezwaar te maken tegen verwerking.',
-                'Recht om toestemming in te trekken.',
-              ].map((item, i) => (
-                <li key={i}>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <p>
-              Stuur een e-mail naar <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a> om gebruik te maken van
-              jouw rechten. Wij reageren binnen 30 dagen.
-            </p>
-            <p>
-              Je hebt ook het recht om een klacht in te dienen bij de Autoriteit Persoonsgegevens:{' '}
-              <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noreferrer">
-                autoriteitpersoonsgegevens.nl
-              </a>
-              .
-            </p>
-          </section>
-
-          <section>
-            <h2>9. Beveiliging</h2>
-            <p>
-              Wij nemen passende technische en organisatorische maatregelen om jouw gegevens te beschermen
-              tegen ongeautoriseerde toegang, verlies of misbruik. Alle verbindingen zijn beveiligd via HTTPS.
-            </p>
-          </section>
-
-          <section>
-            <h2>10. Wijzigingen</h2>
-            <p>
-              Wij kunnen dit privacybeleid van tijd tot tijd bijwerken. De meest recente versie staat altijd
-              op deze pagina met de datum van de laatste wijziging.
-            </p>
-          </section>
-          <nav className="action-row" aria-label="Meer informatie">
-            <Link className="text-link" href="/community">
-              Contact met MAUYI
-            </Link>
-            <Link className="text-link" href="/retourbeleid">
-              Verzending en retour
-            </Link>
-          </nav>
         </div>
       </main>
     </Frame>

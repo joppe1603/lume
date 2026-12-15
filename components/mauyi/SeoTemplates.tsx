@@ -7,7 +7,6 @@ import { HUB_URL, competitors, guides, type Competitor, type SeoFaq, type SeoGui
 import { Plus } from './icons'
 import { ProductTable, PriceCompare } from './Compare'
 import StickyBuy from './StickyBuy'
-import { LaunchButton } from './LaunchPanel'
 import './seo.css'
 
 type Trail = [string, string][]
@@ -112,15 +111,6 @@ function ProductCard({ sales, via }: BuyProps) {
         <Link className="action" href={JELLY_URL + '?via=' + via}>
           Bekijk het serum
         </Link>
-        {sales ? (
-          <Link className="text-link" href="/serumtest">
-            Doe de serumtest
-          </Link>
-        ) : (
-          <LaunchButton source={via} className="text-link">
-            Geef me een seintje
-          </LaunchButton>
-        )}
       </div>
     </aside>
   )

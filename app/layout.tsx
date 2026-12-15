@@ -24,10 +24,11 @@ const display = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'MAUYI Jelly Serum',
+    default: 'MAUYI | Dagelijkse verzorging',
     template: '%s | MAUYI',
   },
-  description: 'MAUYI Jelly Serum en het journal over dagelijkse huidverzorging.',
+  description:
+    'Ontdek verzorging van MAUYI. Bekijk de collectie en kies de stappen die bij jouw routine passen.',
   authors: [{ name: 'MAUYI', url: BASE_URL }],
   creator: 'MAUYI',
   publisher: 'MAUYI',

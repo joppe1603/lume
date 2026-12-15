@@ -36,8 +36,10 @@ const steps = new Set([
   'form',
   'checkout',
 ])
-const actions = new Set(['interest', 'unsubscribe', 'flow', 'stop', 'remember'])
+const actions = new Set(['unsubscribe', 'flow', 'stop', 'remember', 'withdraw'])
 export async function POST(request: NextRequest, { params }: { params: { action: string } }) {
+  if (params.action === 'interest')
+    return new Response(null, { status: 410, headers: { 'Cache-Control': 'no-store' } })
   if (!actions.has(params.action)) return new Response(null, { status: 404 })
   const source = request.nextUrl.searchParams.get('c')
   const oneClick = params.action === 'stop' && source !== null
@@ -76,6 +78,32 @@ export async function POST(request: NextRequest, { params }: { params: { action:
       payload = JSON.stringify({ token: source })
     } else {
       payload = new TextDecoder().decode(bytes)
+      if (params.action === 'withdraw') {
+        try {
+          JSON.parse(payload)
+        } catch {
+          return new Response(null, { status: 400 })
+        }
+      }
+    }
+    if (params.action === 'withdraw') {
+      const data = JSON.parse(payload)
+      const names = ['order', 'name', 'items', 'email', 'key']
+      if (
+        !data ||
+        typeof data !== 'object' ||
+        Object.keys(data).length !== 5 ||
+        names.some((n) => typeof data[n] !== 'string' || /[\u0000-\u001f\u007f]/.test(data[n])) ||
+        !/^[a-f0-9]{32}$/.test(data.key) ||
+        !data.name.trim() ||
+        !data.order.trim() ||
+        data.name.length > 100 ||
+        data.order.length > 100 ||
+        data.items.length > 160 ||
+        data.email.length > 254 ||
+        !/^\S+@\S+\.\S+$/.test(data.email)
+      )
+        return new Response(null, { status: 400 })
     }
     if (params.action === 'flow') {
       let row

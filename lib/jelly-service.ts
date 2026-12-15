@@ -15,9 +15,13 @@ export const jellyStatus = cache(async function jellyStatus() {
     })
     const data = response.ok ? await response.json() : null
     const sales = data?.sales === true
-    return { sales, reminders: sales && data?.reminders === true }
+    return {
+      sales,
+      reminders: sales && data?.reminders === true,
+      withdrawals: sales || data?.withdrawals === true,
+    }
   } catch {
-    return { sales: false, reminders: false }
+    return { sales: false, reminders: false, withdrawals: false }
   }
 })
 export async function jellySalesOpen() {

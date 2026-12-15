@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useOffer } from '@/components/jelly/Offer'
 import { JELLY_URL } from '@/lib/jelly'
-import { LaunchButton } from './LaunchPanel'
+import OrderButton from '@/components/jelly/OrderButton'
 
 export default function StickyBuy({
   sales,
@@ -16,7 +16,7 @@ export default function StickyBuy({
   href?: string
   bundle?: { href: string; total: number; count: number }
 }) {
-  const { volume, total, extras, quantity } = useOffer()
+  const { volume, total, extras, quantity, pack } = useOffer()
   const [show, setShow] = useState(false)
 
   useEffect(() => {
@@ -32,9 +32,9 @@ export default function StickyBuy({
           if (entry.isIntersecting) visible.add(entry.target)
           else visible.delete(entry.target)
         }
-        setShow((!!panel || pastStart) && visible.size === 0)
+        setShow(pastStart && visible.size === 0)
       },
-      { rootMargin: panel ? '0px 0px -86px' : '0px' },
+      { rootMargin: '0px' },
     )
     observer.observe(start)
     document
@@ -67,36 +67,12 @@ export default function StickyBuy({
           €{total}
         </small>
       </span>
-      {sales || href ? (
-        <a
-          className="action"
-          href={href || JELLY_URL + '?via=' + via + '-balk#verkrijgbaar'}
-          onClick={(event) => {
-            if (!href || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-            const choice = document.querySelector<HTMLElement>(href + ' .pack-selector')
-            const title = document.querySelector(href + ' .product-heading')
-            const panel = document.querySelector(href + ' [data-buy-panel]')
-            const action = panel?.querySelector('.signup-success, button[type="submit"]')
-            if (!title || !choice || !action) return
-            // Keep the selected quantity and the action in view on a short screen.
-            const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 82
-            const bottom = action.getBoundingClientRect().bottom + 14 - window.innerHeight
-            if (bottom <= title.getBoundingClientRect().top - inset) return
-            event.preventDefault()
-            const checked = choice.querySelector<HTMLInputElement>('input:checked')
-            const start = choice.getBoundingClientRect().top - inset
-            const summary = panel?.querySelector<HTMLElement>('.routine-tally')
-            const target = summary || checked || choice
-            const limit = target.getBoundingClientRect().top - inset
-            const anchor = summary ? limit : Math.max(start, bottom)
-            window.scrollBy({ top: Math.max(bottom, Math.min(anchor, limit)) })
-            target.focus({ preventScroll: true })
-          }}
-        >
-          {sales ? 'Bestellen' : 'Geef me een seintje'}
-        </a>
+      {sales && (href || via === 'home') ? (
+        <OrderButton sales={sales} pack={pack} extras={extras} compact />
       ) : (
-        <LaunchButton source={via + '-balk'}>Geef me een seintje</LaunchButton>
+        <a className="action" href={href || JELLY_URL + '?via=' + via + '-balk'}>
+          {sales ? 'Kies je serum' : 'Bekijk serum'}
+        </a>
       )}
     </aside>
   )

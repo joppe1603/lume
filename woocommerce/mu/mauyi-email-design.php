@@ -5,6 +5,7 @@ defined('ABSPATH') || exit;
 // Keep the native order tables, payment URLs, customer notes and existing mail transport.
 function mauyi_order_mail_titles() {
     return [
+        'awcdp_deposit_paid'        => ['Je aanbetaling is ontvangen', 'Je aanbetaling is ontvangen'],
         'customer_processing_order' => ['Bedankt voor je bestelling', 'Je bestelling is ontvangen'],
         'customer_note'             => ['Nieuws over je bestelling', 'Een update over je bestelling'],
         'customer_completed_order'  => ['Je bestelling is afgerond', 'Je bestelling is afgerond'],
@@ -15,6 +16,9 @@ function mauyi_order_mail_titles() {
 }
 
 function mauyi_order_mail_title($email, $fallback) {
+    if (function_exists('ma_is_balance_confirmation') && ma_is_balance_confirmation($email->object??null,$email)) {
+        return 'Je bestelling is volledig betaald';
+    }
     if ($email->id === 'customer_invoice' && $email->object instanceof WC_Order && $email->object->needs_payment()) {
         return 'Je betaalverzoek';
     }
@@ -112,7 +116,7 @@ function mauyi_order_mail_header($doc, $xpath, $email) {
         }
     }
     $isDispatch = $email->id==='customer_note' && str_starts_with((string)($email->customer_note ?? ''),'Je bestelling is verzonden.');
-    $photo = $serum && ($isDispatch || in_array($email->id,['customer_processing_order','customer_completed_order'],true)) && mauyi_order_mail_default($email,'heading');
+    $photo = $serum && ($isDispatch || in_array($email->id,['awcdp_deposit_paid','customer_processing_order','customer_completed_order'],true)) && mauyi_order_mail_default($email,'heading');
     $number = sanitize_text_field($email->object->get_order_number());
     $strap = $doc->createElement('p');
     $strap->appendChild($doc->createTextNode('BESTELLING  #'.$number));
@@ -129,7 +133,7 @@ function mauyi_order_mail_header($doc, $xpath, $email) {
 }
 
 // Instructions are part of the service message, only for products the customer bought.
-add_action('woocommerce_email_after_order_table', static function ($order,$admin,$plain,$email) {
+add_action('woocommerce_email_after_order_table', static function ($order,$admin,$plain,$email=null) {
     if ($admin || !($email instanceof WC_Email) || $email->id!=='customer_completed_order' || !($order instanceof WC_Order) || !str_starts_with(get_locale(),'nl')) return;
     $bought = [];
     foreach ($order->get_items() as $item) {

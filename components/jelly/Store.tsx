@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
+import { Frame } from './Frame'
+import { MoreCare } from '@/components/collectie/Collection'
+export { Frame }
 import {
   JELLY_URL,
   JELLY_INCI,
@@ -11,24 +11,13 @@ import {
   type JellyExtras,
   jellyGuides,
 } from '@/lib/jelly'
-import { Faq } from '@/components/mauyi/Sections'
 import { Plus } from '@/components/mauyi/icons'
 import StickyBuy from '@/components/mauyi/StickyBuy'
 import { OfferPaymentText, OfferProvider, ProductOffer, ProductReturn } from './Offer'
 import ProductGallery, { ProductTargets } from './ProductGallery'
-import { ProductSteps } from '@/components/mauyi/Collection'
 import { SerumRoutine } from './ProductDecision'
 import './store.css'
-
-export function Frame({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <Navbar />
-      {children}
-      <Footer />
-    </>
-  )
-}
+import { shippingText } from '@/lib/merchant'
 
 export function JellyStore({
   sales,
@@ -66,10 +55,7 @@ export function JellyStore({
                     Ingrediënten en geur
                     <Plus size={19} />
                   </summary>
-                  <p>
-                    De gel bevat alcohol, parfum en patchoeli-olie. Geurstoffen liever vermijden? Kies dan een
-                    parfumvrij serum.
-                  </p>
+                  <p>Bevat alcohol, parfum en patchoeli-olie.</p>
                   <p>{JELLY_INCI}.</p>
                   <Link href="/ingredients#inci">Lees de uitleg per ingrediënt</Link>
                 </details>
@@ -86,6 +72,11 @@ export function JellyStore({
                     Het serum wordt in Letland gemaakt. Voor- en achterkant tonen het verpakkingsontwerp van
                     de producent. De sfeerbeelden van de sets, de gel en het aanbrengen zijn met AI gemaakt.
                   </p>
+                  <p>
+                    Verantwoordelijke voor het product in de EU is Nord Beauty SIA, Baložu iela 20A, Rīga,
+                    Letland. Contact voor productveiligheid via{' '}
+                    <a href="mailto:support@selfnamed.com">support@selfnamed.com</a>.
+                  </p>
                   <a href="#zo-gebruik-je-het">Bekijk de routine</a>
                 </details>
                 <details id="levering">
@@ -94,43 +85,14 @@ export function JellyStore({
                     <Plus size={19} />
                   </summary>
                   <OfferPaymentText sales={sales} />
-                  <p>
-                    Na ontvangst van je betaling en vrijgave bij de producent duurt de bezorging doorgaans zes
-                    werkdagen. Na ontvangst heb je 14 dagen bedenktijd.
-                  </p>
+                  <p>{shippingText} Je hebt 14 dagen bedenktijd na ontvangst.</p>
                   <Link href="/retourbeleid">Bekijk de verzend- en retourvoorwaarden</Link>
                 </details>
               </div>
             </div>
           </section>
-          <section className="product-fit" id="past-het">
-            <figure>
-              <Image
-                src="/jelly/gel.webp"
-                alt="De doorschijnende gel in een dunne laag"
-                fill
-                sizes="(max-width: 760px) 100vw, 40vw"
-              />
-            </figure>
-            <div>
-              <h2 className="heading">Hoe voelt de gel?</h2>
-              <p className="lead">
-                De gel is iets dikker dan water. Hij blijft even op je vingertop liggen en laat zich dun
-                verdelen over je wangen en voorhoofd.
-              </p>
-              <p>
-                Houd je van een lichte laag onder je crème? Dan past de textuur bij je. Controleer ook de
-                geurstoffen op het etiket, vooral als je meestal parfumvrije verzorging gebruikt.
-              </p>
-              <Link className="action action-outline" href="/serumtest?via=product">
-                Doe de serumtest
-              </Link>
-            </div>
-          </section>
           <SerumRoutine />
-          <ProductSteps active="serum" />
-          <Faq sales={sales} id="productvragen" />
-          <JournalShelf />
+          <MoreCare item="jelly-serum" />
           <ProductReturn sales={sales} />
         </main>
         <StickyBuy sales={sales} via="product" href="#verkrijgbaar" />

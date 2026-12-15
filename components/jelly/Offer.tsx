@@ -16,8 +16,7 @@ import {
 } from '@/lib/jelly'
 import { countStep } from '@/lib/jelly-flow'
 import { KeepChoice } from './KeepChoice'
-import { EntrySource, InterestForm } from './Forms'
-import { ShareDuo } from './Share'
+import OrderButton from './OrderButton'
 import { Plus, Check } from '@/components/mauyi/icons'
 
 type Selection = { pack: JellyPack; extras: JellyExtras }
@@ -68,15 +67,9 @@ export function useOffer() {
 
 function PackSelector() {
   const { pack, extras, select } = useContext(Pack)
-  const offer = jellyOffer(pack, extras)
-  const hint = offer.trio
-    ? '€24 minder dan drie losse flacons.'
-    : offer.duo
-      ? '€10 minder dan twee losse flacons.'
-      : 'Een tweede flacon kost €42 extra.'
   return (
-    <fieldset className="pack-selector" aria-describedby="pack-saving">
-      <legend>Kies je aantal</legend>
+    <fieldset className="pack-selector">
+      <legend className="sr-only">Aantal flacons</legend>
       <div>
         {PACKS.map((id) => {
           const item = jellyOffer(id)
@@ -90,13 +83,11 @@ function PackSelector() {
                 onChange={() => select(id, extras)}
               />
               <span>{item.bottles}</span>
-              <b>€{item.total}</b>
-              <small>{id === 'single' ? '30 ml' : '€' + item.unit + ' per stuk'}</small>
+              <small>{id === 'single' ? '€52' : '€' + item.unit + ' per stuk'}</small>
             </label>
           )
         })}
       </div>
-      <p id="pack-saving">{hint}</p>
     </fieldset>
   )
 }
@@ -105,10 +96,7 @@ function RoutineSelector() {
   const { pack, extras, select } = useContext(Pack)
   const { selected, total, extraCost } = jellyOffer(pack, extras)
   const all = jellyOffer(pack, 'both')
-  const [open, setOpen] = useState(extras !== 'none')
-  useEffect(() => {
-    if (extras !== 'none') setOpen(true)
-  }, [extras])
+  const [open, setOpen] = useState(false)
   return (
     <div className="routine-selector">
       <button
@@ -127,19 +115,14 @@ function RoutineSelector() {
           <strong>
             {selected.length
               ? selected.map((id) => PRODUCTS[id].name).join(' + ')
-              : 'Reiniging of dagcrème erbij?'}
+              : 'Voeg reiniging of dagcrème toe'}
           </strong>
-          <small>
-            {selected.length ? '+ €' + extraCost + ' · Keuze aanpassen' : 'Optioneel · vanaf €26'}
-          </small>
+          <small>{selected.length ? '+ €' + extraCost + ' · Keuze aanpassen' : 'Vanaf €26'}</small>
         </span>
         <Plus size={19} />
       </button>
       <div id="routine-choice" hidden={!open}>
-        <p>
-          Gebruik gerust wat je al hebt. Je kunt van elk product één exemplaar toevoegen. Beide bevatten
-          parfum.
-        </p>
+        <p>Beide producten bevatten parfum.</p>
         {COMPANIONS.map((id) => {
           const product = PRODUCTS[id]
           const included = selected.includes(id)
@@ -197,171 +180,67 @@ function RoutineSelector() {
   )
 }
 
-function PaymentChoice({ sales }: { sales: boolean }) {
-  const { pack, extras, total, half, contents } = useOffer()
-  return (
-    <form
-      className="payment-choice"
-      action="/kassa/start"
-      method="post"
-      onSubmit={() => {
-        if (sales) countStep('checkout')
-      }}
-    >
-      <EntrySource />
-      <input type="hidden" name="pack" value={pack} />
-      <input type="hidden" name="extras" value={extras} />
-      <fieldset>
-        <legend>Hoe wil je betalen?</legend>
-        <label>
-          <input type="radio" name="plan" value="deposit" defaultChecked />
-          <span>
-            €{half} bij je bestelling <small>De overige €{half} betaal je na levering.</small>
-          </span>
-        </label>
-        <label>
-          <input type="radio" name="plan" value="full" />
-          <span>
-            €{total} in één keer <small>Je betaalt direct het hele bedrag.</small>
-          </span>
-        </label>
-      </fieldset>
-      <button className="action" type="submit">
-        {sales ? 'Verder naar afrekenen' : 'Open de testcheckout'}
-      </button>
-      <p>
-        {contents} · Totaal €{total} inclusief bezorging in Nederland
-      </p>
-    </form>
-  )
-}
-
-export function ProductOffer({
-  sales,
-  shared,
-  reminders,
-}: {
-  sales: boolean
-  shared: boolean
-  reminders: boolean
-}) {
-  const { pack, extras, quantity, unit, total, perMl, volume, contents, saving } = useOffer()
+export function ProductOffer({ sales, reminders }: { sales: boolean; shared: boolean; reminders: boolean }) {
+  const { pack, extras, total, contents, perMl, volume, selected } = useOffer()
   return (
     <>
       <div className="product-heading">
         <h1 id="product-name">Jelly Serum</h1>
         <strong aria-live="polite" aria-atomic="true">
           <span className="sr-only">{contents} voor </span>€{total}
-          {extras !== 'none' && <small>hele set</small>}
         </strong>
       </div>
-      {extras !== 'none' && (
-        <p className="included-extras">
-          Met{' '}
-          {extras === 'milk'
-            ? 'reinigingsmelk'
-            : extras === 'cream'
-              ? 'dagcrème'
-              : 'reinigingsmelk en dagcrème'}
-        </p>
-      )}
       <p className="product-unit">
-        {extras !== 'none' && 'Serum · '}
-        {volume} &nbsp; / &nbsp; €{perMl} per ml
+        {volume} · €{perMl} per ml{extras !== 'none' ? ' serum' : ''}
       </p>
-      <p className="product-summary">
-        {extras === 'both'
-          ? 'Reinigingsmelk, een dun laagje serum en dagcrème. Drie stappen voor de ochtend, samen in één pakket.'
-          : extras === 'milk'
-            ? 'Masseer de reinigingsmelk in en spoel af met water. Breng daarna een dun laagje Jelly Serum aan onder je eigen crème.'
-            : extras === 'cream'
-              ? 'Breng na het reinigen eerst het lichte Jelly Serum aan. Gebruik daarna de dagcrème met bisabolol.'
-              : quantity > 1 && shared
-                ? 'Samen bestellen? Dan hebben jullie ieder een flacon voor €' +
-                  unit +
-                  '. Eén van jullie betaalt en ontvangt het hele pakket.'
-                : 'Een lichte gel voor onder je crème. Hyaluronzuur, glycerine en Sodium PCA helpen je huid vocht vast te houden.'}
-      </p>
-      <p className="product-delivery">Inclusief btw en bezorging in Nederland</p>
+      <p className="product-summary">Een lichte gel met hyaluronzuur voor onder je crème.</p>
       <div className="product-purchase">
         <PackSelector />
-        <RoutineSelector />
         <div data-buy-panel id="jouw-keuze">
           {extras !== 'none' && (
-            <div className="routine-tally" tabIndex={-1}>
-              <span>
-                {contents}
-                <small>{saving ? '€' + saving + ' voordeel · ' : ''}Eén bezorgadres</small>
-              </span>
-              <b>€{total}</b>
-            </div>
+            <p className="ma-with-extras">
+              Met {selected.map((k) => PRODUCTS[k].name.toLowerCase()).join(' en ')}.
+            </p>
           )}
-          {sales ? (
-            <PaymentChoice sales />
-          ) : (
-            <>
-              <h2>Binnenkort verkrijgbaar</h2>
-              <InterestForm
-                intro="Je krijgt één e-mail zodra je kunt bestellen."
-                pack={pack}
-                extras={extras}
-              />
-              <details className="ma-preview-buy" id="proefbestelling">
-                <summary>
-                  Probeer de checkout met testgegevens
-                  <Plus />
-                </summary>
-                <p>Deze proef gebruikt testgegevens. Er wordt niets afgeschreven of verzonden.</p>
-                <PaymentChoice sales={false} />
-              </details>
-            </>
-          )}
+          <OrderButton sales={sales} pack={pack} extras={extras} closedProduct />
+          <p className="ma-ship">
+            <a href="#levering">Bezorging inbegrepen</a> · 14 dagen bedenktijd
+          </p>
         </div>
-        <KeepChoice pack={pack} extras={extras} reminders={sales && reminders} />
-        {(quantity > 1 || extras !== 'none') && (
-          <ShareDuo
-            key={pack + extras}
-            pack={pack}
-            extras={extras}
-            label={
-              extras !== 'none'
-                ? 'Deel deze combinatie'
-                : shared
-                  ? 'Deel het ' + pack
-                  : 'Vraag iemand om samen te bestellen'
-            }
-          />
-        )}
+        <RoutineSelector />
+        <details className="ma-save-more">
+          <summary>Keuze bewaren</summary>
+          <KeepChoice pack={pack} extras={extras} reminders={sales && reminders} />
+        </details>
       </div>
     </>
   )
 }
 
 export function OfferPaymentText({ sales }: { sales: boolean }) {
-  const { half, total } = useOffer()
+  const { total } = useOffer()
   return (
     <p id="bezorging">
-      {sales ? 'Je kunt' : 'Zodra de verkoop begint kun je'} voor je keuze €{half} bij je bestelling en €
-      {half} na levering betalen, of €{total} in één keer.
+      €{total} inclusief btw en standaardbezorging in Nederland.{' '}
+      {sales
+        ? 'Betaal in één keer met iDEAL of achteraf na akkoord van Billink.'
+        : 'Bestellen is tijdelijk niet mogelijk.'}
     </p>
   )
 }
 
 export function ProductReturn({ sales }: { sales: boolean }) {
-  const { contents, total, extras, pack } = useOffer()
+  const { contents, pack, extras } = useOffer()
+  if (!sales) return null
   return (
     <aside className="product-return" data-hide-sticky>
       <div>
-        <h2>
-          {extras !== 'none' ? 'Jouw routine' : pack === 'single' ? 'Jelly Serum' : 'Jelly Serum ' + pack}
-        </h2>
-        <p>
-          {contents} · €{total} inclusief bezorging in Nederland
-        </p>
+        <h2>{contents}</h2>
+        <a href="#verkrijgbaar" className="text-link">
+          Keuze aanpassen
+        </a>
       </div>
-      <a className="action" href="#jouw-keuze">
-        {sales ? 'Kies je betaling' : 'Mail me bij de lancering'}
-      </a>
+      <OrderButton sales={sales} pack={pack} extras={extras} compact />
     </aside>
   )
 }

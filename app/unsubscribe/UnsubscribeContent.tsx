@@ -43,12 +43,12 @@ export default function UnsubscribeContent() {
 
   return (
     <main className="j-page">
-      <h1>{state === 'done' ? 'Afmelding verwerkt' : 'Afmelden voor de wachtlijst'}</h1>
+      <h1>{state === 'done' ? 'Afmelding verwerkt' : 'Afmelden voor Reset Serum'}</h1>
       {state === 'done' ? (
-        <p role="status">Je verzoek om je van de eerdere MAUYI-wachtlijst af te melden is verwerkt.</p>
+        <p role="status">Je afmelding voor Reset Serum is verwerkt.</p>
       ) : (
         <>
-          <p>Vul het adres in waarmee je je hebt aangemeld voor de eerdere wachtlijst van MAUYI.</p>
+          <p>Vul het e-mailadres van je aanmelding in.</p>
           <form className="j-form" onSubmit={handleSubmit}>
             <label htmlFor="oude-lijst">E-mailadres</label>
             <input
@@ -67,8 +67,8 @@ export default function UnsubscribeContent() {
         </>
       )}
       <p>
-        Voor het lanceringsbericht van het Jelly Serum gebruik je de afmeldlink van je aanmelding. Link kwijt?
-        Mail <a href="mailto:hallo@mauyi.nl?subject=Afmelden%20Jelly%20Serum">hallo@mauyi.nl</a>.
+        Voor Jelly Serum gebruik je de afmeldlink in je e-mail. Link kwijt? Mail{' '}
+        <a href="mailto:hallo@mauyi.nl?subject=Afmelden%20Jelly%20Serum">hallo@mauyi.nl</a>.
       </p>
       <Link href="/" className="text-link">
         Naar de homepage

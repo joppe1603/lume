@@ -1,13 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { matchesPage, searchTerms } from '@/lib/page-search'
+import { searchPages, searchTerms, type SearchPage } from '@/lib/page-search'
+import './catalog-nav.css'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useRef, useState } from 'react'
 import { JELLY_URL } from '@/lib/jelly'
 import Breadcrumbs from '../Breadcrumbs'
-import { LaunchButton } from './LaunchPanel'
 import { Bag, Close, Menu, Search } from './icons'
 
 const productLinks = [
@@ -32,23 +32,70 @@ const serviceLinks = [
   ['/community', 'Contact'],
   ['/retourbeleid', 'Verzending en retour'],
 ]
-type SearchPage = { path: string; label: string }
+function ProductThumb({ photo }: { photo: number | string }) {
+  if (typeof photo === 'string')
+    return (
+      <img
+        alt=""
+        className="cn-thumb"
+        src={'/jelly/' + photo + '.webp'}
+        loading="lazy"
+        width={54}
+        height={54}
+      />
+    )
+  const i = photo % 16
+  return (
+    <span
+      aria-hidden="true"
+      className={'cn-thumb cn-studio' + (photo >= 16 ? ' cn-b' : '')}
+      style={{ backgroundPosition: ((i % 4) * 100) / 3 + '% ' + (Math.floor(i / 4) * 100) / 3 + '%' }}
+    />
+  )
+}
+function CategoryThumb({ index }: { index: number }) {
+  if (index === 6) return <ProductThumb photo={9} />
+  return (
+    <span
+      aria-hidden="true"
+      className="cn-thumb cn-mood"
+      style={{ backgroundPosition: (index % 3) * 50 + '% ' + (index >= 3 ? 100 : 0) + '%' }}
+    />
+  )
+}
 
-export default function Navigation({ sales, pages }: { sales: boolean; pages: SearchPage[] }) {
+export default function Navigation({
+  sales,
+  pages,
+  departments = [],
+}: {
+  sales: boolean
+  pages: SearchPage[]
+  departments?: string[][]
+}) {
   const path = usePathname()
   const menu = useRef<HTMLDialogElement>(null)
   const search = useRef<HTMLDialogElement>(null)
   const shop = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const words = searchTerms(query)
-  const matches = pages.filter((page) => matchesPage(page, words))
-  const suggestions = [...productLinks, ...extrasLinks, ...brandLinks.slice(0, 2), ...serviceLinks]
+  const catalog = departments.length > 1
+  const matches = searchPages(pages, words)
+  const suggestions = catalog
+    ? [
+        ['/shop', 'Alle producten'],
+        ...departments,
+        [JELLY_URL, 'Jelly Serum'],
+        ['/routine/ochtend', 'Stel je ochtendset samen'],
+      ]
+    : [['/shop', 'De collectie'], ...productLinks, ...extrasLinks, ...brandLinks.slice(0, 2), ...serviceLinks]
 
   function links(items: string[][]) {
     return items.map(([href, label]) => (
       <Link
         key={href}
         href={href}
+        prefetch={false}
         onClick={() => menu.current?.close()}
         aria-current={path === href ? 'page' : undefined}
       >
@@ -64,11 +111,9 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
       </a>
       <div className="store-note">
         {sales ? (
-          <Link href="/retourbeleid#bezorging">Bezorging in Nederland inbegrepen</Link>
+          <Link href="/retourbeleid#bezorging">Gratis bezorging in Nederland</Link>
         ) : (
-          <LaunchButton source="aankondiging" className="notice-link">
-            Binnenkort verkrijgbaar <span>Houd me op de hoogte</span>
-          </LaunchButton>
+          <Link href="/shop">Collectie bekijken · Bestellen kan nog niet</Link>
         )}
       </div>
       <header className="masthead">
@@ -97,7 +142,7 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
             >
               Shop
             </button>
-            {links(productLinks)}
+            {links(catalog ? departments.slice(0, 3) : productLinks)}
           </nav>
           <Link href="/" className="wordmark" aria-label="MAUYI, home">
             <img src="/icon.svg" width="31" height="31" alt="" />
@@ -105,7 +150,7 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
           </Link>
           <div className="site-tools">
             <nav className="main-links" aria-label="Ontdekken">
-              {links(brandLinks)}
+              {links(catalog ? [...departments.slice(3, 5), brandLinks[1]] : brandLinks)}
             </nav>
             <button
               type="button"
@@ -130,7 +175,7 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
       </header>
       <dialog
         ref={shop}
-        className="shop-sheet menu-sheet shop-collection"
+        className={'shop-sheet menu-sheet shop-collection' + (catalog ? ' cn-menu' : '')}
         aria-labelledby="shop-heading"
         onClick={(event) => {
           if (event.target === event.currentTarget) shop.current?.close()
@@ -148,12 +193,47 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
               <Close />
             </button>
           </div>
+          <nav aria-label="Alle categorieën" className="ma-collection-menu">
+            {[['/shop', 'Alle producten'], ...departments].map(([href, name], i) => (
+              <Link
+                key={href}
+                href={href}
+                prefetch={false}
+                onClick={() => shop.current?.close()}
+                aria-current={path === href ? 'page' : undefined}
+              >
+                {catalog && i > 0 && <CategoryThumb index={i - 1} />}
+                {name}
+              </Link>
+            ))}
+          </nav>
+          {catalog && (
+            <Link
+              className="cn-build"
+              href="/routine/ochtend#ochtendset"
+              onClick={() => shop.current?.close()}
+            >
+              <ProductThumb photo="routine-set" />
+              <span>
+                Stel je ochtendset samen<small>Jelly Serum, reinigingsmelk en dagcrème</small>
+              </span>
+            </Link>
+          )}
           <nav aria-label="Producten en sets">
             {[
               [JELLY_URL, 'Jelly Serum', '30 ml · €52', 'flacon-en-doos'],
               ['/products/reinigingsmelk', 'Reinigingsmelk', '190 ml · €26 bij je serum', 'reinigingsmelk'],
               ['/products/dagcreme', 'Dagcrème', '50 ml · €36 bij je serum', 'dagcreme-pomp'],
-              [JELLY_URL + '?extra=both&via=menu', 'De complete routine', 'Alle drie · €110', 'routine-set'],
+              ...(catalog
+                ? []
+                : [
+                    [
+                      JELLY_URL + '?extra=both&via=menu',
+                      'De complete routine',
+                      'Alle drie · €110',
+                      'routine-set',
+                    ],
+                  ]),
               [JELLY_URL + '?set=duo&via=menu', 'Jelly Serum voor twee', '2 × 30 ml · €94', 'duo'],
               [JELLY_URL + '?set=trio&via=menu', 'Jelly Serum voor drie', '3 × 30 ml · €132', 'trio'],
             ].map(([href, name, price, image]) => (
@@ -171,14 +251,24 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
               </Link>
             ))}
           </nav>
-          <Link className="text-link" href="/#jouw-routine" onClick={() => shop.current?.close()}>
-            Welke producten passen bij mijn routine?
-          </Link>
+          {catalog ? (
+            <nav className="menu-secondary" aria-label="Meer over MAUYI">
+              {[...productLinks.slice(1), brandLinks[0], brandLinks[2]].map(([href, label]) => (
+                <Link key={href} href={href} onClick={() => shop.current?.close()}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          ) : (
+            <Link className="text-link" href="/#jouw-routine" onClick={() => shop.current?.close()}>
+              Welke producten passen bij mijn routine?
+            </Link>
+          )}
         </div>
       </dialog>
       <dialog
         ref={menu}
-        className="shop-sheet menu-sheet"
+        className={'shop-sheet menu-sheet' + (catalog ? ' cn-menu' : '')}
         aria-label="Menu"
         onClick={(event) => {
           if (event.target === event.currentTarget) menu.current?.close()
@@ -196,8 +286,43 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
               <Close />
             </button>
           </div>
-          <nav className="menu-main" aria-label="Mobiele navigatie">
-            {links([productLinks[0], ...extrasLinks, ...productLinks.slice(1), ...brandLinks])}
+          {catalog && (
+            <nav aria-label="Mobiele navigatie" className="ma-collection-menu">
+              <Link href="/shop" prefetch={false} onClick={() => menu.current?.close()}>
+                Alle producten
+              </Link>
+              {departments.map(([href, label], i) => (
+                <Link
+                  key={href}
+                  href={href}
+                  prefetch={false}
+                  onClick={() => menu.current?.close()}
+                  aria-current={path === href ? 'page' : undefined}
+                >
+                  <CategoryThumb index={i} />
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          )}
+          {catalog && (
+            <Link
+              className="cn-build"
+              href="/routine/ochtend#ochtendset"
+              onClick={() => menu.current?.close()}
+            >
+              <ProductThumb photo="routine-set" />
+              <span>
+                Stel je ochtendset samen<small>Met Jelly Serum vanaf €52</small>
+              </span>
+            </Link>
+          )}
+          <nav className="menu-main" aria-label={catalog ? 'Ontdek MAUYI' : 'Mobiele navigatie'}>
+            {links([
+              ...(catalog ? [] : [['/shop', 'De collectie'], ...departments]),
+              ...productLinks,
+              ...brandLinks,
+            ])}
           </nav>
           <nav className="menu-secondary" aria-label="Klantenservice">
             {links(serviceLinks)}
@@ -220,7 +345,7 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
       </dialog>
       <dialog
         ref={search}
-        className="shop-sheet site-search"
+        className={'shop-sheet site-search' + (catalog ? ' cn-search' : '')}
         aria-labelledby="search-title"
         onClose={() => setQuery('')}
         onClick={(event) => {
@@ -247,42 +372,71 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
               value={query}
               id="search-site"
               autoComplete="off"
-              placeholder="Zoek een product of onderwerp"
+              placeholder={catalog ? 'Product, tint of ingrediënt' : 'Zoek een product of onderwerp'}
+              maxLength={70}
+              enterKeyHint="go"
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key !== 'Escape' || event.nativeEvent.isComposing) return
-                event.preventDefault()
-                search.current?.close()
+                if (event.nativeEvent.isComposing) return
+                if (event.key === 'Escape') {
+                  event.preventDefault()
+                  search.current?.close()
+                }
+                if (event.key === 'Enter' && matches.length) {
+                  event.preventDefault()
+                  search.current?.querySelector<HTMLAnchorElement>('.search-results a')?.click()
+                }
               }}
             />
           </div>
           <p role="status">
             {words.length
-              ? matches.length === 1
-                ? '1 resultaat'
-                : matches.length + ' resultaten'
+              ? matches.length === 0
+                ? 'Geen resultaten'
+                : matches.length === 1
+                  ? '1 resultaat'
+                  : matches.length + ' resultaten'
               : 'Snel naar'}
           </p>
           <nav aria-label="Zoekresultaten" className="search-results">
-            {words.length
-              ? matches.map(({ label, path }) => (
-                  <Link key={path} href={path} onClick={() => search.current?.close()}>
-                    {label}
-                  </Link>
-                ))
-              : suggestions.map(([href, label]) => (
-                  <Link key={href} href={href} onClick={() => search.current?.close()}>
+            {matches.length
+              ? matches.map(({ label, path, photo, variant }) => {
+                  const [name, detail] = label.split(' · ')
+                  const hint = path.startsWith('/routine/')
+                    ? 'Keuzehulp'
+                    : path.startsWith('/shop/')
+                      ? 'Collectie'
+                      : path.startsWith('/journal/')
+                        ? 'Journal'
+                        : ''
+                  return (
+                    <Link key={path} href={path} prefetch={false} onClick={() => search.current?.close()}>
+                      {catalog && photo !== undefined && <ProductThumb photo={photo} />}
+                      {catalog ? (
+                        <span>
+                          {name}
+                          {(variant || detail || hint) && (
+                            <small>{[variant, detail || hint].filter(Boolean).join(' · ')}</small>
+                          )}
+                        </span>
+                      ) : (
+                        label
+                      )}
+                    </Link>
+                  )
+                })
+              : suggestions.map(([href, label], i) => (
+                  <Link key={href} href={href} prefetch={false} onClick={() => search.current?.close()}>
+                    {catalog && i > 0 && i <= departments.length && <CategoryThumb index={i - 1} />}
                     {label}
                   </Link>
                 ))}
           </nav>
-          {!matches.length && (
+          {words.length > 0 && !matches.length && (
             <p>
-              Probeer een ander woord, of{' '}
               <Link className="text-link" href="/community" onClick={() => search.current?.close()}>
-                stel ons je vraag
+                Stel ons je vraag
               </Link>
-              .
             </p>
           )}
           <Link className="text-link" href="/sitemap" onClick={() => search.current?.close()}>

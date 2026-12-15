@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { JELLY_PRICE, JELLY_URL } from '@/lib/jelly'
-import { LaunchButton } from './mauyi/LaunchPanel'
+import { JELLY_URL } from '@/lib/jelly'
+import OrderButton from './jelly/OrderButton'
 
 export default function Hero({ sales }: { sales: boolean }) {
   return (
@@ -28,23 +28,22 @@ export default function Hero({ sales }: { sales: boolean }) {
       </picture>
       <div className="cover-copy">
         <h1 id="home-title">Jelly Serum</h1>
-        <p>Een hydraterende gel met hyaluronzuur en glycerine voor onder je crème.</p>
+        <p>Een lichte gel met hyaluronzuur voor onder je crème.</p>
         <div className="cover-price">
-          <strong>€{JELLY_PRICE}</strong> voor 30 ml <span>Incl. bezorging in Nederland</span>
+          30 ml <span>Incl. bezorging in Nederland</span>
+          {!sales && <span>€52</span>}
         </div>
         <div className="action-row">
-          <Link className="action" href={JELLY_URL + '?via=homepage' + (sales ? '#verkrijgbaar' : '')}>
-            {sales ? 'Bestel het serum' : 'Bekijk het serum'}
-          </Link>
           {sales ? (
-            <Link className="text-link" href="/serumtest?via=homepage">
-              Doe de serumtest
-            </Link>
+            <OrderButton sales={sales} source="home-hero" compact />
           ) : (
-            <LaunchButton source="home-hero" className="text-link">
-              Geef me een seintje
-            </LaunchButton>
+            <Link className="action" href="/shop">
+              Bekijk de collectie
+            </Link>
           )}
+          <Link className="text-link" href={JELLY_URL + '?via=homepage'}>
+            {sales ? 'Productdetails' : 'Bekijk het serum'}
+          </Link>
         </div>
       </div>
     </section>

@@ -4,9 +4,106 @@ defined('ABSPATH') || exit;
 
 function mauyi_is_open() {
     return get_option('mauyi_sales_open') === 'yes' && wp_get_environment_type() === 'production'
+        && function_exists('ma_legal_current') && ma_legal_current()
+        && function_exists('ma_withdraw_limit') && ma_withdraw_limit()
         && get_option('mollie-payments-for-woocommerce_test_mode_enabled') === 'no'
         && str_starts_with((string)get_option('mollie-payments-for-woocommerce_live_api_key'), 'live_');
 }
+
+// The public Woo host also runs with WP_ENVIRONMENT_TYPE=staging. A remote
+// environment is never a payment sandbox for a visitor, even with a saved cart.
+function mauyi_public_store_request() {
+    return wp_get_environment_type() !== 'local' && PHP_SAPI !== 'cli'
+        && !(defined('WP_CLI') && WP_CLI) && !wp_doing_cron()
+        && (!is_admin() || wp_doing_ajax());
+}
+function mauyi_shop_permitted() {
+    if (!mauyi_public_store_request()) return true;
+    static $checking = false;
+    if ($checking || !function_exists('ma_can_take_orders')) return false;
+    // Do not call get_available_payment_gateways() from its own filter.
+    $checking = true;
+    try {
+        return ma_can_take_orders() === true;
+    } catch (Throwable $unavailable) {
+        return false;
+    } finally {
+        $checking = false;
+    }
+}
+function mauyi_shop_closed_response($ajax = false) {
+    nocache_headers();
+    if ($ajax || wp_doing_ajax()) {
+        wp_send_json_error(['message'=>'Bestellen is tijdelijk niet mogelijk.'], 403);
+        exit;
+    }
+    // A fixed public target also works when WordPress is served on the origin host.
+    wp_redirect('https://mauyi.nl/shop', in_array($_SERVER['REQUEST_METHOD'] ?? 'GET',['GET','HEAD'],true) ? 302 : 303);
+    exit;
+}
+// WC_Form_Handler consumes cart and payment POSTs on wp_loaded. Run before
+// session restoration or form processing, including admin-ajax front-end aliases.
+add_action('wp_loaded', static function () {
+    if (!mauyi_public_store_request()) return;
+    $actions = ['add_to_cart','remove_from_cart','get_refreshed_fragments','update_shipping_method',
+        'apply_coupon','remove_coupon','update_order_review','checkout','mauyi_one_cart'];
+    $wc = $_GET['wc-ajax'] ?? $_POST['wc-ajax'] ?? '';
+    $admin = $_POST['action'] ?? $_GET['action'] ?? '';
+    $ajax = (is_string($wc) && in_array(sanitize_key(wp_unslash($wc)), $actions, true))
+        || (wp_doing_ajax() && is_string($admin) && str_starts_with($admin, 'woocommerce_')
+            && in_array(substr($admin, 12), $actions, true));
+    $form = array_intersect(['add-to-cart','remove_item','undo_item','apply_coupon','remove_coupon',
+        'update_cart','woocommerce_checkout_place_order','woocommerce-process-checkout-nonce',
+        'woocommerce_pay','woocommerce-pay-nonce','pay_for_order'],array_keys($_GET + $_POST));
+    if (($ajax || $form) && !mauyi_shop_permitted()) mauyi_shop_closed_response($ajax);
+}, -100);
+add_action('template_redirect', static function () {
+    if (!mauyi_public_store_request()) return;
+    $path = trim(strtolower(rawurldecode((string)wp_parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH))),'/');
+    $path = preg_replace('~^kassa(?:/|$)~','',$path);
+    if ((function_exists('is_order_received_page') && is_order_received_page())
+        || preg_match('~^(?:(?:afrekenen|checkout)/)?(?:order-received|bestelling-ontvangen)(?:/|$)~D',$path)) return;
+    // The bare mount also carries WC provider callbacks. A callback argument
+    // does not change a cart, payment or checkout page into a webhook.
+    if ($path === '' && (isset($_GET['wc-api']) || isset($_GET['wc-ajax']))) return;
+    $checkout = (defined('MAUYI_MOUNTED') && $path === '')
+        || preg_match('~^(?:winkelmand|cart|afrekenen|checkout|start|order-pay|bestelling-betalen)(?:/|$)~D',$path)
+        || (function_exists('is_cart') && is_cart()) || (function_exists('is_checkout') && is_checkout())
+        || (function_exists('is_wc_endpoint_url') && is_wc_endpoint_url('order-pay'));
+    if ($checkout && !mauyi_shop_permitted()) {
+        mauyi_shop_closed_response();
+    }
+}, -100);
+add_filter('woocommerce_add_to_cart_validation', static function ($valid) {
+    return $valid && mauyi_shop_permitted();
+}, 1);
+add_action('woocommerce_checkout_process', static function () {
+    if (!mauyi_shop_permitted()) throw new Exception('Bestellen is tijdelijk niet mogelijk.');
+}, -100);
+
+// MAUYI only supports the classic checkout. Block the Store API checkout
+// before it creates a draft. Do not affect legal, consent or provider routes.
+function mauyi_store_api_gate($result, $server, $request) {
+    if (!mauyi_public_store_request()) return $result;
+    $route = $request->get_route();
+    $paths = [$route];
+    if (preg_match('~^/(?:wc/store/(?:v[0-9]+/)?batch|batch/v[0-9]+)/?$~iD',$route)) {
+        foreach ((array)$request->get_param('requests') as $part) {
+            if (is_array($part) && is_string($part['path'] ?? null)) {
+                $paths[] = (string)wp_parse_url($part['path'],PHP_URL_PATH);
+            }
+        }
+    }
+    foreach ($paths as $path) {
+        if (!preg_match('~^/wc/store/(?:v[0-9]+/)?(cart|checkout)(?:/|$)~iD',$path,$match)) continue;
+        if (strtolower($match[1]) === 'checkout' || !mauyi_shop_permitted()) {
+            return new WP_Error('mauyi_store_unavailable','Gebruik de winkel op mauyi.nl.',['status'=>403]);
+        }
+    }
+    return $result;
+}
+add_filter('rest_pre_dispatch','mauyi_store_api_gate',-100,3);
+add_filter('rest_request_before_callbacks','mauyi_store_api_gate',-100,3);
 
 add_action('init', function () {
     if (!is_blog_installed() || get_option('mauyi_interest_version') === '3') return;
@@ -33,33 +130,18 @@ add_action('init', function () {
 add_action('rest_api_init', function () {
     register_rest_route('mauyi/v1', '/availability', [
         'methods' => 'GET', 'permission_callback' => '__return_true',
-        'callback' => function () { return ['sales' => mauyi_is_open(),'reminders'=>function_exists('mauyi_reminder_available') && mauyi_reminder_available()]; }
+        'callback' => function () {
+            $open=function_exists('ma_can_take_orders') && ma_can_take_orders();
+            return [
+                'sales'=>$open,
+                'reminders'=>$open && function_exists('mauyi_reminder_available') && mauyi_reminder_available(),
+                'withdrawals'=>function_exists('ma_withdraw_limit') && ma_withdraw_limit(),
+            ];
+        }
     ]);
     register_rest_route('mauyi/v1', '/interest', [
-        'methods' => 'POST', 'permission_callback' => '__return_true',
-        'callback' => function ($request) {
-            global $wpdb;
-            $input = $request->get_json_params();
-            $email = strtolower(trim((string) ($input['email'] ?? '')));
-            if (!is_email($email) || strlen($email) > 254 || ($input['consent'] ?? false) !== true) return new WP_Error('invalid', 'Vul een geldig e-mailadres in en geef toestemming voor het lanceringsbericht.', ['status' => 400]);
-            // Count only new subscriptions. Limit transient keys by hourly bucket.
-            $bucket = 'mauyi_interest_' . gmdate('YmdH');
-            $count = (int) get_transient($bucket);
-            if ($count >= 150) return new WP_Error('busy', 'Probeer het over een uur opnieuw.', ['status'=>429]);
-            $source = $input['source'] ?? 'product';
-            $pack = $input['pack'] ?? '';
-            $extras = $input['extras'] ?? 'none';
-            $placement = $input['placement'] ?? '';
-            if (!mauyi_basket($pack === '' ? 'single' : $pack, $extras)) return new WP_Error('invalid', 'Controleer je productkeuze.', ['status'=>400]);
-            if (!in_array($placement, ['product','serumtest','menu','home-balk','home-final','aankondiging','hub-balk','samen','gids','overig','routine','melk','dagcreme'], true)) $placement = '';
-
-            $token = bin2hex(random_bytes(26));
-            $table = $wpdb->prefix . 'mauyi_interest';
-            $ok = $wpdb->query($wpdb->prepare("INSERT INTO $table (email, source, pack, extras, placement, created_at, cancel_hash) VALUES (%s,%s,%s,%s,%s,UTC_TIMESTAMP(),%s) ON DUPLICATE KEY UPDATE id=id", $email, mauyi_entry_source($source), $pack, $extras, $placement, hash('sha256', $token)));
-            if ($ok === false) return new WP_Error('storage', 'Opslaan is niet gelukt. Probeer het later opnieuw.', ['status' => 503]);
-            if ($ok === 1) set_transient($bucket, $count+1, 2*HOUR_IN_SECONDS);
-            return ['ok' => true, 'token' => $token];
-        }
+        'methods'=>'POST', 'permission_callback'=>'__return_true',
+        'callback'=>static fn()=>new WP_Error('closed','Aanmelden is gesloten.',['status'=>410]),
     ]);
     register_rest_route('mauyi/v1', '/unsubscribe', [
         'methods' => 'POST', 'permission_callback' => '__return_true',
@@ -84,7 +166,11 @@ add_action('admin_menu', function () {
 });
 
 // Keep all outgoing WooCommerce messages and merchant notifications inside the test environment.
-add_filter('pre_wp_mail', function ($result) { return mauyi_is_open() ? $result : true; });
+add_filter('pre_wp_mail', function ($result,$attrs) {
+    if (mauyi_is_open()) return $result;
+    if (wp_get_environment_type()==='production' && function_exists('ma_is_withdraw_receipt') && ma_is_withdraw_receipt($attrs)) return $result;
+    return true;
+},10,2);
 add_filter('woocommerce_available_payment_gateways', function ($gateways) {
     if (!mauyi_is_open()) {
         $test = get_option('mollie-payments-for-woocommerce_test_mode_enabled') === 'yes';
@@ -92,6 +178,10 @@ add_filter('woocommerce_available_payment_gateways', function ($gateways) {
     }
     return $gateways;
 });
+// Apply this after gateway extensions, including archived installment retries.
+add_filter('woocommerce_available_payment_gateways', static function ($gateways) {
+    return mauyi_shop_permitted() ? $gateways : [];
+}, PHP_INT_MAX);
 function mauyi_entry_source($source) {
     $allowed = [
         'product', 'homepage', 'routine', 'ingredients', 'faq', 'science', 'community', 'press',
@@ -113,6 +203,7 @@ function mauyi_entry_source($source) {
     return 'product';
 }
 add_action('woocommerce_checkout_create_order', function ($order) {
+    if (!mauyi_shop_permitted()) throw new Exception('Bestellen is tijdelijk niet mogelijk.');
     if (WC()->session) $order->update_meta_data('_mauyi_herkomst', WC()->session->get('mauyi_source', 'product'));
     if (!mauyi_is_open()) $order->update_meta_data('_mauyi_testorder', 'yes');
 });
@@ -144,11 +235,21 @@ add_filter('gettext_deposits-partial-payments-for-woocommerce', function ($trans
 add_action('woocommerce_admin_order_data_after_order_details', function ($order) {
     if ($order->get_parent_id()) return;
     if ($order->get_meta('_mauyi_herkomst')) echo '<p><strong>Ingang op MAUYI</strong> '.esc_html($order->get_meta('_mauyi_herkomst')).'</p>';
-    echo '<div class="order_data_column" style="width:100%;margin-top:16px"><h4>MAUYI · Handmatige verzending</h4>';
+    $auto=function_exists('ma_auto_mode')&&ma_auto_mode();
+    echo '<div class="order_data_column" style="width:100%;margin-top:16px"><h4>MAUYI · '.($auto?'Automatische verwerking':'Handmatige verzending').'</h4>';
     if (!mauyi_is_open() || $order->get_meta('_mauyi_testorder') === 'yes') {
         echo '<p>Testorder. Plaats hiervoor geen leveranciersorder.</p></div>';return;
     }
-    echo '<p>Controleer de bijschrijving op de zakelijke rekening. Vergelijk het ontvangen bedrag met de definitieve leveranciersprijs inclusief verzending en eventuele btw. Geef de order daarna handmatig vrij bij Selfnamed. Bewaar de leveranciersreferentie als privénotitie en stuur de tracking als klantnotitie. Vraag het openstaande deel pas na levering op via de betaalinstructie van de WooCommerce-deelorder.</p></div>';
+    if($auto){
+        $issue=ma_auto_issues()[$order->get_meta('_ma_sale_issue')]??'';
+        echo '<p>'.esc_html($issue ?: (ma_auto_active() ? 'De automatische controles bewaken deze bestelling. Stuur deze niet zelf naar de leverancier.' : 'Automatische verwerking staat stil. Controleer de winkelinstellingen.')).'</p></div>';
+        return;
+    }
+    if ($order->get_meta('_mauyi_sale_plan')==='full') {
+        echo '<p>Automatische verwerking is gepauzeerd. Controleer de betaalstatus, dekking en eventuele leveranciersreferentie. Maak geen tweede bestelling aan.</p></div>';
+        return;
+    }
+    echo '<p>Oud betaalplan. Controleer de bestaande order, bijschrijving en leveranciersreferentie. Alleen voor een openstaand bedrag uit een eerdere deelbetaling geldt de afspraak over betaling na levering.</p></div>';
 });
 
 add_action('template_redirect', function () {
@@ -159,10 +260,11 @@ add_action('template_redirect', function () {
         wp_safe_redirect(wc_get_cart_url());exit;
     }
     if ($path === '/kassa/start') {
+        if (!mauyi_shop_permitted()) mauyi_shop_closed_response();
         $choice = $_POST['plan'] ?? '';
         $pack = $_POST['pack'] ?? 'single';
         $extras = $_POST['extras'] ?? 'none';
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($choice,['deposit','full'],true) || !mauyi_basket($pack, $extras)) {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $choice !== 'full' || !mauyi_basket($pack, $extras)) {
             wp_safe_redirect('https://mauyi.nl/products/jelly-serum');exit;
         }
         $product_id = wc_get_product_id_by_sku('MAU-JELLY-30');

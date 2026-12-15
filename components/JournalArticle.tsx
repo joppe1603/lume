@@ -6,6 +6,7 @@ import LabelCheck from './mauyi/LabelCheck'
 import GuideBridge from './mauyi/GuideBridge'
 import { jellyGuides } from '@/lib/jelly'
 import type { getAllPosts } from '@/lib/journal'
+import { bySlug, collectionPreview, guideList, guideUrl, isInstalled, productUrl } from '@/lib/collectie'
 import './journal-article.css'
 
 type ArticleProps = {
@@ -20,6 +21,74 @@ type ArticleProps = {
   headings?: { id: string; label: string }[]
   related: ReturnType<typeof getAllPosts>
   children: ReactNode
+}
+
+type Route = [string, string]
+function JournalLinks({ slug }: { slug: string }) {
+  const guide = (key: string): Route | undefined => {
+    const item = guideList.find((g) => g.slug === key)
+    if (item) return [guideUrl(item), item.cta]
+  }
+  const product = (key: string): Route | undefined => {
+    const item = bySlug.get(key)
+    if (!item || !(isInstalled(item) || collectionPreview)) return
+    return [productUrl(item), item.name + (isInstalled(item) ? '' : ' · Concept')]
+  }
+  const sequence: Route = ['/journal/skincare-routine-volgorde', 'De volgorde van je routine']
+  const sun: Route = ['/journal/zonnebescherming-skincare-routine', 'Zonnebrand in je routine']
+  const ingredients: Route = ['/ingredients#etiketcheck', 'Lees je etiket']
+  const face: Route = ['/shop/gezicht', 'Alle gezichtsverzorging']
+  const links: Record<string, (Route | undefined)[]> = {
+    'bakuchiol-vs-retinol': [guide('serum-of-olie'), ['/journal/wat-is-bakuchiol', 'Wat is bakuchiol?']],
+    'waarom-minder-beter-werkt': [guide('ochtend'), face],
+    'retinol-beginners-gids': [guide('avond'), sun],
+    'huidbarriere-herstellen': [
+      guide('creme-kiezen'),
+      ['/journal/droge-huid-routine-verzorging', 'Een routine voor de droge huid'],
+    ],
+    'niacinamide-serum-gids': [guide('serum-of-olie') || sequence, product('niacinamide-exosomen-serum')],
+    'vitamine-c-serum-gids': [guide('ochtend'), product('vitamine-c-serum')],
+    'hyaluronzuur-serum-gids': [guide('creme-kiezen'), product('jelly-serum')],
+    'huidverzorging-routine-ochtend-avond': [
+      ['/routine/ochtend#ochtendset', 'Stel je eigen ochtendset samen'],
+      guide('avond'),
+    ],
+    'retinol-niacinamide-samen-gebruiken': [sequence, ingredients],
+    'pigmentvlekken-verminderen-serum': [['/journal/acne-littekens-verminderen', 'Litteken of vlekje?'], sun],
+    'retinol-bijwerkingen-gevoelige-huid': [
+      ingredients,
+      ['/journal/huidbarriere-herstellen', 'Lees over de huidbarrière'],
+    ],
+    'porieen-verkleinen-tips': [guide('reinigen'), ingredients],
+    'skincare-routine-volgorde': [guide('ochtend'), guide('avond')],
+    'collageen-stimuleren-huid': [guide('creme-kiezen'), sun],
+    'niacinamide-gevoelige-huid': [ingredients, ['/journal/niacinamide-serum-gids', 'Lees over niacinamide']],
+    'bakuchiol-zwangerschap': [['/journal/wat-is-bakuchiol', 'Wat is bakuchiol?'], ingredients],
+    'wat-is-bakuchiol': [
+      guide('serum-of-olie'),
+      ['/journal/bakuchiol-vs-retinol', 'Bakuchiol en retinol vergelijken'],
+    ],
+    'acne-littekens-verminderen': [
+      ['/journal/pigmentvlekken-verminderen-serum', 'Een vlekje na een puistje'],
+      sun,
+    ],
+    'zonnebescherming-skincare-routine': [guide('ochtend'), sequence],
+    'droge-huid-routine-verzorging': [guide('creme-kiezen') || guide('ochtend'), face],
+  }
+  const visible = links[slug]?.filter((link): link is Route => !!link)
+  if (!visible?.length) return null
+  return (
+    <aside
+      className="mc-journal-link action-row"
+      style={{ justifyContent: 'center', paddingInline: 'var(--gutter)' }}
+    >
+      {visible.map(([href, label]) => (
+        <Link className="text-link" key={href} href={href} prefetch={false}>
+          {label}
+        </Link>
+      ))}
+    </aside>
+  )
 }
 
 export default function JournalArticle({
@@ -74,12 +143,12 @@ export default function JournalArticle({
               )}
               {morning && (
                 <div className="action-row reading-quick">
-                  <Link href="/serumtest" className="action">
-                    Maak mijn routinekaart
+                  <Link
+                    href="/products/jelly-serum?via=huidverzorging-routine-ochtend-avond#verkrijgbaar"
+                    className="action"
+                  >
+                    Bekijk Jelly Serum · 30 ml voor €52
                   </Link>
-                  <a className="text-link" href="#sectie-0">
-                    Bekijk de volgorde
-                  </a>
                 </div>
               )}
               {barrier && (
@@ -147,6 +216,7 @@ export default function JournalArticle({
             </div>
           </div>
         </article>
+        <JournalLinks slug={slug} />
         {related.length > 0 && (
           <section className="journal-shelf" aria-labelledby="meer-lezen">
             <div className="shelf-header">

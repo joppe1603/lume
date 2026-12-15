@@ -2,21 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import {
-  defaultConsent,
-  fullConsent,
-  hasStoredConsent,
-  setConsent,
-  syncConsent,
-  trackEvent,
-} from '@/lib/tracking'
+import { defaultConsent, fullConsent, setConsent, syncConsent, trackEvent } from '@/lib/tracking'
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false)
   const options = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!hasStoredConsent()) setVisible(true)
+    // Optional tracking remains off unless the visitor opens Cookiekeuze and opts in.
     function reopen() {
       setVisible(true)
     }
@@ -25,7 +18,7 @@ export default function CookieBanner() {
   }, [])
 
   useEffect(() => {
-    if (visible && hasStoredConsent()) options.current?.focus({ preventScroll: true })
+    if (visible) options.current?.focus({ preventScroll: true })
   }, [visible])
 
   function choose(all: boolean) {
@@ -46,7 +39,7 @@ export default function CookieBanner() {
       tabIndex={-1}
     >
       <p>
-        Met je toestemming meten we bezoek en campagnes en herkennen we je apparaat.{' '}
+        Mogen we tellen welke pagina’s en stappen worden gebruikt? Je keuze blijft 180 dagen geldig.{' '}
         <Link href="/privacy#cookies">Over cookies</Link>
       </p>
       <div>
@@ -54,7 +47,7 @@ export default function CookieBanner() {
           Alleen noodzakelijk
         </button>
         <button type="button" onClick={() => choose(true)}>
-          Alles accepteren
+          Statistieken toestaan
         </button>
       </div>
     </div>

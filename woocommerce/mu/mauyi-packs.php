@@ -60,7 +60,7 @@ function mauyi_cart_spec($line) {
 function mauyi_cart_matches($check_totals = false) {
     $main = mauyi_current_line();
     if (!$main || !($spec = mauyi_cart_spec($main))) return false;
-    $split = !empty($main['awcdp_deposit']['enable']);
+    if (!empty($main['awcdp_deposit']['enable'])) return false;
     foreach (WC()->cart->get_cart_contents() as $line) {
         if (!mauyi_supplier_product($line['data'] ?? null)) return false;
         $sku = $line['data']->get_sku();
@@ -69,12 +69,11 @@ function mauyi_cart_matches($check_totals = false) {
             || ($line['mauyi_extras'] ?? 'none') !== ($main['mauyi_extras'] ?? 'none')
             || (float)$line['quantity'] !== (float)$want['quantity']
             || (float)$line['data']->get_price() !== (float)$want['unit']
-            || !empty($line['awcdp_deposit']['enable']) !== $split) return false;
+            || !empty($line['awcdp_deposit']['enable'])) return false;
         if ($check_totals) {
             $total = $want['quantity'] * $want['unit'];
             $gross = (float)($line['line_total'] ?? 0) + (float)($line['line_tax'] ?? 0);
-            $deposit = (float)($line['awcdp_deposit']['deposit'] ?? 0);
-            if (round($gross,2) !== (float)$total || ($split && round($deposit,2) !== (float)($total / 2))) return false;
+            if (round($gross,2) !== (float)$total) return false;
         }
         unset($spec[$sku]);
     }
@@ -104,18 +103,12 @@ function mauyi_price_jelly_line($item) {
     // Cloning keeps every discount local to this cart.
     $item['data'] = clone $item['data'];
     $item['data']->set_price((string)$unit);
-    if (!empty($item['awcdp_deposit']['enable'])) $item['awcdp_deposit']['original_price'] = $unit;
     return $item;
 }
 add_filter('woocommerce_add_cart_item', 'mauyi_price_jelly_line', 5);
 add_filter('woocommerce_get_cart_item_from_session', 'mauyi_price_jelly_line', 15);
-add_filter('awcdp_product_deposit_amount', static function ($value, $id) {
-    $spec = $GLOBALS['mauyi_setting_pack'] ?? mauyi_cart_spec(mauyi_current_line());
-    if (!$spec) return $value;
-    $product = wc_get_product($id);
-    return $product && isset($spec[$product->get_sku()]) ? $spec[$product->get_sku()]['unit'] / 2 : $value;
-}, 20, 2);
-
+// All new MAUYI checkouts use a single order total. Never reinterpret an old
+// deposit request as permission to charge the full amount.
 // Companion products are hidden in Woo and selected only as part of a serum routine.
 add_filter('woocommerce_is_purchasable', static function ($can_buy, $product) {
     $sku = $product->get_sku();
@@ -133,7 +126,7 @@ add_filter('woocommerce_add_to_cart_validation', static function ($ok, $id) {
 
 function mauyi_set_jelly_pack($id, $pack, $plan, $extras = 'none') {
     $spec = mauyi_basket($pack, $extras);
-    if (!$spec || !in_array($plan,['deposit','full'],true) || isset($GLOBALS['mauyi_setting_pack'])) return false;
+    if (!$spec || $plan !== 'full' || isset($GLOBALS['mauyi_setting_pack'])) return false;
     $cart = WC()->cart;
     $old = $cart->get_cart();
     $previous = $cart->get_removed_cart_contents();
@@ -155,14 +148,14 @@ function mauyi_set_jelly_pack($id, $pack, $plan, $extras = 'none') {
         }
         $changed = true;
         foreach ($old as $key=>$item) $cart->remove_cart_item($key);
-        $_POST['awcdp_deposit_option'] = $_REQUEST['awcdp_deposit_option'] = $plan === 'deposit' ? 'yes' : 'no';
+        $_POST['awcdp_deposit_option'] = $_REQUEST['awcdp_deposit_option'] = 'no';
         if (is_array($_REQUEST['data'] ?? null)) unset($_REQUEST['data']['awcdp_deposit_option']);
         foreach ($items as $pid=>$qty) {
             if (!$cart->add_to_cart($pid, $qty, 0, [], ['mauyi_pack'=>$pack,'mauyi_extras'=>$extras])) return false;
         }
         $cart->calculate_totals();
         $main = mauyi_current_line();
-        $success = mauyi_cart_matches() && !empty($main['awcdp_deposit']['enable']) === ($plan === 'deposit');
+        $success = mauyi_cart_matches() && empty($main['awcdp_deposit']['enable']);
         return $success;
     } finally {
         unset($GLOBALS['mauyi_setting_pack']);
@@ -196,7 +189,7 @@ add_action('woocommerce_cart_item_removed', static function ($key,$cart) {
         if ($row['data']->get_sku() === 'MAU-MILK-190') $extras = 'milk';
         if ($row['data']->get_sku() === 'MAU-DAY-50') $extras = 'cream';
     }
-    mauyi_set_jelly_pack($line['product_id'], mauyi_jelly_pack($line), !empty($line['awcdp_deposit']['enable']) ? 'deposit' : 'full', $extras);
+    mauyi_set_jelly_pack($line['product_id'], mauyi_jelly_pack($line), 'full', $extras);
     $cart->set_removed_cart_contents([]);
 }, 10, 2);
 add_action('woocommerce_check_cart_items', static function () {
@@ -218,10 +211,10 @@ add_action('woocommerce_checkout_update_order_review', static function ($seriali
     $pack = $input['mauyi_choice'] ?? '';
     $item = mauyi_current_line();
     if (!$item || !is_string($pack) || !isset(MAUYI_JELLY_PACKS[$pack])) return;
-    $current = !empty($item['awcdp_deposit']['enable']) ? 'deposit' : 'full';
-    $plan = $input['mauyi_plan'] ?? $current;
+    if (!empty($item['awcdp_deposit']['enable'])) return;
+    $plan = $input['mauyi_plan'] ?? 'full';
     $extras = isset($input['mauyi_edit_extras']) ? mauyi_post_extras($input) : ($item['mauyi_extras'] ?? 'none');
-    if (!in_array($plan,['deposit','full'],true) || ($pack === mauyi_jelly_pack($item) && $current === $plan && $extras === ($item['mauyi_extras'] ?? 'none'))) return;
+    if ($plan !== 'full' || ($pack === mauyi_jelly_pack($item) && $extras === ($item['mauyi_extras'] ?? 'none'))) return;
     if (!mauyi_set_jelly_pack($item['product_id'], $pack, $plan, $extras)) {
         wc_add_notice('We konden je bestelling niet aanpassen. Controleer je keuze en probeer het opnieuw.', 'error');
     }
@@ -230,9 +223,10 @@ add_action('woocommerce_checkout_update_order_review', static function ($seriali
 add_action('woocommerce_checkout_process', 'mauyi_validate_pack');
 function mauyi_validate_pack() {
     $line = mauyi_current_line();
-    $plan = !empty($line['awcdp_deposit']['enable']) ? 'deposit' : 'full';
+    $plan = $_POST['mauyi_plan'] ?? 'full';
     if (!$line || !mauyi_cart_matches(true) || mauyi_jelly_pack($line) !== ($_POST['mauyi_choice'] ?? 'single')
-        || ($line['mauyi_extras'] ?? 'none') !== mauyi_post_extras($_POST) || $plan !== ($_POST['mauyi_plan'] ?? $plan)) {
+        || ($line['mauyi_extras'] ?? 'none') !== mauyi_post_extras($_POST) || $plan !== 'full'
+        || (isset($_POST['awcdp_deposit_option']) && $_POST['awcdp_deposit_option'] !== 'no')) {
         wc_add_notice('Controleer je producten en het bijgewerkte totaal voordat je verdergaat.', 'error');
     }
 }

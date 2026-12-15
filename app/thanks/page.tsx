@@ -1,12 +1,8 @@
-import type { Metadata } from 'next'
-import ThanksContent from './ThanksContent'
+import { redirect } from 'next/navigation'
+import { JELLY_URL } from '@/lib/jelly'
 
-export const metadata: Metadata = {
-  title: 'Je aanmelding',
-  description: 'Informatie over de eerdere aanmeldingen bij MAUYI.',
-  robots: { index: false, follow: false },
-}
-
+// The former signup confirmation must never suggest that a purchase went through.
+// Discard old email and campaign parameters.
 export default function ThanksPage() {
-  return <ThanksContent />
+  redirect(JELLY_URL)
 }

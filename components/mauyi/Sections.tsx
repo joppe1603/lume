@@ -1,19 +1,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { JELLY_URL, JELLY_PRICE, jellyFaq } from '@/lib/jelly'
-import { InterestForm } from '@/components/jelly/Forms'
-import { LaunchButton } from './LaunchPanel'
+import { JELLY_URL, jellyFaq } from '@/lib/jelly'
+import OrderButton from '@/components/jelly/OrderButton'
 import { Plus } from './icons'
 
 type ShopProps = { sales: boolean; via: string }
 
 export function ShopButton({ sales, via }: ShopProps) {
-  return sales ? (
-    <Link className="action" href={JELLY_URL + '?via=' + via + '#verkrijgbaar'}>
-      Bestel het serum
+  return (
+    <Link className="action" href={JELLY_URL + '?via=' + via}>
+      {sales ? 'Kies je serum' : 'Bekijk Jelly Serum'}
     </Link>
-  ) : (
-    <LaunchButton source={via}>Mail me bij de lancering</LaunchButton>
   )
 }
 
@@ -40,28 +37,13 @@ export function Formula() {
       </div>
       <div className="formula-text" id="de-formule">
         <h2 className="heading" id="formula-title">
-          Waarom een jelly?
+          Onder je crème
         </h2>
         <p className="lead">
-          Op je vingertop houdt de druppel zijn vorm. Op je huid strijk je hem uit tot een dun laagje. Daar
-          kan je eigen crème overheen.
+          Verdeel na het reinigen een dun laagje serum over je gezicht. Breng daarna je crème aan.
         </p>
-        <dl>
-          <div>
-            <dt>Hydratatie</dt>
-            <dd>Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden.</dd>
-          </div>
-          <div>
-            <dt>Textuur</dt>
-            <dd>Algin en cellulosegom geven de gel zijn lichte, iets dikkere structuur.</dd>
-          </div>
-          <div>
-            <dt>Geur</dt>
-            <dd>De formule bevat parfum en patchoeli-olie.</dd>
-          </div>
-        </dl>
         <Link className="text-link" href="/ingredients">
-          Bekijk alle ingrediënten
+          Bekijk de ingrediënten
         </Link>
       </div>
     </section>
@@ -128,7 +110,7 @@ export function Faq({ sales, id = 'vragen' }: { sales: boolean; id?: string }) {
 
 export function FinalCta({ sales, via }: ShopProps) {
   return (
-    <section className="closing-offer" id="lancering" data-hide-sticky aria-labelledby="closing-title">
+    <section className="closing-offer" id="jelly-bestellen" data-hide-sticky aria-labelledby="closing-title">
       <figure>
         <Image
           src="/jelly/in-de-hand.webp"
@@ -139,20 +121,10 @@ export function FinalCta({ sales, via }: ShopProps) {
       </figure>
       <div>
         <h2 id="closing-title" className="heading">
-          {sales ? 'Jelly Serum' : 'Een seintje bij de lancering?'}
+          Jelly Serum
         </h2>
-        {sales ? (
-          <>
-            <p className="lead">€{JELLY_PRICE} voor 30 ml, inclusief bezorging in Nederland.</p>
-            <ShopButton sales via={via} />
-          </>
-        ) : (
-          <InterestForm
-            source={via}
-            id={via + '-email'}
-            intro="We sturen je één e-mail zodra je het Jelly Serum kunt bestellen."
-          />
-        )}
+        <p className="lead">30 ml · inclusief bezorging in Nederland</p>
+        <OrderButton sales={sales} source={via} compact />
       </div>
     </section>
   )

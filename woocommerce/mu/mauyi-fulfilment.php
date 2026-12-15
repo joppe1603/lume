@@ -148,6 +148,12 @@ function mauyi_job_transition($id, $action, array $data) {
     if ($test !== (bool)$row->rehearsal || (!$test && !mauyi_is_open())) {
         return new WP_Error('mode', 'Deze order is niet beschikbaar in deze winkelmodus.');
     }
+    if (!$test && in_array($action,['assess','reserve'],true) && function_exists('ma_auto_mode') && ma_auto_mode()) {
+        return new WP_Error('automatic','Deze order gebruikt automatische controle. Er is geen handmatige vrijgave.');
+    }
+    if (!$test && in_array($action,['reserve','delivered'],true) && function_exists('ma_has_withdrawal') && ma_has_withdrawal($id)) {
+        return new WP_Error('withdrawn','Deze bestelling heeft een herroepingsmelding. Controleer de afhandeling.');
+    }
     $changes = [];
     switch ($action) {
         case 'assess':
@@ -172,6 +178,11 @@ function mauyi_job_transition($id, $action, array $data) {
             break;
         case 'reference':
             $previous = ['reserved','attempted'];
+            if (!$test && function_exists('ma_auto_mode') && ma_auto_mode()
+                && ($row->state !== 'attempted' || !$order->get_meta('_selfnamed_order_id')
+                    || (string)$order->get_meta('_selfnamed_order_id') !== (string)($data['reference']??''))) {
+                return new WP_Error('automatic','Vergelijk eerst de order in Selfnamed met de gekoppelde leveranciersreferentie.');
+            }
             $ref = sanitize_text_field($data['reference'] ?? '');
             if (!$ref || strlen($ref)>120) return new WP_Error('reference','Vul de unieke leveranciersreferentie in.');
             $changes = ['state'=>'ordered','supplier_ref'=> $test ? 'TEST-' . substr($ref,0,110) : $ref];
@@ -248,7 +259,7 @@ add_action('admin_menu', function () {
 });
 
 // The supplier plugin also exposes a separate manual sync button. Allow an order POST
-// only from this worker, for the one order whose available cash an operator verified.
+// only from this worker, for a single verified parent order.
 add_filter('pre_http_request', function ($pre, $args, $url) {
     $base = (string)get_option('selfnamed_api_url', '');
     $endpoint = rtrim($base ?: 'https://ds-api.selfnamed.com', '/') . '/orders';
@@ -259,6 +270,11 @@ add_filter('pre_http_request', function ($pre, $args, $url) {
         return new WP_Error('mauyi_supplier_hold','Productie wacht op vrijgave vanuit MAUYI Orderverwerking.');
     }
     unset($GLOBALS['mauyi_supplier_order_in_flight']);
+    $check_order=wc_get_order($order_id);
+    if(!$check_order || !function_exists('ma_supplier_payload_check') ||
+        !ma_supplier_payload_check($args['body']??null,$check_order,$GLOBALS['ma_supply_verified']??false)){
+        return new WP_Error('ma_changed','Bestelling, levergegevens of dekking vereisen controle.');
+    }
     return $pre;
 }, 0, 3);
 
@@ -284,6 +300,13 @@ function mauyi_dispatch_reserved($order_id) {
         if ($order->get_shipping_country() !== 'NL' || !$order->get_shipping_address_1() || !$order->get_shipping_postcode()) return;
     }
 
+    $proof=false;
+    if(!$test){
+        if ($order->get_meta('_selfnamed_order_id') || !function_exists('ma_auto_recheck') ||
+            !function_exists('ma_has_withdrawal') || ma_has_withdrawal($id))return;
+        $proof=ma_auto_recheck($order,$row);
+        if(!$proof)return;
+    }
     $claimed = $wpdb->update($table, ['state'=>'attempted','updated_at'=>current_time('mysql',true)], [
         'order_id'=>$id, 'state'=>'reserved', 'received_cents'=>$row->received_cents,
         'cost_cents'=>$row->cost_cents, 'evidence'=>$row->evidence,
@@ -305,18 +328,24 @@ function mauyi_dispatch_reserved($order_id) {
         return $args;
     };
     add_filter('woocommerce_order_query_args', $scope);
+    $GLOBALS['ma_supply_verified']=$proof;
     $GLOBALS['mauyi_supplier_order_in_flight'] = $id;
     try {
         (new Selfnamed\Model\Orders_Sync())->sync([$id]);
+    } catch (Throwable $problem) {
+        // A timeout may happen after a supplier accepted the request. Never retry this POST.
+        if (function_exists('ma_auto_issue')) ma_auto_issue($order,'uncertain');
     } finally {
-        unset($GLOBALS['mauyi_supplier_order_in_flight']);
+        unset($GLOBALS['mauyi_supplier_order_in_flight'],$GLOBALS['ma_supply_verified']);
         remove_filter('woocommerce_order_query_args', $scope);
     }
     $fresh = wc_get_order($id);
     $ref = $fresh ? $fresh->get_meta('_selfnamed_order_id') : '';
-    if ($ref && $fresh->get_meta('_selfnamed_order_status') !== 'CANCELLED') {
-        mauyi_job_transition($id, 'reference', ['reference'=>(string)$ref]);
-    }
+    if ($ref && !in_array($fresh->get_meta('_selfnamed_order_status'), ['CANCELLED','ERROR','FAILED'], true)) {
+        $done=mauyi_job_transition($id, 'reference', ['reference'=>(string)$ref]);
+        if(is_wp_error($done)&&function_exists('ma_auto_issue'))ma_auto_issue($fresh,'uncertain');
+        elseif(function_exists('ma_auto_clean'))ma_auto_clean($fresh);
+    } elseif (function_exists('ma_auto_issue'))ma_auto_issue($order,'uncertain');
     // A timeout can follow a successful supplier submission. Keep 'attempted' for
     // reconciliation; a retry must never create a second production order.
 }

@@ -1,0 +1,574 @@
+[
+  {
+    "slug": "ochtend",
+    "group": "gezicht",
+    "title": "Een ochtendroutine in drie stappen",
+    "query": "Wat komt eerst, serum of dagcrème?",
+    "lead": "Een lichte gel komt vóór een romige laag. Begin met een schone huid en gebruik daarna alleen wat je die ochtend nodig hebt.",
+    "steps": [
+      {
+        "title": "Reinig",
+        "copy": "Was restjes van de nacht af. Gebruik je een reinigingsmelk, spoel die dan af voordat je iets anders aanbrengt.",
+        "product": "reinigingsmelk"
+      },
+      {
+        "title": "Verdeel een dunne laag",
+        "copy": "Breng een kleine hoeveelheid Jelly Serum aan. Wacht tot het niet meer zichtbaar nat is. Zo schuift de gel minder snel als je er crème over aanbrengt.",
+        "product": "jelly-serum"
+      },
+      {
+        "title": "Sluit af met crème",
+        "copy": "Verdeel de crème van binnen naar buiten. Draag je ook zonbescherming, dan komt die na je dagcrème en voor je make-up.",
+        "product": "dagcreme"
+      }
+    ],
+    "cta": "Bekijk de ochtendroutine",
+    "next": ["reinigen", "creme-kiezen"]
+  },
+  {
+    "slug": "avond",
+    "group": "gezicht",
+    "title": "Make-up verwijderen voor het slapengaan",
+    "query": "Hoe haal je make-up weg zonder een lange routine?",
+    "lead": "Kijk eerst waar nog make-up zit. Waterbestendige mascara vraagt een andere aanpak dan een dunne laag gezichtspoeder.",
+    "steps": [
+      {
+        "title": "Begin bij de ogen",
+        "copy": "Maak een schijfje vochtig met tweefasenremover. Leg het even op het gesloten ooglid voordat je voorzichtig afneemt.",
+        "product": "tweefasen-makeup-remover"
+      },
+      {
+        "title": "Kies één reiniger",
+        "copy": "Met melk haal je de rest van je make-up weg. Liever olie? Kies dan een reiniger die met water emulgeert. Je hebt niet allebei nodig.",
+        "product": "reinigingsmelk"
+      },
+      {
+        "title": "Kijk hoe je huid aanvoelt",
+        "copy": "Wil je na het reinigen iets aanbrengen, kies dan een crème die prettig aanvoelt. Een apart oogproduct blijft een persoonlijke keuze.",
+        "product": "ceramiden-nachtcreme"
+      }
+    ],
+    "cta": "Bekijk de avondroutine",
+    "next": ["reinigen", "ogen"]
+  },
+  {
+    "slug": "krullen",
+    "group": "haar",
+    "title": "Krullen verzorgen op wasdagen",
+    "query": "Welke volgorde werkt voor shampoo, masker en krullenmist?",
+    "lead": "Splits je wasdag op in hoofdhuid, lengtes en styling. Dat maakt het makkelijker te bepalen waar je product nodig hebt.",
+    "steps": [
+      {
+        "title": "Was bij de wortels",
+        "copy": "Maak je haar goed nat en verdeel de shampoo bij je hoofdhuid. Spoel tussen de lokken, ook achter je oren en in je nek.",
+        "product": "krullenshampoo"
+      },
+      {
+        "title": "Verdeel over de lengtes",
+        "copy": "Verdeel de verzorging over secties. Begin bij de punten met ontwarren en werk dan omhoog. Volg de inwerktijd van je gekozen toepassing.",
+        "product": "krullenverzorging-3-in-1"
+      },
+      {
+        "title": "Style per lok",
+        "copy": "Knijp het overtollige water uit je haar. Verdeel de mist gelijkmatig en laat de krul zoveel mogelijk met rust terwijl die droogt.",
+        "product": "krullenmist"
+      }
+    ],
+    "cta": "Bekijk de krullenroutine",
+    "next": ["styling", "keratine"]
+  },
+  {
+    "slug": "keratine",
+    "group": "haar",
+    "title": "Conditioner, haarmasker of leave-in?",
+    "query": "Wanneer kies je welke haarverzorging?",
+    "lead": "Een conditioner spoel je uit, een leave-in blijft in je haar. Een masker kies je als je een extra inwerkmoment wilt. Zo bepaal je zelf hoeveel stappen je nodig hebt.",
+    "steps": [
+      {
+        "title": "Voor een gewone wasdag",
+        "copy": "Werk conditioner door de lengtes na het wassen. Spoel goed uit zodat er geen restjes tussen de haren blijven zitten.",
+        "product": "keratine-conditioner"
+      },
+      {
+        "title": "Als je meer tijd hebt",
+        "copy": "Gebruik je een masker, kijk dan eerst naar de inwerktijd en of je daarnaast nog conditioner nodig hebt. Begin met één uitspoelbaar product.",
+        "product": "keratine-haarmasker"
+      },
+      {
+        "title": "Na het douchen",
+        "copy": "Een mist kun je na het afdrogen op de punten verdelen. Begin met weinig en kijk na het drogen of je de volgende keer meer wilt.",
+        "product": "keratine-leave-in"
+      }
+    ],
+    "cta": "Vergelijk haarverzorging",
+    "next": ["haar-wassen", "styling"]
+  },
+  {
+    "slug": "lichaam",
+    "group": "lichaam",
+    "title": "Bodyserum, crème of olie kiezen",
+    "query": "Wat past bij jouw huid na het douchen?",
+    "lead": "Denk aan wat je na het douchen gaat doen. Voor je je aankleedt wil je misschien een dunne laag. Op een rustige avond is er ruimte voor olie.",
+    "steps": [
+      {
+        "title": "Voor een lichte laag",
+        "copy": "Een serum is makkelijk te verdelen. Kies een geur die je ook prettig vindt als je er later parfum naast draagt.",
+        "product": "lichaamsserum"
+      },
+      {
+        "title": "Voor een vollere textuur",
+        "copy": "Een crème kun je plaatselijk gebruiken. Verdeel wat extra op je ellebogen of schenen als de huid daar droger aanvoelt.",
+        "product": "bodycreme-gevoelige-huid"
+      },
+      {
+        "title": "Voor een glanzende finish",
+        "copy": "Verdeel eerst een paar druppels olie tussen je handpalmen. Laat de olie even intrekken voordat je lichte stoffen aantrekt.",
+        "product": "omega-lichaamsolie"
+      }
+    ],
+    "cta": "Vergelijk bodyverzorging",
+    "next": ["handen", "bad"]
+  },
+  {
+    "slug": "tint-kiezen",
+    "group": "make-up",
+    "title": "Een foundationkleur kiezen",
+    "query": "Hoe vergelijk je foundation en concealer in daglicht?",
+    "lead": "Een kleurnummer zegt iets over de diepte. De woorden warm, koel en neutraal zeggen iets over de ondertoon. Vergelijk altijd binnen de productlijn.",
+    "steps": [
+      {
+        "title": "Begin bij je kaaklijn",
+        "copy": "Vergelijk twee dicht bij elkaar liggende tinten op de overgang van je gezicht naar je hals. Kijk bij een raam en laat de kleur eerst even drogen.",
+        "product": "foundation-peptiden"
+      },
+      {
+        "title": "Kijk waar je dekking wilt",
+        "copy": "Gebruik je alleen plaatselijk make-up, dan kun je met concealer beginnen. Hetzelfde nummer op twee verschillende producten garandeert geen gelijke tint.",
+        "product": "concealer"
+      },
+      {
+        "title": "Vergelijk de textuur",
+        "copy": "Breng je liever direct vanuit de verpakking aan? Bekijk dan een stick. Schermkleuren zijn een indicatie en kunnen afwijken van de werkelijke tint.",
+        "product": "cc-stick-ceramiden"
+      }
+    ],
+    "cta": "Hulp bij je tintkeuze",
+    "next": ["lippen-en-ogen", "creme-kiezen"]
+  },
+  {
+    "slug": "cadeau",
+    "group": "sets",
+    "title": "Een verzorgingsset cadeau geven",
+    "query": "Hoe kies je een verzorgingscadeau zonder iemands huidtype te kennen?",
+    "lead": "Kies een moment dat je van de ander kent. Denk aan een lang bad, een vaste wasdag of een favoriete geur bij de wastafel.",
+    "steps": [
+      {
+        "title": "Voor iemand met een bad",
+        "copy": "Weet je dat iemand graag in bad gaat, dan zijn losse bruisballen een makkelijke manier om meerdere geuren te geven.",
+        "product": "bruisballen-trio"
+      },
+      {
+        "title": "Voor een uitgebreide wasdag",
+        "copy": "Geeft iemand veel aandacht aan krullen, kijk dan naar een set van shampoo tot styling. Ga eerst na welke textuur diegene al gebruikt.",
+        "product": "krullen-set"
+      },
+      {
+        "title": "Voor wie van warme geuren houdt",
+        "copy": "Een doucheset past ook in een badkamer zonder bad. Kies een geurrichting die aansluit op de handzeep of het parfum van de ontvanger.",
+        "product": "warm-spices-set"
+      }
+    ],
+    "cta": "Vind een cadeau",
+    "next": ["bad", "geur"]
+  },
+  {
+    "slug": "geur",
+    "group": "huis",
+    "title": "Een geurkaars kiezen",
+    "query": "Welke geur past bij de ruimte?",
+    "lead": "Denk aan het moment waarop je de ruimte gebruikt. In de badkamer wil je misschien dezelfde geur terug laten komen als in je badzout.",
+    "steps": [
+      {
+        "title": "Groen en aards",
+        "copy": "Mos past bij een groene geurrichting. Kies heide of veldbloemen als je liever een bloemige toon hebt.",
+        "product": "geurkaars-sojawas"
+      },
+      {
+        "title": "Een rustige avond",
+        "copy": "Houd het bij één herkenbare geur. Kies bijvoorbeeld lavendel voor het bad en laat andere sterke geuren achterwege.",
+        "product": "badzout"
+      },
+      {
+        "title": "Voor een klein cadeau",
+        "copy": "Een enkele bruisbal in een bijpassende geur laat de ontvanger zelf een combinatie maken.",
+        "product": "bruisbal"
+      }
+    ],
+    "cta": "Kies je huisgeur",
+    "next": ["bad", "cadeau"]
+  },
+  {
+    "slug": "toilettas",
+    "group": "minis",
+    "title": "Een kleine toilettas inpakken",
+    "query": "Wat neem je mee voor één nacht weg?",
+    "lead": "Leg alleen klaar wat je vanavond en morgenochtend echt gebruikt. Een nieuwe bestemming is geen reden om je hele routine te veranderen.",
+    "steps": [
+      {
+        "title": "Een reiniger",
+        "copy": "Gebruik je thuis al een olie-naar-melk reiniger, dan neemt een sachet minder ruimte in dan de hele fles.",
+        "product": "mini-olie-naar-melk"
+      },
+      {
+        "title": "Eén avondcrème",
+        "copy": "Kies een textuur die je kent. Check op de verpakking of de inhoud van het zakje voor één toepassing is bedoeld.",
+        "product": "mini-nachtcreme"
+      },
+      {
+        "title": "Alleen op wasdagen",
+        "copy": "Was je je haar tijdens de reis? Neem dan een kleine shampoo en eventueel een bijpassende conditioner mee.",
+        "product": "mini-keratine-shampoo"
+      }
+    ],
+    "cta": "Pak je toilettas in",
+    "next": ["douche-en-baard", "haar-wassen"]
+  },
+  {
+    "slug": "reinigen",
+    "group": "gezicht",
+    "title": "Reinigingsmelk, olie of schuim?",
+    "query": "Welke gezichtsreiniger past bij je avondroutine?",
+    "lead": "Let eens op wat je handen doen bij de wastafel. Masseer je graag even, of wil je met een paar handen water klaar zijn?",
+    "steps": [
+      {
+        "title": "Een romige melk",
+        "copy": "Verdeel de melk met je vingertoppen over je gezicht. Spoel af voor je verdergaat met je verzorging.",
+        "product": "reinigingsmelk"
+      },
+      {
+        "title": "Van olie naar melk",
+        "copy": "Wie graag even masseert, kan met olie beginnen. Maak je handen nat en verdeel het water door de olie tot die melkachtig wordt. Spoel af.",
+        "product": "olie-naar-melk"
+      },
+      {
+        "title": "Meteen schuim",
+        "copy": "Liever een luchtige textuur? Verdeel het schuim over je vochtige gezicht en spoel het met water weg.",
+        "product": "reinigingsschuim"
+      }
+    ],
+    "cta": "Vergelijk reinigers",
+    "next": ["avond", "ochtend"]
+  },
+  {
+    "slug": "creme-kiezen",
+    "group": "gezicht",
+    "title": "Een gezichtscrème kiezen",
+    "query": "Wat is het verschil tussen een gelcrème, een lichte dagcrème en een rijke crème?",
+    "lead": "Denk aan wat je na je crème aanbrengt. Op een ochtend met make-up wil je misschien een andere textuur dan vlak voor het slapengaan.",
+    "steps": [
+      {
+        "title": "De textuur van een gel",
+        "copy": "Houd je van gel en wil je daar je verzorging mee afsluiten? Bekijk dan de gelcrème met niacinamide.",
+        "product": "gelcreme-niacinamide"
+      },
+      {
+        "title": "Een dunne laag onder make-up",
+        "copy": "Breng je na je dagcrème ook foundation aan? Kies een lichte textuur en geef elke laag even de tijd om in te trekken.",
+        "product": "lichte-dagcreme"
+      },
+      {
+        "title": "Een voller gevoel",
+        "copy": "Wil je de crème na het aanbrengen nog even op je huid voelen? Deze rijke variant heeft een volle textuur en bevat geen toegevoegd parfum.",
+        "product": "rijke-creme-zonder-parfum"
+      }
+    ],
+    "cta": "Kies je crème",
+    "next": ["serum-of-olie", "ochtend"]
+  },
+  {
+    "slug": "ogen",
+    "group": "gezicht",
+    "title": "Oogcrème, oogserum of patches?",
+    "query": "Welke oogverzorging past bij jouw ochtend?",
+    "lead": "Een crème of serum doseer je zelf. Voor een paar oogpatches neem je even de tijd. Kies de vorm die je graag gebruikt.",
+    "steps": [
+      {
+        "title": "Een aparte crème",
+        "copy": "Gebruik je al een peptidenserum voor je gezicht? In diezelfde lijn vind je een kleine crème voor de oogcontour.",
+        "product": "oogcreme-peptiden"
+      },
+      {
+        "title": "Een serumtextuur",
+        "copy": "Wil je rond je ogen liever een serum gebruiken? Kijk op de flacon of het specifiek voor de oogcontour is bedoeld.",
+        "product": "oogserum-retinol-alternatief"
+      },
+      {
+        "title": "Tijd voor twee patches",
+        "copy": "Met een paar hydrogelpatches hoef je zelf geen hoeveelheid af te meten. De inwerktijd vind je op de verpakking.",
+        "product": "hydrogel-oogpatches"
+      }
+    ],
+    "cta": "Vergelijk oogverzorging",
+    "next": ["avond", "lippen-en-ogen"]
+  },
+  {
+    "slug": "serum-of-olie",
+    "group": "gezicht",
+    "title": "Gezichtsserum of gezichtsolie?",
+    "query": "Wat gaat er onder je crème en wat komt erna?",
+    "lead": "De naam serum vertelt je nog niet hoe het product aanvoelt. Vergelijk een gel, een olieserum en een olie die je als laatste aanbrengt.",
+    "steps": [
+      {
+        "title": "Gel onder je crème",
+        "copy": "Breng een dunne laag Jelly Serum aan. Zodra de gel niet meer nat aanvoelt, kun je er een crème over verdelen.",
+        "product": "jelly-serum"
+      },
+      {
+        "title": "Een serum op oliebasis",
+        "copy": "Ook een serum kan olie als basis hebben. Kijk voor de juiste volgorde bij de gebruiksaanwijzing op het flesje.",
+        "product": "olieserum-retinol-alternatief"
+      },
+      {
+        "title": "Glans als laatste stap",
+        "copy": "Wil je na je crème nog wat glans? Verdeel dan een kleine hoeveelheid gezichtsolie over de plekken die je wilt laten oplichten.",
+        "product": "voedende-gezichtsolie"
+      }
+    ],
+    "cta": "Vergelijk serum en olie",
+    "next": ["ochtend", "creme-kiezen"]
+  },
+  {
+    "slug": "masker-of-scrub",
+    "group": "gezicht",
+    "title": "Kleimasker, scrub of peeling?",
+    "query": "Hoe kies je één extra stap voor je gezicht?",
+    "lead": "Bepaal eerst of je een masker wilt laten zitten of een exfoliant zoekt. Bij een exfoliant kun je kiezen tussen een korrelige scrub en een vloeibare peeling.",
+    "steps": [
+      {
+        "title": "Een masker met klei",
+        "copy": "Wil je alleen je voorhoofd, neus en kin meenemen? Kijk op het etiket waar je het masker kunt aanbrengen en hoe lang je het laat zitten.",
+        "product": "kleimasker"
+      },
+      {
+        "title": "Een scrub voor twee plekken",
+        "copy": "Een scrub herken je aan de korrelige textuur. Deze variant is bedoeld voor zowel je gezicht als je handen.",
+        "product": "gezicht-hand-scrub"
+      },
+      {
+        "title": "Een vloeibare peeling",
+        "copy": "Kies je voor de AHA-peeling, laat de scrub dan achterwege. Volg de gebruiksduur en frequentie op de verpakking.",
+        "product": "aha-peeling"
+      }
+    ],
+    "cta": "Vergelijk maskers en scrubs",
+    "next": ["reinigen", "creme-kiezen"]
+  },
+  {
+    "slug": "hoofdhuid",
+    "group": "haar",
+    "title": "Verzorging voor je hoofdhuid",
+    "query": "Wat is het verschil tussen een hoofdhuidscrub en een exfoliërend serum?",
+    "lead": "Bij een scrub voel je de korrels. Een serum verdeel je als vloeistof tussen de haarwortels. Voor een gewone wasbeurt kun je het bij shampoo houden.",
+    "steps": [
+      {
+        "title": "Gewoon wassen",
+        "copy": "Kies de shampoo voor je hoofdhuid. Of je daarna iets voor de lengtes wilt gebruiken, kun je apart bepalen.",
+        "product": "shampoo-gevoelige-hoofdhuid"
+      },
+      {
+        "title": "Een korrelige textuur",
+        "copy": "De scrub met rozemarijn en munt heeft een voelbare korrel. Lees op het etiket waar deze stap op je wasdag past.",
+        "product": "hoofdhuid-scrub"
+      },
+      {
+        "title": "Liever vloeibaar",
+        "copy": "Met een scheiding in je haar zie je beter waar je het serum verdeelt. Kies voor dit moment één exfoliant.",
+        "product": "hoofdhuid-serum"
+      }
+    ],
+    "cta": "Vergelijk hoofdhuidverzorging",
+    "next": ["haar-wassen", "keratine"]
+  },
+  {
+    "slug": "haar-wassen",
+    "group": "haar",
+    "title": "Welke shampoo kies je?",
+    "query": "Wat past bij jouw wasdag, van een korte douche tot een hele haarlijn?",
+    "lead": "Begin bij de fles die je het vaakst pakt. Wil je één geur door je hele routine, gebruik je al een conditioner of zoek je één fles voor je sporttas?",
+    "steps": [
+      {
+        "title": "Eén geur van begin tot eind",
+        "copy": "De groene, rokerige geur van vetiver komt terug in de bijpassende conditioner. Handig als je graag bij één geur blijft.",
+        "product": "glansshampoo-vetiver"
+      },
+      {
+        "title": "Je eigen conditioner houden",
+        "copy": "Heb je al een favoriete conditioner? Kies dan alleen je shampoo en kijk na het drogen hoe de combinatie je bevalt.",
+        "product": "hydraterende-shampoo"
+      },
+      {
+        "title": "Minder flessen in je sporttas",
+        "copy": "Met een haar- en douchegel gebruik je dezelfde fles voor haar en lichaam. Kijk bij het inpakken ook naar het formaat van 490 ml.",
+        "product": "haar-en-bodywash"
+      }
+    ],
+    "cta": "Kies je shampoo",
+    "next": ["hoofdhuid", "keratine"]
+  },
+  {
+    "slug": "styling",
+    "group": "haar",
+    "title": "Haargel, krullenmist of haarspray?",
+    "query": "Welk stylingproduct past bij de manier waarop je je haar in model brengt?",
+    "lead": "Kies op basis van waar je het product wilt verdelen. Met je vingers werk je per pluk. Met een spray bereik je meerdere lokken tegelijk.",
+    "steps": [
+      {
+        "title": "Vorm per pluk",
+        "copy": "Verdeel een beetje gel over je vingertoppen en werk aan één pluk tegelijk. Zo bepaal je zelf waar de gel terechtkomt.",
+        "product": "flexibele-haargel"
+      },
+      {
+        "title": "Verdeel over je krullen",
+        "copy": "Wil je meerdere krullen tegelijk bereiken? Verdeel de mist per sectie zodat ook de onderste lokken aan bod komen.",
+        "product": "krullenmist"
+      },
+      {
+        "title": "Werk je kapsel af",
+        "copy": "Zit je haar al in model? Deze haarspray zit in een flacon zonder drijfgas. Kijk voor de juiste spuitafstand op het etiket.",
+        "product": "haarspray"
+      }
+    ],
+    "cta": "Kies je stylingproduct",
+    "next": ["krullen", "haar-wassen"]
+  },
+  {
+    "slug": "douche-en-baard",
+    "group": "haar",
+    "title": "Een korte routine voor douche en baard",
+    "query": "Wat neem je mee voor haar, gezicht en baard?",
+    "lead": "Een fles voor haar en lichaam bespaart ruimte op de doucheplank. Voor je gezicht en baard kun je daarna per plek kiezen welke textuur je prettig vindt.",
+    "steps": [
+      {
+        "title": "Onder de douche",
+        "copy": "Met de 2-in-1 douchegel was je je haar en je lichaam uit één fles. De verpakking bevat 490 ml.",
+        "product": "haar-en-bodywash"
+      },
+      {
+        "title": "Voor je gezicht",
+        "copy": "Wil je na het wassen een lichte laag op je gezicht? De gezichtsgel met zink heeft een olievrije textuur.",
+        "product": "gezichtsgel-zink"
+      },
+      {
+        "title": "Voor je baard",
+        "copy": "Verdeel een beetje olie tussen je handpalmen en ga met je vingers door je baard. Met een flacon van 20 ml houd je die stap compact.",
+        "product": "baardolie"
+      }
+    ],
+    "cta": "Bekijk de doucheroutine",
+    "next": ["haar-wassen", "toilettas"]
+  },
+  {
+    "slug": "baby",
+    "group": "lichaam",
+    "title": "Babywasgel, wasschuim en babyshampoo",
+    "query": "Wat is het verschil tussen de drie flessen uit de babylijn?",
+    "lead": "De wasgel en het wasschuim verschillen in textuur en inhoud. De shampoo is het haarproduct in de collectie.",
+    "steps": [
+      {
+        "title": "Wasgel · 390 ml",
+        "copy": "Kies de wasgel als je een vloeibare textuur wilt. Deze fles is ruim twee keer zo groot als die van het wasschuim.",
+        "product": "baby-wasgel"
+      },
+      {
+        "title": "Wasschuim · 150 ml",
+        "copy": "Kies het schuim als je een kleinere flacon zoekt. Dit is met 150 ml de compactste keuze van de drie.",
+        "product": "baby-wasschuim"
+      },
+      {
+        "title": "Shampoo · 400 ml",
+        "copy": "De shampoo is bedoeld voor het haar. Met 400 ml is dit de grootste fles uit de drie.",
+        "product": "babyshampoo"
+      }
+    ],
+    "cta": "Vergelijk de babyproducten",
+    "next": ["cadeau"]
+  },
+  {
+    "slug": "handen",
+    "group": "lichaam",
+    "title": "Handzeep en handcrème op geur kiezen",
+    "query": "Welke geuren passen bij elkaar aan de wastafel?",
+    "lead": "Kies eerst de geur die je na het wassen op je handen wilt ruiken. Begin daarvoor bij de handcrème en zoek er een zeep bij.",
+    "steps": [
+      {
+        "title": "Kruidig of houtachtig",
+        "copy": "Houd je van kruidige geuren, kijk dan naar sandelhout met specerijen. Voor een houtachtige geur is er de combinatie van amber en leer.",
+        "product": "handcreme"
+      },
+      {
+        "title": "Kies de geur van je zeep",
+        "copy": "Probeer gember en kardemom naast kruidig sandelhout, of munt en ceder naast amber en leer. Liever iets fris? Kijk dan naar grapefruit.",
+        "product": "hand-en-bodywash"
+      },
+      {
+        "title": "Dezelfde geur voor je lichaam",
+        "copy": "Wil je de geur van je handcrème ook na het douchen dragen? Beide geuren komen terug in het Silk Skin lichaamsserum.",
+        "product": "lichaamsserum"
+      }
+    ],
+    "cta": "Kies een geur voor je handen",
+    "next": ["lichaam", "geur"]
+  },
+  {
+    "slug": "bad",
+    "group": "lichaam",
+    "title": "Badzout of een bruisbal?",
+    "query": "Welke geur en verpakking kies je voor in bad?",
+    "lead": "Badzout doseer je zelf uit de verpakking. Een bruisbal kies je per bad. Geef je iets cadeau, dan kun je ook verschillende geuren in één doos kiezen.",
+    "steps": [
+      {
+        "title": "Zelf doseren",
+        "copy": "Kies lavendel voor een bloemige geur of sinaasappel en vanille voor een zoetere toon. Op de verpakking vind je de hoeveelheid per bad.",
+        "product": "badzout"
+      },
+      {
+        "title": "Eén geur voor vanavond",
+        "copy": "Een losse bruisbal past bij één badmoment. Kies eucalyptus en munt als je van fris houdt, of vanille en kaneel voor een warme geur.",
+        "product": "bruisbal"
+      },
+      {
+        "title": "Een doos om te geven",
+        "copy": "Met drie bruisballen geef je de ontvanger meerdere geuren om uit te kiezen. Bekijk de twee combinaties Cozy & Fresh en Warm & Woody.",
+        "product": "bruisballen-trio"
+      }
+    ],
+    "cta": "Vergelijk badproducten",
+    "next": ["geur", "cadeau"]
+  },
+  {
+    "slug": "lippen-en-ogen",
+    "group": "make-up",
+    "title": "Mascara en matte lippenstift combineren",
+    "query": "Hoe maak je een korte make-uplook met twee producten?",
+    "lead": "Een laag mascara en een matte lipkleur zijn genoeg voor een snelle look. Bepaal eerst of je je wimpers of je lippen wilt laten opvallen.",
+    "steps": [
+      {
+        "title": "Begin bij je wimpers",
+        "copy": "Beweeg het borsteltje van de aanzet naar de punten. Leg het accent op de buitenste wimpers als je daar meer nadruk wilt.",
+        "product": "mascara"
+      },
+      {
+        "title": "Kies je lipkleur",
+        "copy": "Dusty Rose is gedempt roze. Terracotta Nude heeft een warmere ondertoon. Bekijk je lipkleur bij daglicht voordat je een tweede laag aanbrengt.",
+        "product": "matte-lippenstift"
+      },
+      {
+        "title": "Aan het einde van de dag",
+        "copy": "Schud de flacon tot de twee lagen gemengd zijn. Laat een vochtig schijfje even op je gesloten ooglid rusten voor je de mascara afneemt.",
+        "product": "tweefasen-makeup-remover"
+      }
+    ],
+    "cta": "Bekijk de make-uplook",
+    "next": ["tint-kiezen", "avond"]
+  }
+]

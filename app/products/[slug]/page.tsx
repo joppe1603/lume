@@ -1,3 +1,6 @@
+import { FamilyPage } from '@/components/collectie/Collection'
+import { previews, productUrl } from '@/lib/collectie'
+import { pageMetadata } from '@/lib/site-metadata'
 import ResetArchive from '@/components/jelly/ResetArchive'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -25,21 +28,24 @@ const BASE_URL = 'https://mauyi.nl'
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return getPublicProducts().map((p) => ({ slug: p.slug }))
+  return [...getPublicProducts(), ...previews].map((p) => ({ slug: p.slug }))
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  if (slug === 'reset-serum') return {
-    title: 'Reset Serum · Productarchief',
-    description: 'Informatie over het eerdere Reset Serum-concept en de huidige MAUYI-formule.',
-    alternates: { canonical: BASE_URL + '/products/reset-serum' },
-    robots: { index: false, follow: true },
-  }
+  const family = previews.find((p) => p.slug === slug)
+  if (family)
+    return {
+      ...pageMetadata(productUrl(family), family.name, family.intro, '/collectie/sfeer.webp'),
+      robots: { index: false, follow: true },
+    }
+  if (slug === 'reset-serum')
+    return {
+      title: 'Reset Serum · Productarchief',
+      description: 'Informatie over het eerdere Reset Serum-concept en de huidige MAUYI-formule.',
+      alternates: { canonical: BASE_URL + '/products/reset-serum' },
+      robots: { index: false, follow: true },
+    }
   const product = getProduct(slug)
   if (!product) return {}
   return {
@@ -69,13 +75,11 @@ export async function generateMetadata({
   }
 }
 
-export default async function ProductPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  if (slug === 'reset-serum') return <ResetArchive/>
+  const family = previews.find((p) => p.slug === slug)
+  if (family) return <FamilyPage product={family} />
+  if (slug === 'reset-serum') return <ResetArchive />
   const product = getProduct(slug)
   if (!product || product.hidden) notFound()
 
@@ -86,10 +90,7 @@ export default async function ProductPage({
   let avgRating: number | null = null
   let reviewRows: { name: string; rating: number; body: string; created_at: string }[] = []
   try {
-    const db = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    )
+    const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
     const { data: rows } = await db
       .from('reviews')
       .select('name, rating, body, created_at')
@@ -100,14 +101,14 @@ export default async function ProductPage({
     if (rows && rows.length > 0) {
       reviewRows = rows
       reviewCount = rows.length
-      avgRating = Math.round(rows.reduce((s: number, r: { rating: number }) => s + r.rating, 0) / rows.length * 10) / 10
+      avgRating =
+        Math.round((rows.reduce((s: number, r: { rating: number }) => s + r.rating, 0) / rows.length) * 10) /
+        10
     }
   } catch {}
 
   const availability =
-    product.availability === 'available'
-      ? 'https://schema.org/InStock'
-      : 'https://schema.org/PreOrder'
+    product.availability === 'available' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder'
 
   const productSchema = {
     '@context': 'https://schema.org',
@@ -187,21 +188,32 @@ export default async function ProductPage({
         name: 'Retinol',
         description: 'Vorm van vitamine A die celvernieuwing stimuleert en collageenproductie verhoogt.',
         url: `${BASE_URL}/ingredients/retinol`,
-        sameAs: ['https://en.wikipedia.org/wiki/Retinol', 'https://pubchem.ncbi.nlm.nih.gov/compound/Retinol'],
+        sameAs: [
+          'https://en.wikipedia.org/wiki/Retinol',
+          'https://pubchem.ncbi.nlm.nih.gov/compound/Retinol',
+        ],
       },
       {
         '@type': 'Thing',
         name: 'Niacinamide',
-        description: 'Amidevorm van vitamine B3 die de huidbarrière versterkt en irritatie van retinol buffert.',
+        description:
+          'Amidevorm van vitamine B3 die de huidbarrière versterkt en irritatie van retinol buffert.',
         url: `${BASE_URL}/ingredients/niacinamide`,
-        sameAs: ['https://en.wikipedia.org/wiki/Nicotinamide', 'https://pubchem.ncbi.nlm.nih.gov/compound/Nicotinamide'],
+        sameAs: [
+          'https://en.wikipedia.org/wiki/Nicotinamide',
+          'https://pubchem.ncbi.nlm.nih.gov/compound/Nicotinamide',
+        ],
       },
       {
         '@type': 'Thing',
         name: 'Bakuchiol',
-        description: 'Plantaardig ingrediënt met retinol-achtige effecten, stabiel in zon en veilig tijdens zwangerschap.',
+        description:
+          'Plantaardig ingrediënt met retinol-achtige effecten, stabiel in zon en veilig tijdens zwangerschap.',
         url: `${BASE_URL}/ingredients/bakuchiol`,
-        sameAs: ['https://en.wikipedia.org/wiki/Bakuchiol', 'https://pubchem.ncbi.nlm.nih.gov/compound/Bakuchiol'],
+        sameAs: [
+          'https://en.wikipedia.org/wiki/Bakuchiol',
+          'https://pubchem.ncbi.nlm.nih.gov/compound/Bakuchiol',
+        ],
       },
     ],
   }
@@ -223,27 +235,42 @@ export default async function ProductPage({
       {
         '@type': 'Question',
         name: 'Is dit veilig voor gevoelige huid?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Ja. De formule is ontworpen met gevoelige huid als uitgangspunt. De laagste effectieve retinolconcentratie (0.3%) wordt gebufferd door niacinamide, waardoor irritatie sterk vermindert. Begin met 2–3 avonden per week.' },
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Ja. De formule is ontworpen met gevoelige huid als uitgangspunt. De laagste effectieve retinolconcentratie (0.3%) wordt gebufferd door niacinamide, waardoor irritatie sterk vermindert. Begin met 2–3 avonden per week.',
+        },
       },
       {
         '@type': 'Question',
         name: 'Kan ik dit combineren met vitamine C of SPF?',
-        acceptedAnswer: { '@type': 'Answer', text: "Gebruik vitamine C 's ochtends, dit serum 's avonds. SPF overdag is verplicht — retinol maakt de huid tijdelijk iets gevoeliger voor zon. Combineer dit niet met andere retinol- of exfoliërende producten." },
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Gebruik vitamine C 's ochtends, dit serum 's avonds. SPF overdag is verplicht — retinol maakt de huid tijdelijk iets gevoeliger voor zon. Combineer dit niet met andere retinol- of exfoliërende producten.",
+        },
       },
       {
         '@type': 'Question',
         name: 'Hoe snel zie ik resultaat?',
-        acceptedAnswer: { '@type': 'Answer', text: 'De eerste veranderingen in textuur zijn merkbaar na 3–4 weken bij consistent gebruik. Significant verschil in huidtoon, fijnere lijntjes en kleinere poriën is zichtbaar na 8–12 weken.' },
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'De eerste veranderingen in textuur zijn merkbaar na 3–4 weken bij consistent gebruik. Significant verschil in huidtoon, fijnere lijntjes en kleinere poriën is zichtbaar na 8–12 weken.',
+        },
       },
       {
         '@type': 'Question',
         name: 'Wat als mijn huid reageert?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Lichte warmte, straktheid of een tijdelijke droogheid zijn normaal in de eerste weken. Verlaag de frequentie naar 2 avonden per week. Bij aanhoudende irritatie, stop het gebruik.' },
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Lichte warmte, straktheid of een tijdelijke droogheid zijn normaal in de eerste weken. Verlaag de frequentie naar 2 avonden per week. Bij aanhoudende irritatie, stop het gebruik.',
+        },
       },
       {
         '@type': 'Question',
         name: 'Is dit geschikt tijdens zwangerschap of borstvoeding?',
-        acceptedAnswer: { '@type': 'Answer', text: 'Retinol wordt niet aanbevolen tijdens zwangerschap of borstvoeding. Raadpleeg altijd je huisarts of gynaecoloog.' },
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Retinol wordt niet aanbevolen tijdens zwangerschap of borstvoeding. Raadpleeg altijd je huisarts of gynaecoloog.',
+        },
       },
     ],
   }
@@ -266,17 +293,20 @@ export default async function ProductPage({
     },
   }
 
-  const howToSchema = product.howToUse.length > 0 ? {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: `Hoe gebruik je ${product.name}?`,
-    description: `Stap-voor-stap gebruiksaanwijzing voor ${product.name} van MAUYI.`,
-    step: product.howToUse.map((step, i) => ({
-      '@type': 'HowToStep',
-      position: i + 1,
-      text: step,
-    })),
-  } : null
+  const howToSchema =
+    product.howToUse.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'HowTo',
+          name: `Hoe gebruik je ${product.name}?`,
+          description: `Stap-voor-stap gebruiksaanwijzing voor ${product.name} van MAUYI.`,
+          step: product.howToUse.map((step, i) => ({
+            '@type': 'HowToStep',
+            position: i + 1,
+            text: step,
+          })),
+        }
+      : null
 
   return (
     <>
@@ -288,10 +318,7 @@ export default async function ProductPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
@@ -306,14 +333,17 @@ export default async function ProductPage({
       <Navbar />
 
       <main className="bg-[#FAF8F5] min-h-screen">
-
         {/* ─── BREADCRUMB ───────────────────────────────── */}
         <div className="bg-white border-b border-stone-100">
           <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-4">
             <nav className="flex items-center gap-2 text-xs text-[#9A9590]">
-              <Link href="/" className="hover:text-[#C9A96E] transition-colors">Home</Link>
+              <Link href="/" className="hover:text-[#C9A96E] transition-colors">
+                Home
+              </Link>
               <span className="text-stone-300">/</span>
-              <Link href="/shop" className="hover:text-[#C9A96E] transition-colors">Producten</Link>
+              <Link href="/shop" className="hover:text-[#C9A96E] transition-colors">
+                Producten
+              </Link>
               <span className="text-stone-300">/</span>
               <span className="text-[#1A1A1A] font-medium">{product.name}</span>
             </nav>
@@ -359,9 +389,7 @@ export default async function ProductPage({
                 <div className="w-5 h-px bg-[#C9A96E]" />
                 <span className="section-label">Formule</span>
               </div>
-              <h2
-                className="text-3xl sm:text-4xl font-semibold text-[#1A1A1A] leading-tight mb-3"
-              >
+              <h2 className="text-3xl sm:text-4xl font-semibold text-[#1A1A1A] leading-tight mb-3">
                 Elk ingrediënt.
                 <br />
                 <span
@@ -419,7 +447,6 @@ export default async function ProductPage({
         {/* ─── 8. REVIEWS ───────────────────────────────── */}
         <section className="py-20 bg-[#FAF8F5]">
           <div className="max-w-5xl mx-auto px-6 sm:px-8">
-
             {/* Header */}
             <div className="mb-12">
               <div className="flex items-center gap-3 mb-5">
@@ -447,12 +474,16 @@ export default async function ProductPage({
 
                   {/* Author */}
                   <div className="flex items-center gap-3 pt-4 border-t border-stone-100">
-                    <div className={`w-8 h-8 ${r.color} rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0`}>
+                    <div
+                      className={`w-8 h-8 ${r.color} rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0`}
+                    >
                       {r.initials}
                     </div>
                     <div className="min-w-0">
                       <p className="text-[12px] font-semibold text-[#1A1A1A] truncate">{r.author}</p>
-                      <p className="text-[10px] text-[#9A9590]">{r.skin} · {r.weeks}</p>
+                      <p className="text-[10px] text-[#9A9590]">
+                        {r.skin} · {r.weeks}
+                      </p>
                     </div>
                     <span className="ml-auto text-[9px] font-bold uppercase tracking-[0.15em] text-[#9A9590] bg-stone-100 px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap">
                       Tester
@@ -465,7 +496,8 @@ export default async function ProductPage({
             {/* Pre-launch disclaimer */}
             <div className="mt-8 text-center">
               <p className="text-[12px] text-[#9A9590] font-light">
-                Dit product is in pre-launch. Bovenstaande feedback is afkomstig van sample testers tijdens de ontwikkelfase.
+                Dit product is in pre-launch. Bovenstaande feedback is afkomstig van sample testers tijdens de
+                ontwikkelfase.
               </p>
             </div>
           </div>
@@ -490,25 +522,101 @@ export default async function ProductPage({
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {[
-                  { href: '/products/reset-serum/voor-gevoelige-huid', label: 'Gevoelige huid', desc: 'Retinol zonder irritatie' },
-                  { href: '/products/reset-serum/voor-acne-littekens', label: 'Acne littekens', desc: 'Post-acne pigmentatie vervaagt' },
-                  { href: '/products/reset-serum/voor-rimpels', label: 'Rimpels', desc: 'Klinisch bewezen anti-aging' },
-                  { href: '/products/reset-serum/voor-pigmentatie', label: 'Pigmentatie', desc: 'Donkere vlekken bij de bron' },
-                  { href: '/products/reset-serum/voor-beginners', label: 'Beginners', desc: 'Eerste keer retinol' },
-                  { href: '/products/reset-serum/voor-droge-huid', label: 'Droge huid', desc: 'Zonder uitdroging' },
-                  { href: '/products/reset-serum/voor-ongelijke-huidtextuur', label: 'Huidtextuur', desc: 'Gladde, verfijnde poriën' },
-                  { href: '/products/reset-serum/voor-30-plus', label: '30+ anti-aging', desc: 'Preventieve collageenstimulatie' },
-                  { href: '/products/reset-serum/voor-combinatiehuid', label: 'Combinatiehuid', desc: 'T-zone en wangen in balans' },
-                  { href: '/products/reset-serum/voor-vette-huid', label: 'Vette huid', desc: 'Minder glans, kleinere poriën' },
-                  { href: '/products/reset-serum/voor-40-plus', label: '40+ anti-aging', desc: 'Diepere rimpels aanpakken' },
-                  { href: '/products/reset-serum/voor-zonschade', label: 'Zonschade', desc: 'Fotoveroudering terugdraaien' },
-                  { href: '/products/reset-serum/voor-50-plus', label: '50+ anti-aging', desc: 'Hormonale huid & menopauze' },
-                  { href: '/products/reset-serum/voor-mannen', label: 'Mannen', desc: 'Eenvoudige routine, snel resultaat' },
-                  { href: '/products/reset-serum/voor-grote-porieen', label: 'Grote poriën', desc: 'Talgregulatie & poriënverkleining' },
-                  { href: '/products/reset-serum/voor-dofheid', label: 'Doffe huid', desc: 'Glans & egale huidtoon' },
-                  { href: '/products/reset-serum/voor-hyperpigmentatie', label: 'Hyperpigmentatie', desc: 'Donkere vlekken vervaagd' },
-                  { href: '/products/reset-serum/hoe-te-gebruiken', label: 'Hoe te gebruiken', desc: 'Stap-voor-stap handleiding' },
-                  { href: '/products/reset-serum/bijwerkingen', label: 'Bijwerkingen', desc: 'Wat te verwachten' },
+                  {
+                    href: '/products/reset-serum/voor-gevoelige-huid',
+                    label: 'Gevoelige huid',
+                    desc: 'Retinol zonder irritatie',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-acne-littekens',
+                    label: 'Acne littekens',
+                    desc: 'Post-acne pigmentatie vervaagt',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-rimpels',
+                    label: 'Rimpels',
+                    desc: 'Klinisch bewezen anti-aging',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-pigmentatie',
+                    label: 'Pigmentatie',
+                    desc: 'Donkere vlekken bij de bron',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-beginners',
+                    label: 'Beginners',
+                    desc: 'Eerste keer retinol',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-droge-huid',
+                    label: 'Droge huid',
+                    desc: 'Zonder uitdroging',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-ongelijke-huidtextuur',
+                    label: 'Huidtextuur',
+                    desc: 'Gladde, verfijnde poriën',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-30-plus',
+                    label: '30+ anti-aging',
+                    desc: 'Preventieve collageenstimulatie',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-combinatiehuid',
+                    label: 'Combinatiehuid',
+                    desc: 'T-zone en wangen in balans',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-vette-huid',
+                    label: 'Vette huid',
+                    desc: 'Minder glans, kleinere poriën',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-40-plus',
+                    label: '40+ anti-aging',
+                    desc: 'Diepere rimpels aanpakken',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-zonschade',
+                    label: 'Zonschade',
+                    desc: 'Fotoveroudering terugdraaien',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-50-plus',
+                    label: '50+ anti-aging',
+                    desc: 'Hormonale huid & menopauze',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-mannen',
+                    label: 'Mannen',
+                    desc: 'Eenvoudige routine, snel resultaat',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-grote-porieen',
+                    label: 'Grote poriën',
+                    desc: 'Talgregulatie & poriënverkleining',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-dofheid',
+                    label: 'Doffe huid',
+                    desc: 'Glans & egale huidtoon',
+                  },
+                  {
+                    href: '/products/reset-serum/voor-hyperpigmentatie',
+                    label: 'Hyperpigmentatie',
+                    desc: 'Donkere vlekken vervaagd',
+                  },
+                  {
+                    href: '/products/reset-serum/hoe-te-gebruiken',
+                    label: 'Hoe te gebruiken',
+                    desc: 'Stap-voor-stap handleiding',
+                  },
+                  {
+                    href: '/products/reset-serum/bijwerkingen',
+                    label: 'Bijwerkingen',
+                    desc: 'Wat te verwachten',
+                  },
                 ].map((item) => (
                   <Link
                     key={item.href}
@@ -579,16 +687,26 @@ export default async function ProductPage({
               <div className="w-5 h-px bg-[#C9A96E]" />
               <span className="section-label">Meer lezen</span>
             </div>
-            <h2
-              className="text-2xl sm:text-3xl font-semibold text-[#1A1A1A] mb-8 leading-tight"
-            >
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#1A1A1A] mb-8 leading-tight">
               Uit het MAUYI Journal
             </h2>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
-                { slug: 'bakuchiol-vs-retinol', title: 'Bakuchiol vs retinol: wat is het verschil?', category: 'Ingrediënten' },
-                { slug: 'niacinamide-serum-gids', title: 'Niacinamide serum: wat het doet en welke concentratie werkt', category: 'Ingrediënten' },
-                { slug: 'retinol-beginners-gids', title: 'Retinol voor beginners: hoe je start zonder irritatie', category: 'Ingrediënten' },
+                {
+                  slug: 'bakuchiol-vs-retinol',
+                  title: 'Bakuchiol vs retinol: wat is het verschil?',
+                  category: 'Ingrediënten',
+                },
+                {
+                  slug: 'niacinamide-serum-gids',
+                  title: 'Niacinamide serum: wat het doet en welke concentratie werkt',
+                  category: 'Ingrediënten',
+                },
+                {
+                  slug: 'retinol-beginners-gids',
+                  title: 'Retinol voor beginners: hoe je start zonder irritatie',
+                  category: 'Ingrediënten',
+                },
               ].map((article) => (
                 <Link
                   key={article.slug}
@@ -609,9 +727,7 @@ export default async function ProductPage({
         </section>
 
         {/* ─── 9b. BUNDLE UPSELL ────────────────────────── */}
-        {related.length > 0 && (
-          <PDPBundleUpsell currentProduct={product} relatedProducts={related} />
-        )}
+        {related.length > 0 && <PDPBundleUpsell currentProduct={product} relatedProducts={related} />}
 
         {/* ─── 9c. KLANTREVIEWS ─────────────────────────── */}
         <PDPReviews slug={product.slug} />
@@ -620,7 +736,6 @@ export default async function ProductPage({
         {related.length > 0 && (
           <section className="py-20 bg-white">
             <div className="max-w-5xl mx-auto px-6 sm:px-8">
-
               <div className="mb-12">
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-5 h-px bg-[#C9A96E]" />
@@ -670,11 +785,9 @@ export default async function ProductPage({
                   </Link>
                 ))}
               </div>
-
             </div>
           </section>
         )}
-
       </main>
 
       <Footer />

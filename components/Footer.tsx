@@ -1,21 +1,24 @@
 import Link from 'next/link'
 import { CookieSettings } from './CookieBanner'
 import './footer.css'
+import { shopLinks } from '@/lib/collectie'
+import { merchant } from '@/lib/merchant'
 
 const groups = {
   Verzorging: [
+    ['De collectie', '/shop'],
+    ...shopLinks.map(([url, name]) => [name, url]),
+    ['Stel je ochtendset samen', '/routine/ochtend#ochtendset'],
     ['Jelly Serum', '/products/jelly-serum'],
-    ['Reinigingsmelk', '/products/reinigingsmelk'],
-    ['Dagcrème', '/products/dagcreme'],
     ['Serumtest', '/serumtest'],
     ['Hyaluronzuurserums', '/hyaluronzuur-serum'],
+  ],
+  MAUYI: [
+    ['Journal', '/journal'],
     ['De routine', '/routine'],
     ['Ingrediënten', '/ingredients'],
     ['De formule', '/science'],
     ['Serums vergelijken', '/alternatives'],
-  ],
-  MAUYI: [
-    ['Journal', '/journal'],
     ['Over het merk', '/waarom-mauyi'],
     ['Onze filosofie', '/philosophy'],
     ['Pers en media', '/press'],
@@ -23,6 +26,7 @@ const groups = {
   Service: [
     ['Veelgestelde vragen', '/faq'],
     ['Verzending en retourneren', '/retourbeleid'],
+    ['Aankoop herroepen', '/herroepen'],
     ['Contact', '/community'],
   ],
 }
@@ -61,6 +65,8 @@ export default function Footer() {
             MAUYI
           </Link>
           <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a>
+          <a href={merchant.dial}>{merchant.phone}</a>
+          <Link href="/community#verkoper">Clamz · KVK {merchant.kvk}</Link>
           <div className="brand-footer-social">
             {socialLinks.map((social) => (
               <a
@@ -89,7 +95,7 @@ export default function Footer() {
         ))}
       </div>
       <div className="brand-footer-legal">
-        <span>© {new Date().getFullYear()} MAUYI</span>
+        <span>© {new Date().getFullYear()} MAUYI van Clamz</span>
         <Link href="/privacy">Privacy</Link>
         <CookieSettings />
         <Link href="/voorwaarden">Voorwaarden</Link>

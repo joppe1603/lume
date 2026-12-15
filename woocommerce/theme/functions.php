@@ -8,7 +8,7 @@ add_action('after_setup_theme', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('mauyi-store', get_stylesheet_uri(), [], '2.4.0');
+    wp_enqueue_style('mauyi-store', get_stylesheet_uri(), [], '2.4.2');
 }, 50);
 
 add_filter('woocommerce_return_to_shop_text', function () { return 'Bekijk het Jelly Serum'; });
@@ -45,28 +45,6 @@ add_action('woocommerce_checkout_before_order_review_heading', function () {
 add_action('woocommerce_checkout_after_order_review', function () {
     echo '</section>';
 });
-add_action('woocommerce_review_order_before_payment', function () {
-    if (wp_doing_ajax() || !($item = mauyi_current_line())) return;
-    $split = !empty($item['awcdp_deposit']['enable']);
-    $captions = mauyi_plan_captions($item);
-    ?>
-    <details class="mauyi-choice">
-        <summary>Betaalkeuze aanpassen</summary>
-        <fieldset class="mauyi-options">
-            <legend>Wanneer wil je betalen?</legend>
-            <label>
-                <input type="radio" name="mauyi_plan" value="deposit" <?php checked($split); ?>>
-                <span>In twee delen <?php echo $captions['small.mauyi-split']; ?></span>
-            </label>
-            <label>
-                <input type="radio" name="mauyi_plan" value="full" <?php checked(!$split); ?>>
-                <span>In één keer <?php echo $captions['small.mauyi-whole']; ?></span>
-            </label>
-        </fieldset>
-    </details>
-    <?php
-});
-
 function mauyi_thumbnail($item, $class = '') {
     $sku = isset($item['data']) ? $item['data']->get_sku() : '';
     if (!isset(MAUYI_PRODUCTS[$sku])) return '';
@@ -109,16 +87,10 @@ function mauyi_plan_captions($item) {
     if (!$pack) return [];
     $extras = $item['mauyi_extras'] ?? 'none';
     $total = mauyi_basket_total($pack,$extras);
-    $half = $total / 2;
-    $plan = !empty($item['awcdp_deposit']['enable']) ? 'deposit' : 'full';
-    $parts = [
-        'small.mauyi-split'=>'<small class="mauyi-split" data-pack="' . esc_attr($pack) . '" data-extras="'.esc_attr($extras).'" data-plan="' . $plan . '">€' . $half . ' nu en €' . $half . ' na levering</small>',
-        'small.mauyi-whole'=>'<small class="mauyi-whole">€' . $total . ' bij je bestelling</small>',
-    ];
+    $parts=[];
     $saving = MAUYI_JELLY_PACKS[$pack]['quantity'] * 52 + (isset(MAUYI_ADDONS[$extras]['MAU-MILK-190']) ? 26 : 0)
         + (isset(MAUYI_ADDONS[$extras]['MAU-DAY-50']) ? 36 : 0) - $total;
-    $note = $saving ? '€'.$saving.' voordeel in je set. ' : '';
-    $parts['p.mauyi-set-total'] = '<p class="mauyi-set-total">'.esc_html($note).'Totaal <strong>€'.$total.'</strong> inclusief bezorging.</p>';
+    $parts['p.mauyi-set-total'] = '<p class="mauyi-set-total" data-pack="'.esc_attr($pack).'" data-extras="'.esc_attr($extras).'" data-total="'.esc_attr($total).'"><strong>€'.$total.'</strong> incl. bezorging'.($saving?' · €'.$saving.' voordeel':'').'</p>';
     foreach (['milk'=>'MAU-MILK-190','cream'=>'MAU-DAY-50'] as $name=>$sku) {
         $included = isset(MAUYI_ADDONS[$extras][$sku]);
         $other = $name === 'milk' ? 'cream' : 'milk';
@@ -141,8 +113,10 @@ add_action('woocommerce_checkout_before_order_review', static function () {
     $extras = $item['mauyi_extras'] ?? 'none';
     $captions = mauyi_plan_captions($item);
     ?>
-    <fieldset class="mauyi-options" aria-describedby="mauyi-saving">
-        <legend>Hoeveel Jelly Serum wil je?</legend>
+    <details class="mauyi-choice ma-edit-order">
+    <summary>Aantal wijzigen</summary>
+    <fieldset class="mauyi-options">
+        <legend class="screen-reader-text">Aantal flacons</legend>
         <?php foreach (MAUYI_JELLY_PACKS as $key=>$details) :
             $q = $details['quantity'];
             $price = $q * $details['unit']; ?>
@@ -152,10 +126,10 @@ add_action('woocommerce_checkout_before_order_review', static function () {
                 <b>€<?php echo $price; ?></b>
             </label>
         <?php endforeach; ?>
-        <p id="mauyi-saving">Met twee flacons bespaar je €10 en met drie €24. Alles gaat naar één adres.</p>
     </fieldset>
-    <details class="mauyi-choice mauyi-addons" <?php echo $extras !== 'none' ? 'open' : ''; ?>>
-        <summary>Reiniging en dagcrème kiezen</summary>
+    </details>
+    <details class="mauyi-choice mauyi-addons">
+        <summary>Reiniging en dagcrème</summary>
         <fieldset class="mauyi-options">
             <legend>Welke stap wil je toevoegen?</legend>
             <input type="hidden" name="mauyi_edit_extras" value="1">
@@ -167,7 +141,7 @@ add_action('woocommerce_checkout_before_order_review', static function () {
                     <?php echo $captions['span.mauyi-change-'.$type]; ?>
                 </label>
             <?php endforeach; ?>
-            <p>Allebei erbij voor €58. Dat scheelt €4 vergeleken met apart toevoegen. Beide producten bevatten parfum.</p>
+            <p>Samen €58. Beide bevatten parfum.</p>
         </fieldset>
     </details>
     <?php echo $captions['p.mauyi-set-total']; ?>
@@ -186,17 +160,15 @@ jQuery(function ($) {
         $('#place_order').prop('disabled', true);
         $(document.body).trigger('update_checkout');
     }).on('updated_checkout', function () {
-        var summary = $('.mauyi-split');
+        var summary = $('.mauyi-set-total');
         if (!summary.length) return;
         var pack = $('input[name="mauyi_choice"]:checked').val();
-        var plan = $('input[name="mauyi_plan"]:checked').val();
         var milk = $('input[name="mauyi_milk"]').is(':checked');
         var cream = $('input[name="mauyi_cream"]').is(':checked');
         var extras = milk && cream ? 'both' : milk ? 'milk' : cream ? 'cream' : 'none';
-        var ready = summary.attr('data-pack') === pack && summary.attr('data-plan') === plan && summary.attr('data-extras') === extras;
+        var ready = summary.attr('data-pack') === pack && summary.attr('data-extras') === extras;
         if (!pending && ready) return;
-        var payment = plan === 'deposit' ? summary.text() : $('.mauyi-whole').text();
-        $('.mauyi-confirm').text(ready ? $('.mauyi-set-total').text() + ' ' + payment : 'Controleer je keuze. Het totaal is nog niet bijgewerkt.');
+        $('.mauyi-confirm').text(ready ? summary.text() : 'Controleer je keuze. Het totaal is nog niet bijgewerkt.');
         $('#place_order').prop('disabled', !ready);
         pending = !ready;
     });
@@ -209,7 +181,7 @@ add_action('woocommerce_before_cart', static function () {
     $item = mauyi_current_line();
     if (!$item || !($pack = mauyi_jelly_pack($item))) return;
     $extras = $item['mauyi_extras'] ?? 'none';
-    $plan = !empty($item['awcdp_deposit']['enable']) ? 'deposit' : 'full';
+    $plan = 'full';
     $next = $pack === 'single' ? 'duo' : ($pack === 'duo' ? 'single' : 'duo');
     $title = ['single'=>'Een tweede flacon voor €42 extra', 'duo'=>'Je hebt het duo gekozen', 'trio'=>'Je hebt het trio gekozen'][$pack];
     $copy = ['single'=>'Met een tweede serum bespaar je €10 ten opzichte van twee losse flacons.', 'duo'=>'Je betaalt €47 per flacon. Liever één serum?', 'trio'=>'Je betaalt €44 per flacon. Liever twee serums?'][$pack];
@@ -241,3 +213,161 @@ add_action('woocommerce_thankyou', static function ($id) {
     </aside>
     <?php
 }, 30);
+
+// Preserve native gateway callbacks, but distinguish this payment from the order price.
+function ma_receipt_label($translated,$original){
+    return $original==='Total:'?'Deze termijn:':$translated;
+}
+function ma_receipt_date(){return 'j F Y';}
+function ma_receipt_cleanup(){
+    remove_filter('gettext_woocommerce','ma_receipt_label',55);
+    remove_filter('woocommerce_date_format','ma_receipt_date',55);
+}
+add_action('woocommerce_before_thankyou',static function($id){
+    if (!function_exists('ma_sale_parent'))return;
+    $payment=wc_get_order($id);
+    if (!ma_sale_parent($payment))return;
+    add_filter('woocommerce_date_format','ma_receipt_date',55);
+    if($payment->get_type()==='awcdp_payment')add_filter('gettext_woocommerce','ma_receipt_label',55,2);
+    // End the label change before the gateway and the full order totals are rendered.
+    add_action('woocommerce_thankyou_'.$payment->get_payment_method(),'ma_receipt_cleanup',-9999,0);
+});
+add_action('woocommerce_thankyou','ma_receipt_cleanup',-9999,0);
+add_filter('woocommerce_thankyou_order_received_text',static function($message,$order){
+    if(!function_exists('ma_sale_parent')||!($root=ma_sale_parent($order)))return $message;
+    if($root->has_status('cancelled') && !$root->get_date_paid())return 'Deze bestelling is geannuleerd. Bij een afschrijving helpen we je via hallo@mauyi.nl. Plaats in dat geval geen nieuwe bestelling.';
+    if($root->has_status(['cancelled','refunded']) || (float)$root->get_total_refunded()>0)
+        return 'Voor deze bestelling is een wijziging verwerkt. Controleer je e-mail of neem contact op met Clamz.';
+    if(!$order->has_status(['processing','completed','partially-paid'])||!mauyi_fulfilment_paid($root))
+        return 'We hebben je bestelling ontvangen en wachten nog op de betaalbevestiging. Start geen tweede betaling als het bedrag al is afgeschreven.';
+    if(ma_invoice_purchase($root))return ma_invoice_information($root);
+    $total=(int)round(100*(float)$root->get_total());
+    $got=mauyi_collected_cents($root);
+    $format=static fn($value)=>'€'.number_format($value/100,2,',','.');
+    if ($total>0&&$got*2===$total&&$root->get_meta('_mauyi_sale_plan')==='deposit')
+        return 'Je hebt '.$format($got).' van '.$format($total).' betaald. Pas na levering krijg je een betaalverzoek voor de overige '.$format($total-$got).'.';
+    if($total>0&&$got===$total)return 'Je bestelling van '.$format($total).' is volledig betaald. Er staat geen bedrag meer open.';
+    return $message;
+},25,2);
+// The parent order table already contains both instalments. AWCDP otherwise
+// appends a duplicate English payment schedule and a pending balance.
+add_filter('awcdp_thankyou_show_partial_payments_details',static function($show,$order){
+    if(!function_exists('ma_sale_parent')||!ma_sale_parent($order))return $show;
+    return $order->get_meta('_mauyi_sale_plan')==='deposit'?false:$show;
+},20,2);
+add_filter('woocommerce_order_item_permalink',static function($link,$line,$order){
+    if(!function_exists('ma_sale_parent')||!ma_sale_parent($order)||!is_callable([$line,'get_product']))return $link;
+    $product=$line->get_product();
+    if(!$product)return $link;
+    $routes=['MAU-JELLY-30'=>'jelly-serum','MAU-MILK-190'=>'reinigingsmelk','MAU-DAY-50'=>'dagcreme'];
+    $slug=$routes[$product->get_sku()]??null;
+    return $slug?'https://mauyi.nl/products/'.$slug:$link;
+},25,3);
+
+// Keep Woo's checks on the order key, guest email and the payment session.
+// Amounts and order numbers are shown only on the verified payment form.
+function ma_balance_page_payment(){
+    if(!function_exists('is_checkout_pay_page') || !is_checkout_pay_page() || !isset($_GET['pay_for_order'],$_GET['key']) || !is_string($_GET['key']))return false;
+    $id=absint(get_query_var('order-pay'));
+    if(!$id)return false;
+    $payment=wc_get_order($id);
+    if(!$payment || $payment->get_type()!=='awcdp_payment'
+        || $payment->get_meta('_awcdp_deposits_payment_type')!=='second_payment'
+        || !$payment->get_order_key() || !hash_equals($payment->get_order_key(),wc_clean(wp_unslash($_GET['key']))))return false;
+    $root=ma_sale_parent($payment);
+    return $root && $root->get_meta('_mauyi_sale_plan')==='deposit'?$payment:false;
+}
+add_filter('woocommerce_endpoint_order-pay_title',static function($title){
+    return ma_balance_page_payment()?'Tweede betaling':$title;
+});
+add_filter('pre_do_shortcode_tag',static function($result,$tag){
+    if($result!==false || $tag!=='woocommerce_checkout' || !($payment=ma_balance_page_payment()) || $payment->needs_payment())return $result;
+    return '<div class="woocommerce"><div class="woocommerce-info" role="status">Via deze link kun je nu niets betalen. Heb je al betaald? Je hoeft niets meer te doen. Bij een aanbetaling krijg je pas na levering een betaalverzoek. Vragen? <a href="mailto:hallo@mauyi.nl">Mail MAUYI</a>.</div></div>';
+},20,2);
+add_filter('awcdp_deposits_partial_payment_name',static function($name,$payment,$parent){
+    if(!ma_sale_parent(wc_get_order($parent)))return $name;
+    return match($payment['type']??''){
+        'deposit'=>'Aanbetaling voor bestelling '.absint($parent),
+        'second_payment'=>'Restbetaling voor bestelling '.absint($parent),
+        default=>$name
+    };
+},20,3);
+add_filter('woocommerce_pay_order_button_text',static function($text){
+    if(!($payment=ma_balance_page_payment()))return $text;
+    return 'Betaal €'.number_format((float)$payment->get_total(),2,',','.');
+});
+add_action('before_woocommerce_pay_form',static function($order){
+    if(!($payment=ma_balance_page_payment()) || $payment->get_id()!==$order->get_id())return;
+    $root=ma_sale_parent($order);
+    $format=static fn($amount)=>'€'.number_format((float)$amount,2,',','.');
+    echo '<p class="ma-balance-summary">Je hebt '.$format(mauyi_collected_cents($root)/100).' van '.$format($root->get_total()).' betaald aan Clamz voor bestelling '.esc_html($root->get_order_number()).'. Na deze betaling staat er niets meer open.</p>';
+    add_filter('woocommerce_get_order_item_totals', static function($rows,$display)use($order){
+        if($display->get_id()!==$order->get_id() || !is_array($rows))return $rows;
+        foreach($rows as $key=>$row){
+            if(str_starts_with((string)$key,'fee_'))$rows[$key]['label']='Restbetaling';
+            if($key==='order_total')$rows[$key]['label']='Nu te betalen';
+        }
+        return $rows;
+    },999,2);
+},10,1);
+add_filter('gettext_woocommerce',static function($translated,$text){
+    if($text==='To view this page, you must either %1$slogin%2$s or verify the email address associated with the order.'){
+        if(ma_balance_page_payment())return 'Vul het e-mailadres van je bestelling in om het resterende bedrag te bekijken en te betalen.';
+        if(ma_second_payment_return())return 'Vul voor je betaaloverzicht het e-mailadres van je bestelling in.';
+    }
+    return $translated;
+},30,2);
+
+function ma_second_payment_return(){
+    if(!function_exists('is_order_received_page') || !is_order_received_page()
+        || !isset($_GET['key']) || !is_string($_GET['key']))return false;
+    $id=absint(get_query_var('order-received'));
+    $payment=$id?wc_get_order($id):false;
+    return $payment && $payment->get_type()==='awcdp_payment'
+        && $payment->get_meta('_awcdp_deposits_payment_type')==='second_payment' && $payment->get_order_key()
+        && hash_equals($payment->get_order_key(),wc_clean(wp_unslash($_GET['key'])))
+        && ma_sale_parent($payment);
+}
+add_filter('woocommerce_endpoint_order-received_title',static function($title){
+    return ma_second_payment_return()?'Betaaloverzicht':$title;
+});
+add_filter('woocommerce_thankyou_order_received_text',static function($message,$order){
+    if(!$order && ma_second_payment_return())return 'Controleer hier de status van je tweede betaling. Is er al een bedrag afgeschreven? Betaal dan niet nog een keer.';
+    return $message;
+},26,2);
+
+// The retry screen uses the existing, unpaid order. No supplemental gateway
+// fees are sold by this shop. Keep WordPress admin endpoints off the public route.
+add_action('wp_enqueue_scripts',static function(){
+    if(!function_exists('is_checkout_pay_page') || !is_checkout_pay_page())return;
+    $order=wc_get_order(absint(get_query_var('order-pay')));
+    if(!$order || !ma_sale_parent($order))return;
+    foreach(WC()->payment_gateways()->payment_gateways() as $id=>$gateway){
+        if($gateway->enabled!=='yes'||!str_starts_with($id,'mollie_wc_gateway_'))continue;
+        $settings=get_option($id.'_settings',[]);
+        if(!in_array($settings['payment_surcharge']??'no_fee',['no_fee',''],true))return;
+    }
+    wp_dequeue_script('gatewaySurcharge');
+},9999);
+add_filter('gettext_mollie-payments-for-woocommerce',static function($translated,$text){
+    $labels=[
+        'Order cancelled'=>'Bestelling geannuleerd',
+        ', payment pending.'=>' · Betaling in behandeling',
+        'Your payment was not successful. Please complete your order with a different payment method.'=>'De betaling is niet gelukt. Controleer eerst of er geld is afgeschreven. Zo niet, probeer het hieronder opnieuw.',
+        'You have cancelled your payment. Please complete your order with a different payment method.'=>'Je hebt de betaling afgebroken. Je kunt deze bestelling hieronder alsnog betalen.',
+        'We could not check the status of your earlier payment. Please try again in a moment.'=>'We kunnen je vorige betaling nog niet controleren. Wacht even voordat je opnieuw betaalt.',
+        'Payment failed due to: Mollie is out of service. Please try again later.'=>'Betalen is tijdelijk niet mogelijk. Probeer het later opnieuw.',
+    ];
+    return $labels[$text]??$translated;
+},30,2);
+add_filter('woocommerce_endpoint_order-pay_title',static function($title){
+    if(!is_checkout_pay_page()||ma_balance_page_payment())return $title;
+    return 'Betaling afronden';
+},30);
+add_filter('woocommerce_pay_order_button_text',static function($text){
+    if(!is_checkout_pay_page()||ma_balance_page_payment() || !is_string($_GET['key']??null))return $text;
+    $order=wc_get_order(absint(get_query_var('order-pay')));
+    if(!$order||!ma_sale_parent($order)||!$order->get_order_key()
+        || !hash_equals($order->get_order_key(),wc_clean(wp_unslash($_GET['key']))) || $order->get_currency()!=='EUR')return $text;
+    return 'Betaal €'.number_format((float)$order->get_total(),2,',','.');
+},30);

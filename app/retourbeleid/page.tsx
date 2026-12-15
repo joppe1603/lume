@@ -1,78 +1,83 @@
+import { jellySalesOpen } from '@/lib/jelly-service'
 import Link from 'next/link'
 import Editorial from '@/components/jelly/Editorial'
 import { pageMetadata } from '@/lib/site-metadata'
-
-const description =
-  'Lees waar MAUYI bezorgt, wanneer je een verzendbericht krijgt en hoe je een retour of beschadigde levering meldt.'
+import { shippingText } from '@/lib/merchant'
+import { WithdrawalRights } from '@/components/jelly/Merchant'
 export const metadata = pageMetadata(
   '/retourbeleid',
   'Verzending en retourneren',
-  description,
+  'Waar MAUYI bezorgt en hoe je je aankoop kunt herroepen of een klacht meldt.',
   '/jelly/flacon-en-doos.webp',
 )
-
-export default function RetourbeleidPage() {
+export default async function ReturnPolicy() {
+  const sales = await jellySalesOpen()
   return (
     <Editorial
       title="Verzending en retour"
-      intro="We bezorgen in Nederland. De standaardbezorging zit in de prijs van het Jelly Serum. Na ontvangst heb je 14 dagen bedenktijd."
-      actions={
-        <nav className="story-nav" aria-label="Op deze pagina">
-          <a href="#bezorging">Bezorging</a>
-          <a href="#retourneren">Retour aanmelden</a>
-          <a href="#terugbetaling">Terugbetaling</a>
-        </nav>
+      intro={
+        sales
+          ? 'Je bestelt bij Clamz. Bezorging in Nederland zit in de prijs. Na ontvangst heb je 14 dagen bedenktijd.'
+          : 'Je kunt nog niet bestellen. De bezorginformatie hieronder geldt bij de start van de verkoop van Jelly Serum en de bijbehorende sets.'
       }
-      next={{ href: '/community', label: 'Neem contact op met MAUYI' }}
+      actions={
+        <>
+          <Link className="action" href="/herroepen">
+            Aankoop herroepen
+          </Link>
+          <a className="text-link" href="#bezorging">
+            Bezorging
+          </a>
+          <a className="text-link" href="#terugbetaling">
+            Terugbetaling
+          </a>
+        </>
+      }
+      next={{ href: '/community', label: 'Contact met Clamz' }}
     >
       <section id="bezorging">
-        <h2>Bezorging in Nederland</h2>
+        <h2>{sales ? 'Bezorging in Nederland' : 'Bezorging bij de start van de serumverkoop'}</h2>
         <p>
-          Eén serum van 30 ml kost €52, twee kosten samen €94 en drie €132. Eén serum met reinigingsmelk en
-          dagcrème kost €110. Alle prijzen zijn inclusief btw en standaardbezorging op één Nederlands adres.
-          Op de <Link href="/products/jelly-serum#verkrijgbaar">productpagina</Link> zie je wanneer je kunt
-          bestellen.
+          {shippingText} Wij sturen je de verzendgegevens. Wij blijven verantwoordelijk voor je pakket totdat
+          jij of de door jou aangewezen ontvanger het in handen heeft.
         </p>
         <p>
-          Zodra je betaling is bijgeschreven, geven we de bestelling vrij bij de producent in Letland. Vanaf
-          die vrijgave duren verwerking en bezorging doorgaans zes werkdagen. Na verzending krijg je de
-          verzendgegevens per e-mail.
+          Duurt het langer dan afgesproken of raakt het pakket zoek?{' '}
+          <Link href="/community">Neem contact op met Clamz</Link>. Je hoeft de vervoerder niet zelf aan te
+          spreken. In de <Link href="/voorwaarden">verkoopvoorwaarden</Link> staan ook je rechten bij
+          vertraging.
         </p>
       </section>
       <section id="retourneren">
-        <h2>Een retour aanmelden</h2>
+        <h2>Je bedenktijd gebruiken</h2>
         <p>
-          Je kunt binnen 14 dagen na ontvangst laten weten dat je van je aankoop afziet. Mail je naam en
-          bestelnummer naar <a href="mailto:hallo@mauyi.nl?subject=Retour%20aanmelden">hallo@mauyi.nl</a>. Een
-          reden opgeven is vrijwillig. Je krijgt van ons het retouradres en hebt na je melding nog 14 dagen om
-          het pakket terug te sturen.
+          Laat ons uiterlijk 14 dagen vanaf de dag na ontvangst weten dat je de aankoop herroept. Bij meerdere
+          pakketten van één bestelling gaat de termijn in na het laatste pakket. Je mag ook vóór ontvangst
+          herroepen. Je hoeft geen reden te geven.
         </p>
         <p>
-          Wil je gebruikmaken van de bedenktijd? Laat een eventuele hygiëneverzegeling intact. Wanneer een
-          product vanwege hygiëne ongeschikt is om terug te sturen en je die verzegeling hebt verbroken, kan
-          het herroepingsrecht vervallen. Bij een gewone retour betaal je zelf de kosten voor terugzending.
+          <Link className="text-link" href="/herroepen">
+            Aankoop herroepen
+          </Link>
         </p>
-        <a className="text-link" href="mailto:hallo@mauyi.nl?subject=Retour%20aanmelden">
-          Meld een retour per e-mail aan
-        </a>
+        <p>
+          Je kunt ook mailen naar <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a>, bellen, een brief sturen
+          naar <Link href="/community#verkoper">Clamz</Link> of het{' '}
+          <Link href="/voorwaarden#modelformulier">modelformulier</Link> gebruiken. Een duidelijke verklaring
+          volstaat.
+        </p>
       </section>
       <section id="terugbetaling">
-        <h2>Je geld terug</h2>
-        <p>
-          Bij herroeping van de hele bestelling betalen we het ontvangen bedrag inclusief eventuele
-          standaardbezorgkosten binnen 14 dagen na je melding terug via de oorspronkelijke betaalmethode. We
-          mogen wachten tot we het pakket of een bewijs van verzending hebben ontvangen. Bewaar dus je
-          verzendbewijs.
-        </p>
+        <h2>Terugsturen en terugbetaling</h2>
+        <WithdrawalRights />
       </section>
       <section>
         <h2>Beschadigd of verkeerd geleverd?</h2>
         <p>
-          Mail je bestelnummer en beschrijf wat er is misgegaan. Bij een verkeerde levering of een defect
-          nemen wij de nodige retourkosten voor onze rekening. Een foto kan ons helpen het probleem te
-          beoordelen.
+          Je hebt recht op een product dat voldoet aan wat je mag verwachten. Laat ons weten wat er mis is. Je
+          wettelijke garantie blijft gelden na de bedenktijd. Wij zorgen voor een kosteloze oplossing.
         </p>
-        <a className="text-link" href="mailto:hallo@mauyi.nl?subject=Vraag%20over%20mijn%20levering">
+        <a className="text-link" href="mailto:hallo@mauyi.nl?subject=Probleem%20met%20mijn%20levering">
           Meld een probleem met je levering
         </a>
       </section>

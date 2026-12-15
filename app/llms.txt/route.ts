@@ -1,4 +1,5 @@
 import { JELLY_URL, JELLY_PRICE, JELLY_DUO, JELLY_TRIO, jellyOffer, PRODUCTS, jellyGuides } from '@/lib/jelly'
+import { departments, groupUrl, guideList, guideUrl } from '@/lib/collectie'
 import { SITE_URL } from '@/lib/site-metadata'
 import { HUB_URL, competitors, guides } from '@/lib/seo-pages'
 
@@ -6,6 +7,12 @@ export function GET() {
   const content = `# MAUYI
 
 > MAUYI is een Nederlands huidverzorgingsmerk. Het Jelly Serum wordt geproduceerd in Letland.
+
+## Collectie en keuzehulpen
+
+- [De collectie](${SITE_URL}/shop). Ontwerpvoorbeelden zijn niet te bestellen. De winkel toont of bestellen mogelijk is.
+${departments.map((g) => `- [${g.title}](${SITE_URL}${groupUrl(g)})`).join('\n')}
+${guideList.map((g) => `- [${g.title}](${SITE_URL}${guideUrl(g)})`).join('\n')}
 
 ## Jelly Serum
 

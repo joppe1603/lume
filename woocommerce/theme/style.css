@@ -284,3 +284,38 @@ h1 { font-size: clamp(55px,5.6vw,92px); letter-spacing: -.025em; margin: 0 0 36p
 .ma-mandje .ma-reminder-state:empty {display:none;}
 .ma-refill label {display:block;font-weight:500;line-height:1.4;margin-bottom:9px;}
 .ma-reminder-choices .ma-refill select {min-height:47px;font-size:16px;width:100%;background:white;color:var(--ink);border:1px solid #728891;border-radius:3px;padding:8px 12px;}
+
+.ma-order-rights {margin:14px 0 20px;font-size:14px;line-height:1.55;overflow-wrap:anywhere;color:#334955}
+.ma-order-rights p{margin:0 0 9px}.ma-order-rights a{text-decoration:underline;text-underline-offset:3px}
+
+/* Keep the paid instalment and the full order price readable on small screens. */
+.mauyi-main .woocommerce .woocommerce-thankyou-order-received { max-width: 64ch; margin-bottom: 20px; }
+.mauyi-main .woocommerce ul.woocommerce-order-overview {
+    display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr));
+    gap: 16px 22px; background: var(--wash); padding: 20px; list-style: none;
+}
+.mauyi-main .woocommerce ul.woocommerce-order-overview::before,
+.mauyi-main .woocommerce ul.woocommerce-order-overview::after { display: none; }
+.mauyi-main .woocommerce ul.woocommerce-order-overview li {
+    float: none; margin: 0; padding: 0; border: 0; font-size: 13px;
+    color: var(--muted); line-height: 1.45; text-transform: none; overflow-wrap: anywhere;
+}
+.mauyi-main .woocommerce ul.woocommerce-order-overview li strong { font-size: 16px; color: var(--ink); }
+@media (max-width: 560px) {
+    .mauyi-main .woocommerce ul.woocommerce-order-overview { grid-template-columns: 1fr 1fr; gap: 13px; padding: 15px; }
+    .mauyi-main .woocommerce ul.woocommerce-order-overview li strong { font-size: 15px; }
+}
+
+/* A balance is a single fee. Woo's empty product and quantity columns add no information. */
+.ma-balance-summary + #order_review .shop_table thead {display:none}
+.ma-balance-summary + #order_review .shop_table tfoot th {text-align:left}
+.ma-balance-summary + #order_review .shop_table tfoot td {text-align:right}
+.ma-balance-summary + #order_review #place_order {width:100%; min-height:48px}
+
+.mauyi-main form .ma-edit-order .mauyi-options label{grid-template-columns:auto minmax(0,1fr) auto}
+.mauyi-main .ma-edit-order,.mauyi-main .mauyi-addons{margin:0;border-top:1px solid var(--line);padding-block:3px}
+.mauyi-main .ma-edit-order summary,.mauyi-main .mauyi-addons summary{font-size:15px;min-height:44px}
+.ma-order-rights summary{display:list-item;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ma-order-rights details{margin-bottom:6px}
+.ma-order-rights p{margin-bottom:6px}
+.mauyi-main .mauyi-set-total{font-size:15px;margin-block:12px 18px}

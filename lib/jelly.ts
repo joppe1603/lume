@@ -1,6 +1,5 @@
 export const JELLY_URL = '/products/jelly-serum'
 export const JELLY_PRICE = 52
-export const JELLY_HALF = JELLY_PRICE / 2
 export const JELLY_DUO = 94
 export const JELLY_TRIO = 132
 export const JELLY_SAVING = JELLY_PRICE * 2 - JELLY_DUO
@@ -95,7 +94,6 @@ export function jellyOffer(pack: JellyPack, extras: JellyExtras = 'none') {
     saving,
     volume,
     perMl,
-    half: total / 2,
     bottles,
     contents,
     label,
@@ -130,46 +128,24 @@ export const jellyGuides = [
 
 export function jellyFaq(sales: boolean) {
   return [
-    sales
-      ? {
-          q: 'Kan ik in twee delen betalen?',
-          a: 'Ja. Je betaalt steeds de helft. Dat is €26 voor één serum, €47 voor het duo en €66 voor het trio. Bij de set met één serum, reinigingsmelk en dagcrème is het €55. De eerste helft betaal je bij je bestelling. Na levering ontvang je een betaallink voor de rest. Je kunt ook alles in één keer betalen.',
-        }
-      : {
-          q: 'Wanneer kan ik het serum bestellen?',
-          a: 'De verkoopdatum is nog niet bekend. Laat je e-mailadres achter als je één bericht wilt zodra de verkoop begint. Je reserveert daarmee geen flacon.',
-        },
     {
-      q: 'Hoe werkt het duo?',
-      a: 'Je krijgt twee apart verpakte flacons van 30 ml in één pakket voor €94. Dat is €47 per flacon en €10 minder dan twee losse flacons van €52. Eén persoon bestelt en betaalt. We bezorgen beide flacons op hetzelfde adres in Nederland.',
+      q: 'Wanneer gebruik ik het serum?',
+      a: 'Na het reinigen en vóór je crème. Verdeel een dun laagje over je gezicht.',
+    },
+    { q: 'Zit er parfum in?', a: 'Ja. De gel bevat parfum, alcohol en patchoeli-olie.' },
+    {
+      q: 'Hoe betaal ik?',
+      a: sales
+        ? 'Je betaalt in één keer met iDEAL of achteraf via Billink. Billink beoordeelt je aanvraag.'
+        : 'De kassa is tijdelijk gesloten.',
     },
     {
-      q: 'Hoeveel kost het trio?',
-      a: 'Drie apart verpakte serums kosten samen €132. Dat is €44 per flacon en €24 minder dan drie losse flacons. Eén persoon betaalt en ontvangt het pakket op één Nederlands adres.',
+      q: 'Wanneer komt mijn pakket?',
+      a: 'Selfnamed verstuurt vanuit Letland. Reken op circa zes werkdagen vanaf verwerking, uiterlijk 30 dagen na je aankoop.',
     },
     {
-      q: 'Moet ik de hele routine kiezen?',
-      a: 'Nee. Gebruik gerust de reiniger en crème die je al hebt. Een reinigingsmelk van 190 ml kost €26 extra en een dagcrème van 50 ml €36. Voeg je ze allebei toe, dan betaal je €58 extra. Ook bij twee of drie serums krijg je van elk extra product één exemplaar.',
-    },
-    {
-      q: 'Waar past het serum in mijn routine?',
-      a: 'Na het reinigen en vóór je gezichtscrème. Verdeel met je vingertoppen een dunne laag over je gezicht. Gebruik je het ’s ochtends, sluit dan af met zonbescherming.',
-    },
-    {
-      q: 'Zit er parfum of alcohol in?',
-      a: 'Ja, de gel bevat alcohol, parfum en patchoeli-olie. Als je geurstoffen vermijdt, past een parfumvrij serum beter bij je.',
-    },
-    {
-      q: 'Wat krijg ik voor €52?',
-      a: 'Je krijgt een glazen pipetflacon van 30 ml in een kartonnen doosje. De prijs is inclusief btw en standaardbezorging in Nederland. Het serum wordt gemaakt in Letland.',
-    },
-    {
-      q: 'Hoe lang duurt de bezorging?',
-      a: 'Zodra je betaling binnen is, geven we de bestelling door aan onze producent. Reken vanaf dat moment op ongeveer zes werkdagen voor de verwerking en bezorging. We mailen je de verzendgegevens.',
-    },
-    {
-      q: 'Hoe meld ik een retour aan?',
-      a: 'Mail binnen 14 dagen na ontvangst je naam en bestelnummer naar hallo@mauyi.nl. We sturen je het retouradres. Laat een eventuele hygiëneverzegeling intact. Bij een gewone retour betaal je de terugzending zelf.',
+      q: 'Kan ik retourneren?',
+      a: 'Je hebt 14 dagen na ontvangst om te herroepen en daarna 14 dagen om terug te sturen naar Clamz in Nederland. Bij een gewone retour betaal je de porto.',
     },
   ]
 }

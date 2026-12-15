@@ -63,9 +63,8 @@ const nextConfig = {
         source: '/journal/niacinamide-bijwerkingen-gevoelige-huid-rustig-gebruik',
         destination: '/journal/niacinamide-gevoelige-huid', permanent: true,
       },
-      ...['/shop', '/winkel', '/jelly/bestellen'].map(path => ({
-        source: path, destination: '/products/jelly-serum' + (path === '/shop' ? '' : '#verkrijgbaar'), permanent: true,
-      })),
+      { source: '/winkel', destination: '/shop', permanent: true },
+      { source:'/jelly/bestellen',destination:'/products/jelly-serum#verkrijgbaar',permanent:true },
       // Brand comparisons live on /alternatives/[brand]; the older /vs/ URLs point there.
       ...['the-ordinary','cerave','la-roche-posay','neutrogena','vichy','paulas-choice','indeed-labs'].map(brand=>
         ({source:'/vs/'+brand,destination:'/alternatives/'+brand,permanent:true})

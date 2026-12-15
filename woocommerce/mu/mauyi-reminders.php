@@ -167,6 +167,7 @@ function mauyi_reminder_current($r,$now) {
     global $wpdb;
     if (!mauyi_reminder_available() || !mauyi_reminder_eligible($r,$now)) return false;
     if ($r->kind==='herhaal') {
+        if (function_exists('ma_has_withdrawal') && ma_has_withdrawal((int)$r->order_id)) return false;
         $order=mauyi_fulfilment_order((int)$r->order_id);
         if (!$order || $order->get_id()!==(int)$r->order_id || $order->get_meta('_mauyi_testorder')==='yes'
             || $order->get_meta('_mauyi_refill_rev')!==MAUYI_REMINDER_REV
@@ -366,7 +367,7 @@ add_action('mauyi_delivery_confirmed',static function ($order) {
         if (!$action) throw new RuntimeException('No scheduled action');
     } catch (Throwable $e) {mauyi_reminder_close($r['job'],'waiting','blocked');}
 });
-add_action('woocommerce_email_after_order_table',static function ($order,$admin,$plain,$email) {
+add_action('woocommerce_email_after_order_table',static function ($order,$admin,$plain,$email=null) {
     global $wpdb;
     if ($admin || !($email instanceof WC_Email) || !in_array($email->id,['customer_processing_order','customer_on_hold_order','customer_completed_order'],true)) return;
     $r=mauyi_reminder_refill($order);
@@ -416,7 +417,7 @@ function mauyi_reminder_checkout_script() {
         var field=document.getElementById('billing_email');
         if(!request.checked){out.textContent='Vink aan dat je één herinnering wilt ontvangen.';request.focus();return;}
         if(!field||!field.value||!field.checkValidity()){out.textContent='Vul bovenaan eerst je e-mailadres in.';if(field)field.focus();return;}
-        var current=document.querySelector('.mauyi-split');
+        var current=document.querySelector('.mauyi-set-total');
         if(!current){out.textContent='Wacht tot de kassa je keuze heeft bijgewerkt.';return;}
         cta.disabled=true;out.textContent='Even geduld…';
         try{

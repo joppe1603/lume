@@ -30,7 +30,6 @@ function mauyi_launch_message($key, $variant = 'a') {
     $price = MAUYI_JELLY_PACKS[$pack]['unit'];
     $saved = MAUYI_PRODUCTS[MAUYI_JELLY_SKU]['base'] * $qty - $total;
     foreach (MAUYI_ADDONS[$extra] as $sku=>$_) $saved += MAUYI_PRODUCTS[$sku]['base'];
-    $split = $total/2;
     $which = $extra === 'none' ? $pack : $extra;
     $args = [];
     if ($qty > 1) $args['set'] = $pack;
@@ -88,7 +87,7 @@ function mauyi_launch_message($key, $variant = 'a') {
     $items = array_map(static fn($v)=>$v['quantity'].' × '.$v['label'].' ('.$v['volume'].')  €'.$v['amount'],$lines);
     $order = implode("\n",$items)."\nTotaal €".$total.', inclusief bezorging op één Nederlands adres.';
     if ($saved) $order .= ' Je bespaart €'.$saved.' ten opzichte van de losse producten.';
-    $payment = 'Betaal in één keer of kies voor €'.$split.' bij je bestelling en €'.$split.' na levering.';
+    $payment = 'Je betaalt het hele bedrag in één keer.';
     $tip = [
         'single'=>['Een dun laagje','is genoeg.','Verdeel de gel met je vingertoppen over je schone gezicht. Wacht tot de gel niet meer nat aanvoelt en breng dan je crème aan.'],
         'duo'=>['Wie krijgt','de tweede?','Je kunt het duo samen bestellen. Eén van jullie rekent af en krijgt beide flacons thuis. Of houd de tweede dicht tot de eerste op is.'],

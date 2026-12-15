@@ -1,16 +1,17 @@
 import { pageMetadata } from '@/lib/site-metadata'
 import { jellySalesOpen } from '@/lib/jelly-service'
 import { SavedOnReturn } from '@/components/jelly/KeepChoice'
+import { Categories } from '@/components/collectie/Collection'
 import Hero from '@/components/Hero'
-import { Frame, JournalShelf } from '@/components/jelly/Store'
-import { Faq, FinalCta, Formula, QuizBand } from '@/components/mauyi/Sections'
-import { RoutineShelf, ShareBand } from '@/components/mauyi/Collection'
+import { Frame } from '@/components/jelly/Store'
+import { Faq, Formula } from '@/components/mauyi/Sections'
+import ShopSelection from '@/components/jelly/ShopSelection'
 import StickyBuy from '@/components/mauyi/StickyBuy'
 
 export const metadata = pageMetadata(
   '/',
-  'MAUYI Jelly Serum met hyaluronzuur',
-  'Ontdek het Jelly Serum van MAUYI. Een lichte gel met hyaluronzuur en glycerine voor onder je crème. €52 voor 30 ml, inclusief bezorging in Nederland.',
+  'MAUYI | Gezicht, haar, lichaam en make-up',
+  'Ontdek de collectie van MAUYI. Van Jelly Serum tot haarverzorging, make-up en cadeaus. Vergelijk producten en stel je eigen routine samen.',
 )
 
 export default async function Home() {
@@ -20,13 +21,10 @@ export default async function Home() {
       <main>
         <Hero sales={sales} />
         <SavedOnReturn />
+        <Categories home />
+        <ShopSelection />
         <Formula />
-        <RoutineShelf />
-        <QuizBand />
-        <ShareBand />
-        <JournalShelf />
         <Faq sales={sales} />
-        <FinalCta sales={sales} via="home-final" />
       </main>
       <StickyBuy sales={sales} via="home" />
     </Frame>

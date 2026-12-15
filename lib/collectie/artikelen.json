@@ -1,0 +1,2814 @@
+[
+  {
+    "slug": "jelly-serum",
+    "name": "Jelly Serum",
+    "intro": "Lichte gel met hyaluronzuur voor onder je crème.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 0,
+    "options": [
+      {
+        "id": "bioactive-prebiotics-jelly-serum",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "dagcreme"],
+    "guide": "ochtend"
+  },
+  {
+    "slug": "reinigingsmelk",
+    "name": "Reinigingsmelk",
+    "intro": "Een melkachtige eerste stap voor je gezicht. Spoel af voor je een serum aanbrengt.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 6,
+    "options": [
+      {
+        "id": "gentle-cleansing-milk",
+        "label": "190 ml",
+        "size": "190 ml",
+        "ingredients": ["Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["jelly-serum", "dagcreme"],
+    "guide": "ochtend"
+  },
+  {
+    "slug": "dagcreme",
+    "name": "Dagcrème",
+    "intro": "De laatste verzorgende stap van je ochtend, na je serum en vóór je zonbescherming.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "moisturising-day-cream-2",
+        "label": "50 ml · witte verpakking",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      },
+      {
+        "id": "moisturising-day-cream-3",
+        "label": "15 ml · witte verpakking",
+        "size": "15 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      },
+      {
+        "id": "moisturising-day-cream",
+        "label": "50 ml · zwarte verpakking",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["jelly-serum", "reinigingsmelk"],
+    "guide": "ochtend"
+  },
+  {
+    "slug": "reinigingsschuim",
+    "name": "Reinigingsschuim",
+    "intro": "Een luchtig schuim voor wie liever met water reinigt dan met een wattenschijfje.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 24,
+    "options": [
+      {
+        "id": "cleansing-foam",
+        "label": "150 ml",
+        "size": "150 ml",
+        "ingredients": ["Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["hydraterende-toner", "jelly-serum"],
+    "guide": "reinigen"
+  },
+  {
+    "slug": "olie-naar-melk",
+    "name": "Olie-naar-melk reiniger",
+    "intro": "Een olie die met water melkachtig wordt. Voor wie een vloeibare reiniger zonder schuim zoekt.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 6,
+    "options": [
+      {
+        "id": "sensitive-skin-oil-to-milk-cleanser",
+        "label": "150 ml",
+        "size": "150 ml",
+        "ingredients": ["Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["gezichtscreme-zonder-parfum", "nachtcreme-zonder-parfum"],
+    "guide": "reinigen"
+  },
+  {
+    "slug": "tweefasen-makeup-remover",
+    "name": "Tweefasen make-upremover",
+    "intro": "Een olielaag en een waterlaag in één flacon. Schud ze samen voor je je make-up verwijdert.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 4,
+    "options": [
+      {
+        "id": "biphasic-make-up-remover",
+        "label": "100 ml",
+        "size": "100 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "mascara"],
+    "guide": "avond"
+  },
+  {
+    "slug": "micellair-water",
+    "name": "Micellair water",
+    "intro": "Een waterige reiniger voor op een wattenschijfje. Handig als je make-up plaatselijk wilt verwijderen.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 4,
+    "options": [
+      {
+        "id": "micellar-cleansing-water",
+        "label": "200 ml",
+        "size": "200 ml",
+        "ingredients": ["Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "gezichtscreme-zonder-parfum"],
+    "guide": "avond"
+  },
+  {
+    "slug": "reinigingsgel-onzuivere-huid",
+    "name": "Reinigingsgel voor de onzuivere huid",
+    "intro": "Een afspoelbare reiniger als je een gel prettiger vindt dan een reinigingsmelk.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 6,
+    "options": [
+      {
+        "id": "blemish-purifying-face-wash",
+        "label": "140 ml",
+        "size": "140 ml",
+        "ingredients": ["Melkzuur", "Kaolien", "Glycerine"]
+      }
+    ],
+    "links": ["lichte-gezichtscreme", "olievrije-gezichtsgel"],
+    "guide": "reinigen"
+  },
+  {
+    "slug": "glow-face-wash",
+    "name": "Glow Face Wash",
+    "intro": "Een face wash voor het moment tussen het afnemen van je make-up en je avondverzorging.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 6,
+    "options": [
+      {
+        "id": "radiant-glow-facial-wash",
+        "label": "145 ml",
+        "size": "145 ml",
+        "ingredients": ["Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["hydraterende-toner", "ceramiden-nachtcreme"],
+    "guide": "reinigen"
+  },
+  {
+    "slug": "gezicht-lichaam-reiniger",
+    "name": "Gezichts- en lichaamsreiniger",
+    "intro": "Eén reiniger voor gezicht en lichaam. Handig als je weinig ruimte hebt in je sporttas.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 6,
+    "options": [
+      {
+        "id": "sensitive-skin-face-body-cleanser-4",
+        "label": "390 ml",
+        "size": "390 ml",
+        "ingredients": ["Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["bodycreme-gevoelige-huid", "gezichtscreme-zonder-parfum"],
+    "guide": "reinigen"
+  },
+  {
+    "slug": "reinigingsmousse",
+    "name": "Reinigingsmousse",
+    "intro": "Een volle mousse voor wie graag een schuimende textuur over een vochtig gezicht verdeelt.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 24,
+    "options": [
+      {
+        "id": "purifying-mousse",
+        "label": "190 ml",
+        "size": "190 ml",
+        "ingredients": ["Melkzuur", "Glycerine", "Parfum"]
+      }
+    ],
+    "links": ["zuiverende-toner", "gelcreme-niacinamide"],
+    "guide": "reinigen"
+  },
+  {
+    "slug": "clarifying-gel",
+    "name": "Clarifying Gel",
+    "intro": "Een gelreiniger om af te spoelen. Een alternatief voor de luchtigere mousse.",
+    "group": "gezicht",
+    "section": "Reiniging",
+    "photo": 6,
+    "options": [
+      {
+        "id": "clarifying-gel",
+        "label": "200 ml",
+        "size": "200 ml",
+        "ingredients": ["Glycerine", "Parfum"]
+      }
+    ],
+    "links": ["olievrije-gezichtsgel", "zuiverende-toner"],
+    "guide": "reinigen"
+  },
+  {
+    "slug": "hydraterende-toner",
+    "name": "Hydraterende toner",
+    "intro": "Een dunne, waterige laag tussen het reinigen en je serum. Je kunt deze stap ook overslaan.",
+    "group": "gezicht",
+    "section": "Toners",
+    "photo": 25,
+    "options": [
+      {
+        "id": "hydrating-toner",
+        "label": "200 ml",
+        "size": "200 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["jelly-serum", "dagcreme"],
+    "guide": "ochtend"
+  },
+  {
+    "slug": "zuiverende-toner",
+    "name": "Zuiverende toner",
+    "intro": "Een vloeibare toner voor na je reiniging, vóór een gel of lichte crème.",
+    "group": "gezicht",
+    "section": "Toners",
+    "photo": 25,
+    "options": [
+      {
+        "id": "purifying-toner",
+        "label": "200 ml",
+        "size": "200 ml",
+        "ingredients": ["Salicylzuur", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmousse", "olievrije-gezichtsgel"],
+    "guide": "reinigen"
+  },
+  {
+    "slug": "gezichtsmist-prebiotica",
+    "name": "Gezichtsmist met prebiotica",
+    "intro": "Een fijne spray als je je toner liever verstuift dan met je handen aanbrengt.",
+    "group": "gezicht",
+    "section": "Toners",
+    "photo": 3,
+    "options": [
+      {
+        "id": "microbiome-prebiotics-face-mist",
+        "label": "100 ml",
+        "size": "100 ml",
+        "ingredients": ["Natriumhyaluronaat", "Glycerine"]
+      }
+    ],
+    "links": ["jelly-serum", "lichte-dagcreme"],
+    "guide": "ochtend"
+  },
+  {
+    "slug": "glycolzuur-toner",
+    "name": "Toner met glycolzuur",
+    "intro": "Een exfoliërende toner met glycolzuur. Vergelijk met de AHA-peeling en kies één exfoliant.",
+    "group": "gezicht",
+    "section": "Toners",
+    "photo": 25,
+    "options": [
+      {
+        "id": "glycolic-acid-liquid-exfoliator",
+        "label": "250 ml",
+        "size": "250 ml",
+        "ingredients": ["Glycolzuur", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "gezichtscreme-zonder-parfum"],
+    "guide": "masker-of-scrub"
+  },
+  {
+    "slug": "cafeine-stick",
+    "name": "Gezichtsstick met cafeïne",
+    "intro": "Een compacte, vaste vorm van gezichtsverzorging, handig voor onderweg.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 10,
+    "options": [
+      {
+        "id": "caffeine-dewy-hydra-stick",
+        "label": "11,5 g",
+        "size": "11,5 g",
+        "ingredients": ["Cafeïne", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "dagcreme"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "centella-pdrn-serum",
+    "name": "Centella PDRN Serum",
+    "intro": "Een gezichtsserum met centella en spicules. Vergelijk de formule met die van een eenvoudige gel.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 29,
+    "options": [
+      {
+        "id": "0-3-spicule-pdrn-centella-asiatica-serum",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "gezichtscreme-zonder-parfum"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "peptidenserum",
+    "name": "Peptidenserum",
+    "intro": "Peptiden in een apart serum. Zo kun je je vertrouwde dagcrème blijven gebruiken.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 0,
+    "options": [
+      {
+        "id": "peptide-serum",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["peptidencreme", "oogcreme-peptiden"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "niacinamide-exosomen-serum",
+    "name": "Serum met niacinamide en exosomen",
+    "intro": "Een vloeibare stap voor wie niacinamide liever los van een dagcrème gebruikt.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 29,
+    "options": [
+      {
+        "id": "exosome-and-niacinamide-serum",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Niacinamide", "Natriumhyaluronaat", "Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "lichte-dagcreme"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "retinol-alternatief-serum",
+    "name": "Serum met retinolalternatief",
+    "intro": "De serumvariant van onze lijn met een alternatief voor retinol. Kies de textuur die bij je routine past.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 0,
+    "options": [
+      {
+        "id": "retinol-alternative-serum",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "gezichtscreme-zonder-parfum"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "kojinezuur-plaatselijk",
+    "name": "Plaatselijke verzorging met kojinezuur",
+    "intro": "Een kleine verpakking voor plaatselijk gebruik. Een andere vorm dan de gezichtscrème uit dezelfde lijn.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 7,
+    "options": [
+      {
+        "id": "targeted-dark-spot-care-with-kojic-acid",
+        "label": "15 ml",
+        "size": "15 ml",
+        "ingredients": ["Kojinezuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "gezichtscreme-zonder-parfum"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "cafeine-gel",
+    "name": "Cafeïnegel",
+    "intro": "Een lichte gel met cafeïne. Vergelijk de formaten en kies hoeveel je mee wilt nemen.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 29,
+    "options": [
+      {
+        "id": "caffeine-gel-booster-4",
+        "label": "30 ml · transparante fles",
+        "size": "30 ml",
+        "ingredients": ["Cafeïne", "Glycerine"]
+      },
+      {
+        "id": "caffeine-gel-booster",
+        "label": "20 ml · amberkleurige fles",
+        "size": "20 ml",
+        "ingredients": ["Cafeïne", "Glycerine"]
+      },
+      {
+        "id": "caffeine-gel-booster-6",
+        "label": "Uitvoering in onderzoek",
+        "size": "",
+        "ingredients": [],
+        "incomplete": true
+      }
+    ],
+    "links": ["reinigingsmelk", "lichte-dagcreme"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "ginkgo-gel",
+    "name": "Ginkgogel",
+    "intro": "Ginkgo in een geltextuur. Voor wie een stap tussen reinigen en crème wil zonder olie te kiezen.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 2,
+    "options": [
+      {
+        "id": "antioxidant-ginkgo-gel-booster-4",
+        "label": "30 ml · transparante fles",
+        "size": "30 ml",
+        "ingredients": ["Glycerine"]
+      },
+      {
+        "id": "antioxidant-ginkgo-gel-booster",
+        "label": "20 ml · amberkleurige fles",
+        "size": "20 ml",
+        "ingredients": ["Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "dagcreme"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "teintserum",
+    "name": "Teintserum",
+    "intro": "Een apart serum voor je teint. Zo houd je de keuze voor je crème open.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 0,
+    "options": [
+      {
+        "id": "pigment-perfecting-serum-2",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "gezichtscreme-zonder-parfum"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "glow-serum",
+    "name": "Glow Serum",
+    "intro": "Een vloeibaar gezichtsserum dat je onder je dagelijkse crème draagt.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 0,
+    "options": [
+      {
+        "id": "collagen-boost-serum",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsschuim", "dagcreme"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "hyaluron-gel",
+    "name": "Hyalurongel",
+    "intro": "Een gel met hyaluronzuur voor tussen toner en crème. Vergelijk met de textuur van Jelly Serum.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 29,
+    "options": [
+      {
+        "id": "double-hydration-boost-gel",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["hydraterende-toner", "lichte-dagcreme"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "vitamine-c-serum",
+    "name": "Vitamine C-serum",
+    "intro": "Vitamine C in een serum voor je gezicht. Past als losse stap tussen je reiniger en crème.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 0,
+    "options": [
+      {
+        "id": "vitamin-c-serum",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Ascorbylglucoside", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "dagcreme"],
+    "guide": "ochtend"
+  },
+  {
+    "slug": "hydraterend-serum",
+    "name": "Hydraterend serum",
+    "intro": "Een serum voor onder een crème. Handig wanneer je liever twee dunne lagen gebruikt dan één rijke crème.",
+    "group": "gezicht",
+    "section": "Serums",
+    "photo": 29,
+    "options": [
+      {
+        "id": "hydrating-serum-2",
+        "label": "Zwarte verpakking",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      },
+      {
+        "id": "hydrating-serum",
+        "label": "Witte verpakking",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "dagcreme"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "peptidencreme",
+    "name": "Peptidencrème voor dag en nacht",
+    "intro": "Eén crème voor ochtend en avond. Handig als je voor beide momenten hetzelfde potje wilt gebruiken.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 1,
+    "options": [
+      {
+        "id": "peptide-ageless-am-pm-cream-o7VB3",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "oogcreme-peptiden"],
+    "guide": "creme-kiezen"
+  },
+  {
+    "slug": "lichte-gezichtscreme",
+    "name": "Lichte gezichtscrème",
+    "intro": "Een crème voor de routine van een onzuivere huid. Combineer met een reiniger die je prettig vindt.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "blemish-care-moisturiser",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Zink PCA", "Kaolien", "Tocoferol"]
+      }
+    ],
+    "links": ["reinigingsgel-onzuivere-huid", "reinigingsmelk"],
+    "guide": "creme-kiezen"
+  },
+  {
+    "slug": "nachtcreme-zonder-parfum",
+    "name": "Nachtcrème zonder parfum",
+    "intro": "Een parfumvrije nachtcrème voor het einde van je avondroutine.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 1,
+    "options": [
+      {
+        "id": "sensitive-skin-overnight-cream-fragrance-free",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["olie-naar-melk", "gezichtscreme-zonder-parfum"],
+    "guide": "avond"
+  },
+  {
+    "slug": "retinol-alternatief-creme",
+    "name": "Crème met retinolalternatief",
+    "intro": "Het retinolalternatief verwerkt in een crème. Een optie als je een apart serum wilt overslaan.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "retinol-alternative-moisturiser",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "olie-naar-melk"],
+    "guide": "creme-kiezen"
+  },
+  {
+    "slug": "kojinezuur-gezichtscreme",
+    "name": "Gezichtscrème met kojinezuur",
+    "intro": "De crèmevariant met kojinezuur voor het gezicht. Vergelijk met de kleinere, plaatselijke variant.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 1,
+    "options": [
+      {
+        "id": "dark-spot-face-cream-with-kojic-acid",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Kojinezuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "olie-naar-melk"],
+    "guide": "creme-kiezen"
+  },
+  {
+    "slug": "gezichtscreme-zonder-parfum",
+    "name": "Gezichtscrème zonder parfum",
+    "intro": "Een parfumvrije crème voor overdag. In dezelfde collectie vind je een aparte nachtcrème.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "sensitive-skin-moisturiser",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["olie-naar-melk", "nachtcreme-zonder-parfum"],
+    "guide": "creme-kiezen"
+  },
+  {
+    "slug": "rijke-dagverzorging",
+    "name": "Dagverzorging voor de rijpere huid",
+    "intro": "Een dagcrème in verschillende uitvoeringen. Kies een kleiner formaat voor je toilettas of het grotere voor thuis.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "anti-age-day-cream-4",
+        "label": "15 ml · witte verpakking",
+        "size": "15 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      },
+      {
+        "id": "anti-age-day-cream-3",
+        "label": "50 ml · zwarte verpakking",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      },
+      {
+        "id": "anti-age-day-cream-2",
+        "label": "50 ml · witte verpakking",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "nachtverzorging"],
+    "guide": "creme-kiezen"
+  },
+  {
+    "slug": "gezichtsgel-zink",
+    "name": "Gezichtsgel met zink",
+    "intro": "Een olievrije gel met zink voor wie na het wassen een lichte textuur verkiest.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "oil-free-zinc-face-gel-for-men",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Zink PCA", "Glycerine"]
+      }
+    ],
+    "links": ["haar-en-bodywash", "baardolie"],
+    "guide": "douche-en-baard"
+  },
+  {
+    "slug": "gezichtscreme-hyaluronzuur",
+    "name": "Gezichtscrème met hyaluronzuur",
+    "intro": "Hyaluronzuur in een crème. Een eenvoudige keuze als je geen los serum wilt gebruiken.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "hyaluronic-acid-face-cream-for-men",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["haar-en-bodywash", "oogcreme-mannen"],
+    "guide": "douche-en-baard"
+  },
+  {
+    "slug": "nachtverzorging",
+    "name": "Nachtverzorging voor de rijpere huid",
+    "intro": "Een nachtcrème als laatste stap in de avond. Bekijk ook de dagvariant van deze lijn.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 1,
+    "options": [
+      {
+        "id": "collagen-anti-age-night-cream",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["rijke-dagverzorging", "reinigingsmelk"],
+    "guide": "avond"
+  },
+  {
+    "slug": "ceramiden-nachtcreme",
+    "name": "Nachtcrème met ceramiden",
+    "intro": "Een crème met ceramiden voor de avond, als laatste laag over je serum.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 1,
+    "options": [
+      {
+        "id": "ceramide-hydrating-night-cream",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "jelly-serum"],
+    "guide": "avond"
+  },
+  {
+    "slug": "gelcreme-niacinamide",
+    "name": "Gelcrème met niacinamide",
+    "intro": "Niacinamide in een gelcrème, als je de textuur van een gel zoekt in je laatste verzorgingsstap.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "niacinamide-gel-moisturiser",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Niacinamide", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsschuim", "hydraterende-toner"],
+    "guide": "creme-kiezen"
+  },
+  {
+    "slug": "olievrije-gezichtsgel",
+    "name": "Olievrije gezichtsgel",
+    "intro": "Een gel zonder olie voor wie liever een lichte laag draagt dan een volle crème.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "oil-free-hydrating-gel",
+        "label": "Zwarte verpakking",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Zink PCA", "Glycerine"]
+      },
+      {
+        "id": "oil-free-hydrating-gel-2",
+        "label": "Witte verpakking",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Zink PCA", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "hydraterende-toner"],
+    "guide": "creme-kiezen"
+  },
+  {
+    "slug": "rijke-creme-zonder-parfum",
+    "name": "Rijke crème zonder parfum",
+    "intro": "Een volle gezichtstextuur zonder toegevoegd parfum. Vergelijk met de lichtere dagverzorging.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 1,
+    "options": [
+      {
+        "id": "nourishing-rich-cream",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["olie-naar-melk", "gezichtscreme-zonder-parfum"],
+    "guide": "creme-kiezen"
+  },
+  {
+    "slug": "lichte-dagcreme",
+    "name": "Lichte dagcrème",
+    "intro": "Een lichte variant voor onder je make-up. Laat de crème eerst intrekken voordat je foundation aanbrengt.",
+    "group": "gezicht",
+    "section": "Crèmes",
+    "photo": 2,
+    "options": [
+      {
+        "id": "light-moisturising-day-cream",
+        "label": "50 ml",
+        "size": "50 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Squalaan", "Tocoferol"]
+      }
+    ],
+    "links": ["jelly-serum", "foundation-peptiden"],
+    "guide": "ochtend"
+  },
+  {
+    "slug": "voedende-gezichtsolie",
+    "name": "Voedende gezichtsolie",
+    "intro": "Een olie voor wie na de crème nog een glanzende finish wil. Kies het kleinere formaat als je weinig ruimte hebt.",
+    "group": "gezicht",
+    "section": "Oliën",
+    "photo": 8,
+    "options": [
+      {
+        "id": "nourishing-facial-oil-3",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Tocoferol"]
+      },
+      {
+        "id": "nourishing-facial-oil",
+        "label": "15 ml",
+        "size": "15 ml",
+        "ingredients": ["Tocoferol"]
+      }
+    ],
+    "links": ["reinigingsmelk", "ceramiden-nachtcreme"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "olieserum-retinol-alternatief",
+    "name": "Olieserum met retinolalternatief",
+    "intro": "Een olie als basis van je serum. Vergelijk deze textuur met de crème uit dezelfde lijn.",
+    "group": "gezicht",
+    "section": "Oliën",
+    "photo": 8,
+    "options": [
+      {
+        "id": "natural-retinol-alternative-oil-serum",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Bakuchiol", "Tocoferol"]
+      }
+    ],
+    "links": ["reinigingsmelk", "olie-naar-melk"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "gezichtsolie",
+    "name": "Multifunctionele gezichtsolie",
+    "intro": "Een olie voor het gezicht, handig als je je exacte hoeveelheid per keer wilt doseren.",
+    "group": "gezicht",
+    "section": "Oliën",
+    "photo": 8,
+    "options": [
+      {
+        "id": "all-in-one-facial-oil",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Tocoferol"]
+      }
+    ],
+    "links": ["reinigingsmelk", "dagcreme"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "zachte-gezichtsolie",
+    "name": "Zachte gezichtsolie",
+    "intro": "Een kleine flacon gezichtsolie. Voor wie de avond liever met een olie afsluit.",
+    "group": "gezicht",
+    "section": "Oliën",
+    "photo": 8,
+    "options": [
+      {
+        "id": "calming-facial-oil-2",
+        "label": "20 ml",
+        "size": "20 ml",
+        "ingredients": ["Tocoferol"]
+      }
+    ],
+    "links": ["olie-naar-melk", "nachtcreme-zonder-parfum"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "oogpatches-cafeine-vitamine-c",
+    "name": "Oogpatches met cafeïne en vitamine C",
+    "intro": "Hydrogelpatches voor onder de ogen. Een losse stap voor een ochtend waarop je iets meer tijd hebt.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 31,
+    "options": [
+      {
+        "id": "eye-patches-7-pcs-2AuDU",
+        "label": "7 g",
+        "size": "7 g",
+        "ingredients": ["Panthenol", "Cafeïne", "Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "lichte-dagcreme"],
+    "guide": "ogen"
+  },
+  {
+    "slug": "oogcreme-peptiden",
+    "name": "Oogcrème met peptiden",
+    "intro": "Een crème voor de huid rond je ogen, in dezelfde lijn als het peptidenserum.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 28,
+    "options": [
+      {
+        "id": "peptide-age-defying-eye-cream-A4YQs",
+        "label": "15 ml",
+        "size": "15 ml",
+        "ingredients": ["Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["peptidencreme", "peptidenserum"],
+    "guide": "ogen"
+  },
+  {
+    "slug": "lipmasker-hyaluronzuur",
+    "name": "Lipmasker met hyaluronzuur",
+    "intro": "Een hydrogelmasker voor de lippen. Kies het voor een apart verzorgingsmoment vóór je lipkleur.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 9,
+    "options": [
+      {
+        "id": "Hyaluronic-Hydrogel-Lip-Mask",
+        "label": "7 g",
+        "size": "7 g",
+        "ingredients": ["Natriumhyaluronaat", "Panthenol", "Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["matte-lippenstift", "tweefasen-makeup-remover"],
+    "guide": "lippen-en-ogen"
+  },
+  {
+    "slug": "hydrogel-oogpatches",
+    "name": "Hydrogel oogpatches",
+    "intro": "Oogverzorging in de vorm van twee patches, als alternatief voor een crème.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 31,
+    "options": [
+      {
+        "id": "anti-age-hydrogel-eye-patches-7-pcs",
+        "label": "7 g",
+        "size": "7 g",
+        "ingredients": ["Niacinamide", "Natriumhyaluronaat", "Panthenol", "Melkzuur"]
+      }
+    ],
+    "links": ["reinigingsmelk", "dagcreme"],
+    "guide": "ogen"
+  },
+  {
+    "slug": "frisse-oogpatches",
+    "name": "Verfrissende oogpatches",
+    "intro": "Een paar hydrogelpatches voor onder je ogen. Handig om los van je dagelijkse routine te gebruiken.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 31,
+    "options": [
+      {
+        "id": "Anti-Fatigue-eye-patches-7-pcs-2AuDU-BTCtq",
+        "label": "7 g",
+        "size": "7 g",
+        "ingredients": ["Natriumhyaluronaat", "Panthenol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "lichte-dagcreme"],
+    "guide": "ogen"
+  },
+  {
+    "slug": "oogserum-retinol-alternatief",
+    "name": "Oogserum met retinolalternatief",
+    "intro": "De oogvariant uit de lijn met een retinolalternatief. Een serumtextuur in een klein formaat.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 28,
+    "options": [
+      {
+        "id": "retinol-alternative-eye-serum",
+        "label": "15 ml",
+        "size": "15 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "gezichtscreme-zonder-parfum"],
+    "guide": "ogen"
+  },
+  {
+    "slug": "oogcreme-mannen",
+    "name": "3-in-1 oogcrème",
+    "intro": "Oogverzorging uit de mannenlijn in een compact formaat voor je toilettas.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 28,
+    "options": [
+      {
+        "id": "3-in-1-eye-cream-for-men",
+        "label": "15 ml",
+        "size": "15 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["gezichtscreme-hyaluronzuur", "haar-en-bodywash"],
+    "guide": "douche-en-baard"
+  },
+  {
+    "slug": "zachte-oogcreme",
+    "name": "Zachte oogcrème",
+    "intro": "Een crème voor de oogcontour als je die stap los van je gezichtscrème wilt houden.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 28,
+    "options": [
+      {
+        "id": "calming-eye-cream",
+        "label": "15 ml",
+        "size": "15 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["gezichtscreme-zonder-parfum", "reinigingsmelk"],
+    "guide": "ogen"
+  },
+  {
+    "slug": "glow-oogcreme",
+    "name": "Glow oogcrème",
+    "intro": "Een aparte crème voor rond de ogen, bijvoorbeeld vóór je concealer.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 28,
+    "options": [
+      {
+        "id": "brightening-eye-cream",
+        "label": "15 ml",
+        "size": "15 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["concealer", "lichte-dagcreme"],
+    "guide": "ogen"
+  },
+  {
+    "slug": "gladmakende-oogcreme",
+    "name": "Oogcrème voor de oogcontour",
+    "intro": "Een kleine oogcrème om je gezichtsverzorging mee aan te vullen.",
+    "group": "gezicht",
+    "section": "Ogen en lippen",
+    "photo": 28,
+    "options": [
+      {
+        "id": "smoothing-eye-cream-2",
+        "label": "15 ml",
+        "size": "15 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["rijke-dagverzorging", "nachtverzorging"],
+    "guide": "ogen"
+  },
+  {
+    "slug": "kleimasker",
+    "name": "Kleimasker",
+    "intro": "Een masker op basis van klei. Alleen je T-zone of je hele gezicht, afhankelijk van je routine en het etiket.",
+    "group": "gezicht",
+    "section": "Maskers en scrubs",
+    "photo": 1,
+    "options": [
+      {
+        "id": "clay-mask-for-pores-and-blackheads",
+        "label": "90 ml",
+        "size": "90 ml",
+        "ingredients": ["Melkzuur", "Kaolien", "Tocoferol", "Aloëverasap"]
+      }
+    ],
+    "links": ["reinigingsmelk", "gezichtscreme-zonder-parfum"],
+    "guide": "masker-of-scrub"
+  },
+  {
+    "slug": "gezicht-hand-scrub",
+    "name": "Scrub voor gezicht en handen",
+    "intro": "Een scrub met kojinezuur, bedoeld voor twee plekken die je vaak apart verzorgt.",
+    "group": "gezicht",
+    "section": "Maskers en scrubs",
+    "photo": 7,
+    "options": [
+      {
+        "id": "brightening-face-and-body-exfoliator-with-kojic-acid",
+        "label": "150 ml",
+        "size": "150 ml",
+        "ingredients": ["Kojinezuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "handcreme"],
+    "guide": "masker-of-scrub"
+  },
+  {
+    "slug": "vulkanische-scrub",
+    "name": "Vulkanische scrub",
+    "intro": "Een scrub met vulkanisch materiaal voor gezicht en lichaam.",
+    "group": "gezicht",
+    "section": "Maskers en scrubs",
+    "photo": 1,
+    "options": [
+      {
+        "id": "icelandic-volcano-aha-face-body-scrub",
+        "label": "170 ml",
+        "size": "170 ml",
+        "ingredients": ["Melkzuur", "Kaolien", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["gezicht-lichaam-reiniger", "bodycreme-gevoelige-huid"],
+    "guide": "masker-of-scrub"
+  },
+  {
+    "slug": "aha-peeling",
+    "name": "AHA-peeling",
+    "intro": "Een exfoliërend concentraat. Kies één exfoliërende stap en volg de gebruiksduur op de verpakking.",
+    "group": "gezicht",
+    "section": "Maskers en scrubs",
+    "photo": 0,
+    "options": [
+      {
+        "id": "aha-peeling-concentrate",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["reinigingsmelk", "gezichtscreme-zonder-parfum"],
+    "guide": "masker-of-scrub"
+  },
+  {
+    "slug": "krullenshampoo",
+    "name": "Krullenshampoo",
+    "intro": "Voor de eerste stap op je wasdag. Ga verder met een uitspoelbare verzorging of bekijk de complete krullenset.",
+    "group": "haar",
+    "section": "Krullen",
+    "photo": 4,
+    "options": [
+      {
+        "id": "curly-hair-shampoo",
+        "label": "390 ml",
+        "size": "390 ml",
+        "ingredients": ["Inuline", "Melkzuur", "Aloëverasap", "Glycerine"]
+      }
+    ],
+    "links": ["krullenverzorging-3-in-1", "krullenmist"],
+    "guide": "krullen"
+  },
+  {
+    "slug": "krullenverzorging-3-in-1",
+    "name": "3-in-1 krullenverzorging",
+    "intro": "Drie toepassingen uit één verpakking. Voor wie de verzorging wil afstemmen op een wasdag of een dag ertussenin.",
+    "group": "haar",
+    "section": "Krullen",
+    "photo": 1,
+    "options": [
+      {
+        "id": "3-in-1-curly-hair-treatment",
+        "label": "200 ml",
+        "size": "200 ml",
+        "ingredients": ["Inuline", "Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["krullenshampoo", "krullenmist"],
+    "guide": "krullen"
+  },
+  {
+    "slug": "krullenmist",
+    "name": "Krullenmist",
+    "intro": "Een fijne spray voor het stylen van krullend haar. Vergelijk met de stevigere textuur van haargel.",
+    "group": "haar",
+    "section": "Krullen",
+    "photo": 3,
+    "options": [
+      {
+        "id": "anti-frizz-curly-hair-texture-mist",
+        "label": "125 ml",
+        "size": "125 ml",
+        "ingredients": ["Aloëverasap", "Glycerine"]
+      }
+    ],
+    "links": ["krullenshampoo", "krullenverzorging-3-in-1", "flexibele-haargel"],
+    "guide": "krullen"
+  },
+  {
+    "slug": "keratine-shampoo",
+    "name": "Keratineshampoo",
+    "intro": "De wasstap in de keratinelijn. Combineer met conditioner voor dagelijks gebruik of kies een masker op een uitgebreide wasdag.",
+    "group": "haar",
+    "section": "Wassen",
+    "photo": 4,
+    "options": [
+      {
+        "id": "keratin-volume-boost-shampoo",
+        "label": "390 ml",
+        "size": "390 ml",
+        "ingredients": ["Cafeïne", "Zink PCA", "Gehydrolyseerde keratine", "Glycerine"]
+      }
+    ],
+    "links": ["keratine-conditioner", "keratine-haarmasker"],
+    "guide": "keratine"
+  },
+  {
+    "slug": "keratine-conditioner",
+    "name": "Keratineconditioner",
+    "intro": "Een uitspoelbare conditioner voor de lengtes en punten. In deze lijn vind je ook een spray die in je haar blijft.",
+    "group": "haar",
+    "section": "Verzorgen",
+    "photo": 5,
+    "options": [
+      {
+        "id": "keratin-volume-boost-conditioner",
+        "label": "390 ml",
+        "size": "390 ml",
+        "ingredients": ["Cafeïne", "Zink PCA", "Gehydrolyseerde keratine", "Melkzuur"]
+      }
+    ],
+    "links": ["keratine-shampoo", "keratine-leave-in"],
+    "guide": "keratine"
+  },
+  {
+    "slug": "keratine-haarmasker",
+    "name": "Haarmasker met keratine",
+    "intro": "Een apart moment op je wasdag. Kies voor het masker als je meer tijd wilt nemen voor je haar.",
+    "group": "haar",
+    "section": "Verzorgen",
+    "photo": 1,
+    "options": [
+      {
+        "id": "keratin-hair-mask-170ml",
+        "label": "170 ml",
+        "size": "170 ml",
+        "ingredients": ["Gehydrolyseerde keratine", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["keratine-shampoo", "keratine-leave-in"],
+    "guide": "keratine"
+  },
+  {
+    "slug": "keratine-leave-in",
+    "name": "Keratine leave-in mist",
+    "intro": "Een lichte, vernevelbare stap voor na het wassen. Je hoeft je haar daarna niet opnieuw uit te spoelen.",
+    "group": "haar",
+    "section": "Verzorgen",
+    "photo": 3,
+    "options": [
+      {
+        "id": "keratin-shine-leave-in-hair-mist",
+        "label": "100 ml",
+        "size": "100 ml",
+        "ingredients": ["Gehydrolyseerde keratine", "Melkzuur"]
+      }
+    ],
+    "links": ["keratine-shampoo", "keratine-conditioner"],
+    "guide": "keratine"
+  },
+  {
+    "slug": "glansshampoo-vetiver",
+    "name": "Glansshampoo met vetiver",
+    "intro": "Een groene, rokerige vetivergeur. Er is een bijpassende conditioner met hetzelfde geurprofiel.",
+    "group": "haar",
+    "section": "Wassen",
+    "photo": 4,
+    "options": [
+      {
+        "id": "gloss-shampoo-smoky-green-vetiver",
+        "label": "400 ml",
+        "size": "400 ml",
+        "ingredients": ["Glycerine"]
+      }
+    ],
+    "links": ["glansconditioner-vetiver", "leave-in-conditioner"],
+    "guide": "haar-wassen"
+  },
+  {
+    "slug": "glansconditioner-vetiver",
+    "name": "Glansconditioner met vetiver",
+    "intro": "De geur van groene vetiver loopt door van shampoo naar conditioner. Voor je lengtes na het wassen.",
+    "group": "haar",
+    "section": "Verzorgen",
+    "photo": 5,
+    "options": [
+      {
+        "id": "gloss-conditioner-smoky-green-vetiver",
+        "label": "370 ml",
+        "size": "370 ml",
+        "ingredients": ["Panthenol", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["glansshampoo-vetiver", "keratine-leave-in"],
+    "guide": "haar-wassen"
+  },
+  {
+    "slug": "citrus-conditioner",
+    "name": "Citrusconditioner",
+    "intro": "Een frisse citrusrichting voor je conditioner. Gebruik na je eigen shampoo of bekijk onze wasstappen.",
+    "group": "haar",
+    "section": "Verzorgen",
+    "photo": 5,
+    "options": [
+      {
+        "id": "fresh-conditioner-citrus-cocktail",
+        "label": "370 ml",
+        "size": "370 ml",
+        "ingredients": ["Panthenol", "Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["hydraterende-shampoo", "leave-in-conditioner"],
+    "guide": "haar-wassen"
+  },
+  {
+    "slug": "hydraterende-shampoo",
+    "name": "Hydraterende shampoo",
+    "intro": "Een shampoo voor wasdagen waarop je de rest van je routine graag eenvoudig houdt.",
+    "group": "haar",
+    "section": "Wassen",
+    "photo": 4,
+    "options": [
+      {
+        "id": "moisturising-shampoo",
+        "label": "290 ml",
+        "size": "290 ml",
+        "ingredients": ["Glycerine"]
+      }
+    ],
+    "links": ["citrus-conditioner", "leave-in-conditioner"],
+    "guide": "haar-wassen"
+  },
+  {
+    "slug": "shampoo-gevoelige-hoofdhuid",
+    "name": "Shampoo voor de gevoelige hoofdhuid",
+    "intro": "Een shampoo gericht op de hoofdhuid. Kies de verzorging van je haarpunten apart.",
+    "group": "haar",
+    "section": "Hoofdhuid",
+    "photo": 5,
+    "options": [
+      {
+        "id": "sensitive-scalp-shampoo",
+        "label": "400 ml",
+        "size": "400 ml",
+        "ingredients": []
+      }
+    ],
+    "links": ["leave-in-conditioner", "keratine-conditioner"],
+    "guide": "hoofdhuid"
+  },
+  {
+    "slug": "rozemarijn-haarolie",
+    "name": "Haarolie met rozemarijn",
+    "intro": "Olie voor haar en hoofdhuid. Een vloeibare textuur, anders dan die van de korrelige scrub.",
+    "group": "haar",
+    "section": "Hoofdhuid",
+    "photo": 8,
+    "options": [
+      {
+        "id": "rosemary-hair-scalp-strengthening-oil",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": []
+      }
+    ],
+    "links": ["hydraterende-shampoo", "citrus-conditioner"],
+    "guide": "hoofdhuid"
+  },
+  {
+    "slug": "hoofdhuid-scrub",
+    "name": "Hoofdhuidscrub met rozemarijn en munt",
+    "intro": "Een scrub met rozemarijn en munt voor de hoofdhuid. Vergelijk met de vloeibare exfoliant uit dezelfde categorie.",
+    "group": "haar",
+    "section": "Hoofdhuid",
+    "photo": 1,
+    "options": [
+      {
+        "id": "deep-cleanse-scalp-scrub-rosemary-mint",
+        "label": "170 ml",
+        "size": "170 ml",
+        "ingredients": ["Gehydrolyseerde keratine", "Kaolien", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["hoofdhuid-serum", "shampoo-gevoelige-hoofdhuid", "rozemarijn-haarolie"],
+    "guide": "hoofdhuid"
+  },
+  {
+    "slug": "hoofdhuid-serum",
+    "name": "Exfoliërend hoofdhuidserum",
+    "intro": "Een vloeibare exfoliant voor je hoofdhuid. Kies tussen het serum en de scrub voor hetzelfde verzorgingsmoment.",
+    "group": "haar",
+    "section": "Hoofdhuid",
+    "photo": 0,
+    "options": [
+      {
+        "id": "scalp-care-exfoliating-serum",
+        "label": "30 ml",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["hoofdhuid-scrub", "shampoo-gevoelige-hoofdhuid", "rozemarijn-haarolie"],
+    "guide": "hoofdhuid"
+  },
+  {
+    "slug": "leave-in-conditioner",
+    "name": "Leave-in conditioner",
+    "intro": "Een conditioner die je niet uitspoelt. Handig als je na het douchen nog iets in je haar wilt verdelen.",
+    "group": "haar",
+    "section": "Verzorgen",
+    "photo": 3,
+    "options": [
+      {
+        "id": "leave-in-conditioner-spray",
+        "label": "100 ml",
+        "size": "100 ml",
+        "ingredients": ["Natriumhyaluronaat", "Inuline", "Glycerine"]
+      }
+    ],
+    "links": ["hydraterende-shampoo", "flexibele-haargel"],
+    "guide": "keratine"
+  },
+  {
+    "slug": "flexibele-haargel",
+    "name": "Haargel met plantaardig eiwit",
+    "intro": "Kies de gel als je het product met je vingers over afzonderlijke plukken wilt verdelen.",
+    "group": "haar",
+    "section": "Styling",
+    "photo": 7,
+    "options": [
+      {
+        "id": "flexible-hold-hair-gel",
+        "label": "100 ml",
+        "size": "100 ml",
+        "ingredients": ["Panthenol", "Aloëverasap", "Glycerine"]
+      }
+    ],
+    "links": ["leave-in-conditioner", "krullenmist"],
+    "guide": "styling"
+  },
+  {
+    "slug": "haarspray",
+    "name": "Haarspray met plantaardig eiwit",
+    "intro": "Een vernevelbare stylingstap in een flacon zonder drijfgas. Voor de afwerking van je kapsel.",
+    "group": "haar",
+    "section": "Styling",
+    "photo": 3,
+    "options": [
+      {
+        "id": "non-aerosol-hairspray",
+        "label": "100 ml",
+        "size": "100 ml",
+        "ingredients": ["Panthenol", "Glycerine"]
+      }
+    ],
+    "links": ["leave-in-conditioner", "droogshampoo"],
+    "guide": "styling"
+  },
+  {
+    "slug": "droogshampoo",
+    "name": "Droogshampoospray",
+    "intro": "Een spray voor tussen twee wasbeurten, als je geen volledige wasroutine wilt doen.",
+    "group": "haar",
+    "section": "Styling",
+    "photo": 3,
+    "options": [
+      {
+        "id": "quick-refresh-dry-shampoo-spray",
+        "label": "100 ml",
+        "size": "100 ml",
+        "ingredients": ["Panthenol", "Glycerine", "Parfum"]
+      }
+    ],
+    "links": ["hydraterende-shampoo", "haarspray"],
+    "guide": "styling"
+  },
+  {
+    "slug": "haar-en-bodywash",
+    "name": "2-in-1 haar- en douchegel",
+    "intro": "Eén fles voor haar en lichaam. Handig voor de sportschool, de douche of een korte reis.",
+    "group": "haar",
+    "section": "Wassen",
+    "photo": 6,
+    "options": [
+      {
+        "id": "2-in-1-hair-body-wash-for-men",
+        "label": "490 ml",
+        "size": "490 ml",
+        "ingredients": ["Glycerine"]
+      }
+    ],
+    "links": ["deodorant-roller", "gezichtscreme-hyaluronzuur"],
+    "guide": "douche-en-baard"
+  },
+  {
+    "slug": "baardolie",
+    "name": "Baardolie",
+    "intro": "Een olie om met je handen door je baard te verdelen. Een aparte stap naast je gezichtsverzorging.",
+    "group": "haar",
+    "section": "Baard",
+    "photo": 8,
+    "options": [
+      {
+        "id": "softening-beard-oil",
+        "label": "20 ml",
+        "size": "20 ml",
+        "ingredients": ["Tocoferol", "Parfum"]
+      }
+    ],
+    "links": ["haar-en-bodywash", "gezichtscreme-hyaluronzuur"],
+    "guide": "douche-en-baard"
+  },
+  {
+    "slug": "babyshampoo",
+    "name": "Babyshampoo",
+    "intro": "De shampoo uit de babylijn. Bekijk ook de wasgel en lotion in dezelfde collectie.",
+    "group": "haar",
+    "section": "Baby",
+    "photo": 5,
+    "options": [
+      {
+        "id": "gentle-baby-shampoo",
+        "label": "400 ml",
+        "size": "400 ml",
+        "ingredients": []
+      }
+    ],
+    "links": ["baby-wasgel", "baby-wasschuim", "baby-bodylotion"],
+    "guide": "baby"
+  },
+  {
+    "slug": "hand-en-bodywash",
+    "name": "Hand- en douchegel",
+    "intro": "Voor je handen en onder de douche. Kies je geur en de kleur van de fles.",
+    "group": "lichaam",
+    "section": "Douche en handen",
+    "photo": 6,
+    "options": [
+      {
+        "id": "hand-body-wash-grapefruit-5",
+        "label": "Grapefruit · amberkleurige fles",
+        "size": "490 ml",
+        "ingredients": []
+      },
+      {
+        "id": "hand-body-wash-grapefruit-6",
+        "label": "Grapefruit · groene fles",
+        "size": "490 ml",
+        "ingredients": []
+      },
+      {
+        "id": "hand-body-wash-ginger-smoky-cardamom-3",
+        "label": "Gember en kardemom · amberkleurige fles",
+        "size": "490 ml",
+        "ingredients": []
+      },
+      {
+        "id": "hand-body-wash-ginger-smoky-cardamom-2",
+        "label": "Gember en kardemom · groene fles",
+        "size": "490 ml",
+        "ingredients": []
+      },
+      {
+        "id": "hand-body-wash-peppermint-dark-cedar-3",
+        "label": "Munt en ceder · amberkleurige fles",
+        "size": "490 ml",
+        "ingredients": []
+      },
+      {
+        "id": "hand-body-wash-peppermint-dark-cedar-2",
+        "label": "Munt en ceder · groene fles",
+        "size": "490 ml",
+        "ingredients": []
+      },
+      {
+        "id": "hand-body-wash-patchouli-amber-vanilla-4",
+        "label": "Patchoeli en vanille · amberkleurige fles",
+        "size": "490 ml",
+        "ingredients": []
+      },
+      {
+        "id": "hand-body-wash-patchouli-amber-vanilla",
+        "label": "Patchoeli en vanille · groene fles",
+        "size": "490 ml",
+        "ingredients": []
+      }
+    ],
+    "links": ["handcreme", "bodycreme-gevoelige-huid"],
+    "guide": "handen"
+  },
+  {
+    "slug": "lichaamsserum",
+    "name": "Silk Skin lichaamsserum",
+    "intro": "Een bodyserum in twee warme geurrichtingen. Bij elk serum is er een handcrème in dezelfde geur.",
+    "group": "lichaam",
+    "section": "Verzorging",
+    "photo": 30,
+    "options": [
+      {
+        "id": "silk-skin-body-serum-woody-amber-leather",
+        "label": "Amber en leer",
+        "size": "270 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"],
+        "pair": "silk-skin-hand-cream-woody-amber-leather"
+      },
+      {
+        "id": "silk-skin-body-serum-spices-sandalwood",
+        "label": "Kruiden en sandelhout",
+        "size": "270 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"],
+        "pair": "silk-skin-hand-cream-spices-sandalwood"
+      }
+    ],
+    "links": ["handcreme", "hand-en-bodywash"],
+    "guide": "lichaam"
+  },
+  {
+    "slug": "handcreme",
+    "name": "Silk Skin handcrème",
+    "intro": "Een handcrème voor na het wassen. Kies je liever kruidig sandelhout of houtachtige amber met leer?",
+    "group": "lichaam",
+    "section": "Douche en handen",
+    "photo": 7,
+    "options": [
+      {
+        "id": "silk-skin-hand-cream-spices-sandalwood",
+        "label": "Kruiden en sandelhout",
+        "size": "270 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"],
+        "pair": "silk-skin-body-serum-spices-sandalwood"
+      },
+      {
+        "id": "silk-skin-hand-cream-woody-amber-leather",
+        "label": "Amber en leer",
+        "size": "270 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"],
+        "pair": "silk-skin-body-serum-woody-amber-leather"
+      }
+    ],
+    "links": ["lichaamsserum", "hand-en-bodywash"],
+    "guide": "handen"
+  },
+  {
+    "slug": "omega-lichaamsolie",
+    "name": "Omega 6–9 lichaamsolie",
+    "intro": "Een lichaamsolie voor een glanzende finish op armen en benen. Vergelijk met de vollere textuur van bodycrème.",
+    "group": "lichaam",
+    "section": "Verzorging",
+    "photo": 30,
+    "options": [
+      {
+        "id": "omega-6-9-glowing-skin-body-oil",
+        "label": "150 ml",
+        "size": "150 ml",
+        "ingredients": ["Tocoferol"]
+      }
+    ],
+    "links": ["hand-en-bodywash", "bodycreme-gevoelige-huid"],
+    "guide": "lichaam"
+  },
+  {
+    "slug": "bodycreme-gevoelige-huid",
+    "name": "Bodycrème voor de gevoelige huid",
+    "intro": "Een crème voor je lichaam, naast de reiniger voor gezicht en lichaam uit dezelfde lijn.",
+    "group": "lichaam",
+    "section": "Verzorging",
+    "photo": 5,
+    "options": [
+      {
+        "id": "sensitive-skin-body-cream",
+        "label": "190 ml",
+        "size": "190 ml",
+        "ingredients": ["Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["gezicht-lichaam-reiniger", "gezichtscreme-zonder-parfum"],
+    "guide": "lichaam"
+  },
+  {
+    "slug": "bodycreme-ureum-panthenol",
+    "name": "Bodycrème met hydroxyethylureum en panthenol",
+    "intro": "Een bodycrème met hydroxyethylureum en panthenol. Kies een groene of amberkleurige fles.",
+    "group": "lichaam",
+    "section": "Verzorging",
+    "photo": 6,
+    "options": [
+      {
+        "id": "urea-body-cream-for-rough-skin-2",
+        "label": "Groene fles",
+        "size": "280 ml",
+        "ingredients": ["Natriumhyaluronaat", "Panthenol", "Hydroxyethylureum", "Melkzuur"]
+      },
+      {
+        "id": "urea-body-cream-for-rough-skin",
+        "label": "Amberkleurige fles",
+        "size": "280 ml",
+        "ingredients": ["Natriumhyaluronaat", "Panthenol", "Hydroxyethylureum", "Melkzuur"]
+      }
+    ],
+    "links": ["hand-en-bodywash", "handcreme"],
+    "guide": "lichaam"
+  },
+  {
+    "slug": "deodorant-roller",
+    "name": "Deodorantroller",
+    "intro": "Een compacte roller voor de oksels. Voor wie een vloeibare deodorant verkiest boven een spray.",
+    "group": "lichaam",
+    "section": "Verzorging",
+    "photo": 19,
+    "options": [
+      {
+        "id": "roll-on-deodorant-50ml",
+        "label": "Witte verpakking",
+        "size": "50 ml",
+        "ingredients": ["Panthenol", "Glycerine", "Parfum"]
+      },
+      {
+        "id": "roll-on-deodorant-50ml-tp2vM",
+        "label": "Zwarte verpakking",
+        "size": "50 ml",
+        "ingredients": ["Panthenol", "Glycerine", "Parfum"]
+      }
+    ],
+    "links": ["haar-en-bodywash", "hand-en-bodywash"],
+    "guide": "douche-en-baard"
+  },
+  {
+    "slug": "badzout",
+    "name": "Mineraal badzout",
+    "intro": "Kies zelf hoeveel zout je per bad wilt gebruiken. Vier geuren, van lavendel tot kokos en amber.",
+    "group": "lichaam",
+    "section": "Bad",
+    "photo": 16,
+    "options": [
+      {
+        "id": "mineral-bath-salt-e5Kc4",
+        "label": "Sandelhout en patchoeli",
+        "size": "500 g",
+        "ingredients": []
+      },
+      {
+        "id": "l-bath-salt-e5Kc4-1rAXc",
+        "label": "Sinaasappel en vanille",
+        "size": "500 g",
+        "ingredients": []
+      },
+      {
+        "id": "mineral-bath-salt-e5Kc4-tRc04",
+        "label": "Lavendel",
+        "size": "500 g",
+        "ingredients": [],
+        "pair": "soy-wax-candle-lavander"
+      },
+      {
+        "id": "creamy-coconut-and-warm-amber-mineral-bath-salt",
+        "label": "Kokos en amber",
+        "size": "500 g",
+        "ingredients": []
+      }
+    ],
+    "links": ["omega-lichaamsolie", "geurkaars-sojawas"],
+    "guide": "bad"
+  },
+  {
+    "slug": "bruisbal",
+    "name": "Bruisbal",
+    "intro": "Een bruisbal voor één badmoment. Kies eucalyptus, vanille, neroli of bergamot als basisgeur.",
+    "group": "lichaam",
+    "section": "Bad",
+    "photo": 17,
+    "options": [
+      {
+        "id": "bath-bomb-eucalyptus-and-wild-mint",
+        "label": "Eucalyptus en munt",
+        "size": "125 g",
+        "ingredients": []
+      },
+      {
+        "id": "bath-bomb-e",
+        "label": "Vanille en kaneel",
+        "size": "125 g",
+        "ingredients": []
+      },
+      {
+        "id": "mint-MIi8X",
+        "label": "Neroli en sinaasappel",
+        "size": "125 g",
+        "ingredients": []
+      },
+      {
+        "id": "bath-bomb-bergamot-and-pine",
+        "label": "Bergamot en den",
+        "size": "125 g",
+        "ingredients": []
+      }
+    ],
+    "links": ["bodycreme-gevoelige-huid", "geurkaars-sojawas"],
+    "guide": "bad"
+  },
+  {
+    "slug": "baby-bodylotion",
+    "name": "Baby bodylotion",
+    "intro": "De lotion uit de babylijn voor het verzorgingsmoment na een bad.",
+    "group": "lichaam",
+    "section": "Baby",
+    "photo": 6,
+    "options": [
+      {
+        "id": "baby-body-lotion",
+        "label": "190 ml",
+        "size": "190 ml",
+        "ingredients": ["Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["baby-wasgel", "babyshampoo"],
+    "guide": "baby"
+  },
+  {
+    "slug": "baby-wasschuim",
+    "name": "Baby wasschuim",
+    "intro": "De schuimvariant uit de babylijn. Vergelijk met de vloeibare wasgel.",
+    "group": "lichaam",
+    "section": "Baby",
+    "photo": 24,
+    "options": [
+      {
+        "id": "baby-foaming-wash",
+        "label": "150 ml",
+        "size": "150 ml",
+        "ingredients": ["Melkzuur", "Glycerine"]
+      }
+    ],
+    "links": ["baby-wasgel", "baby-bodylotion", "babyshampoo"],
+    "guide": "baby"
+  },
+  {
+    "slug": "baby-wasgel",
+    "name": "Baby wasgel",
+    "intro": "Een vloeibare wasgel uit dezelfde collectie als de babyshampoo en bodylotion.",
+    "group": "lichaam",
+    "section": "Baby",
+    "photo": 5,
+    "options": [
+      {
+        "id": "baby-body-wash",
+        "label": "390 ml",
+        "size": "390 ml",
+        "ingredients": []
+      }
+    ],
+    "links": ["baby-wasschuim", "baby-bodylotion", "babyshampoo"],
+    "guide": "baby"
+  },
+  {
+    "slug": "foundation-peptiden",
+    "name": "Foundation met peptiden",
+    "intro": "Kies eerst de kleurdiepte en dan de ondertoon. De tinten lopen van Fair Neutral tot Deep Cool.",
+    "group": "make-up",
+    "section": "Teint",
+    "photo": 12,
+    "options": [
+      {
+        "id": "semi-matte-peptide-foundation-bmP4_",
+        "label": "05 Fair Neutral",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#E1C8B0"
+      },
+      {
+        "id": "semi-matte-peptide-foundation-phJhT-JyBTy-2ng87",
+        "label": "10 Light Warm",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#DCBCA3"
+      },
+      {
+        "id": "semi-matte-peptide-foundation-phJhT-JyBTy",
+        "label": "15 Light Cool",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#D8B39B"
+      },
+      {
+        "id": "semi-matte-peptide-foundation-phJhT-JyBTy-OM8pA",
+        "label": "20 Medium Neutral",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#D3AB88"
+      },
+      {
+        "id": "semi-matte-peptide-foundation-phJhT-JyBTy-2ng87-bc_Gh",
+        "label": "25 Medium Warm",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#D2A378"
+      },
+      {
+        "id": "semi-matte-peptide-foundation-phJhT-mxl80",
+        "label": "30 Tan Neutral",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#B68151"
+      },
+      {
+        "id": "semi-matte-peptide-foundation-phJhT-JyBTy-3HPIo",
+        "label": "35 Tan Warm",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#9D6C45"
+      },
+      {
+        "id": "semi-matte-peptide-foundation-phJhT-hFI_h",
+        "label": "40 Deep Neutral",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#764725"
+      },
+      {
+        "id": "semi-matte-peptide-foundation-phJhT",
+        "label": "45 Deep Warm",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#5E3216"
+      },
+      {
+        "id": "semi-matte-peptide-foundation",
+        "label": "50 Deep Cool",
+        "size": "30 ml",
+        "ingredients": ["Natriumhyaluronaat", "Kaolien", "Tocoferol", "Glycerine"],
+        "swatch": "#512C13"
+      }
+    ],
+    "links": ["concealer", "tweefasen-makeup-remover", "mascara"],
+    "guide": "tint-kiezen"
+  },
+  {
+    "slug": "concealer",
+    "name": "Concealer",
+    "intro": "Voor plaatselijke dekking. Vergelijk de ondertoon van je foundation met de naam van de concealertint.",
+    "group": "make-up",
+    "section": "Teint",
+    "photo": 26,
+    "options": [
+      {
+        "id": "full-coverage-creamy-concealer-2AomH",
+        "label": "05 Light Cool",
+        "size": "4 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"],
+        "swatch": "#E6C5B3"
+      },
+      {
+        "id": "full-coverage-creamy-concealer-2AomH-8P-lM",
+        "label": "10 Light Warm",
+        "size": "4 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"],
+        "swatch": "#E8C09E"
+      },
+      {
+        "id": "full-coverage-creamy-concealer-2AomH-8P-lM-CcOcf",
+        "label": "15 Medium Cool",
+        "size": "4 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"],
+        "swatch": "#E2B794"
+      },
+      {
+        "id": "full-coverage-creamy-concealer-2AomH-8P-lM-CcOcf-qAPkw",
+        "label": "20 Medium Warm",
+        "size": "4 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"],
+        "swatch": "#D6A780"
+      },
+      {
+        "id": "full-coverage-creamy-concealer-2AomH-8P-lM-CcOcf-qAPkw-gpQlJ",
+        "label": "25 Medium Neutral",
+        "size": "4 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"],
+        "swatch": "#C28E6B"
+      },
+      {
+        "id": "full-coverage-creamy-concealer",
+        "label": "30 Tan Neutral",
+        "size": "4 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"],
+        "swatch": "#A06040"
+      },
+      {
+        "id": "full-coverage-creamy-concealer-2AomH-8P-lM-CcOcf-qAPkw-J9nYH",
+        "label": "35 Deep Neutral",
+        "size": "4 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"],
+        "swatch": "#774125"
+      }
+    ],
+    "links": ["foundation-peptiden", "tweefasen-makeup-remover"],
+    "guide": "tint-kiezen"
+  },
+  {
+    "slug": "cc-stick-ceramiden",
+    "name": "CC-stick met ceramiden",
+    "intro": "Een compacte stick in vier tinten als je liever geen vloeibare basis gebruikt.",
+    "group": "make-up",
+    "section": "Teint",
+    "photo": 27,
+    "options": [
+      {
+        "id": "cc-cream-ceramide-spf30-stick-35-deep-EP3IZ",
+        "label": "20 Light",
+        "size": "12 g",
+        "ingredients": ["Tocoferol"],
+        "swatch": "#D5B69D"
+      },
+      {
+        "id": "cc-cream-ceramide-spf30-stick-35-deep-Fa59u",
+        "label": "25 Medium",
+        "size": "12 g",
+        "ingredients": ["Tocoferol"],
+        "swatch": "#D2A780"
+      },
+      {
+        "id": "cc-cream-ceramide-spf30-stick-35-deep-TTCkT",
+        "label": "30 Tan",
+        "size": "12 g",
+        "ingredients": ["Tocoferol"],
+        "swatch": "#6D442D"
+      },
+      {
+        "id": "cc-cream-ceramide-spf30-stick-35-deep",
+        "label": "35 Deep",
+        "size": "12 g",
+        "ingredients": ["Tocoferol"],
+        "swatch": "#331E12"
+      }
+    ],
+    "links": ["concealer", "tweefasen-makeup-remover"],
+    "guide": "tint-kiezen"
+  },
+  {
+    "slug": "mascara",
+    "name": "Mascara",
+    "intro": "Het borsteltje verdeelt de mascara van aanzet tot punt. Combineer met een lipkleur voor een korte make-uproutine.",
+    "group": "make-up",
+    "section": "Ogen",
+    "photo": 13,
+    "options": [
+      {
+        "id": "lengthening-volumising-mascara",
+        "label": "6 ml",
+        "size": "6 ml",
+        "ingredients": ["Glycerine"]
+      }
+    ],
+    "links": ["matte-lippenstift", "tweefasen-makeup-remover"],
+    "guide": "lippen-en-ogen"
+  },
+  {
+    "slug": "matte-lippenstift",
+    "name": "Matte lippenstift",
+    "intro": "Kies Dusty Rose voor een gedempte rozetint of Terracotta Nude voor een warmere kleur.",
+    "group": "make-up",
+    "section": "Lippen",
+    "photo": 11,
+    "options": [
+      {
+        "id": "matte-lipstick",
+        "label": "Dusty Rose",
+        "size": "4 g",
+        "ingredients": ["Tocoferol"],
+        "swatch": "#9B5660"
+      },
+      {
+        "id": "matte-lipstick--IGJL",
+        "label": "Terracotta Nude",
+        "size": "4 g",
+        "ingredients": ["Tocoferol"],
+        "swatch": "#883933"
+      }
+    ],
+    "links": ["mascara", "lipmasker-hyaluronzuur", "tweefasen-makeup-remover"],
+    "guide": "lippen-en-ogen"
+  },
+  {
+    "slug": "krullen-set",
+    "name": "Krullenset",
+    "intro": "Drie stappen voor krullen, van wassen en verzorgen tot de laatste styling met een mist.",
+    "group": "sets",
+    "section": "Haar",
+    "photo": 20,
+    "options": [
+      {
+        "id": "3-step-curly-hair-care-routine",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["curly-hair-shampoo", "3-in-1-curly-hair-treatment", "anti-frizz-curly-hair-texture-mist"]
+      }
+    ],
+    "links": ["krullenshampoo", "krullenverzorging-3-in-1", "krullenmist"],
+    "guide": "krullen"
+  },
+  {
+    "slug": "keratine-set",
+    "name": "Keratineset",
+    "intro": "Was en verzorg je haar met shampoo en conditioner. De leave-in mist is voor erna.",
+    "group": "sets",
+    "section": "Haar",
+    "photo": 20,
+    "options": [
+      {
+        "id": "3-step-keratin-hair-care-routine",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": [
+          "keratin-volume-boost-shampoo",
+          "keratin-volume-boost-conditioner",
+          "keratin-shine-leave-in-hair-mist"
+        ]
+      }
+    ],
+    "links": ["keratine-shampoo", "keratine-conditioner", "keratine-leave-in"],
+    "guide": "keratine"
+  },
+  {
+    "slug": "hoofdhuid-haar-set",
+    "name": "Van hoofdhuid tot punt",
+    "intro": "Een uitgebreidere wasdag met vier producten voor de hoofdhuid, het haar en de punten.",
+    "group": "sets",
+    "section": "Haar",
+    "photo": 14,
+    "options": [
+      {
+        "id": "4-step-scalp-to-ends-ritual",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": [
+          "rosemary-hair-scalp-strengthening-oil",
+          "deep-cleanse-scalp-scrub-rosemary-mint",
+          "keratin-volume-boost-shampoo",
+          "keratin-shine-leave-in-hair-mist"
+        ]
+      }
+    ],
+    "links": ["rozemarijn-haarolie", "hoofdhuid-scrub", "keratine-shampoo", "keratine-leave-in"],
+    "guide": "hoofdhuid"
+  },
+  {
+    "slug": "warm-spices-set",
+    "name": "Warm Spices",
+    "intro": "Een doucheset met kruidige geurnoten, een scrub en een lichaamsolie voor na het afdrogen.",
+    "group": "sets",
+    "section": "Bad en lichaam",
+    "photo": 14,
+    "options": [
+      {
+        "id": "3-step-body-ritual-set-warm-spices",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": [
+          "hand-body-wash-ginger-smoky-cardamom-3",
+          "icelandic-volcano-aha-face-body-scrub",
+          "omega-6-9-glowing-skin-body-oil"
+        ]
+      }
+    ],
+    "links": ["hand-en-bodywash", "vulkanische-scrub", "omega-lichaamsolie"],
+    "guide": "handen"
+  },
+  {
+    "slug": "amber-gourmand-set",
+    "name": "Amber Gourmand",
+    "intro": "Twee stappen onder de douche, met een warme combinatie van patchoeli, amber en vanille.",
+    "group": "sets",
+    "section": "Bad en lichaam",
+    "photo": 14,
+    "options": [
+      {
+        "id": "2-step-body-ritual-set-amber-gourmand",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["hand-body-wash-patchouli-amber-vanilla-4", "icelandic-volcano-aha-face-body-scrub"]
+      }
+    ],
+    "links": ["hand-en-bodywash", "vulkanische-scrub"],
+    "guide": "handen"
+  },
+  {
+    "slug": "fresh-escape-set",
+    "name": "Fresh Escape",
+    "intro": "Een badmoment met een frisse geur. Bekijk de combinatie van grapefruit, munt en bloemen.",
+    "group": "sets",
+    "section": "Bad en lichaam",
+    "photo": 22,
+    "options": [
+      {
+        "id": "aroma-spa-bath-ritual-fresh-escape",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": [
+          "soy-wax-candle-wild-flower",
+          "hand-body-wash-grapefruit-5",
+          "icelandic-volcano-aha-face-body-scrub",
+          "bath-bomb-eucalyptus-and-wild-mint"
+        ]
+      }
+    ],
+    "links": ["geurkaars-sojawas", "hand-en-bodywash", "vulkanische-scrub", "bruisbal"],
+    "guide": "bad"
+  },
+  {
+    "slug": "forest-badset",
+    "name": "Forest badset",
+    "intro": "Een badset met bosgeuren, munt en lavendel. Kies tussen de uitvoeringen Forest Air en Green Forest.",
+    "group": "sets",
+    "section": "Bad en lichaam",
+    "photo": 14,
+    "options": [
+      {
+        "id": "mineral-soak-bath-ritual-forest-air",
+        "label": "Forest Air",
+        "size": "",
+        "ingredients": [],
+        "parts": [
+          "soy-wax-candle-moss",
+          "hand-body-wash-peppermint-dark-cedar-3",
+          "icelandic-volcano-aha-face-body-scrub",
+          "mineral-bath-salt-e5Kc4-tRc04"
+        ]
+      },
+      {
+        "id": "mineral-soak-bath-ritual-green-forest",
+        "label": "Green Forest",
+        "size": "",
+        "ingredients": [],
+        "parts": [
+          "soy-wax-candle-moss",
+          "hand-body-wash-peppermint-dark-cedar-2",
+          "icelandic-volcano-aha-face-body-scrub",
+          "mineral-bath-salt-e5Kc4-tRc04"
+        ]
+      }
+    ],
+    "links": ["geurkaars-sojawas", "hand-en-bodywash", "vulkanische-scrub", "badzout"],
+    "guide": "bad"
+  },
+  {
+    "slug": "bruisballen-trio",
+    "name": "Drie bruisballen",
+    "intro": "Drie badmomenten in één doos. Kies een frisse of een houtachtige geurrichting.",
+    "group": "sets",
+    "section": "Bad en lichaam",
+    "photo": 18,
+    "options": [
+      {
+        "id": "bath-bomb-discovery-set-of-3-cozy-and-fresh",
+        "label": "Cozy & Fresh",
+        "size": "3 stuks",
+        "ingredients": []
+      },
+      {
+        "id": "bath-bomb-discovery-set-of-3-warm-and-woody",
+        "label": "Warm & Woody",
+        "size": "3 stuks",
+        "ingredients": []
+      }
+    ],
+    "links": ["bruisbal", "badzout", "geurkaars-sojawas"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "peptiden-cadeauset",
+    "name": "Peptidenset",
+    "intro": "Een cadeau voor wie graag één lijn gebruikt, van serum en oogcrème tot de dag- en nachtcrème.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "Anti-Age-Peptide-Collection",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["peptide-serum", "peptide-age-defying-eye-cream-A4YQs", "peptide-ageless-am-pm-cream-o7VB3"]
+      }
+    ],
+    "links": ["peptidenserum", "oogcreme-peptiden", "peptidencreme"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "peptiden-duo",
+    "name": "Peptidenduo",
+    "intro": "Een korte routine met peptidenserum en dagcrème. Er is ook een driedelige set met oogverzorging.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 23,
+    "options": [
+      {
+        "id": "anti-ageing-performance-duo-2",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["peptide-serum", "anti-age-day-cream-2"]
+      }
+    ],
+    "links": ["peptidenserum", "rijke-dagverzorging"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "teint-duo",
+    "name": "Teintduo",
+    "intro": "Twee verschillende serums in één doos. Bekijk per serum de samenstelling en het gebruik.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 23,
+    "options": [
+      {
+        "id": "dark-spot-routine-duo-2",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["vitamin-c-serum", "pigment-perfecting-serum-2"]
+      }
+    ],
+    "links": ["vitamine-c-serum", "teintserum"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "hydratatie-duo",
+    "name": "Hydratatieduo",
+    "intro": "Twee texturen voor onder je crème. Vergelijk de gel met het vloeibare serum.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 23,
+    "options": [
+      {
+        "id": "the-ultimate-hydration-duo",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["double-hydration-boost-gel", "hydrating-serum"]
+      }
+    ],
+    "links": ["hyaluron-gel", "hydraterend-serum"],
+    "guide": "serum-of-olie"
+  },
+  {
+    "slug": "clear-complexion-set",
+    "name": "Clear Complexion",
+    "intro": "Een gezichtsroutine met een afspoelbare reiniger en twee texturen voor je verzorging.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "clear-complexion-collection-box",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["clarifying-gel", "anti-age-day-cream-2", "natural-retinol-alternative-oil-serum"]
+      }
+    ],
+    "links": ["clarifying-gel", "rijke-dagverzorging", "olieserum-retinol-alternatief"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "timeless-radiance-set",
+    "name": "Timeless Radiance",
+    "intro": "Van make-up verwijderen naar een gel en een dagcrème. Voor wie graag meerdere texturen gebruikt.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "timeless-radiance-collection-box",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["biphasic-make-up-remover", "double-hydration-boost-gel", "anti-age-day-cream-2"]
+      }
+    ],
+    "links": ["tweefasen-makeup-remover", "hyaluron-gel", "rijke-dagverzorging"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "evening-glow-set",
+    "name": "Evening Glow",
+    "intro": "Een trio rond schuim, olieserum en oogverzorging. Een cadeau voor wie graag tijd neemt voor de avondroutine.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "rejuvenating-glow-collection-box",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["purifying-mousse", "natural-retinol-alternative-oil-serum", "brightening-eye-cream"]
+      }
+    ],
+    "links": ["reinigingsmousse", "olieserum-retinol-alternatief", "glow-oogcreme"],
+    "guide": "avond"
+  },
+  {
+    "slug": "verzorging-trio",
+    "name": "Verzorgingstrio",
+    "intro": "Een combinatie voor gezicht en oogcontour met een apart serum en dagverzorging.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "the-age-defying-trio-collection-box",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["peptide-serum", "3-in-1-eye-cream-for-men", "anti-age-day-cream-2"]
+      }
+    ],
+    "links": ["peptidenserum", "oogcreme-mannen", "rijke-dagverzorging"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "glow-trio",
+    "name": "Glow Trio",
+    "intro": "Melk, crème en olie. Een set voor wie de voorkeur geeft aan romige texturen en een glanzende finish.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "glowy-skin-trio-collection-box",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["gentle-cleansing-milk", "moisturising-day-cream-2", "nourishing-facial-oil"]
+      }
+    ],
+    "links": ["reinigingsmelk", "dagcreme", "voedende-gezichtsolie"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "deep-moisture-set",
+    "name": "Deep Moisture",
+    "intro": "Combineert een lichte gel, een aparte oogcrème en een rijke afsluitende crème.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "deep-moisture-collection-box",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["double-hydration-boost-gel", "brightening-eye-cream", "nourishing-rich-cream"]
+      }
+    ],
+    "links": ["hyaluron-gel", "glow-oogcreme", "rijke-creme-zonder-parfum"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "renewal-set",
+    "name": "Renewal",
+    "intro": "Een cadeau met onder meer een peeling. Lees voor elk product de aanbevolen frequentie op het etiket.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "the-ultimate-renewal-collection-box",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["aha-peeling-concentrate", "double-hydration-boost-gel", "peptide-serum"]
+      }
+    ],
+    "links": ["aha-peeling", "hyaluron-gel", "peptidenserum"],
+    "guide": "masker-of-scrub"
+  },
+  {
+    "slug": "daily-radiance-set",
+    "name": "Daily Radiance",
+    "intro": "Een routine die begint met schuim. Voor de volgende stappen zijn er een dagcrème en een olie.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "daily-radiance-collection-box-2",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["cleansing-foam", "moisturising-day-cream-2", "all-in-one-facial-oil"]
+      }
+    ],
+    "links": ["reinigingsschuim", "dagcreme", "gezichtsolie"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "hydratatie-set",
+    "name": "Hydratatieset",
+    "intro": "Een olie die met water melk wordt, een gel en een dagcrème. Van reinigen naar verzorgen in drie stappen.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "hydration-ritual-collection-box",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": [
+          "sensitive-skin-oil-to-milk-cleanser",
+          "double-hydration-boost-gel",
+          "moisturising-day-cream-2"
+        ]
+      }
+    ],
+    "links": ["olie-naar-melk", "hyaluron-gel", "dagcreme"],
+    "guide": "cadeau"
+  },
+  {
+    "slug": "oog-en-gezicht-set",
+    "name": "Ogen en gezicht",
+    "intro": "Een set met peptidenserum en twee aparte crèmes voor gezicht en oogcontour.",
+    "group": "sets",
+    "section": "Gezicht",
+    "photo": 21,
+    "options": [
+      {
+        "id": "anti-ageing-collection-box-2",
+        "label": "Standaard",
+        "size": "",
+        "ingredients": [],
+        "parts": ["peptide-serum", "smoothing-eye-cream-2", "anti-age-day-cream-2"]
+      }
+    ],
+    "links": ["peptidenserum", "gladmakende-oogcreme", "rijke-dagverzorging"],
+    "guide": "ogen"
+  },
+  {
+    "slug": "geurkaars-sojawas",
+    "name": "Geurkaars van sojawas",
+    "intro": "Vier geuren voor thuis. Kies een groene mosgeur, veldbloemen, lavendel of heide.",
+    "group": "huis",
+    "section": "Kaarsen",
+    "photo": 15,
+    "options": [
+      {
+        "id": "soy-wax-candle-moss",
+        "label": "Mos",
+        "size": "87 g",
+        "ingredients": []
+      },
+      {
+        "id": "soy-wax-candle-wild-flower",
+        "label": "Veldbloemen",
+        "size": "87 g",
+        "ingredients": []
+      },
+      {
+        "id": "soy-wax-candle-lavander",
+        "label": "Lavendel",
+        "size": "87 g",
+        "ingredients": [],
+        "pair": "mineral-bath-salt-e5Kc4-tRc04"
+      },
+      {
+        "id": "soy-wax-candle-heather",
+        "label": "Heide",
+        "size": "87 g",
+        "ingredients": []
+      }
+    ],
+    "links": ["badzout", "bruisbal"],
+    "guide": "geur"
+  },
+  {
+    "slug": "mini-peptidencreme",
+    "name": "Mini peptidencrème",
+    "intro": "Een klein zakje om de textuur van de dag- en nachtcrème te leren kennen.",
+    "group": "minis",
+    "section": "Gezicht",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-peptide-ageless-am-pm-cream-o7VB3-RHZl3",
+        "label": "2 ml",
+        "size": "2 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["peptidencreme", "peptidenserum"],
+    "guide": "toilettas",
+    "larger": "peptidencreme"
+  },
+  {
+    "slug": "mini-peptidenserum",
+    "name": "Mini peptidenserum",
+    "intro": "Het peptidenserum in een sachet. Vergelijk daarna met de grotere flacon.",
+    "group": "minis",
+    "section": "Gezicht",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-peptide-serum-QIPYx",
+        "label": "2 ml",
+        "size": "2 ml",
+        "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["peptidenserum", "peptidencreme"],
+    "guide": "toilettas",
+    "larger": "peptidenserum"
+  },
+  {
+    "slug": "mini-teintserum",
+    "name": "Mini teintserum",
+    "intro": "Een klein formaat van het teintserum om de textuur op je huid te voelen.",
+    "group": "minis",
+    "section": "Gezicht",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-pigment-perfecting-serum-2-P16Tu",
+        "label": "2 ml",
+        "size": "2 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["teintserum", "reinigingsmelk"],
+    "guide": "toilettas",
+    "larger": "teintserum"
+  },
+  {
+    "slug": "mini-olie-naar-melk",
+    "name": "Mini olie-naar-melk reiniger",
+    "intro": "Probeer hoe een reinigingsolie met water in een melk verandert.",
+    "group": "minis",
+    "section": "Gezicht",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-sensitive-skin-oil-to-milk-cleanser-Hehqk",
+        "label": "2 ml",
+        "size": "2 ml",
+        "ingredients": ["Tocoferol", "Glycerine", "Parfum"]
+      }
+    ],
+    "links": ["olie-naar-melk", "gezichtscreme-zonder-parfum"],
+    "guide": "toilettas",
+    "larger": "olie-naar-melk"
+  },
+  {
+    "slug": "mini-glow-serum",
+    "name": "Mini Glow Serum",
+    "intro": "Een kleine hoeveelheid Glow Serum voor in je toilettas.",
+    "group": "minis",
+    "section": "Gezicht",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-collagen-boost-serum-kC8wQ",
+        "label": "2 ml",
+        "size": "2 ml",
+        "ingredients": ["Natriumhyaluronaat", "Glycerine"]
+      }
+    ],
+    "links": ["glow-serum", "dagcreme"],
+    "guide": "toilettas",
+    "larger": "glow-serum"
+  },
+  {
+    "slug": "mini-nachtcreme",
+    "name": "Mini nachtcrème met ceramiden",
+    "intro": "Een nachtcrème in een plat sachet, handig voor een nachtje weg.",
+    "group": "minis",
+    "section": "Gezicht",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-ceramide-hydrating-night-cream-X6_MQ",
+        "label": "2 ml",
+        "size": "2 ml",
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["ceramiden-nachtcreme", "reinigingsmelk"],
+    "guide": "toilettas",
+    "larger": "ceramiden-nachtcreme"
+  },
+  {
+    "slug": "mini-vitamine-c",
+    "name": "Mini vitamine C-serum",
+    "intro": "De kleine variant van het vitamine C-serum, om het te voelen onder je eigen crème.",
+    "group": "minis",
+    "section": "Gezicht",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-vitamin-c-serum-vg10y",
+        "label": "2 ml",
+        "size": "2 ml",
+        "ingredients": ["Natriumhyaluronaat", "Ascorbylglucoside", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["vitamine-c-serum", "dagcreme"],
+    "guide": "toilettas",
+    "larger": "vitamine-c-serum"
+  },
+  {
+    "slug": "mini-keratine-masker",
+    "name": "Mini keratinemasker",
+    "intro": "Een kleine verpakking van het haarmasker om een wasdag mee aan te vullen.",
+    "group": "minis",
+    "section": "Haar",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-keratin-hair-mask-170ml-y2qbL",
+        "label": "5 ml",
+        "size": "5 ml",
+        "ingredients": ["Gehydrolyseerde keratine", "Melkzuur", "Tocoferol", "Glycerine"]
+      }
+    ],
+    "links": ["keratine-haarmasker", "keratine-shampoo"],
+    "guide": "toilettas",
+    "larger": "keratine-haarmasker"
+  },
+  {
+    "slug": "mini-keratine-conditioner",
+    "name": "Mini keratineconditioner",
+    "intro": "De conditioner in een sachet. Combineer met de kleine shampoo uit dezelfde lijn.",
+    "group": "minis",
+    "section": "Haar",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-keratin-volume-boost-conditioner-rmp8Q",
+        "label": "5 ml",
+        "size": "5 ml",
+        "ingredients": ["Cafeïne", "Zink PCA", "Gehydrolyseerde keratine", "Melkzuur"]
+      }
+    ],
+    "links": ["keratine-conditioner", "mini-keratine-shampoo"],
+    "guide": "toilettas",
+    "larger": "keratine-conditioner"
+  },
+  {
+    "slug": "mini-keratine-shampoo",
+    "name": "Mini keratineshampoo",
+    "intro": "Een plat zakje shampoo dat weinig ruimte inneemt in je sporttas.",
+    "group": "minis",
+    "section": "Haar",
+    "photo": 9,
+    "options": [
+      {
+        "id": "of-keratin-volume-boost-shampoo-BG5y6",
+        "label": "5 ml",
+        "size": "5 ml",
+        "ingredients": ["Cafeïne", "Zink PCA", "Gehydrolyseerde keratine", "Glycerine"]
+      }
+    ],
+    "links": ["keratine-shampoo", "mini-keratine-conditioner"],
+    "guide": "toilettas",
+    "larger": "keratine-shampoo"
+  }
+]

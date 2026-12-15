@@ -13,9 +13,9 @@ import {
 import { companionInci } from '@/lib/companion-inci'
 import { jellySalesOpen } from '@/lib/jelly-service'
 import { SITE_URL } from '@/lib/site-metadata'
+import { MoreCare } from '@/components/collectie/Collection'
 import { ProductSteps } from '@/components/mauyi/Collection'
 import StickyBuy from '@/components/mauyi/StickyBuy'
-import { LaunchButton } from '@/components/mauyi/LaunchPanel'
 import { Plus } from '@/components/mauyi/icons'
 import { Frame } from './Store'
 import ProductGallery, { ProductTargets } from './ProductGallery'
@@ -178,11 +178,6 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
               <Link className="action" href={href}>
                 Bekijk je set van €{offer.total}
               </Link>
-              {!sales && (
-                <LaunchButton className="text-link" source={copy.code}>
-                  Mail me bij de lancering
-                </LaunchButton>
-              )}
             </div>
             <div className="accordions product-details">
               <details id="ingredienten">
@@ -271,6 +266,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
             </Link>
           </div>
         </section>
+        <MoreCare item={product.path.split('/').pop() || ''} />
       </main>
       <StickyBuy
         sales={sales}

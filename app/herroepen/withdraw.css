@@ -1,0 +1,15 @@
+.ma-withdraw header{padding-block:clamp(34px,4vw,70px)}
+.ma-withdraw>div{padding-top:40px;width:min(670px,calc(100% - var(--gutter)*2))}
+.ma-withdraw [hidden]{display:none!important}
+.ma-withdraw h2:focus{outline:none}
+.withdraw-fields label{display:block;font:550 16px/1.4 var(--sans);margin-top:19px}
+.withdraw-fields input{display:block;box-sizing:border-box;font:400 17px/1.5 var(--sans);width:100%;max-width:100%;border:1px solid #6a7377;background:white;color:#142630;border-radius:4px;padding:12px 14px;min-height:51px;margin:6px 0}
+.withdraw-fields small,.ma-withdraw .fine{font:400 15px/1.5 var(--sans);color:var(--muted)}
+.ma-withdraw .action{text-decoration:none;display:flex;width:100%;margin:24px 0 13px;min-height:52px;padding:12px 15px;text-align:center;justify-content:center;line-height:1.35}
+.ma-withdraw [role=alert]{padding:14px 0;margin-top:12px;color:#8f2f25}
+.withdraw-preview dl,.withdraw-done pre{margin:21px 0;background:var(--wash);padding:clamp(15px,3vw,27px);border-radius:4px;font:400 17px/1.55 var(--sans);overflow-wrap:anywhere;white-space:pre-wrap}
+.withdraw-preview dt{font-size:14px;color:var(--muted)}
+.withdraw-preview dl>div+div{margin-top:15px}
+.withdraw-preview dd{margin:0}
+.ma-withdraw :is(a,button,input):focus-visible{outline:2px solid #32658a;outline-offset:3px}
+.ma-withdraw .action:disabled{opacity:.68}
