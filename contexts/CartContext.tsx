@@ -1,7 +1,6 @@
 'use client'
 
-import { createContext, useContext, useReducer, useEffect, useState, ReactNode } from 'react'
-import { track } from '@vercel/analytics'
+import { createContext, useContext, useReducer, useState, ReactNode } from 'react'
 import { trackEvent } from '@/lib/tracking'
 
 export type CartItem = {
@@ -35,7 +34,6 @@ const initialState: CartState = { items: [], isOpen: false }
 function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
     case 'ADD_ITEM': {
-      track('add_to_cart', { product: action.payload.name, price: action.payload.price })
       void trackEvent({
         event_name: 'cart_item_added',
         properties: {
@@ -52,7 +50,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
           ...state,
           isOpen: true,
           items: state.items.map((i) =>
-            i.slug === action.payload.slug ? { ...i, quantity: i.quantity + 1 } : i
+            i.slug === action.payload.slug ? { ...i, quantity: i.quantity + 1 } : i,
           ),
         }
       }
@@ -96,7 +94,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       return {
         ...state,
         items: state.items.map((i) =>
-          i.slug === action.payload.slug ? { ...i, quantity: action.payload.qty } : i
+          i.slug === action.payload.slug ? { ...i, quantity: action.payload.qty } : i,
         ),
       }
     }
@@ -130,38 +128,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, initialState)
   const [isCheckingOut, setIsCheckingOut] = useState(false)
 
-  // Restore cart from localStorage on mount
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('mauyi-cart')
-      if (saved) {
-        const items = JSON.parse(saved) as CartItem[]
-        if (Array.isArray(items) && items.length > 0) {
-          // Drop stale items that predate Shopify integration (no variantId)
-          const valid = items.filter((i) => i.shopifyVariantId)
-          if (valid.length > 0) {
-            dispatch({ type: 'RESTORE', payload: valid })
-          } else {
-            localStorage.removeItem('mauyi-cart')
-          }
-        }
-      }
-    } catch {}
-  }, [])
-
-  // Persist cart to localStorage on change
-  useEffect(() => {
-    try {
-      localStorage.setItem('mauyi-cart', JSON.stringify(state.items))
-    } catch {}
-  }, [state.items])
-
+  // The actual basket lives in WooCommerce. Never restore an unrelated historical
+  // Shopify selection or write an empty basket when someone browses the guides.
   const total = state.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
   const itemCount = state.items.reduce((sum, item) => sum + item.quantity, 0)
 
   async function initiateCheckout() {
     setIsCheckingOut(true)
-    window.location.assign('/products/jelly-serum')
+    window.location.assign('/shop')
   }
 
   return (

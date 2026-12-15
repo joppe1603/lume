@@ -6,7 +6,7 @@ const products = require('../lib/collectie/artikelen.json')
 const routines = require('../lib/collectie/routines.json')
 const hooks = registerHooks({
   resolve(name, context, next) {
-    const resolved = next(name === './jelly' ? './jelly.ts' : name, context)
+    const resolved = next(['./jelly', './collectie/beeld'].includes(name) ? name + '.ts' : name, context)
     return resolved.url.endsWith('.ts') ? { ...resolved, format: 'module-typescript' } : resolved
   },
 })

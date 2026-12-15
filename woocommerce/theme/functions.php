@@ -8,7 +8,7 @@ add_action('after_setup_theme', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('mauyi-store', get_stylesheet_uri(), [], '2.4.2');
+    wp_enqueue_style('mauyi-store', get_stylesheet_uri(), [], '2.5.0');
 }, 50);
 
 add_filter('woocommerce_return_to_shop_text', function () { return 'Bekijk het Jelly Serum'; });
@@ -53,15 +53,18 @@ function mauyi_thumbnail($item, $class = '') {
     return '<img src="https://mauyi.nl/jelly/'.esc_attr($file).'.webp" class="'.esc_attr($class).'" width="68" height="80" alt="">';
 }
 add_filter('woocommerce_cart_item_name', function ($name, $item) {
+    if (is_cart() && mauyi_jelly_line($item) && ($item['mauyi_extras'] ?? 'none') !== 'none') {
+        return $name . ' <span class="mauyi-volume">Verwijder je het serum, dan vervalt de hele set.</span>';
+    }
     if (!is_checkout() || !($thumb = mauyi_thumbnail($item, 'mauyi-thumb'))) return $name;
-    $pack = mauyi_jelly_pack($item);
-    $caption = $pack && $pack !== 'single' ? '€'.MAUYI_JELLY_PACKS[$pack]['unit'].' per flacon' : MAUYI_PRODUCTS[$item['data']->get_sku()]['volume'];
-    return $thumb . $name . ' <span class="mauyi-volume">' . esc_html($caption) . '</span>';
+    return $thumb . $name;
 }, 20, 2);
 add_filter('woocommerce_checkout_cart_item_quantity', static function ($html, $item) {
-    if (!mauyi_jelly_line($item)) return '';
-    $quantity = (int)$item['quantity'];
-    return '<span class="product-quantity">'.($quantity === 1 ? '1 flacon' : $quantity.' × 30 ml').'</span>';
+    $sku = isset($item['data']) ? $item['data']->get_sku() : '';
+    if (!isset(MAUYI_PRODUCTS[$sku])) return $html;
+    $pack = mauyi_jelly_pack($item);
+    $caption = $pack && $pack !== 'single' ? '<span class="mauyi-volume">€'.MAUYI_JELLY_PACKS[$pack]['unit'].' per flacon</span>' : '';
+    return '<span class="product-quantity">'.(int)$item['quantity'].' × '.esc_html(MAUYI_PRODUCTS[$sku]['volume']).'</span>'.$caption;
 }, 10, 2);
 
 // WooCommerce uses a hidden field when a product is sold individually.
@@ -82,14 +85,38 @@ add_filter('woocommerce_cart_item_thumbnail', function ($html, $item) {
     return mauyi_thumbnail($item) ?: $html;
 }, 10, 2);
 
+// Narrow displays stack the order review below the address fields. Show the
+// same cart lines above them and let Woo replace this link with its fragments.
+function mauyi_order_preview($total) {
+    $items = '';
+    foreach (WC()->cart->get_cart_contents() as $line) {
+        $name = preg_replace('/^MAUYI\s+/i', '', $line['data']->get_name());
+        $items .= '<span class="mauyi-preview-line">'.mauyi_thumbnail($line).
+            '<span>'.(int)$line['quantity'].' × '.esc_html($name).'</span></span>';
+    }
+    return '<a class="mauyi-order-preview" href="#order_review_heading"><span class="mauyi-preview-items">'.$items.
+        '</span><span class="mauyi-preview-sum"><strong>€'.esc_html($total).'</strong><span>Bekijk of wijzig</span></span></a>';
+}
+add_action('woocommerce_checkout_before_customer_details', static function () {
+    $line = mauyi_current_line();
+    if (!$line || !mauyi_cart_matches()) return;
+    echo '<input type="hidden" name="mauyi_stats_consent" value="no">';
+    echo mauyi_order_preview(mauyi_basket_total(mauyi_jelly_pack($line), $line['mauyi_extras'] ?? 'none'));
+});
+
 function mauyi_plan_captions($item) {
     $pack = mauyi_jelly_pack($item);
     if (!$pack) return [];
     $extras = $item['mauyi_extras'] ?? 'none';
     $total = mauyi_basket_total($pack,$extras);
     $parts=[];
-    $saving = MAUYI_JELLY_PACKS[$pack]['quantity'] * 52 + (isset(MAUYI_ADDONS[$extras]['MAU-MILK-190']) ? 26 : 0)
-        + (isset(MAUYI_ADDONS[$extras]['MAU-DAY-50']) ? 36 : 0) - $total;
+    $saving = -$total;
+    foreach (mauyi_basket($pack,$extras) as $sku=>$line) {
+        $saving += MAUYI_PRODUCTS[$sku]['base'] * $line['quantity'];
+    }
+    foreach (array_keys(MAUYI_JELLY_PACKS) as $key) {
+        $parts['b.mauyi-pack-'.$key] = '<b class="mauyi-pack-'.esc_attr($key).'">€'.mauyi_basket_total($key,$extras).'</b>';
+    }
     $parts['p.mauyi-set-total'] = '<p class="mauyi-set-total" data-pack="'.esc_attr($pack).'" data-extras="'.esc_attr($extras).'" data-total="'.esc_attr($total).'"><strong>€'.$total.'</strong> incl. bezorging'.($saving?' · €'.$saving.' voordeel':'').'</p>';
     foreach (['milk'=>'MAU-MILK-190','cream'=>'MAU-DAY-50'] as $name=>$sku) {
         $included = isset(MAUYI_ADDONS[$extras][$sku]);
@@ -104,6 +131,9 @@ function mauyi_plan_captions($item) {
 }
 add_filter('woocommerce_update_order_review_fragments', static function ($fragments) {
     $line = mauyi_current_line();
+    if ($line && mauyi_cart_matches()) {
+        $fragments['a.mauyi-order-preview'] = mauyi_order_preview(mauyi_basket_total(mauyi_jelly_pack($line), $line['mauyi_extras'] ?? 'none'));
+    }
     return $line ? $fragments + mauyi_plan_captions($line) : $fragments;
 });
 
@@ -114,24 +144,23 @@ add_action('woocommerce_checkout_before_order_review', static function () {
     $captions = mauyi_plan_captions($item);
     ?>
     <details class="mauyi-choice ma-edit-order">
-    <summary>Aantal wijzigen</summary>
+    <summary>Aantal serums wijzigen</summary>
     <fieldset class="mauyi-options">
-        <legend class="screen-reader-text">Aantal flacons</legend>
+        <legend>Besteltotaal per keuze</legend>
         <?php foreach (MAUYI_JELLY_PACKS as $key=>$details) :
-            $q = $details['quantity'];
-            $price = $q * $details['unit']; ?>
+            $q = $details['quantity']; ?>
             <label>
                 <input type="radio" name="mauyi_choice" value="<?php echo esc_attr($key); ?>" <?php checked($pack,$key); ?>>
                 <span><?php echo $q === 1 ? '1 flacon' : $q.' flacons'; ?> <small><?php echo $q === 1 ? '30 ml' : $q.' × 30 ml · €'.$details['unit'].' per flacon'; ?></small></span>
-                <b>€<?php echo $price; ?></b>
+                <?php echo $captions['b.mauyi-pack-'.$key]; ?>
             </label>
         <?php endforeach; ?>
     </fieldset>
     </details>
     <details class="mauyi-choice mauyi-addons">
-        <summary>Reiniging en dagcrème</summary>
+        <summary>Reinigingsmelk en dagcrème</summary>
         <fieldset class="mauyi-options">
-            <legend>Welke stap wil je toevoegen?</legend>
+            <legend>Optioneel bij je serum</legend>
             <input type="hidden" name="mauyi_edit_extras" value="1">
             <?php foreach (['milk'=>['MAU-MILK-190','Reinigingsmelk','Vóór je serum'], 'cream'=>['MAU-DAY-50','Dagcrème','Na je serum']] as $type=>[$sku,$name,$step]) : ?>
                 <label>
@@ -141,7 +170,7 @@ add_action('woocommerce_checkout_before_order_review', static function () {
                     <?php echo $captions['span.mauyi-change-'.$type]; ?>
                 </label>
             <?php endforeach; ?>
-            <p>Samen €58. Beide bevatten parfum.</p>
+            <p>Beide extra’s samen €<?php echo array_sum(MAUYI_ADDONS['both']); ?>. Ze bevatten parfum.</p>
         </fieldset>
     </details>
     <?php echo $captions['p.mauyi-set-total']; ?>
@@ -153,11 +182,31 @@ add_action('wp_enqueue_scripts', static function () {
     if (!is_checkout() || is_wc_endpoint_url()) return;
     wp_add_inline_script('wc-checkout', <<<'JS'
 jQuery(function ($) {
+    // No new identifiers. A closed tab, expired preference or withdrawn consent
+    // must not carry a previously selected campaign onto a new purchase.
+    function refreshStatsChoice() {
+        var allowed = false;
+        try {
+            var choice = JSON.parse(localStorage.getItem('mauyi-cookie-consent') || 'null');
+            if (choice && choice.version === '2026-12-15-basic' && choice.analytics === true) {
+                var age = Date.now() - Date.parse(choice.updatedAt);
+                allowed = Number.isFinite(age) && age >= 0 && age < 180 * 86400000 &&
+                    !!sessionStorage.getItem('mauyi-entry-via');
+            }
+        } catch (_ignored) {}
+        $('input[name="mauyi_stats_consent"]').val(allowed ? 'yes' : 'no');
+    }
+    refreshStatsChoice();
+    $(window).on('storage pageshow focus', refreshStatsChoice);
+    $('form.checkout').on('checkout_place_order', refreshStatsChoice);
     var pending = false;
+    function holdOrder() {
+        $('#place_order:enabled').attr('data-mauyi-hold', 'yes').prop('disabled', true);
+    }
     $(document.body).on('change', '.mauyi-options input', function () {
         pending = true;
-        $('.mauyi-confirm').text('Je totaal wordt bijgewerkt…');
-        $('#place_order').prop('disabled', true);
+        $('.mauyi-confirm').removeClass('mauyi-review-error').text('Je totaal wordt bijgewerkt…');
+        holdOrder();
         $(document.body).trigger('update_checkout');
     }).on('updated_checkout', function () {
         var summary = $('.mauyi-set-total');
@@ -168,8 +217,14 @@ jQuery(function ($) {
         var extras = milk && cream ? 'both' : milk ? 'milk' : cream ? 'cream' : 'none';
         var ready = summary.attr('data-pack') === pack && summary.attr('data-extras') === extras;
         if (!pending && ready) return;
-        $('.mauyi-confirm').text(ready ? summary.text() : 'Controleer je keuze. Het totaal is nog niet bijgewerkt.');
-        $('#place_order').prop('disabled', !ready);
+        $('.mauyi-confirm').toggleClass('mauyi-review-error', !ready)
+            .text(ready ? summary.text() : 'Je keuze is niet bijgewerkt. Kies opnieuw of vernieuw de pagina.');
+        if (ready) {
+            // Never enable a replacement button that Woo or a gateway disabled.
+            $('#place_order[data-mauyi-hold="yes"]').removeAttr('data-mauyi-hold').prop('disabled', false);
+        } else {
+            holdOrder();
+        }
         pending = !ready;
     });
 });
@@ -177,14 +232,20 @@ JS
     );
 }, 60);
 
-add_action('woocommerce_before_cart', static function () {
+// Woo replaces .cart_totals when a line is removed. Keep the optional switch
+// inside that fragment so it cannot silently restore a removed companion.
+add_action('woocommerce_after_cart_totals', static function () {
     $item = mauyi_current_line();
-    if (!$item || !($pack = mauyi_jelly_pack($item))) return;
+    if (!$item || !($pack = mauyi_jelly_pack($item)) || !mauyi_cart_matches()) return;
     $extras = $item['mauyi_extras'] ?? 'none';
     $plan = 'full';
     $next = $pack === 'single' ? 'duo' : ($pack === 'duo' ? 'single' : 'duo');
-    $title = ['single'=>'Een tweede flacon voor €42 extra', 'duo'=>'Je hebt het duo gekozen', 'trio'=>'Je hebt het trio gekozen'][$pack];
-    $copy = ['single'=>'Met een tweede serum bespaar je €10 ten opzichte van twee losse flacons.', 'duo'=>'Je betaalt €47 per flacon. Liever één serum?', 'trio'=>'Je betaalt €44 per flacon. Liever twee serums?'][$pack];
+    $current_total = mauyi_basket_total($pack,$extras);
+    $next_total = mauyi_basket_total($next,$extras);
+    $title = $pack === 'single' ? 'Tweede serum voor €'.($next_total-$current_total).' extra'
+        : MAUYI_JELLY_PACKS[$pack]['quantity'].' serums · €'.MAUYI_JELLY_PACKS[$pack]['unit'].' per flacon';
+    $copy = $pack === 'single' ? 'Met twee flacons betaal je €'.MAUYI_JELLY_PACKS['duo']['unit'].' per stuk.'
+        : 'Je kunt ook kiezen voor '.($next === 'single' ? 'één serum.' : 'twee serums.');
     ?>
     <form method="post" class="mauyi-swap" action="https://mauyi.nl/kassa/start">
         <input type="hidden" name="plan" value="<?php echo esc_attr($plan); ?>">
@@ -193,9 +254,9 @@ add_action('woocommerce_before_cart', static function () {
         <input type="hidden" name="from_cart" value="yes">
         <div>
             <strong><?php echo esc_html($title); ?></strong>
-            <p><?php echo esc_html($copy); ?> <?php echo $extras !== 'none' ? 'De rest van je set blijft gelijk.' : 'Eén pakket op één adres.'; ?></p>
+            <p><?php echo esc_html($copy); ?> <?php echo $extras !== 'none' ? 'Je extra’s blijven in je winkelmand.' : ''; ?></p>
         </div>
-        <button type="submit"><?php echo $next === 'duo' ? 'Kies het duo' : 'Kies 1 flacon'; ?> · €<?php echo mauyi_basket_total($next,$extras); ?> totaal</button>
+        <button type="submit"><?php echo $next === 'duo' ? 'Kies 2 serums' : 'Kies 1 serum'; ?><?php echo $extras !== 'none' ? ' met extra’s' : ''; ?> · <span>€<?php echo $next_total; ?> totaal</span></button>
     </form>
     <?php
 });

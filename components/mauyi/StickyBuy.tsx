@@ -16,7 +16,7 @@ export default function StickyBuy({
   href?: string
   bundle?: { href: string; total: number; count: number }
 }) {
-  const { volume, total, extras, quantity, pack } = useOffer()
+  const { volume, total, extras, quantity, pack, available } = useOffer()
   const [show, setShow] = useState(false)
 
   useEffect(() => {
@@ -67,11 +67,11 @@ export default function StickyBuy({
           €{total}
         </small>
       </span>
-      {sales && (href || via === 'home') ? (
+      {sales && available && href ? (
         <OrderButton sales={sales} pack={pack} extras={extras} compact />
       ) : (
         <a className="action" href={href || JELLY_URL + '?via=' + via + '-balk'}>
-          {sales ? 'Kies je serum' : 'Bekijk serum'}
+          {via === 'product' ? 'Naar mijn keuze' : sales ? 'Kies je serum' : 'Bekijk serum'}
         </a>
       )}
     </aside>

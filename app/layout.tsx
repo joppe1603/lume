@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { DM_Sans, Instrument_Serif } from 'next/font/google'
-import { SITE_URL as BASE_URL, PRODUCT_IMAGE } from '@/lib/site-metadata'
+import { SITE_URL as BASE_URL } from '@/lib/site-metadata'
 import './globals.css'
 import '@/components/mauyi/shell.css'
 import '@/components/mauyi/mauyi.css'
@@ -46,11 +46,11 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'nl_NL',
     siteName: 'MAUYI',
-    title: 'MAUYI Jelly Serum',
-    description: 'Een licht gezichtsserum met hyaluronzuur en glycerine, voor onder je crème.',
-    images: [PRODUCT_IMAGE],
+    title: 'MAUYI | Voor huid en haar',
+    description: 'Bekijk huidverzorging, haarverzorging, make-up en cadeaus van MAUYI.',
+    images: ['/merk/kust.webp'],
   },
-  twitter: { card: 'summary_large_image', images: [PRODUCT_IMAGE] },
+  twitter: { card: 'summary_large_image', images: ['/merk/kust.webp'] },
 }
 
 const organizationSchema = {
@@ -64,8 +64,8 @@ const organizationSchema = {
     width: 512,
     height: 512,
   },
-  description: 'Dagelijkse huidverzorging en het MAUYI Journal.',
-  knowsAbout: ['hyaluronzuur', 'huidverzorging', 'gelserum', 'dagelijkse hydratatie'],
+  description: 'Gezichtsverzorging, haarverzorging, lichaamsverzorging, make-up en cadeaus van MAUYI.',
+  knowsAbout: ['huidverzorging','haarverzorging','make-up','lichaamsverzorging'],
   contactPoint: { '@type': 'ContactPoint', email: 'hallo@mauyi.nl', contactType: 'customer service' },
   sameAs: ['https://www.instagram.com/mauyiskincare', 'https://www.tiktok.com/@mauyi'],
 }
@@ -75,7 +75,7 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'MAUYI',
   url: BASE_URL,
-  description: 'Dagelijkse huidverzorging en het MAUYI Journal.',
+  description: 'Verzorging voor huid en haar, make-up en het MAUYI Journal.',
   inLanguage: 'nl-NL',
   publisher: {
     '@type': 'Organization',

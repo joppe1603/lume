@@ -303,3 +303,7 @@
  .ma-sets label{padding:8px;gap:6px}
  .ma-sets label small{font-size:12px}
 }
+
+@media(min-width:801px){
+ .product-gallery .gallery-stage[data-view='flacon-en-doos.webp']>img{transform:scale(1.3);transform-origin:center 53%}
+}

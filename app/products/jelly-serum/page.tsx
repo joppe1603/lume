@@ -1,5 +1,6 @@
 import { JellyStore } from '@/components/jelly/Store'
 import { JELLY_URL, jellyOffer, readSelection, selectionPath, PRODUCTS } from '@/lib/jelly'
+import { canOrder } from '@/lib/offer-state'
 import { jellyStatus } from '@/lib/jelly-service'
 import { pageMetadata, PRODUCT_IMAGE, SITE_URL } from '@/lib/site-metadata'
 
@@ -40,7 +41,7 @@ export function generateMetadata({ searchParams }: Props) {
 export default async function Product({ searchParams }: Props) {
   const { pack, extras } = readSelection(searchParams.set, searchParams.extra)
   const offer = jellyOffer(pack, extras)
-  const { sales, reminders } = await jellyStatus()
+  const { sales, reminders, offers } = await jellyStatus()
   const url = SITE_URL + selectionPath(pack, extras)
   const mixed = extras !== 'none'
   const product = {
@@ -75,7 +76,7 @@ export default async function Product({ searchParams }: Props) {
       url,
       price: offer.total,
       priceCurrency: 'EUR',
-      availability: sales ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      availability: sales && canOrder(offers, pack, extras) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: 'Clamz', url: SITE_URL + '/voorwaarden' },
       shippingDetails: {
@@ -103,6 +104,7 @@ export default async function Product({ searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product) }} />
       <JellyStore
         sales={sales}
+        offers={offers}
         reminders={reminders}
         initial={pack}
         extras={extras}

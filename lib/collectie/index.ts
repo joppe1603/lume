@@ -1,3 +1,4 @@
+import { designFile } from './beeld'
 import items from './artikelen.json'
 import routines from './routines.json'
 export type Choice = {
@@ -26,7 +27,7 @@ export type MatchingLink = {
   href: string
   name: string
   detail: string
-  photo: string | number
+  photo: string
   style: 'mini' | 'large' | 'box' | 'scent' | 'part' | 'tone'
 }
 export type MatchedChoice = Choice & { inside: MatchingLink[]; also: MatchingLink[] }
@@ -161,8 +162,22 @@ function optionLink(id: string, style: MatchingLink['style']): MatchingLink | un
     product.slug === 'dagcreme'
       ? base + '#uitvoeringen'
       : base + (multi ? '?variant=' + encodeURIComponent(id) : '')
-  const detail = multi ? option.label : option.size
-  return { href, name: product.name, detail, style, photo: installed[product.slug]?.image ?? product.photo }
+  const detail =
+    product.slug === 'geurkaars-sojawas' && style === 'part'
+      ? option.label.split(' · ')[0]
+      : multi
+        ? option.label
+        : option.size
+  return {
+    href,
+    name: product.name,
+    detail,
+    style,
+    photo:
+      product.slug === 'dagcreme' && option.id !== 'moisturising-day-cream-2'
+        ? designFile(product, option.id)
+        : (installed[product.slug]?.image ?? designFile(product, option.id)),
+  }
 }
 export function readyChoices(p: Product): MatchedChoice[] {
   const mini = minis.get(p.slug)
@@ -182,8 +197,8 @@ export function readyChoices(p: Product): MatchedChoice[] {
       if (p.slug === 'foundation-peptiden' || p.slug === 'concealer') {
         const partner = bySlug.get(p.slug === 'concealer' ? 'foundation-peptiden' : 'concealer')
         const text = (option: Choice) => option.label.replace(/^\d+\s+/, '').toLowerCase()
-        const same = partner?.options.find(x => !x.incomplete && text(x) === text(o))
-        if (same) add(optionLink(same.id,'tone'))
+        const same = partner?.options.find((x) => !x.incomplete && text(x) === text(o))
+        if (same) add(optionLink(same.id, 'tone'))
       }
       const best = boxes.get(o.id)?.[0]
       if (best) add(optionLink(best, 'box'))

@@ -1,25 +1,26 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
 import { directorySections, publishedArticleLinks } from '@/lib/site-directory'
 import { catalogueSections } from '@/lib/collectie/advies'
-import { JELLY_URL } from '@/lib/jelly'
+import { collectionPreview } from '@/lib/collectie'
 import { pageMetadata } from '@/lib/site-metadata'
 import Directory from './Directory'
 import './directory.css'
 
 export const metadata = pageMetadata(
   '/sitemap',
-  'Sitemap',
-  'Vind een product, vergelijk routines per categorie of ga naar de klantenservice van MAUYI.',
+  'Sitemap van MAUYI · Productgidsen, routines en service',
+  'Zoek op productnaam of onderwerp. Bekijk de productgidsen, vergelijk de stappen in je routine en vind informatie over bestellen en retourneren.',
+  '/merk/kust.webp',
 )
 export const revalidate = 900
 
 export default async function SitemapPage() {
   const articles = await publishedArticleLinks()
   const groups = [
-    ...directorySections,
+    ...directorySections.slice(0, 2),
     ...catalogueSections,
+    ...directorySections.slice(2),
     {
       title: 'MAUYI Journal',
       pages: [
@@ -36,12 +37,8 @@ export default async function SitemapPage() {
             <h1>Alle pagina’s van MAUYI</h1>
             <p>Zoek een product, artikel of antwoord op je vraag.</p>
           </div>
-          <Link href={JELLY_URL} className="directory-product">
-            <Image src="/jelly/flacon-en-doos.webp" alt="" width={100} height={108} sizes="84px" />
-            <span>
-              <strong>Jelly Serum</strong>
-              <small>Bekijk het product</small>
-            </span>
+          <Link href={collectionPreview ? '/keuzehulp' : '/shop'} className="action">
+            {collectionPreview ? 'Help me kiezen' : 'Bekijk de collectie'}
           </Link>
         </header>
         <Directory groups={groups} />

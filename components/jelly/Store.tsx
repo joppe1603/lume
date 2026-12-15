@@ -1,3 +1,4 @@
+import type { Offers } from '@/lib/offer-state'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from './Frame'
@@ -21,19 +22,21 @@ import { shippingText } from '@/lib/merchant'
 
 export function JellyStore({
   sales,
+  offers,
   initial,
   extras,
   shared,
   reminders = false,
 }: {
   sales: boolean
+  offers: Offers
   initial: JellyPack
   extras: JellyExtras
   shared: boolean
   reminders?: boolean
 }) {
   return (
-    <OfferProvider initial={initial} extras={extras}>
+    <OfferProvider offers={offers} initial={initial} extras={extras}>
       <Frame>
         <main>
           <section

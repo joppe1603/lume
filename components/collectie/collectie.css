@@ -13,7 +13,6 @@
 .mc-section-head+.mc-rail{margin-top:24px}
 .mc-rail>a{display:flex;flex-direction:column;gap:12px;align-items:center;min-width:0;font-size:clamp(14px,1.25vw,19px);font-weight:500;overflow:hidden}
 .mc-mood{display:block;width:100%;aspect-ratio:1;background:url('/collectie/sfeer.webp') no-repeat center/300% 200%;background-color:#eceae5}
-.mc-mood.mood-6{background-image:url('/collectie/studio.webp');background-size:400% 400%;background-position:33.333% 66.667%!important}
 .mc-rail .mc-mood{transition:filter .25s ease}
 .mc-rail a:hover .mc-mood{filter:brightness(.93)}
 .mc-block{margin-block:clamp(42px,5.8vw,96px)}
@@ -23,10 +22,6 @@
 .mc-product{display:block;min-width:0}
 .mc-image{width:100%;display:flex;align-items:center;justify-content:center;aspect-ratio:.86;background-color:var(--mc-paper);overflow:hidden;position:relative}
 .mc-image>img{width:100%;height:100%;object-fit:cover}
-.mc-model{width:100%;aspect-ratio:1;background-image:url('/collectie/studio.webp');background-repeat:no-repeat;background-size:400% 400%;background-position:center;flex:none}
-.mc-image:has(.mc-model){background-color:#e9ecf1}
-.mc-model,.mc-image img{transition:transform .5s var(--ease)}
-@media(hover:hover){.mc-product:hover .mc-model,.mc-product:hover .mc-image img{transform:scale(1.05)}}
 .mc-line-name,.mc-line{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .mc-line-name{font-size:clamp(16px,1.3vw,22px);line-height:1.28;margin:14px 0 5px;flex-wrap:wrap}
 .mc-line-name strong,.mc-line strong{font-weight:550;overflow-wrap:anywhere}
@@ -52,7 +47,6 @@
 .mc-detail,.mc-editorial,.mc-builder{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,6.1vw,112px);align-items:start}
 .mc-detail>div,.mc-builder>div:last-child{padding-block:3vw;align-self:center;max-width:565px}
 .mc-detail h1,.mc-editorial h1{font-size:clamp(44px,4.7vw,80px);margin:14px 0 20px}
-.mc-detail>.mc-image>.mc-model{max-width:500px;position:relative}
 .mc-detail p,.mc-editorial p,.mc-builder p,.mc-variants summary{font-size:clamp(16px,1.18vw,19px);line-height:1.53}
 .mc-kicker{display:inline-block;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .mc-variants{margin:28px 0 14px}
@@ -118,7 +112,6 @@
  .mc-guides .text-link{font-size:12px}
  .mc-detail,.mc-editorial,.mc-builder{grid-template-columns:minmax(0,1fr);gap:20px}
  .mc-detail>.mc-image{aspect-ratio:auto;height:min(83vw,40svh)}
- .mc-detail>.mc-image>.mc-model,.mc-editorial>.mc-mood{width:min(83vw,40svh);max-width:100%;position:static}
  .mc-detail h1,.mc-editorial h1{font-size:clamp(38px,10.5vw,52px);margin:8px 0 14px}
  .mc-editorial>.mc-mood{width:100%;max-width:330px}
  .mc-variants{margin-top:18px}
@@ -130,8 +123,6 @@
  .mc-builder p{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.mc-wrap *{transition:none!important}}
-.mc-model-b{background-image:url('/collectie/studio-b.webp')}
-.mc-image:has(.mc-model-b){background-color:#e6e9f1}
 .mc-rail>a.mc-rail-start{display:none}
 .mc-quick{display:flex;flex-wrap:wrap;gap:12px 24px;margin:-6px 0 24px}
 .mc-quick .text-link{font-weight:450;line-height:1.55}
@@ -148,9 +139,6 @@
  .mc-quick .text-link{font-size:14px}
  .mc-chooser .mc-rail>a:last-child{white-space:normal}
 }
-.mc-detail>.mc-image>.mc-model{max-width:none}
-.mc-detail>.mc-image:has(.mc-model){aspect-ratio:1}
-@media(max-width:730px){.mc-detail>.mc-image:has(.mc-model){aspect-ratio:auto}}
 
 .mc-variants .mc-swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .mc-variants .mc-swatches label{justify-content:flex-start;gap:8px;line-height:1.28;text-align:left;min-width:0;padding:9px 10px}
@@ -187,6 +175,6 @@
  .mc-match{font-size:14px}
  .mc-match .mc-look,.mc-match small{font-size:13px}
  .mc-editorial>.mc-mood{max-width:none;aspect-ratio:auto;height:min(60vw,32svh);background-size:300% auto}
- .mc-editorial>.mc-mood.mood-6{height:auto;aspect-ratio:1;max-width:240px;background-size:400% 400%;margin-inline:auto}
+ .mc-editorial>.mc-mood.mood-6{height:auto;aspect-ratio:1;max-width:240px;background-size:304% 304%;margin-inline:auto}
 }
 @media(max-width:360px){.mc-variants .mc-swatches label{font-size:13px;padding:8px 7px}.mc-compare>div{grid-template-columns:1fr}}

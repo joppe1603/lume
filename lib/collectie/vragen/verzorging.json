@@ -1,0 +1,138 @@
+{
+  "krullenshampoo": {
+    "question": "Hoe herken ik de shampoo tussen de krullenproducten?",
+    "answer": "De shampoo zit in de grote pompfles van 390 ml. De 3-in-1 zit in een pot en de mist in een sprayflacon."
+  },
+  "krullenverzorging-3-in-1": {
+    "question": "Zit er rijsteiwit in de 3-in-1?",
+    "answer": "Ja, je vindt het op de ingrediëntenlijst als Hydrolyzed Rice Protein. Ook de krullenmist bevat dit eiwit."
+  },
+  "krullenmist": {
+    "question": "Is de spray in de Krullenset even groot als de losse mist?",
+    "answer": "Ja, de losse spray en de spray uit de set bevatten elk 125 ml krullenmist."
+  },
+  "keratine-shampoo": {
+    "question": "In welke set zit naast de shampoo ook haarolie?",
+    "answer": "Kies de set ‘Van hoofdhuid tot punt’. Naast keratineshampoo en haarolie met rozemarijn bevat die een hoofdhuidscrub en een leave-in mist."
+  },
+  "keratine-conditioner": {
+    "question": "Kan ik de keratineconditioner eerst in het klein proberen?",
+    "answer": "De mini bevat 5 ml. In de pompflacon voor thuis zit 390 ml."
+  },
+  "keratine-haarmasker": {
+    "question": "Zit het haarmasker ook in de Keratineset?",
+    "answer": "De Keratineset bevat shampoo, conditioner en een leave-in mist. Het masker is er apart in twee maten, 170 ml en 5 ml."
+  },
+  "keratine-leave-in": {
+    "question": "Hoe herken ik keratine op het etiket van de mist?",
+    "answer": "Zoek naar Hydrolyzed Keratin. Diezelfde naam vind je op de shampoo en conditioner uit de keratinelijn."
+  },
+  "glansshampoo-vetiver": {
+    "question": "Hoe houd ik de twee vetiverflessen uit elkaar onder de douche?",
+    "answer": "De glansshampoo heeft een pompje en de glansconditioner een dop."
+  },
+  "glansconditioner-vetiver": {
+    "question": "Welke conditioner bevat avocado-olie, vetiver of citrus?",
+    "answer": "Kies de glansconditioner met vetiver. Op de ingrediëntenlijst staat Persea Gratissima (Avocado) Oil."
+  },
+  "citrus-conditioner": {
+    "question": "Is er ook een kleinere conditioner voor in mijn sporttas?",
+    "answer": "De citrusconditioner bevat 370 ml. Wil je een kleinere fles, kijk dan eens naar de leave-in spray van 100 ml."
+  },
+  "hydraterende-shampoo": {
+    "question": "Heeft de kleinere shampoofles ook een pompje?",
+    "answer": "Ja, de hydraterende shampoo van 290 ml heeft net als de glansshampoo van 400 ml een pompje."
+  },
+  "shampoo-gevoelige-hoofdhuid": {
+    "question": "Is deze shampoo voor de gevoelige hoofdhuid sulfaatvrij?",
+    "answer": "Nee, de ingrediëntenlijst vermeldt Sodium Coco-Sulfate."
+  },
+  "rozemarijn-haarolie": {
+    "question": "Is dit pure rozemarijnolie?",
+    "answer": "Het is een mengsel van meerdere oliën, waaronder zonnebloemolie, castorolie, zoete amandelolie en arganolie."
+  },
+  "hoofdhuid-scrub": {
+    "question": "Waar zijn de korreltjes in de hoofdhuidscrub van gemaakt?",
+    "answer": "De scrub bevat fijngemalen kersenpitten. Op het etiket heet dat Prunus Cerasus (Sour Cherry) Shell Powder."
+  },
+  "hoofdhuid-serum": {
+    "question": "Hoe onderscheid ik het serum van de haarolie in dezelfde maat?",
+    "answer": "Beide flesjes bevatten 30 ml. Bij het serum begint de ingrediëntenlijst met water en melkzuur, bij de haarolie met zonnebloemolie."
+  },
+  "leave-in-conditioner": {
+    "question": "Welke oliën zitten er in deze leave-in?",
+    "answer": "De spray bevat onder meer kokosolie, arganolie en lijnzaadolie."
+  },
+  "flexibele-haargel": {
+    "question": "Zit er tarwe-eiwit in de gel én de haarspray?",
+    "answer": "Ja, op beide ingrediëntenlijsten vind je gehydrolyseerd tarwe-eiwit onder de naam Hydrolyzed Wheat Protein."
+  },
+  "haarspray": {
+    "question": "Wat gebruik ik eerst, haarspray of droogshampoo?",
+    "answer": "Begin met droogshampoo bij de haarwortels. Breng je haar daarna in model en werk het af met haarspray."
+  },
+  "droogshampoo": {
+    "question": "Zitten er alcohol en parfum in de droogshampoo?",
+    "answer": "Ja, gedenatureerde alcohol staat vooraan op de ingrediëntenlijst en verderop vind je parfum."
+  },
+  "haar-en-bodywash": {
+    "question": "Heb ik naast de 2-in-1 nog een conditioner nodig?",
+    "answer": "Conditioner is een aparte, optionele stap. Voor in je sporttas is er ook een mini keratineconditioner van 5 ml."
+  },
+  "baardolie": {
+    "question": "Welke olie vormt de basis van de baardolie?",
+    "answer": "Hennepzaadolie staat als eerste op de ingrediëntenlijst. Je herkent die aan de naam Cannabis Sativa (Hemp) Seed Oil."
+  },
+  "babyshampoo": {
+    "question": "Is er parfum toegevoegd aan de babyshampoo?",
+    "answer": "Ja, op de ingrediëntenlijst van de babyshampoo staat Parfum/Fragrance."
+  },
+  "hand-en-bodywash": {
+    "question": "Welke douchegel zit er bij het lavendelbadzout in de Forest badset?",
+    "answer": "Beide sets bevatten Munt en ceder. Forest Air heeft een amberkleurige fles en Green Forest een groene."
+  },
+  "lichaamsserum": {
+    "question": "Zit er in beide geuren evenveel lichaamsserum?",
+    "answer": "Ja, beide pompflacons bevatten 270 ml. Je kunt dus op geur kiezen."
+  },
+  "handcreme": {
+    "question": "Is de Silk Skin handcrème een kleine tube voor in mijn tas?",
+    "answer": "De handcrème zit in een pompflacon van 270 ml. Die kun je naast de handzeep op je wastafel zetten."
+  },
+  "omega-lichaamsolie": {
+    "question": "Welke doucheset bevat ook de Omega 6–9 lichaamsolie?",
+    "answer": "In Warm Spices zit de olie van 150 ml bij de douchegel en de vulkanische scrub. Amber Gourmand bevat alleen een douchegel en een scrub."
+  },
+  "bodycreme-gevoelige-huid": {
+    "question": "Wanneer gebruik ik de crème als ik ook de lichaamsreiniger heb?",
+    "answer": "Was je huid met de gezichts- en lichaamsreiniger en spoel die af. Verdeel de bodycrème na het afdrogen over je lichaam."
+  },
+  "bodycreme-ureum-panthenol": {
+    "question": "Verandert de samenstelling als ik de andere fleskleur kies?",
+    "answer": "De ingrediëntenlijsten van de groene en amberkleurige fles zijn gelijk. In beide vind je ook melkzuur en natriumhyaluronaat."
+  },
+  "deodorant-roller": {
+    "question": "Is het flesje van de deodorantroller van glas?",
+    "answer": "Ja, de deodorant zit in een glazen flesje. Het balletje en de dop zijn van kunststof."
+  },
+  "badzout": {
+    "question": "In welke badset zit het badzout met lavendel?",
+    "answer": "Zowel Forest Air als Green Forest bevat een pot lavendelbadzout van 500 g en de geurkaars Mos."
+  },
+  "bruisbal": {
+    "question": "Welke losse bruisbal heeft dezelfde geur als die in Fresh Escape?",
+    "answer": "Dat is Eucalyptus en munt. De losse bruisbal en die uit de set wegen elk 125 g."
+  },
+  "baby-bodylotion": {
+    "question": "Kan ik de babybodylotion met één hand doseren?",
+    "answer": "Ja, je kunt de flacon op de commode laten staan en de lotion met het pompje doseren."
+  },
+  "baby-wasschuim": {
+    "question": "Staat er parfum op het etiket van het babywasschuim?",
+    "answer": "Op de ingrediëntenlijst van het schuim staat geen parfum vermeld. Bij de babywasgel staat wel Parfum/Fragrance."
+  },
+  "baby-wasgel": {
+    "question": "Hoe herken ik de babywasgel naast de babyshampoo?",
+    "answer": "De wasgel heeft een pompje. De babyshampoo herken je aan de dop."
+  }
+}

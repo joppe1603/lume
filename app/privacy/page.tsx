@@ -36,11 +36,10 @@ export default async function Privacy() {
             )}
             <p>
               {sales ? 'Je kunt zonder account bestellen.' : 'Bij de start kun je zonder account bestellen.'}{' '}
-              Wij gebruiken je naam, adres, e-mailadres, telefoonnummer,
-              gekozen artikelen, ordernummer, bedragen, betaalstatus en verzendgegevens om de koop uit te
-              voeren. Je factuuradres is ook je afleveradres. Zonder de benodigde aflever- en contactgegevens
-              kunnen wij de bestelling niet bezorgen. Je hoeft geen toestemming voor reclame of statistieken
-              te geven.
+              Wij gebruiken je naam, adres, e-mailadres, telefoonnummer, gekozen artikelen, ordernummer,
+              bedragen, betaalstatus en verzendgegevens om de koop uit te voeren. Je factuuradres is ook je
+              afleveradres. Zonder de benodigde aflever- en contactgegevens kunnen wij de bestelling niet
+              bezorgen. Je hoeft geen toestemming voor reclame of statistieken te geven.
             </p>
             <p>
               WooCommerce verwerkt de order in onze eigen winkelomgeving. Voor betalingen delen we de
@@ -83,9 +82,10 @@ export default async function Privacy() {
               mee.
             </p>
             <p>
-              Je serumtest, routinekaart en ingeplakte ingrediënten blijven op je apparaat. ‘Bewaar mijn
-              keuze’ onthoudt de combinatie en vervaldatum in je browser. Je kunt je keuze zelf verwijderen.
-              Na 30 dagen vervalt die vanzelf en ruimen we haar bij een volgend bezoek op.
+              Je serumtest, routinekaart en ingeplakte ingrediënten blijven op je apparaat. Als je een
+              favoriet of een set bewaart, onthoudt je browser de gekozen producten, uitvoeringen en
+              vervaldatum op dit apparaat. Je kunt ze zelf verwijderen via het hartje. Na 30 dagen vervalt
+              elke keuze en ruimen we die bij je volgende bezoek op. Hiervoor gebruiken we geen e-mailadres.
             </p>
             <p>
               We sturen alleen een keuze-, winkelmand- of herhaalherinnering als die optie beschikbaar is en
@@ -105,9 +105,10 @@ export default async function Privacy() {
               Alleen als je statistieken toestaat, tellen wij in WooCommerce stappen zoals een
               productweergave, de etiketcheck of een klik naar de kassa. De telling bevat een datum, kanaal en
               stap. Het tabblad onthoudt tijdelijk de eerste campagnelink en welke stappen al zijn geteld. De
-              bron kan dan ook bij je bestelling staan. De telling bevat geen antwoorden, e-mailadressen of
-              ingeplakte tekst. We gebruiken in deze winkelversie geen advertentiepixels of
-              apparaatvingerafdrukken.
+              winkelmand kan dan tijdelijk de campagnenaam bevatten. We controleren je keuze bij het plaatsen
+              van de bestelling opnieuw. Als je nog toestemming geeft, kan de campagnenaam bij je bestelling
+              staan. De telling bevat geen antwoorden, e-mailadressen of ingeplakte tekst. We gebruiken in
+              deze winkelversie geen advertentiepixels of apparaatvingerafdrukken.
             </p>
             <p>
               Je cookiekeuze blijft maximaal 180 dagen geldig. Daarna staan statistieken weer uit. Trek

@@ -8,8 +8,20 @@ const MAUYI_REMINDER_REV = 'jelly-2026-12-15.1';
 function mauyi_reminder_available() {
     return mauyi_is_open() && get_option('mauyi_reminders_enabled','no')==='yes'
         && get_option('mauyi_reminder_schema')==='1'
+        && function_exists('mauyi_public_offers')
         && function_exists('as_schedule_single_action') && function_exists('mauyi_followup_message')
         && function_exists('mauyi_mail_transport_ready') && mauyi_mail_transport_ready();
+}
+// A purchasable single bottle cannot stand in for the selected quantity and extras.
+// Consult the same gate as the storefront at scheduling and both dispatch checks.
+function mauyi_reminder_offer_open($pack,$extras) {
+    if (!mauyi_basket($pack,$extras) || !function_exists('mauyi_public_offers')) return false;
+    try {
+        $offers=mauyi_public_offers();
+        return is_array($offers) && ($offers[$pack.'-'.$extras] ?? false)===true;
+    } catch (Throwable $unavailable) {
+        return false;
+    }
 }
 function mauyi_reminder_table() {
     global $wpdb;
@@ -117,7 +129,8 @@ function mauyi_reminder_cancel($token) {
     return $wpdb->query($wpdb->prepare("UPDATE $t SET state='cancelled',email='',changed=%d WHERE stop_hash=%s AND state IN ('waiting','sending','delivery')",time(),hash('sha256',$token)))!==false;
 }
 function mauyi_reminder_queue($row) {
-    if (!mauyi_reminder_available() || !$row || str_ends_with($row['email'],'.invalid')) return false;
+    if (!mauyi_reminder_available() || !$row || str_ends_with($row['email'],'.invalid')
+        || !mauyi_reminder_offer_open($row['pack'],$row['extras'])) return false;
     $result=mauyi_reminder_store($row);
     if ($result===false) return false;
     // Do not disclose whether someone else had already requested a message.
@@ -165,7 +178,8 @@ function mauyi_reminder_eligible($r,$now) {
 }
 function mauyi_reminder_current($r,$now) {
     global $wpdb;
-    if (!mauyi_reminder_available() || !mauyi_reminder_eligible($r,$now)) return false;
+    if (!mauyi_reminder_available() || !mauyi_reminder_eligible($r,$now)
+        || !mauyi_reminder_offer_open($r->pack,$r->extras)) return false;
     if ($r->kind==='herhaal') {
         if (function_exists('ma_has_withdrawal') && ma_has_withdrawal((int)$r->order_id)) return false;
         $order=mauyi_fulfilment_order((int)$r->order_id);
@@ -210,7 +224,8 @@ function mauyi_reminder_dispatch($job,$now) {
     $mail=mauyi_followup_message($r->kind,$r->pack.'-'.$r->extras,$token);
     if (!$mail) {mauyi_reminder_close($job,'sending','blocked');return;}
     $r=$wpdb->get_row($wpdb->prepare("SELECT * FROM $t WHERE job=%s AND state='sending'",$job));
-    if (!$r || !mauyi_reminder_current($r,$now)) {mauyi_reminder_close($job,'sending','blocked');return;}
+    if (!$r || ($r->pack.'-'.$r->extras)!==$mail['key'] || $r->kind!==$mail['kind']
+        || !mauyi_reminder_current($r,$now)) {mauyi_reminder_close($job,'sending','blocked');return;}
     $headers=[
         'Content-Type: text/html; charset=UTF-8',
         'List-Unsubscribe: <https://mauyi.nl/api/jelly/stop?c='.$token.'>',
@@ -359,6 +374,10 @@ add_action('mauyi_delivery_confirmed',static function ($order) {
     global $wpdb;
     $r=mauyi_reminder_refill($order);
     if (!$r || !mauyi_fulfilment_paid($order)) return;
+    if (!mauyi_reminder_offer_open($r['pack'],$r['extras'])) {
+        mauyi_reminder_close($r['job'],'delivery','blocked');
+        return;
+    }
     $won=$wpdb->update(mauyi_reminder_table(),['due'=>$r['due'],'state'=>'waiting','email'=>$r['email'],'changed'=>time()],
         ['job'=>$r['job'],'order_id'=>$r['order_id'],'mail_key'=>$r['mail_key'],'state'=>'delivery','price_cents'=>$r['price_cents']]);
     if ($won!==1) return;

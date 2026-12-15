@@ -2,8 +2,7 @@
   display:block;flex:none;width:54px;height:54px;object-fit:cover;background-repeat:no-repeat;background-color:#eef0f3;
 }
 .cn-mood {background-image:url('/collectie/sfeer.webp');background-size:300% 200%}
-.cn-studio {background-image:url('/collectie/studio.webp');background-size:400% 400%}
-.cn-b {background-image:url('/collectie/studio-b.webp')}
+.cn-minis {background-image:url('/collectie/ritueel.webp');background-size:304% 304%;background-position:50% 100%}
 .cn-menu .sheet-head,.cn-search .sheet-head {
   position:sticky;top:0;background:white;z-index:2;
 }

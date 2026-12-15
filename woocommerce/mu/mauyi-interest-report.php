@@ -3,7 +3,7 @@
 defined('ABSPATH') || exit;
 
 function mauyi_interest_assets() {
-    $version = '1.5.1';
+    $version = '1.6.0';
     wp_enqueue_style('mauyi-interest', plugins_url('mauyi-interest.css', __FILE__), [], $version);
     wp_enqueue_script('mauyi-interest', plugins_url('mauyi-interest.js', __FILE__), [], $version, true);
 }
@@ -139,7 +139,8 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
             </section>
             <section aria-labelledby="ma-creator">
                 <h2 id="ma-creator">Campagnelink maken</h2>
-                <p>Geef elke post een eigen naam, bijvoorbeeld ‘ochtend’ of ‘geltextuur’. Gebruik alleen de campagnenaam, zonder persoonsgegevens.</p>
+                <p>Deze knoppen maken alleen een link. Een advertentie of mail blijft uit.</p>
+                <p>Kies een vaste campagnenaam. Alleen met toestemming voor statistieken bewaren we het eerste geldige label in het tabblad. Bij een bestelling kan dit ook in WooCommerce staan. Een gedeelde link kan meetellen.</p>
                 <div class="ma-builder">
                     <div class="ma-presets" role="group" aria-label="Campagnevoorbeelden">
                         <button type="button" data-route="etiket">Etiketcheck</button>
@@ -154,19 +155,30 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
                         <button type="button" data-route="makeup">Onder make-up</button>
                         <button type="button" data-route="prijs">Prijs per ml</button>
                     </div>
+                    <div class="ma-presets" role="group" aria-label="Advertentieconcepten">
+                        <button type="button" data-ad="google-koop-gel">Zoeken 1 · gel</button>
+                        <button type="button" data-ad="google-koop-ochtend">Zoeken 2 · set</button>
+                        <button type="button" data-ad="meta-plek-gel">Video A · gel</button>
+                        <button type="button" data-ad="meta-etiket">Video B · etiket</button>
+                        <button type="button" data-ad="meta-drie-stappen">Video C · set</button>
+                        <button type="button" data-ad="meta-duo">Video D · duo</button>
+                    </div>
                     <label>Kanaal
                         <select id="ma-channel">
                             <?php foreach (['instagram' => 'Instagram', 'tiktok' => 'TikTok', 'meta' => 'Meta Ads', 'google' => 'Google', 'ads' => 'Overige advertenties'] as $tag => $label) : ?>
-                                <option value="<?php echo esc_attr($tag); ?>"><?php echo esc_html($label); ?></option>
+                                <option value="<?php echo esc_attr($tag); ?>" data-names="<?php echo esc_attr(implode(',', mauyi_entry_campaigns()[$tag])); ?>"><?php echo esc_html($label); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </label>
-                    <label>Campagnenaam<input id="ma-name" type="text" value="ochtend" maxlength="48" autocomplete="off"></label>
+                    <label>Campagnenaam
+                        <select id="ma-name"><option value="ochtend">ochtend</option></select>
+                    </label>
                     <label>Landingspagina
                         <select id="ma-path">
                             <?php foreach (['/' => 'Homepage', '/products/jelly-serum' => 'Jelly Serum', '/products/jelly-serum?set=duo' => 'Duo met twee flacons',
                                 '/products/jelly-serum?set=trio'=>'Trio met drie flacons',
-                                '/products/jelly-serum?extra=both'=>'Complete set', '/ingredients#etiketcheck'=>'Etiketcheck', '/#jouw-routine'=>'Wat heb je al in huis?',
+                                '/products/jelly-serum?extra=both'=>'Complete set', '/ingredients#etiketcheck'=>'Etiketcheck', '/keuzehulp'=>'Keuzehulp',
+                                '/journal/huidverzorging-routine-ochtend-avond'=>'Journal over de ochtendroutine', '/routine/ochtend#ochtendset'=>'Ochtendset samenstellen',
                                 '/products/reinigingsmelk'=>'Reinigingsmelk', '/products/dagcreme'=>'Dagcrème',
                                 '/products/jelly-serum?extra=milk'=>'Serum met reinigingsmelk', '/products/jelly-serum?extra=cream'=>'Serum met dagcrème', '/products/jelly-serum#verkrijgbaar' => 'Direct naar de keuze', '/products/jelly-serum#zo-gebruik-je-het' => 'Serum aanbrengen', '/products/jelly-serum#formule' => 'Etiket en geur', '/serumtest' => 'Serumtest', '/routine' => 'Routine', '/ingredients' => 'Ingrediënten', '/journal' => 'Journal', '/hyaluronzuur-serum/onder-make-up' => 'Serum onder make-up', '/hyaluronzuur-serum/ochtend-of-avond' => 'Ochtend of avond', '/hyaluronzuur-serum#prijs' => 'Prijsvergelijker', '/hyaluronzuur-serum' => 'Serums vergelijken'] as $path => $label) : ?>
                                 <option value="<?php echo esc_attr($path); ?>"><?php echo esc_html($label); ?></option>

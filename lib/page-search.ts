@@ -1,11 +1,13 @@
+import { designFile } from './collectie/beeld'
 import { JELLY_URL } from './jelly'
 import type { Product } from './collectie'
 
 type Page = { path: string; label: string }
 export type SearchPage = Page & {
   keywords?: string
-  photo?: number | string
-  options?: { label: string; id: string; keywords?: string }[]
+  photo?: string
+  size?: string
+  options?: { label: string; id: string; keywords?: string; size?: string; swatch?: string }[]
 }
 export type SearchResult = SearchPage & { variant?: string }
 
@@ -111,6 +113,9 @@ const applications: Record<string, string> = {
 // Keep the full ingredient list and the supplier catalogue out of the client bundle.
 export function productSearchPage(p: Product, showOptions = true): SearchPage {
   const options = p.options.filter((o) => !o.incomplete)
+  const size = (o: Product['options'][number]) =>
+    o.size ||
+    (o.parts?.length ? o.parts.length + ' producten' : p.slug === 'bruisballen-trio' ? '3 bruisballen' : '')
   const keywords = [p.section, applications[p.group]]
   if (p.group === 'haar' && p.section !== 'Baard') keywords.push('haar')
   const details = options.map((o) => [o.size, ...o.ingredients].join(' '))
@@ -120,13 +125,16 @@ export function productSearchPage(p: Product, showOptions = true): SearchPage {
   return {
     path: '/products/' + p.slug,
     label: p.name,
-    photo: p.photo,
+    photo: designFile(p),
     keywords: keywords.join(' '),
+    ...(options.length === 1 ? { size: size(options[0]) } : {}),
     ...(showOptions && options.length > 1
       ? {
-          options: options.map(({ label, id }, i) => ({
+          options: options.map(({ label, id, swatch }, i) => ({
             label,
             id,
+            size: size(options[i]),
+            ...(swatch ? { swatch } : {}),
             ...(!shared ? { keywords: details[i] } : {}),
           })),
         }
@@ -143,7 +151,7 @@ function contains(text: string, word: string) {
     : text.includes(word)
 }
 
-function findPage(page: SearchPage, terms: string[], group = ''): SearchResult | undefined {
+export function findPage(page: SearchPage, terms: string[], group = ''): SearchResult | undefined {
   const label = page.options ? page.label.split(' · ')[0] : page.label
   const text = normalize([label, page.path, topics[page.path], page.keywords, group].join(' '))
   const extra = terms.filter((word) => !contains(text, word))
@@ -158,7 +166,17 @@ function findPage(page: SearchPage, terms: string[], group = ''): SearchResult |
   }
   if (choices.length > 1) return page
   const [choice] = choices
-  return { ...page, variant: choice.label, path: page.path + '?variant=' + encodeURIComponent(choice.id) }
+  const index = page.options?.indexOf(choice) ?? 0
+  const photo =
+    index > 0 && page.photo?.startsWith('/ontwerpen/')
+      ? page.photo.replace('.webp', '-v' + (index + 1) + '.webp')
+      : page.photo
+  return {
+    ...page,
+    photo,
+    variant: choice.label,
+    path: page.path + '?variant=' + encodeURIComponent(choice.id),
+  }
 }
 
 export function matchesPage(page: SearchPage, terms: string[], group = '') {

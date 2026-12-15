@@ -1,3 +1,4 @@
+import { readAvailability } from './offer-state'
 import { cache } from 'react'
 
 export const wooBase = (process.env.MAUYI_WOO_URL || 'https://mauyi-winkel.13-140-207-204.sslip.io').replace(
@@ -14,14 +15,9 @@ export const jellyStatus = cache(async function jellyStatus() {
       signal: AbortSignal.timeout(3500),
     })
     const data = response.ok ? await response.json() : null
-    const sales = data?.sales === true
-    return {
-      sales,
-      reminders: sales && data?.reminders === true,
-      withdrawals: sales || data?.withdrawals === true,
-    }
+    return readAvailability(data)
   } catch {
-    return { sales: false, reminders: false, withdrawals: false }
+    return readAvailability(null)
   }
 })
 export async function jellySalesOpen() {

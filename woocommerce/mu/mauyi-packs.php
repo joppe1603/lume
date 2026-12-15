@@ -113,6 +113,9 @@ add_filter('woocommerce_get_cart_item_from_session', 'mauyi_price_jelly_line', 1
 add_filter('woocommerce_is_purchasable', static function ($can_buy, $product) {
     $sku = $product->get_sku();
     if (!$can_buy || $sku === MAUYI_JELLY_SKU || !isset(MAUYI_PRODUCTS[$sku])) return $can_buy;
+    // A public availability read needs Woo's other purchasability checks, but
+    // must not open the cart validator or require a Woo cart/session.
+    if (($GLOBALS['mauyi_preview_product'] ?? null) === $product) return $can_buy;
     // The session loader checks purchasability before it adds the first item.
     if (doing_action('wp_loaded') && !did_action('woocommerce_cart_loaded_from_session')) return $can_buy;
     $spec = $GLOBALS['mauyi_setting_pack'] ?? mauyi_cart_spec(mauyi_current_line());
@@ -123,6 +126,64 @@ add_filter('woocommerce_add_to_cart_validation', static function ($ok, $id) {
     if (!$product || !isset(MAUYI_PRODUCTS[$product->get_sku()]) || $product->get_sku() === MAUYI_JELLY_SKU) return $ok;
     return $ok && isset($GLOBALS['mauyi_setting_pack'][$product->get_sku()]);
 }, 20, 2);
+
+// Woo's has_enough_stock() alone also permits backorders. On managed stock
+// subtract pending reservations once per SKU. Supplier-managed products without
+// a quantity rely on Woo's explicit in-stock status, never an inferred quantity.
+function mauyi_quantity_available($product, $sku, $quantity, &$held) {
+    if (!$product || !is_string($sku) || !isset(MAUYI_PRODUCTS[$sku]) || $product->get_sku() !== $sku
+        || !is_int($quantity) || $quantity < 1 || !mauyi_supplier_product($product)
+        || $product->get_status() !== 'publish' || $product->get_stock_status() !== 'instock'
+        || (float)$product->get_regular_price() !== (float)MAUYI_PRODUCTS[$sku]['base']
+        || !$product->is_purchasable() || !$product->is_in_stock()
+        || !$product->has_enough_stock($quantity) || $product->is_on_backorder($quantity)) return false;
+    if (!$product->managing_stock()) return true;
+    $stock = $product->get_stock_quantity();
+    $held ??= wc_get_held_stock_quantity($product);
+    return is_numeric($stock) && is_numeric($held) && is_finite((float)$stock) && is_finite((float)$held)
+        && (float)$held >= 0 && (float)$stock >= (float)$held + $quantity;
+}
+
+// Only the classic checkout writes cart lines. Build a per-request public
+// snapshot with at most one lookup for each catalogue SKU and no held counts,
+// order IDs, customer data or error details in the response.
+function mauyi_offer_stock() {
+    if (isset($GLOBALS['mauyi_setting_pack']) || isset($GLOBALS['mauyi_preview_product'])) return [];
+    $quantities = [];
+    foreach (MAUYI_PRODUCTS as $sku=>$_) {
+        $values = $sku === MAUYI_JELLY_SKU ? array_column(MAUYI_JELLY_PACKS,'quantity') : [1];
+        try {
+            $id = wc_get_product_id_by_sku($sku);
+            if (!$id || !($product = wc_get_product($id))) continue;
+            $GLOBALS['mauyi_preview_product'] = $product;
+            $held = null;
+            foreach ($values as $qty) $quantities[$sku][$qty] = mauyi_quantity_available($product,$sku,$qty,$held);
+        } catch (Throwable $unavailable) {
+            $quantities[$sku] = [];
+        } finally {
+            unset($GLOBALS['mauyi_preview_product']);
+        }
+    }
+    return $quantities;
+}
+
+// Read the current catalogue again just before changing the cart and just
+// before checkout. A public snapshot is never authority to accept an order.
+function mauyi_orderable_lines($id, $spec) {
+    $items = [];
+    try {
+        foreach ($spec as $sku=>$want) {
+            $pid = $sku === MAUYI_JELLY_SKU ? (int)$id : wc_get_product_id_by_sku($sku);
+            $product = $pid ? wc_get_product($pid) : null;
+            $held = null;
+            if (!mauyi_quantity_available($product,$sku,$want['quantity'],$held)) return [];
+            $items[$pid] = $want['quantity'];
+        }
+    } catch (Throwable $unavailable) {
+        return [];
+    }
+    return $items;
+}
 
 function mauyi_set_jelly_pack($id, $pack, $plan, $extras = 'none') {
     $spec = mauyi_basket($pack, $extras);
@@ -136,16 +197,8 @@ function mauyi_set_jelly_pack($id, $pack, $plan, $extras = 'none') {
     $GLOBALS['mauyi_setting_pack'] = $spec;
     $changed = $success = false;
     try {
-        $items = [];
-        foreach ($spec as $sku=>$want) {
-            $pid = $sku === MAUYI_JELLY_SKU ? (int)$id : wc_get_product_id_by_sku($sku);
-            $product = $pid ? wc_get_product($pid) : null;
-            if (!$product || $product->get_sku() !== $sku || !mauyi_supplier_product($product)
-                || (float)$product->get_regular_price() !== (float)MAUYI_PRODUCTS[$sku]['base']
-                || !$product->is_purchasable() || !$product->is_in_stock()
-                || !$product->has_enough_stock($want['quantity'])) return false;
-            $items[$pid] = $want['quantity'];
-        }
+        $items = mauyi_orderable_lines($id,$spec);
+        if (!$items) return false;
         $changed = true;
         foreach ($old as $key=>$item) $cart->remove_cart_item($key);
         $_POST['awcdp_deposit_option'] = $_REQUEST['awcdp_deposit_option'] = 'no';
@@ -228,6 +281,8 @@ function mauyi_validate_pack() {
         || ($line['mauyi_extras'] ?? 'none') !== mauyi_post_extras($_POST) || $plan !== 'full'
         || (isset($_POST['awcdp_deposit_option']) && $_POST['awcdp_deposit_option'] !== 'no')) {
         wc_add_notice('Controleer je producten en het bijgewerkte totaal voordat je verdergaat.', 'error');
+    } elseif (!mauyi_orderable_lines($line['product_id'] ?? 0,mauyi_cart_spec($line))) {
+        wc_add_notice('Deze combinatie is niet meer beschikbaar. Kies je producten opnieuw.', 'error');
     }
 }
 add_action('woocommerce_checkout_create_order', static function ($order) {

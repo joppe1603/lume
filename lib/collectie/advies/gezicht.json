@@ -80,7 +80,7 @@
     "question": "Is Clarifying Gel een reiniger of een gel voor na het wassen?",
     "answer": "Clarifying Gel is een reinigingsgel van 200 ml die je met water afspoelt. Je gebruikt hem aan het begin van je routine.",
     "alternative": "olievrije-gezichtsgel",
-    "difference": "De olievrije gezichtsgel is juist een lichte verzorging voor na het reinigen.",
+    "difference": "De gezichtsgel met hyaluronaat gebruik je na het reinigen. Die laat je op je huid zitten.",
     "tip": "Kijk op het etiket van je gel of je hem moet afspoelen."
   },
   "hydraterende-toner": {
@@ -213,7 +213,7 @@
     "question": "Zit er zink in deze lichte gezichtscrème?",
     "answer": "De lichte gezichtscrème bevat zink in de vorm van Zinc PCA. Je vindt ook arganolie en kaolien op de ingrediëntenlijst.",
     "alternative": "gezichtsgel-zink",
-    "difference": "De gezichtsgel met zink bevat eveneens Zinc PCA en heeft een olievrije geltextuur.",
+    "difference": "De gezichtsgel met zink bevat ook Zinc PCA en heeft een lichtere geltextuur.",
     "tip": "De reinigingsgel met kaolien spoel je af voordat je de crème aanbrengt."
   },
   "nachtcreme-zonder-parfum": {
@@ -252,8 +252,8 @@
     "tip": "Controleer bij de witte verpakking de inhoud voordat je je toilettas inpakt."
   },
   "gezichtsgel-zink": {
-    "question": "Is de gezichtsgel met zink olievrij?",
-    "answer": "De gezichtsgel met zink is een olievrije gel van 50 ml. Het zink staat op de ingrediëntenlijst als Zinc PCA, naast onder meer aloë vera en glycerine.",
+    "question": "Hoe herken je zink op de ingrediëntenlijst?",
+    "answer": "Op de lijst staat Zinc PCA. Er staan ook aloë vera, glycerine en citroenschilolie op, die laatste onder de naam Citrus Limon Peel Oil.",
     "alternative": "lichte-gezichtscreme",
     "difference": "Kies de lichte gezichtscrème als je zink liever combineert met arganolie in een crème.",
     "tip": "Spoel na het wassen je reinigingsgel af voordat je de gezichtsgel verdeelt."
@@ -287,8 +287,8 @@
     "tip": "Ga je daarna door met make-up, laat de gelcrème dan even intrekken."
   },
   "olievrije-gezichtsgel": {
-    "question": "Welke olievrije gezichtsgel bevat zowel zink als hyaluronzuur?",
-    "answer": "De witte en zwarte uitvoering van de olievrije gezichtsgel bevatten beide Zinc PCA en Sodium Hyaluronate. In elke verpakking zit 50 ml.",
+    "question": "Zit er in beide verpakkingen dezelfde gezichtsgel?",
+    "answer": "Beide uitvoeringen hebben dezelfde ingrediëntenlijst. Onder meer Zinc PCA, Sodium Hyaluronate en Citrus Limon Peel Oil komen op allebei voor.",
     "alternative": "gelcreme-niacinamide",
     "difference": "De gelcrème met niacinamide is een alternatief als je een gel met niacinamide en ginkgo zoekt.",
     "tip": "Gebruik de gel als verzorgingslaag nadat je je gezicht hebt gereinigd."

@@ -44,45 +44,97 @@
     samen: ['samen', '/products/jelly-serum?set=duo', 'Met wie deel jij je badkamerplank? Twee flacons Jelly Serum voor €94, ieder €47. Eén pakket op één adres. Bekijk het duo.'],
     trio: ['trio', '/products/jelly-serum?set=trio', 'Wie zijn de twee mensen met wie je dit serum zou delen? Drie flacons voor €132, één pakket. Ieder €44 per stuk.'],
     set: ['ochtend', '/products/jelly-serum?extra=both', 'Eerst reinigingsmelk, dan serum en daarna dagcrème. Alle drie voor €110 op één adres. Bekijk de volgorde en wat erin zit.'],
-    wastafel: ['wastafel', '/#jouw-routine', 'Wat staat er al bij je wastafel? Kies wat je al hebt en zie in één tik welke stap je nog kunt toevoegen.'],
+    wastafel: ['wastafel', '/keuzehulp', 'Op zoek naar een crème, iets voor je krullen of een cadeau? Met drie keuzes kom je bij het product dat je wilt bekijken.'],
     milk: ['reinigen', '/products/reinigingsmelk', 'Reinigingsmelk laten zitten of afspoelen? Kijk mee hoe je deze melk vóór je serum gebruikt.'],
     cream: ['dagcreme', '/products/dagcreme', 'Eerst dagcrème of eerst serum? Dit is de volgorde voor je ochtend, tot en met zonbescherming.'],
     kaart: ['routinekaart', '/serumtest', 'Crème of serum eerst? Na vier vragen heb je de volgorde voor jouw ochtend en avond op je telefoon. Zonder e-mailadres.'],
     makeup: ['onder-makeup', '/hyaluronzuur-serum/onder-make-up', 'Gaat je foundation rollen? Kijk wat je vóór je make-up aanbrengt en in welke volgorde.'],
     prijs: ['prijscheck', '/hyaluronzuur-serum#prijs', 'Wat kost jouw serum per ml als je de bezorgkosten meetelt? Vul prijs, inhoud en bezorgkosten in en vergelijk één, twee of drie flacons.'],
   }
+  // The six ad concepts each have a fixed destination and public campaign parameters.
+  const adPaths = new Map([
+    ['google-koop-gel', '/products/jelly-serum'],
+    ['google-koop-ochtend', '/products/jelly-serum?extra=both'],
+    ['meta-plek-gel', '/products/jelly-serum'],
+    ['meta-etiket', '/products/jelly-serum'],
+    ['meta-drie-stappen', '/products/jelly-serum?extra=both'],
+    ['meta-duo', '/products/jelly-serum?set=duo'],
+  ])
   const example = panel.querySelector('.ma-example')
-  panel.querySelectorAll('[data-route]').forEach((el) => {
+  const labels = new Map(Array.from(channel.options, (option) => [
+    option.value, (option.dataset.names || '').split(',').filter(Boolean),
+  ]))
+  const paths = new Set(Array.from(path.options, (option) => option.value))
+  const presets = panel.querySelectorAll('[data-route]')
+  const ads = panel.querySelectorAll('[data-ad]')
+
+  // Video B already uses meta-etiket. Keep the ingredient check separate.
+  function presetName(tag) {
+    return channel.value === 'meta' && tag === 'etiket' ? 'etiketcheck' : tag
+  }
+
+  function options(preferred) {
+    const choices = labels.get(channel.value) || []
+    name.replaceChildren(...choices.map((tag) => new Option(tag, tag)))
+    name.value = choices.includes(preferred) ? preferred : 'ochtend'
+  }
+
+  presets.forEach((el) => {
     el.addEventListener('click', () => {
       const [tag, target] = routes[el.dataset.route]
-      name.value = tag
+      name.value = presetName(tag)
       path.value = target
+      update()
+    })
+  })
+  ads.forEach((el) => {
+    el.addEventListener('click', () => {
+      const tag = el.dataset.ad
+      channel.value = tag.split('-')[0]
+      options(tag.slice(channel.value.length + 1))
       update()
     })
   })
 
   function update() {
-    const slug = name.value.toLowerCase().normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-    const valid = slug && !name.value.includes('@')
+    const slug = name.value
+    const tag = channel.value + '-' + slug
+    const ad = adPaths.get(tag)
+    path.disabled = Boolean(ad)
+    if (ad) path.value = ad
+    const valid = labels.get(channel.value)?.includes(slug) && paths.has(path.value)
     button.disabled = !valid
-    status.textContent = valid ? '' : 'Vul een korte campagnenaam in zonder e-mailadres.'
-    const url = new URL(path.value, 'https://mauyi.nl')
-    url.searchParams.set('via', channel.value + '-' + slug)
-    output.value = valid ? url.href : ''
-    const idea = Object.values(routes).find(([tag, target]) => tag === slug && path.value === target)
+    status.textContent = valid ? '' : 'Kies een campagnenaam en een landingspagina uit de lijst.'
+    output.value = ''
+    const idea = Object.values(routes).find(([key, target]) => presetName(key) === slug && path.value === target)
     if (example) {
-      example.hidden = !idea
-      example.textContent = idea ? idea[2] : ''
+      example.hidden = !valid || (!ad && !idea)
+      example.textContent = ad ? 'Deze advertentielink heeft een vaste bestemming. Controleer prijs, beschikbaarheid en kassa voor gebruik.' : (idea?.[2] || '')
     }
-    panel.querySelectorAll('[data-route]').forEach((el) => {
-      el.setAttribute('aria-pressed', String(routes[el.dataset.route] === idea))
-    })
+    presets.forEach((el) => el.setAttribute('aria-pressed', String(routes[el.dataset.route] === idea)))
+    ads.forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.ad === tag)))
+    if (!valid) return
+    const url = new URL(path.value, 'https://mauyi.nl')
+    url.searchParams.set('via', tag)
+    if (ad) {
+      url.searchParams.set('utm_source', channel.value)
+      url.searchParams.set('utm_medium', channel.value === 'google' ? 'cpc' : 'paid_social')
+      url.searchParams.set('utm_campaign', 'mauyi_ochtend_nl')
+      url.searchParams.set('utm_content', slug.replace(/-/g, '_'))
+    }
+    output.value = url.href
   }
 
-  panel.addEventListener('input', update)
-  panel.addEventListener('change', update)
+  options(name.value)
+  channel.addEventListener('change', () => {
+    const preferred = name.value === 'etiketcheck' ? 'etiket' : presetName(name.value)
+    options(preferred)
+    update()
+  })
+  name.addEventListener('change', update)
+  path.addEventListener('change', update)
   button.addEventListener('click', async () => {
+    update()
     const link = output.value
     if (!link) return
     try {

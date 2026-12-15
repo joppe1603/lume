@@ -10,7 +10,7 @@
 <?php wp_body_open(); ?>
 <a class="mauyi-skip" href="#winkel">Naar de inhoud</a>
 <header class="mauyi-bar">
-    <a class="mauyi-product-link" href="https://mauyi.nl/products/jelly-serum">Jelly Serum</a>
+    <a class="mauyi-product-link" href="https://mauyi.nl/shop">Collectie</a>
     <a aria-label="MAUYI, home" class="mauyi-word" href="https://mauyi.nl/">
         <img src="https://mauyi.nl/icon.svg" width="31" height="31" alt="">MAUYI
     </a>

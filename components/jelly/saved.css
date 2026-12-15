@@ -1,21 +1,191 @@
-.saved-choice {text-align:center; margin-top:10px}
-.saved-choice .bookmark,.saved-email summary {min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;line-height:1.35;cursor:pointer;font-weight:550}
-.saved-choice .bookmark small,.saved-choice a,.saved-return button,.saved-email summary {text-decoration:underline;text-underline-offset:.25em}
-.saved-choice .bookmark small {font-size:13px;font-weight:400;margin-left:4px;}
-.saved-choice p {font:400 14px/1.5 var(--sans);color:var(--muted,#455864);margin:2px 0 0;}
-.saved-choice a {color:var(--ink)}
-.saved-choice + .duo-share {margin-top:0;}
-.saved-email {margin-top:3px;}
-.saved-email summary {font-size:14px;font-weight:450;}
-.saved-email .j-form {background:var(--wash);padding:18px;text-align:left;}
-.saved-email .j-form label {text-align:left;}
-.saved-return {display:flex;align-items:center;gap:clamp(22px,3vw,54px);max-width:1512px;margin:0 auto;padding:32px var(--edge);background:#f2f6fa;}
-.saved-photo{flex-shrink:0;width:124px;aspect-ratio:1;overflow:hidden}
-.saved-photo img {width:100%;height:100%;object-fit:cover;}
-.saved-caption h2 {font:400 clamp(32px,3.8vw,60px)/1.07 var(--display);letter-spacing:-.02em;}
-.saved-caption p {font-size:16px;line-height:1.45;margin:9px 0 0;}
-.saved-buttons{margin-left:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
-.saved-buttons .action{white-space:nowrap;min-width:195px;}
-.saved-buttons button {font:400 14px/1.4 var(--sans);min-height:44px;padding-inline:5px;}
-@media(max-width:900px){.saved-return{display:grid;grid-template-columns:94px minmax(0,1fr);gap:20px;padding:27px var(--gutter)}.saved-photo{width:94px;}.saved-buttons{grid-column:1/-1;width:100%;gap:12px;}.saved-buttons .action{flex:1;min-width:0;padding-inline:12px;white-space:normal}.saved-caption p{font-size:15px;margin-top:8px}}
-@media(max-width:380px){.saved-return{grid-template-columns:72px minmax(0,1fr);gap:16px;}.saved-photo{width:72px;}.saved-caption h2 {font-size:29px;}.saved-choice .bookmark {gap:6px;font-size:14px;}}
+.saved-choice {
+  text-align: center;
+  margin-top: 10px;
+}
+.saved-choice .bookmark,
+.saved-email summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  cursor: pointer;
+  font-weight: 550;
+}
+.saved-choice .bookmark small,
+.saved-choice a,
+.saved-return button,
+.saved-email summary {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.saved-choice .bookmark small {
+  font-size: 13px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+.saved-choice p {
+  font: 400 14px/1.5 var(--sans);
+  color: var(--muted, #455864);
+  margin: 2px 0 0;
+}
+.saved-choice a {
+  color: var(--ink);
+}
+.saved-choice + .duo-share {
+  margin-top: 0;
+}
+.saved-email {
+  margin-top: 3px;
+}
+.saved-email summary {
+  font-size: 14px;
+  font-weight: 450;
+}
+.saved-email .j-form {
+  background: var(--wash);
+  padding: 18px;
+  text-align: left;
+}
+.saved-email .j-form label {
+  text-align: left;
+}
+.saved-return {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 54px);
+  max-width: 1512px;
+  margin: 0 auto;
+  padding: 32px var(--edge);
+  background: #f2f6fa;
+}
+.saved-photo {
+  flex-shrink: 0;
+  width: 124px;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.saved-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.saved-caption h2 {
+  font: 400 clamp(32px, 3.8vw, 60px)/1.07 var(--display);
+  letter-spacing: -0.02em;
+}
+.saved-caption p {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 9px 0 0;
+}
+.saved-buttons {
+  margin-left: auto;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.saved-buttons .action {
+  white-space: nowrap;
+  min-width: 195px;
+}
+.saved-buttons button {
+  font: 400 14px/1.4 var(--sans);
+  min-height: 44px;
+  padding-inline: 5px;
+}
+@media (max-width: 900px) {
+  .saved-return {
+    display: grid;
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 20px;
+    padding: 27px var(--gutter);
+  }
+  .saved-photo {
+    width: 94px;
+  }
+  .saved-buttons {
+    grid-column: 1/-1;
+    width: 100%;
+    gap: 12px;
+  }
+  .saved-buttons .action {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 12px;
+    white-space: normal;
+  }
+  .saved-caption p {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .saved-return {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .saved-photo {
+    width: 72px;
+  }
+  .saved-caption h2 {
+    font-size: 29px;
+  }
+  .saved-choice .bookmark {
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+.saved-choice.ma-save-primary {
+  margin: 0;
+}
+.saved-choice.ma-save-primary .bookmark {
+  width: 100%;
+  min-height: 53px;
+  font-size: 16px;
+  gap: 10px;
+  padding-inline: 12px;
+}
+.saved-choice.ma-save-primary .bookmark[aria-pressed='true'] {
+  background: white;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.saved-choice.ma-save-primary .bookmark[aria-pressed='true']:hover {
+  background: #f6f3ed;
+}
+.saved-choice.ma-save-primary p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.saved-choice.ma-save-primary .bookmark svg {
+  flex: none;
+}
+.saved-return {
+  background: #f7f5f0;
+}
+.saved-photo {
+  display: flex;
+  align-items: stretch;
+  background: #e8ebee;
+}
+.saved-photo img {
+  object-fit: contain;
+  flex: 1;
+  min-width: 0;
+}
+.saved-photo:has(img:only-child) img {
+  object-fit: cover;
+}
+@media (max-width: 365px) {
+  .saved-choice.ma-save-primary .bookmark {
+    font-size: 15px;
+    min-height: 49px;
+  }
+  .saved-choice.ma-save-primary p {
+    font-size: 13px;
+  }
+}

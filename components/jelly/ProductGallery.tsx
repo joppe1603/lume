@@ -146,6 +146,7 @@ export default function ProductGallery({ photos }: { photos?: View[] } = {}) {
       <button
         type="button"
         className="gallery-stage"
+        data-view={current.src.split('/').pop()}
         onTouchStart={touchStart}
         onTouchEnd={touchEnd}
         aria-haspopup="dialog"

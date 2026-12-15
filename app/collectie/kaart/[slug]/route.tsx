@@ -2,7 +2,9 @@ import { ImageResponse } from 'next/og'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { bySlug, departments, previews } from '@/lib/collectie'
-import { editorialImage, detailLabel } from '@/lib/collectie/advies'
+import sharp from 'sharp'
+import { designFile } from '@/lib/collectie/beeld'
+import { detailLabel } from '@/lib/collectie/advies'
 
 export const dynamicParams = false
 export function generateStaticParams() {
@@ -14,10 +16,13 @@ export async function GET(_request: Request, { params }: { params: { slug: strin
   const { slug } = await params
   const p = bySlug.get(slug)
   if (!p || !previews.includes(p)) return new Response(null, { status: 404 })
-  const [font, photo] = await Promise.all(
-    ['instrument-serif.ttf', 'ritueel.jpg'].map((file) => readFile(path.join(process.cwd(), 'lib/og', file))),
-  )
-  const index = editorialImage(p)
+  const [font, photo] = await Promise.all([
+    readFile(path.join(process.cwd(), 'lib/og/instrument-serif.ttf')),
+    sharp(path.join(process.cwd(), 'public', designFile(p)))
+      .resize(518, 630)
+      .jpeg({ quality: 91 })
+      .toBuffer(),
+  ])
   const group = departments.find((g) => g.slug === p.group)!
   const size = p.name.length > 32 ? 61 : p.name.length > 21 ? 72 : 86
   return new ImageResponse(
@@ -43,17 +48,7 @@ export async function GET(_request: Request, { params }: { params: { slug: strin
         </div>
       </div>
       <div style={{ display: 'flex', width: 518, height: 630, overflow: 'hidden', position: 'relative' }}>
-        <img
-          alt=""
-          src={'data:image/jpeg;base64,' + photo.toString('base64')}
-          width={1920}
-          height={1920}
-          style={{
-            position: 'absolute',
-            top: -5 - Math.floor(index / 3) * 640,
-            left: -61 - (index % 3) * 640,
-          }}
-        />
+        <img alt="" src={'data:image/jpeg;base64,' + photo.toString('base64')} width={518} height={630} />
       </div>
     </div>,
     { width: 1200, height: 630, fonts: [{ name: 'Instrument', data: font, weight: 400, style: 'normal' }] },

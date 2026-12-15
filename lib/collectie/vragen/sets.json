@@ -1,0 +1,154 @@
+{
+  "foundation-peptiden": {
+    "question": "Wat breng ik eerst aan, foundation of concealer?",
+    "answer": "Begin met een dun laagje foundation. Dep daarna alleen wat concealer op de plekjes waar je nog extra dekking wilt."
+  },
+  "concealer": {
+    "question": "Heb ik een kwastje nodig voor de concealer?",
+    "answer": "De dop heeft een applicator met een schuin uiteinde. Zet daarmee een stipje op je huid en vervaag de rand met een schone vingertop."
+  },
+  "cc-stick-ceramiden": {
+    "question": "Ik draag foundation 20. Kies ik dan ook stick 20?",
+    "answer": "Bij de foundation staat 20 voor Medium Neutral, bij de stick voor Light. Wil je bij Medium blijven, probeer dan de stick in 25 Medium."
+  },
+  "mascara": {
+    "question": "Moet ik mijn onderste wimpers ook meepakken?",
+    "answer": "Voor een subtiel accent kun je de zwarte mascara alleen boven dragen. Wil je onder ook wat kleur, gebruik dan het puntje van het borsteltje."
+  },
+  "matte-lippenstift": {
+    "question": "Hoe krijg ik een zachte rand zonder lippotlood?",
+    "answer": "Stip de matte lippenstift in het midden van je lippen aan. Dep de kleur met een schone vingertop naar de rand toe."
+  },
+  "krullen-set": {
+    "question": "Zit er ook een haarmasker in de Krullenset?",
+    "answer": "Je kunt de 3-in-1 krullenverzorging van 200 ml als masker gebruiken. Spoel het product dan na de inwerktijd uit."
+  },
+  "keratine-set": {
+    "question": "Zijn de shampoo en conditioner in de set reisformaten?",
+    "answer": "Je krijgt twee grote flessen van elk 390 ml. Voor op reis zijn de shampoo en conditioner er ook los in zakjes van 5 ml."
+  },
+  "hoofdhuid-haar-set": {
+    "question": "Gaat de rozemarijnolie vóór of na de shampoo in mijn haar?",
+    "answer": "Gebruik de olie vóór het wassen op je hoofdhuid en haar. Op het flesje staat hoelang je de olie laat inwerken."
+  },
+  "warm-spices-set": {
+    "question": "Welke losse handzeep past bij de geur van Warm Spices?",
+    "answer": "Kies de hand- en douchegel met gember en kardemom. De amberkleurige fles van 490 ml is dezelfde als in deze set."
+  },
+  "amber-gourmand-set": {
+    "question": "Ik heb Warm Spices al. Krijg ik dan iets dubbel?",
+    "answer": "Beide sets bevatten dezelfde vulkanische scrub van 170 ml. De geur van de douchegel verschilt wel."
+  },
+  "fresh-escape-set": {
+    "question": "Is de grapefruitgel in Fresh Escape een reisformaat?",
+    "answer": "De set bevat de grote fles van 490 ml. Je krijgt dus evenveel gel als in de losse fles."
+  },
+  "forest-badset": {
+    "question": "Hoeveel badzout krijg ik bij de Forest badset?",
+    "answer": "Zowel Forest Air als Green Forest bevat 500 g badzout. Dat is hetzelfde formaat als de losse verpakking met lavendel."
+  },
+  "bruisballen-trio": {
+    "question": "Kan ik zelf kiezen welke drie geuren in de doos gaan?",
+    "answer": "Bij het trio kies je één vaste combinatie. Wil je bijvoorbeeld alleen vanille en kaneel, dan kun je die bruisbal los kiezen."
+  },
+  "peptiden-cadeauset": {
+    "question": "Kan ik de crème uit de Peptidenset eerst proberen?",
+    "answer": "De dag- en nachtcrème is er ook als mini van 2 ml. Daarmee kun je de textuur proberen voordat je de hele set kiest."
+  },
+  "peptiden-duo": {
+    "question": "Welke maat dagverzorging zit in het Peptidenduo?",
+    "answer": "Je krijgt de witte verpakking van 50 ml. Voor in je toilettas is er ook een losse uitvoering van 15 ml."
+  },
+  "teint-duo": {
+    "question": "Krijg ik van allebei de serums evenveel?",
+    "answer": "Ja, je krijgt 30 ml vitamine C-serum en 30 ml teintserum. Dat zijn dezelfde formaten als de losse serums."
+  },
+  "hydratatie-duo": {
+    "question": "Welk product uit het duo bevat rozenwater?",
+    "answer": "Je vindt rozenwater in het hydraterende serum in de witte verpakking. De hyalurongel bevat onder meer witte thee en salie."
+  },
+  "clear-complexion-set": {
+    "question": "Zit er retinol in het olieserum van Clear Complexion?",
+    "answer": "Op de ingrediëntenlijst staat geen retinol. Het olieserum bevat bakuchiol."
+  },
+  "timeless-radiance-set": {
+    "question": "Laat ik de hyalurongel zitten of spoel ik hem af?",
+    "answer": "Laat de gel op je huid zitten. Breng je dagcrème erover aan zodra de gel is ingetrokken."
+  },
+  "evening-glow-set": {
+    "question": "Kan ik mijn nachtcrème thuislaten als ik dit trio meeneem?",
+    "answer": "Wil je ’s avonds afsluiten met een gezichtscrème, pak dan je eigen nachtcrème in. De crème van 15 ml in dit trio is voor de oogcontour."
+  },
+  "verzorging-trio": {
+    "question": "Heb ik voor dit trio nog een gezichtsreiniger nodig?",
+    "answer": "In deze set zit geen reiniger. Je kunt je eigen reiniger blijven gebruiken voordat je het peptidenserum aanbrengt."
+  },
+  "glow-trio": {
+    "question": "Welke gezichtsolie zit in het Glow Trio?",
+    "answer": "Het Glow Trio bevat 30 ml voedende gezichtsolie. In Daily Radiance zit evenveel olie, maar dan de multifunctionele variant."
+  },
+  "deep-moisture-set": {
+    "question": "Is dit dezelfde gel als in het Hydratatieduo?",
+    "answer": "In beide sets zit dezelfde hyalurongel van 30 ml. Als je alleen de gel wilt, kun je die ook los kiezen."
+  },
+  "renewal-set": {
+    "question": "Krijg ik bij Renewal ook een crème voor na mijn serum?",
+    "answer": "Renewal bevat geen gezichtscrème. Wil je peptidenserum én dagverzorging in één doos, bekijk dan het Peptidenduo."
+  },
+  "daily-radiance-set": {
+    "question": "Kan ik het schuim uit Daily Radiance los aanvullen?",
+    "answer": "Ja, kies het losse reinigingsschuim van 150 ml. De reinigingsmousse van 190 ml is een ander product."
+  },
+  "hydratatie-set": {
+    "question": "Is dit dezelfde dagcrème als in het Glow Trio?",
+    "answer": "Ja, in beide sets zit de witte flacon van 15 ml. De andere twee producten verschillen per set."
+  },
+  "oog-en-gezicht-set": {
+    "question": "Zit hier dezelfde oogcrème in als in de Peptidenset?",
+    "answer": "Ogen en gezicht bevat de oogcrème met zwarte thee en jojobaolie. In de Peptidenset zit de oogcrème met peptiden."
+  },
+  "geurkaars-sojawas": {
+    "question": "Welke losse kaars past bij de geur uit Fresh Escape?",
+    "answer": "Kies Veldbloemen als je de kaars uit Fresh Escape nog eens wilt. De losse kaars weegt 87 g."
+  },
+  "mini-peptidencreme": {
+    "question": "Moet ik ook het peptidenserum meenemen?",
+    "answer": "Je kunt de crème direct na het reinigen aanbrengen. Wil je beide mini’s proberen, gebruik dan eerst het serum."
+  },
+  "mini-peptidenserum": {
+    "question": "Zit in de mini hetzelfde peptide als in de grote flacon?",
+    "answer": "Ja, in het zakje van 2 ml en in de flacon van 30 ml zit Hexapeptide-11."
+  },
+  "mini-teintserum": {
+    "question": "Moet ik voor dit serum een kleur kiezen?",
+    "answer": "Je hoeft geen tint te kiezen voor het teintserum met alfa-arbutine. Zoek je juist dekking in je eigen huidskleur, kijk dan bij de foundation."
+  },
+  "mini-olie-naar-melk": {
+    "question": "Zit er parfum in het zakje én in de grote fles?",
+    "answer": "Ja, bij de mini staat Parfum op de ingrediëntenlijst. Bij de fles van 150 ml vind je het onder Parfum/Fragrance."
+  },
+  "mini-glow-serum": {
+    "question": "Is het Glow Serum een gezichtsolie?",
+    "answer": "Het is een serum op waterbasis met onder meer zonnebloemolie. Wil je juist olie als laatste laag over je crème, kies dan de voedende gezichtsolie."
+  },
+  "mini-nachtcreme": {
+    "question": "Zit er in deze mini ook sheaboter?",
+    "answer": "Ja, in de nachtcrème zitten sheaboter en cacaoboter. Zoek je juist een crème met mangoboter, kies dan de mini peptidencrème."
+  },
+  "mini-vitamine-c": {
+    "question": "Kan ik ook het andere serum uit het Teintduo als mini proberen?",
+    "answer": "Ja, kies naast het mini vitamine C-serum ook het mini teintserum. Zo kun je beide serums uit het duo in zakjes van 2 ml proberen."
+  },
+  "mini-keratine-masker": {
+    "question": "Waar verdeel ik het masker als ik maar één zakje heb?",
+    "answer": "Begin bij de punten van je gewassen, vochtige haar. Verdeel wat overblijft over de rest van de lengtes."
+  },
+  "mini-keratine-conditioner": {
+    "question": "Neem ik na het sporten de conditioner of het masker mee?",
+    "answer": "Voor een snelle douche is de keratineconditioner handig. Kies het masker als je tijd hebt om het te laten inwerken."
+  },
+  "mini-keratine-shampoo": {
+    "question": "Kan ik mijn eigen conditioner gebruiken bij de mini shampoo?",
+    "answer": "Ja, je kunt na het uitspoelen gewoon je eigen conditioner gebruiken. Zo verander je alleen de wasstap."
+  }
+}

@@ -3,7 +3,14 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { jellyOffer, readSelection, selectionPath, type JellyPack, type JellyExtras } from '@/lib/jelly'
+import {
+  PRODUCTS,
+  jellyOffer,
+  readSelection,
+  selectionPath,
+  type JellyPack,
+  type JellyExtras,
+} from '@/lib/jelly'
 import { countStep } from '@/lib/jelly-flow'
 import { request } from './Forms'
 import './saved.css'
@@ -12,11 +19,12 @@ const KEY = 'mauyi-bewaard-v1'
 const expiry = 30 * 24 * 60 * 60 * 1000
 type Selection = { pack: JellyPack; extras: JellyExtras }
 
-function useSaved() {
+export function useSaved() {
   const [saved, set] = useState<Selection | null>(null)
   const [error, setError] = useState('')
   useEffect(() => {
     function read() {
+      setError('')
       try {
         const raw = localStorage.getItem(KEY)
         if (!raw) return set(null)
@@ -39,11 +47,15 @@ function useSaved() {
       }
     }
     read()
+    window.addEventListener('mauyi:set', read)
     window.addEventListener('storage', read)
     window.addEventListener('pageshow', read)
+    document.addEventListener('visibilitychange', read)
     return () => {
+      window.removeEventListener('mauyi:set', read)
       window.removeEventListener('storage', read)
       window.removeEventListener('pageshow', read)
+      document.removeEventListener('visibilitychange', read)
     }
   }, [])
   function write(next: Selection | null) {
@@ -53,10 +65,13 @@ function useSaved() {
         countStep('save')
       } else localStorage.removeItem(KEY)
       set(next)
+      window.dispatchEvent(new Event('mauyi:set'))
       setError('')
     } catch {
       setError(
-        'Je browser kan dit niet bewaren. Kopieer de link uit de adresbalk om je keuze terug te vinden.',
+        next
+          ? 'Je browser kan dit niet bewaren. Kopieer de link uit de adresbalk om je keuze terug te vinden.'
+          : 'Verwijderen is niet gelukt. Controleer de opslaginstellingen van je browser.',
       )
     }
   }
@@ -137,39 +152,43 @@ function SavedEmail({ pack, extras }: Selection) {
   )
 }
 
-export function KeepChoice({ pack, extras, reminders }: Selection & { reminders: boolean }) {
+export function KeepChoice({
+  pack,
+  extras,
+  reminders,
+  primary = false,
+}: Selection & { reminders: boolean; primary?: boolean }) {
   const { saved, write, error } = useSaved()
   const same = saved?.pack === pack && saved?.extras === extras
   return (
-    <div className="saved-choice">
+    <div className={primary ? 'saved-choice ma-save-primary' : 'saved-choice'}>
       <button
         type="button"
-        className="bookmark"
+        className={primary ? 'bookmark action' : 'bookmark'}
         aria-pressed={same}
         onClick={() => write(same ? null : { pack, extras })}
       >
         <Bookmark filled={same} />
         <span>
-          {same ? 'Bewaard op dit apparaat' : saved ? 'Vervang mijn bewaarde keuze' : 'Bewaar mijn keuze'}
+          {same ? 'Verwijder bewaarde keuze' : saved ? 'Vervang bewaarde keuze' : 'Bewaar mijn keuze'}
         </span>
-        {same && <small>Verwijder</small>}
       </button>
       <div role="status" aria-live="polite">
         {error ? (
           <p>{error}</p>
         ) : same ? (
-          <p>Je keuze blijft hier 30 dagen staan.</p>
+          <p>Je keuze is op dit apparaat bewaard.</p>
         ) : saved ? (
           <p>
-            Je bewaarde eerder{' '}
-            <a href={selectionPath(saved.pack, saved.extras, 'bewaard') + '#jouw-keuze'}>
-              {jellyOffer(saved.pack, saved.extras).contents} · €{jellyOffer(saved.pack, saved.extras).total}
+            <a href={selectionPath(saved.pack, saved.extras, 'bewaard') + '#verkrijgbaar'}>
+              Bekijk je vorige keuze
             </a>
-            .
           </p>
+        ) : primary ? (
+          <p>30 dagen op dit apparaat. Zonder e-mail.</p>
         ) : null}
       </div>
-      {reminders && <SavedEmail pack={pack} extras={extras} />}
+      {!primary && reminders && <SavedEmail pack={pack} extras={extras} />}
     </div>
   )
 }
@@ -178,18 +197,16 @@ export function SavedOnReturn() {
   const { saved, write, error } = useSaved()
   if (!saved) return null
   const offer = jellyOffer(saved.pack, saved.extras)
-  const picture =
-    saved.extras === 'none' || saved.pack !== 'single'
-      ? saved.pack === 'single'
-        ? 'jelly'
-        : saved.pack
-      : saved.extras === 'both'
-        ? 'routine-set'
-        : saved.extras
+  const photos =
+    saved.extras === 'both' && saved.pack === 'single'
+      ? [offer.image]
+      : [offer.image, ...offer.selected.map((id) => PRODUCTS[id].image)]
   return (
     <aside className="saved-return" aria-label="Op dit apparaat bewaard">
       <div className="saved-photo">
-        <Image src={'/mail/jelly-01/' + picture + '.jpg'} alt="" width={148} height={148} unoptimized />
+        {photos.map((src) => (
+          <Image key={src} src={src} alt="" width={148} height={148} unoptimized />
+        ))}
       </div>
       <div className="saved-caption">
         <h2>Hier was je gebleven.</h2>
@@ -198,7 +215,7 @@ export function SavedOnReturn() {
         </p>
       </div>
       <div className="saved-buttons">
-        <a className="action" href={selectionPath(saved.pack, saved.extras, 'bewaard') + '#jouw-keuze'}>
+        <a className="action" href={selectionPath(saved.pack, saved.extras, 'bewaard') + '#verkrijgbaar'}>
           Bekijk mijn keuze
         </a>
         <button type="button" onClick={() => write(null)} aria-label="Verwijder bewaarde keuze">

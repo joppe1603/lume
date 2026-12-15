@@ -92,8 +92,12 @@ export function PriceCompare({
   const ml = amount(volume)
   const perMl = ml > 0 ? total / ml : NaN
   const ready = Number.isFinite(perMl) && amount(price) > 0
-  const diff =
-    Math.round((perMl + Number.EPSILON) * 100) - Math.round((offer.total / (offer.quantity * 30)) * 100)
+  // Work in cents and hundredths of a ml. Round only the final absolute difference.
+  const volumeHundredths = Math.round(ml * 100)
+  const baseMl = offer.quantity * 30
+  const difference = Math.round(total * 100) * baseMl * 100 - offer.total * 100 * volumeHundredths
+  const denominator = volumeHundredths * baseMl
+  const diff = Math.sign(difference) * Math.floor((2 * Math.abs(difference) + denominator) / (2 * denominator))
 
   return (
     <section className="price-compare" id="prijs">

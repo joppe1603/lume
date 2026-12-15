@@ -1,5 +1,6 @@
 'use client'
 
+import { canOrder, type Offers } from '@/lib/offer-state'
 import Image from 'next/image'
 import Link from 'next/link'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
@@ -8,6 +9,7 @@ import {
   companionPath,
   PACKS,
   PRODUCTS,
+  ROUTINE_DISCOUNT,
   jellyOffer,
   readSelection,
   swapExtra,
@@ -17,10 +19,12 @@ import {
 import { countStep } from '@/lib/jelly-flow'
 import { KeepChoice } from './KeepChoice'
 import OrderButton from './OrderButton'
-import { Plus, Check } from '@/components/mauyi/icons'
+import './koopblok.css'
 
 type Selection = { pack: JellyPack; extras: JellyExtras }
-const Pack = createContext<Selection & { select: (pack: JellyPack, extras: JellyExtras) => void }>({
+const Pack = createContext<
+  Selection & { offers?: Offers; select: (pack: JellyPack, extras: JellyExtras) => void }
+>({
   pack: 'single',
   extras: 'none',
   select: () => {},
@@ -28,22 +32,29 @@ const Pack = createContext<Selection & { select: (pack: JellyPack, extras: Jelly
 
 export function OfferProvider({
   initial,
+  offers,
   extras,
   children,
 }: {
   initial: JellyPack
+  offers: Offers
   extras: JellyExtras
   children: ReactNode
 }) {
   const [choice, setChoice] = useState<Selection>({ pack: initial, extras })
   useEffect(() => {
-    setChoice({ pack: initial, extras })
     function restore() {
       const params = new URLSearchParams(location.search)
       setChoice(readSelection(params.get('set'), params.get('extra')))
     }
+    // A cached product page can reopen with a different set in its URL.
+    restore()
     window.addEventListener('popstate', restore)
-    return () => window.removeEventListener('popstate', restore)
+    window.addEventListener('pageshow', restore)
+    return () => {
+      window.removeEventListener('popstate', restore)
+      window.removeEventListener('pageshow', restore)
+    }
   }, [initial, extras])
 
   function select(pack: JellyPack, extras: JellyExtras) {
@@ -57,22 +68,24 @@ export function OfferProvider({
     else url.searchParams.set('extra', extras)
     window.history.replaceState(window.history.state, '', url.href)
   }
-  return <Pack.Provider value={{ ...choice, select }}>{children}</Pack.Provider>
+  return <Pack.Provider value={{ ...choice, offers, select }}>{children}</Pack.Provider>
 }
 
 export function useOffer() {
-  const { pack, extras } = useContext(Pack)
-  return jellyOffer(pack, extras)
+  const { pack, extras, offers } = useContext(Pack)
+  return { ...jellyOffer(pack, extras), available: canOrder(offers, pack, extras) }
 }
 
 function PackSelector() {
-  const { pack, extras, select } = useContext(Pack)
+  const { pack, extras, select, offers } = useContext(Pack)
+  const open = canOrder(offers, 'single', 'none')
   return (
-    <fieldset className="pack-selector">
-      <legend className="sr-only">Aantal flacons</legend>
+    <fieldset className="pack-selector ma-quantity">
+      <legend className="sr-only">Aantal flacons Jelly Serum van 30 ml</legend>
       <div>
         {PACKS.map((id) => {
-          const item = jellyOffer(id)
+          const option = jellyOffer(id, extras)
+          const unavailable = open && !canOrder(offers, id, extras)
           return (
             <label key={id}>
               <input
@@ -82,8 +95,9 @@ function PackSelector() {
                 checked={pack === id}
                 onChange={() => select(id, extras)}
               />
-              <span>{item.bottles}</span>
-              <small>{id === 'single' ? '€52' : '€' + item.unit + ' per stuk'}</small>
+              <span>{option.bottles}</span>
+              <small>{unavailable ? 'Niet beschikbaar' : '€' + option.unit + ' per stuk'}</small>
+              <span className="sr-only">Totaal €{option.total}</span>
             </label>
           )
         })}
@@ -92,197 +106,139 @@ function PackSelector() {
   )
 }
 
-function SetSelector() {
-  const { pack, extras, select } = useContext(Pack)
-  const solo = jellyOffer(pack)
-  const complete = jellyOffer(pack, 'both')
-  const rows: { id: JellyExtras; title: string; detail: string; price: number }[] = [
-    { id: 'none', title: 'Alleen serum', detail: 'Met je eigen reiniger en crème', price: solo.total },
-    { id: 'both', title: 'Ochtendset', detail: 'Met reinigingsmelk en dagcrème', price: complete.total },
-  ]
-  if (extras === 'milk' || extras === 'cream')
-    rows.splice(1, 0, {
-      id: extras,
-      title: 'Met ' + PRODUCTS[extras].name.toLowerCase(),
-      detail: extras === 'milk' ? 'Je gebruikt je eigen crème' : 'Je gebruikt je eigen reiniger',
-      price: jellyOffer(pack, extras).total,
-    })
+function RoutineOptions() {
+  const { pack, extras, select, offers } = useContext(Pack)
+  const open = canOrder(offers, 'single', 'none')
+  const { selected, total } = jellyOffer(pack, extras)
   return (
-    <fieldset className="ma-sets">
-      <legend className="sr-only">Welke combinatie wil je?</legend>
-      {rows.map((row) => (
-        <label key={row.id}>
-          <input
-            type="radio"
-            name="jelly-combination"
-            checked={row.id === extras}
-            value={row.id}
-            onChange={() => select(pack, row.id)}
-          />
-          <span>
-            <strong>{row.title}</strong>
-            <small>{row.detail}</small>
-          </span>
-          <span className="ma-set-price">€{row.price}</span>
-        </label>
-      ))}
+    <fieldset className="ma-options">
+      <legend>
+        <span>Optioneel erbij</span>
+        <span className={extras === 'both' ? 'ma-with-extras' : undefined}>
+          {extras === 'both'
+            ? '€' + ROUTINE_DISCOUNT + ' voordeel verwerkt'
+            : 'Samen €' + ROUTINE_DISCOUNT + ' voordeel'}
+        </span>
+      </legend>
+      {COMPANIONS.map((id) => {
+        const product = PRODUCTS[id]
+        const included = selected.includes(id)
+        const next = swapExtra(extras, id)
+        const after = jellyOffer(pack, next).total
+        // This is the change in the full order, including any set discount.
+        const increase = after - total
+        const unavailable = !included && open && !canOrder(offers, pack, next)
+        return (
+          <div className="ma-option" key={id}>
+            <Link href={companionPath(id, pack, extras)} aria-label={'Bekijk ' + product.name}>
+              <Image src={product.image} width={48} height={54} alt="" />
+              <span>
+                <span>{product.name}</span>
+                <small>
+                  {product.ml} ml · {product.step.toLocaleLowerCase('nl')}
+                </small>
+              </span>
+            </Link>
+            <label>
+              <span aria-hidden="true">
+                {included ? 'Gekozen' : unavailable ? 'Niet beschikbaar' : '+ €' + increase}
+              </span>
+              <input
+                type="checkbox"
+                data-item={id}
+                disabled={unavailable}
+                name="extra"
+                value={id}
+                checked={included}
+                aria-label={
+                  product.name +
+                  (included
+                    ? ' verwijderen'
+                    : unavailable
+                      ? ' niet beschikbaar'
+                      : ' toevoegen voor €' + increase) +
+                  '. Nieuw totaal €' +
+                  after
+                }
+                onChange={() => select(pack, next)}
+              />
+            </label>
+          </div>
+        )
+      })}
     </fieldset>
   )
 }
 
-function RoutineSelector() {
-  const { pack, extras, select } = useContext(Pack)
-  const { selected, total, extraCost } = jellyOffer(pack, extras)
-  const all = jellyOffer(pack, 'both')
-  const [open, setOpen] = useState(false)
+export function ProductOffer({ sales, reminders }: { sales: boolean; shared: boolean; reminders: boolean }) {
+  const { pack, extras, total, contents, perMl, volume, available } = useOffer()
+  const open = sales && available
   return (
-    <div className="routine-selector">
-      <button
-        className="routine-trigger"
-        type="button"
-        aria-expanded={open}
-        aria-controls="routine-choice"
-        onClick={() => setOpen(!open)}
-      >
-        <span className="routine-photo-pair">
-          {COMPANIONS.map((id) => (
-            <Image key={id} src={PRODUCTS[id].image} alt="" width={37} height={50} />
-          ))}
-        </span>
-        <span>
-          <strong>
-            {selected.length
-              ? selected.map((id) => PRODUCTS[id].name).join(' + ')
-              : 'Liever één product erbij?'}
-          </strong>
-          <small>
-            {selected.length
-              ? '+ €' + extraCost + ' · Keuze aanpassen'
-              : 'Reinigingsmelk €26 of dagcrème €36'}
-          </small>
-        </span>
-        <Plus size={19} />
-      </button>
-      <div id="routine-choice" hidden={!open}>
-        <p>Beide producten bevatten parfum.</p>
-        {COMPANIONS.map((id) => {
-          const product = PRODUCTS[id]
-          const included = selected.includes(id)
-          const next = swapExtra(extras, id)
-          const after = jellyOffer(pack, next).total
-          const amount = included ? product.price - (extras === 'both' ? 2 : 0) : after - total
-          return (
-            <div key={id} className="routine-option" data-chosen={included}>
-              <Link href={companionPath(id, pack, extras)} aria-label={'Bekijk ' + product.name}>
-                <Image src={product.image} width={78} height={104} alt="" />
-              </Link>
-              <div>
-                <Link href={companionPath(id, pack, extras)}>{product.name}</Link>
-                <small>
-                  {product.step} · {product.ml} ml
-                </small>
-                <small>
-                  {included ? 'Zonder dit product €' : 'Nieuw totaal €'}
-                  {after}
-                </small>
-              </div>
-              <button
-                type="button"
-                data-item={id}
-                aria-pressed={included}
-                onClick={() => select(pack, next)}
-                aria-label={
-                  included
-                    ? 'Verwijder ' + product.name + '. Nieuw totaal €' + after
-                    : 'Voeg ' + product.name + ' toe voor €' + amount + '. Nieuw totaal €' + after
-                }
-              >
-                <span>
-                  {included && <Check size={15} />}
-                  {included ? '€' : '+ €'}
-                  {amount}
-                </span>
-                <span>{included ? 'Verwijderen' : 'Toevoegen'}</span>
-              </button>
-            </div>
-          )
-        })}
-        {extras === 'none' && (
-          <button className="routine-pair" type="button" onClick={() => select(pack, 'both')}>
-            Voeg beide toe voor €{all.extraCost} · totaal €{all.total}
-          </button>
-        )}
-        <p className="routine-price-note">
-          {extras === 'both'
-            ? '€4 setvoordeel verrekend. Bij het weghalen van een product vervalt dit voordeel.'
-            : 'Samen €58 in plaats van €62. Je krijgt €4 setvoordeel.'}
+    <div className="ma-offer">
+      <div className="ma-offer-meta">
+        <p className="product-unit">
+          {volume} · €{perMl} per ml{extras !== 'none' ? ' serum' : ''}
         </p>
+        {!open && (
+          <p className="ma-closed" role="status">
+            {sales ? 'Deze combinatie is niet beschikbaar' : 'Nog niet te bestellen'}
+          </p>
+        )}
+      </div>
+      <div className="product-heading">
+        <h1 id="product-name">Jelly Serum</h1>
+        <div className="ma-offer-total" aria-live="polite" aria-atomic="true">
+          <span className="sr-only">{contents}. </span>
+          <span>{extras === 'none' ? 'Totaal' : 'Setprijs'}</span>
+          <strong>€{total}</strong>
+        </div>
+      </div>
+      <p className="product-summary">
+        Lichte gel met hyaluronzuur voor <a href="#zo-gebruik-je-het">onder je crème</a>. Bevat parfum.
+      </p>
+      <div className="product-purchase" id="jouw-keuze">
+        <PackSelector />
+        <RoutineOptions />
+        <div data-buy-panel>
+          {open ? (
+            <>
+              <OrderButton sales={sales} pack={pack} extras={extras} priceInSummary />
+              <p className="ma-ship">
+                <a href="#levering">Inclusief btw en bezorging in Nederland</a>
+              </p>
+              <KeepChoice pack={pack} extras={extras} reminders={reminders} />
+            </>
+          ) : (
+            <KeepChoice pack={pack} extras={extras} reminders={false} primary />
+          )}
+        </div>
       </div>
     </div>
   )
 }
 
-export function ProductOffer({ sales, reminders }: { sales: boolean; shared: boolean; reminders: boolean }) {
-  const { pack, extras, total, contents, perMl, volume } = useOffer()
-  return (
-    <>
-      <a className="ma-sequence" href="#zo-gebruik-je-het">
-        Stap 2 van 3 · Tussen reiniging en crème
-      </a>
-      <div className="product-heading">
-        <h1 id="product-name">Jelly Serum</h1>
-        <strong aria-live="polite" aria-atomic="true">
-          <span className="sr-only">{contents} voor </span>€{total}
-        </strong>
-      </div>
-      <p className="product-unit">
-        {volume} · €{perMl} per ml{extras !== 'none' ? ' serum' : ''}
-      </p>
-      <p className="product-summary">Een lichte gel met hyaluronzuur en glycerine. Bevat parfum.</p>
-      <div className="product-purchase">
-        <PackSelector />
-        <SetSelector />
-        <div data-buy-panel id="jouw-keuze">
-          {extras === 'both' && <p className="ma-with-extras">€4 voordeel op de twee extra’s samen.</p>}
-          <OrderButton sales={sales} pack={pack} extras={extras} closedProduct />
-          <p className="ma-ship">
-            <a href="#levering">Bezorging inbegrepen</a> · 14 dagen bedenktijd
-          </p>
-        </div>
-        <RoutineSelector />
-        <details className="ma-save-more">
-          <summary>Keuze bewaren</summary>
-          <KeepChoice pack={pack} extras={extras} reminders={sales && reminders} />
-        </details>
-      </div>
-    </>
-  )
-}
-
 export function OfferPaymentText({ sales }: { sales: boolean }) {
-  const { total } = useOffer()
+  const { available } = useOffer()
   return (
     <p id="bezorging">
-      €{total} inclusief btw en standaardbezorging in Nederland.{' '}
-      {sales
+      De prijs is inclusief btw en standaardbezorging in Nederland.{' '}
+      {sales && available
         ? 'Betaal in één keer met iDEAL of achteraf na akkoord van Billink.'
-        : 'Bestellen is tijdelijk niet mogelijk.'}
+        : sales
+          ? 'Kies een andere combinatie om te bestellen.'
+          : 'Bestellen is nog niet mogelijk.'}
     </p>
   )
 }
 
 export function ProductReturn({ sales }: { sales: boolean }) {
-  const { contents, pack, extras } = useOffer()
-  if (!sales) return null
+  const { contents, available } = useOffer()
   return (
-    <aside className="product-return" data-hide-sticky>
-      <div>
-        <h2>{contents}</h2>
-        <a href="#verkrijgbaar" className="text-link">
-          Keuze aanpassen
-        </a>
-      </div>
-      <OrderButton sales={sales} pack={pack} extras={extras} compact />
+    <aside className="ma-offer-return" data-hide-sticky>
+      <p>{contents}</p>
+      <a href="#verkrijgbaar" className="text-link">
+        {sales && available ? 'Terug naar bestellen' : 'Terug naar mijn keuze'}
+      </a>
     </aside>
   )
 }

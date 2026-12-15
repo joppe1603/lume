@@ -127,15 +127,44 @@ add_action('init', function () {
     if (in_array('pack',$columns,true) && in_array('placement',$columns,true) && in_array('extras',$columns,true)) update_option('mauyi_interest_version', '3');
 });
 
+function mauyi_public_offers() {
+    $offers = [];
+    foreach (['single','duo','trio'] as $pack) {
+        foreach (['none','milk','cream','both'] as $extras) $offers[$pack.'-'.$extras] = false;
+    }
+    try {
+        if (!function_exists('ma_can_take_orders') || ma_can_take_orders() !== true
+            || !function_exists('mauyi_offer_stock')) return $offers;
+        $stock = mauyi_offer_stock();
+        $checked = [];
+        foreach ($offers as $key=>$_) {
+            [$pack,$extras] = explode('-', $key, 2);
+            $spec = mauyi_basket($pack,$extras);
+            $checked[$key] = !empty($spec);
+            foreach ($spec as $sku=>$line) {
+                if (($stock[$sku][$line['quantity']] ?? false) !== true) {
+                    $checked[$key] = false;
+                    break;
+                }
+            }
+        }
+        return $checked['single-none'] ? $checked : $offers;
+    } catch (Throwable $unavailable) {
+        return $offers;
+    }
+}
+
 add_action('rest_api_init', function () {
     register_rest_route('mauyi/v1', '/availability', [
         'methods' => 'GET', 'permission_callback' => '__return_true',
         'callback' => function () {
-            $open=function_exists('ma_can_take_orders') && ma_can_take_orders();
+            $offers = mauyi_public_offers();
+            $open = $offers['single-none'];
             return [
                 'sales'=>$open,
                 'reminders'=>$open && function_exists('mauyi_reminder_available') && mauyi_reminder_available(),
                 'withdrawals'=>function_exists('ma_withdraw_limit') && ma_withdraw_limit(),
+                'offers'=>$offers,
             ];
         }
     ]);
@@ -182,8 +211,28 @@ add_filter('woocommerce_available_payment_gateways', function ($gateways) {
 add_filter('woocommerce_available_payment_gateways', static function ($gateways) {
     return mauyi_shop_permitted() ? $gateways : [];
 }, PHP_INT_MAX);
-function mauyi_entry_source($source) {
-    $allowed = [
+// Only these public campaign names can leave the link builder. No user-supplied suffixes.
+function mauyi_entry_campaigns() {
+    $base = [
+        'eerste-flacon', 'samen', 'trio', 'ochtend', 'wastafel', 'reinigen', 'dagcreme',
+        'routinekaart', 'onder-makeup', 'prijscheck',
+    ];
+    $standard = array_merge(['etiket'], $base);
+    return [
+        'instagram' => array_merge($standard, ['middag']),
+        'tiktok' => $standard,
+        'meta' => array_merge(['etiketcheck'], $base, ['textuur', 'geltextuur', 'plek-gel', 'etiket', 'drie-stappen', 'duo']),
+        'google' => array_merge($standard, ['merk', 'koop-gel', 'koop-ochtend']),
+        'ads' => $standard,
+    ];
+}
+
+// Kept in sync with lib/entry-sources.ts by tests/entry-sources.cjs.
+// The first source can be attached to a WooCommerce order. Never retain free text.
+function mauyi_entry_labels() {
+    static $labels = null;
+    if ($labels !== null) return $labels;
+    $labels = [
         'product', 'homepage', 'routine', 'ingredients', 'faq', 'science', 'community', 'press',
         'philosophy', 'waarom-mauyi', 'alternatives', 'hyaluronzuur-serum-gids',
         'huidverzorging-routine-ochtend-avond', 'huidbarriere-herstellen', 'aankondiging',
@@ -192,19 +241,41 @@ function mauyi_entry_source($source) {
         'samen', 'gedeeld', 'gedeeld-duo', 'gedeeld-trio', 'gedeeld-routine', 'routinekaart', 'herhaal',
         'lancering', 'lancering-duo', 'lancering-trio', 'lancering-milk', 'lancering-cream', 'lancering-both',
         'home-trio', 'home-routine', 'reinigingsmelk', 'dagcreme', 'routine-set', 'ochtendroutine',
+        'home-prijs', 'home-single', 'dagtech',
+        'journal-hyaluronzuur-serum-gids', 'journal-huidverzorging-routine-ochtend-avond', 'journal-huidbarriere-herstellen',
+        'gids-ochtend-of-avond', 'gids-met-niacinamide', 'gids-met-retinol', 'gids-onder-make-up', 'gids-mannen',
+        'gids-serum-of-creme', 'gids-vochtarme-huid', 'gids-winter', 'gids-vette-huid', 'gids-gel-serum',
+        'vs-the-ordinary', 'vs-cerave', 'vs-la-roche-posay', 'vs-vichy', 'vs-neutrogena', 'vs-paulas-choice', 'vs-indeed-labs',
+        'meta-test',
     ];
-    if (!is_string($source) || strlen($source) > 60) return 'product';
-    if (in_array($source, $allowed, true)) return $source;
-    if (preg_match('/^(?:lancering-[ab]|mail-(?:keuze|mandje|herhaal))-(single|duo|trio)-(none|milk|cream|both)$/D', $source)) return $source;
-    // Accept known guide and campaign names only, never raw URLs or free-form answer text.
-    if (preg_match('/^(?:gids|vs|journal|meta|instagram|ig|tiktok|google|ads)-[a-z0-9]+(?:-[a-z0-9]+)*$/D', $source)) {
-        return $source;
+    foreach ($labels as $tag) {
+        if (str_starts_with($tag, 'gids-') || str_starts_with($tag, 'vs-')) $labels[] = $tag.'-balk';
     }
-    return 'product';
+    $campaigns = mauyi_entry_campaigns();
+    $campaigns['ig'] = $campaigns['instagram'];
+    foreach ($campaigns as $channel => $names) {
+        foreach ($names as $name) $labels[] = $channel.'-'.$name;
+    }
+    foreach (['lancering-a', 'lancering-b', 'mail-keuze', 'mail-mandje', 'mail-herhaal'] as $prefix) {
+        foreach (['single','duo','trio'] as $pack) {
+            foreach (['none','milk','cream','both'] as $extras) $labels[] = $prefix.'-'.$pack.'-'.$extras;
+        }
+    }
+    return $labels;
+}
+
+function mauyi_entry_source($source) {
+    return is_string($source) && in_array($source, mauyi_entry_labels(), true) ? $source : 'product';
 }
 add_action('woocommerce_checkout_create_order', function ($order) {
     if (!mauyi_shop_permitted()) throw new Exception('Bestellen is tijdelijk niet mogelijk.');
-    if (WC()->session) $order->update_meta_data('_mauyi_herkomst', WC()->session->get('mauyi_source', 'product'));
+    // Opening the cart is not consent to attach a campaign to a later order.
+    // The same-origin checkout checks the current statistics choice again before submit.
+    $source = 'product';
+    if (WC()->session && ($_POST['mauyi_stats_consent'] ?? null) === 'yes') {
+        $source = mauyi_entry_source(WC()->session->get('mauyi_source', 'product'));
+    }
+    $order->update_meta_data('_mauyi_herkomst', $source);
     if (!mauyi_is_open()) $order->update_meta_data('_mauyi_testorder', 'yes');
 });
 add_filter('wp_robots', function ($robots) {

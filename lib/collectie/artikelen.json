@@ -561,7 +561,7 @@
   {
     "slug": "peptidencreme",
     "name": "Peptidencrème voor dag en nacht",
-    "intro": "Eén crème voor ochtend en avond. Handig als je voor beide momenten hetzelfde potje wilt gebruiken.",
+    "intro": "Gebruik dezelfde peptidencrème na het reinigen, ’s ochtends en ’s avonds.",
     "group": "gezicht",
     "section": "Crèmes",
     "photo": 1,
@@ -699,7 +699,7 @@
   {
     "slug": "gezichtsgel-zink",
     "name": "Gezichtsgel met zink",
-    "intro": "Een olievrije gel met zink voor wie na het wassen een lichte textuur verkiest.",
+    "intro": "Een lichte gel met Zinc PCA, aloë vera en glycerine, voor na het reinigen.",
     "group": "gezicht",
     "section": "Crèmes",
     "photo": 2,
@@ -788,8 +788,8 @@
   },
   {
     "slug": "olievrije-gezichtsgel",
-    "name": "Olievrije gezichtsgel",
-    "intro": "Een gel zonder olie voor wie liever een lichte laag draagt dan een volle crème.",
+    "name": "Gezichtsgel met hyaluronaat",
+    "intro": "Een lichte gel met natriumhyaluronaat. Kies de witte of zwarte pompflacon van 50 ml.",
     "group": "gezicht",
     "section": "Crèmes",
     "photo": 2,
@@ -2403,7 +2403,7 @@
         "label": "Standaard",
         "size": "",
         "ingredients": [],
-        "parts": ["clarifying-gel", "anti-age-day-cream-2", "natural-retinol-alternative-oil-serum"]
+        "parts": ["clarifying-gel", "anti-age-day-cream-4", "natural-retinol-alternative-oil-serum"]
       }
     ],
     "links": ["clarifying-gel", "rijke-dagverzorging", "olieserum-retinol-alternatief"],
@@ -2422,7 +2422,7 @@
         "label": "Standaard",
         "size": "",
         "ingredients": [],
-        "parts": ["biphasic-make-up-remover", "double-hydration-boost-gel", "anti-age-day-cream-2"]
+        "parts": ["biphasic-make-up-remover", "double-hydration-boost-gel", "anti-age-day-cream-4"]
       }
     ],
     "links": ["tweefasen-makeup-remover", "hyaluron-gel", "rijke-dagverzorging"],
@@ -2479,7 +2479,7 @@
         "label": "Standaard",
         "size": "",
         "ingredients": [],
-        "parts": ["gentle-cleansing-milk", "moisturising-day-cream-2", "nourishing-facial-oil"]
+        "parts": ["gentle-cleansing-milk", "moisturising-day-cream-3", "nourishing-facial-oil-3"]
       }
     ],
     "links": ["reinigingsmelk", "dagcreme", "voedende-gezichtsolie"],
@@ -2536,7 +2536,7 @@
         "label": "Standaard",
         "size": "",
         "ingredients": [],
-        "parts": ["cleansing-foam", "moisturising-day-cream-2", "all-in-one-facial-oil"]
+        "parts": ["cleansing-foam", "moisturising-day-cream-3", "all-in-one-facial-oil"]
       }
     ],
     "links": ["reinigingsschuim", "dagcreme", "gezichtsolie"],
@@ -2558,7 +2558,7 @@
         "parts": [
           "sensitive-skin-oil-to-milk-cleanser",
           "double-hydration-boost-gel",
-          "moisturising-day-cream-2"
+          "moisturising-day-cream-3"
         ]
       }
     ],

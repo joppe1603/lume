@@ -32,7 +32,7 @@ export default async function Navbar() {
         { label: 'MAUYI Journal', path: '/journal' },
         ...previews
           .filter((p) => p.options.some((o) => !o.incomplete))
-          .map((p) => ({ ...productSearchPage(p), label: p.name + ' · Concept' })),
+          .map((p) => ({ ...productSearchPage(p), label: p.name + ' · Productgids' })),
         ...articles,
       ]}
     />

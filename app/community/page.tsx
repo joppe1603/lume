@@ -5,8 +5,8 @@ import Editorial from '@/components/jelly/Editorial'
 import { pageMetadata } from '@/lib/site-metadata'
 
 const description =
-  'Een vraag over het Jelly Serum of hulp bij een levering? Hier vind je het e-mailadres van MAUYI en de informatie over bezorging en retourneren.'
-export const metadata = pageMetadata('/community', 'Contact met MAUYI', description)
+  'Vraag MAUYI naar een product, uitvoering of bestelling. Bekijk onze contactgegevens en krijg hulp bij bezorging of retourneren.'
+export const metadata = pageMetadata('/community', 'Contact met MAUYI', description, '/merk/kust.webp')
 
 export default function ContactPage() {
   return (
@@ -21,21 +21,21 @@ export default function ContactPage() {
       next={{ href: '/faq', label: 'Bekijk alle veelgestelde vragen' }}
     >
       <section>
-        <h2>Over het serum</h2>
+        <h2>Hulp bij je keuze</h2>
         <p>
-          Benieuwd naar de geur van het serum of de volgorde van je routine? Bekijk de ingrediënten op het
-          doosje of lees hoe je de gel aanbrengt.
+          Twijfel je over een tint, geur of formaat? Stuur ons de naam van het product en de uitvoering.
+          De link naar de productpagina mag ook.
         </p>
-        <nav className="story-nav" aria-label="Over het serum">
-          <Link href="/ingredients#inci">Ingrediënten</Link>
-          <Link href="/routine">Gebruik</Link>
-          <Link href="/serumtest">Serumtest</Link>
+        <nav className="story-nav" aria-label="Hulp bij je keuze">
+          <Link href="/shop">Collectie</Link>
+          <Link href="/keuzehulp">Keuzehulp</Link>
+          <Link href="/faq">Veelgestelde vragen</Link>
         </nav>
       </section>
       <section>
         <h2>Over een bestelling</h2>
         <p>
-          Is een pakket beschadigd aangekomen, heb je een andere flacon ontvangen of wil je je bestelling
+          Is een pakket beschadigd aangekomen, heb je een verkeerd product ontvangen of wil je je bestelling
           terugsturen? Mail ons wat er aan de hand is. Een foto kan helpen bij een beschadiging.
         </p>
         <nav className="story-nav" aria-label="Bestellingen">

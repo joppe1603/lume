@@ -1,55 +1,119 @@
+import Image from 'next/image'
 import Link from 'next/link'
+import { Frame } from '@/components/jelly/Frame'
+import { bySlug, collectionPreview, productUrl } from '@/lib/collectie'
 import { pageMetadata } from '@/lib/site-metadata'
-import Editorial from '@/components/jelly/Editorial'
+import '../waarom-mauyi/merk.css'
 
 export const metadata = pageMetadata(
   '/philosophy',
-  'Hoe we producten kiezen bij MAUYI',
-  'De plek in je routine, de textuur op je huid en de ingrediënten op het etiket. Dit zijn de vragen waarmee we bij MAUYI een product kiezen.',
-  '/jelly/ritueel.webp',
+  'Hoe we producten vergelijken bij MAUYI',
+  'Lees waar je op kunt letten bij een etiket, een make-uptint of je volgende wasdag. Vergelijk voorbeelden uit de productgidsen van MAUYI.',
+  '/jelly/aanbrengen.webp',
 )
+
+function ShadeExample({ slug, label }: { slug: string; label: string }) {
+  const product = bySlug.get(slug)
+  const tint = product?.options.find((o) => !o.incomplete && o.label === label)
+  if (!product || !tint) return null
+  return (
+    <Link href={productUrl(product) + '?variant=' + encodeURIComponent(tint.id)} className="brand-shade">
+      <span style={{ backgroundColor: tint.swatch }} aria-hidden="true" />
+      <span>
+        {product.name}
+        <strong>{tint.label}</strong>
+      </span>
+    </Link>
+  )
+}
 
 export default function Page() {
   return (
-    <Editorial
-      title="Wat gebruik je morgen weer?"
-      intro="Wanneer de wekker te laat gaat of je na een lange avond je make-up eraf haalt, merk je welke producten je graag gebruikt. Daar begint onze keuze."
-      image="/jelly/ritueel.webp"
-      alt="Een vrouw brengt haar gezichtsverzorging aan"
-      product="philosophy"
-      next={{ href: '/ingredients', label: 'Bekijk de ingrediënten' }}
-    >
-      <section>
-        <h2>Waar past het tussen?</h2>
-        <p>
-          Je kunt het Jelly Serum gebruiken met de reiniger en de crème die je al hebt. Heb je al een
-          hydraterend serum dat prettig aanvoelt, dan kun je die plek gewoon bezet laten.
-        </p>
-        <Link className="text-link" href="/routine">
-          Bekijk een ochtend en avond met de gel
-        </Link>
-      </section>
-      <section>
-        <h2>Hoe voelt het aan?</h2>
-        <p>
-          Een pipet geeft je controle over de hoeveelheid die je aanbrengt. Met de gel kun je eerst je wangen
-          doen en daarna pas bepalen of je voor je voorhoofd nog wat nodig hebt.
-        </p>
-        <Link className="text-link" href="/science">
-          Meer over de textuur
-        </Link>
-      </section>
-      <section>
-        <h2>Wat staat er op het etiket?</h2>
-        <p>
-          Een geur kan een reden zijn om telkens dezelfde flacon te pakken. Of om hem te laten staan. Het
-          Jelly Serum bevat parfum, patchoeli-olie en alcohol. Daarom kun je bij ons de hele lijst lezen
-          voordat je kiest.
-        </p>
-        <Link className="text-link" href="/serumtest?via=philosophy">
-          Past de gel bij je voorkeuren?
-        </Link>
-      </section>
-    </Editorial>
+    <Frame>
+      <main className="brand-story">
+        <header className="brand-spread brand-compare">
+          <div>
+            <p className="brand-rubric">Onze filosofie</p>
+            <h1>Begin met wat je al hebt</h1>
+            <p>
+              Als je je dagcrème graag gebruikt, houd die dan. Kijk eerst welke stap je anders wilt doen.
+              Reinig je ’s avonds je gezicht bijvoorbeeld liever met een romige melk of met schuim?
+            </p>
+            <Link
+              className="action"
+              href={collectionPreview ? '/routine/reinigen' : '/products/reinigingsmelk'}
+            >
+              {collectionPreview ? 'Vergelijk gezichtsreinigers' : 'Bekijk de reinigingsmelk'}
+            </Link>
+          </div>
+          <figure>
+            <Image
+              src="/jelly/aanbrengen.webp"
+              alt="Een vrouw verdeelt een dun laagje gel over haar wang"
+              fill
+              priority
+              sizes="(max-width:760px) 100vw, 45vw"
+            />
+          </figure>
+        </header>
+        <div className="brand-copy">
+          {collectionPreview && (
+            <>
+              <section>
+                <h2>Is jouw tint 20 of 25?</h2>
+                <div>
+                  <p>
+                    Dat hangt af van het product. Bij de foundation heet nummer 20 Medium Neutral. Voor
+                    diezelfde naam kom je bij de concealer uit op 25. De dekking en kleur op je huid kunnen
+                    verschillen. Bekijk de tint daarom ook bij daglicht.
+                  </p>
+                  <div className="brand-swatches">
+                    <ShadeExample slug="foundation-peptiden" label="20 Medium Neutral" />
+                    <ShadeExample slug="concealer" label="25 Medium Neutral" />
+                  </div>
+                  <Link href="/routine/tint-kiezen" className="text-link">
+                    Zo herken je je ondertoon
+                  </Link>
+                </div>
+              </section>
+              <section>
+                <h2>Wat doe je na het wassen?</h2>
+                <div>
+                  <p>
+                    Verdeel na je shampoo een conditioner over de lengtes en spoel die uit. Wil je daarna nog
+                    iets over je vochtige haar verdelen? Daarvoor kun je een krullenmist gebruiken. In de gids
+                    zie je wanneer je welk product pakt.
+                  </p>
+                  <Link href="/routine/krullen" className="text-link">
+                    Bekijk de volgorde voor krullen
+                  </Link>
+                </div>
+              </section>
+            </>
+          )}
+          <section>
+            <h2>Waar herken je parfum aan?</h2>
+            <div>
+              <p>
+                Zoek op het etiket naar <span lang="fr">Parfum</span> of <span lang="en">Fragrance</span>. Ook
+                bergamotolie staat op het etiket van onze reinigingsmelk. Je vindt die terug onder de naam{' '}
+                <i lang="en">Citrus Aurantium Bergamia Peel Oil</i>.
+              </p>
+              <Link className="text-link" href="/products/reinigingsmelk#ingredienten">
+                Lees het etiket van de reinigingsmelk
+              </Link>
+            </div>
+          </section>
+        </div>
+        {collectionPreview && (
+          <div className="brand-next">
+            <h2>Wat wil je veranderen?</h2>
+            <Link className="action" href="/keuzehulp">
+              Start de keuzehulp
+            </Link>
+          </div>
+        )}
+      </main>
+    </Frame>
   )
 }

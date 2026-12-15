@@ -12,14 +12,14 @@ export default function OrderButton({
   extras = 'none',
   source,
   compact = false,
-  closedProduct = false,
+  priceInSummary = false,
 }: {
   sales: boolean
   pack?: JellyPack
   extras?: JellyExtras
   source?: string
   compact?: boolean
-  closedProduct?: boolean
+  priceInSummary?: boolean
 }) {
   const { total, contents } = jellyOffer(pack, extras)
   const lock = useRef(false)
@@ -33,11 +33,7 @@ export default function OrderButton({
     return () => window.removeEventListener('pageshow', reset)
   }, [])
   if (!sales)
-    return closedProduct ? (
-      <p className="ma-closed" role="status">
-        Tijdelijk niet te bestellen
-      </p>
-    ) : (
+    return (
       <Link className="action" href={JELLY_URL + (source ? '?via=' + source : '')}>
         Bekijk Jelly Serum
       </Link>
@@ -66,8 +62,12 @@ export default function OrderButton({
           'Naar de kassa…'
         ) : (
           <>
-            Bestel voor €{total}
-            <span className="sr-only"> · {contents}</span>
+            {priceInSummary ? 'Naar de kassa' : 'Bestel voor €' + total}
+            <span className="sr-only">
+              {' '}
+              · {contents}
+              {priceInSummary ? ' voor €' + total : ''}
+            </span>
           </>
         )}
       </button>

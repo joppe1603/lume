@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { searchPages, searchTerms, type SearchPage } from '@/lib/page-search'
 import './catalog-nav.css'
-import Image from 'next/image'
+import { pictureSrc } from '@/lib/collectie/beeld'
+import { Favourites } from '@/components/collectie/Favourites'
 import { usePathname } from 'next/navigation'
 import { useRef, useState } from 'react'
 import { JELLY_URL } from '@/lib/jelly'
@@ -25,36 +26,15 @@ const brandLinks = [
   ['/waarom-mauyi', 'Over MAUYI'],
 ]
 const serviceLinks = [
-  [JELLY_URL + '?set=duo&via=menu', 'Jelly Serum voor twee'],
-  [JELLY_URL + '?set=trio&via=menu', 'Jelly Serum voor drie'],
-  [JELLY_URL + '?extra=both&via=menu', 'De complete routine'],
   ['/faq', 'Veelgestelde vragen'],
   ['/community', 'Contact'],
   ['/retourbeleid', 'Verzending en retour'],
 ]
-function ProductThumb({ photo }: { photo: number | string }) {
-  if (typeof photo === 'string')
-    return (
-      <img
-        alt=""
-        className="cn-thumb"
-        src={'/jelly/' + photo + '.webp'}
-        loading="lazy"
-        width={54}
-        height={54}
-      />
-    )
-  const i = photo % 16
-  return (
-    <span
-      aria-hidden="true"
-      className={'cn-thumb cn-studio' + (photo >= 16 ? ' cn-b' : '')}
-      style={{ backgroundPosition: ((i % 4) * 100) / 3 + '% ' + (Math.floor(i / 4) * 100) / 3 + '%' }}
-    />
-  )
+function ProductThumb({ photo }: { photo: string }) {
+  return <img alt="" className="cn-thumb" src={pictureSrc(photo)} loading="lazy" width={54} height={54} />
 }
 function CategoryThumb({ index }: { index: number }) {
-  if (index === 6) return <ProductThumb photo={9} />
+  if (index === 6) return <span aria-hidden="true" className="cn-thumb cn-minis" />
   return (
     <span
       aria-hidden="true"
@@ -86,7 +66,7 @@ export default function Navigation({
         ['/shop', 'Alle producten'],
         ['/keuzehulp', 'Help me kiezen'],
         ...departments,
-        [JELLY_URL, 'Jelly Serum'],
+        ['/routine/krullen', 'Je krullen verzorgen'],
         ['/routine/ochtend', 'Stel je ochtendset samen'],
       ]
     : [['/shop', 'De collectie'], ...productLinks, ...extrasLinks, ...brandLinks.slice(0, 2), ...serviceLinks]
@@ -114,7 +94,7 @@ export default function Navigation({
         {sales ? (
           <Link href="/retourbeleid#bezorging">Gratis bezorging in Nederland</Link>
         ) : (
-          <Link href="/shop">Collectie bekijken · Bestellen kan nog niet</Link>
+          <Link href="/faq#bestellen">Bestellen kan nog niet · Meer informatie</Link>
         )}
       </div>
       <header className="masthead">
@@ -166,6 +146,7 @@ export default function Navigation({
             >
               <Search />
             </button>
+            <Favourites pages={pages} />
             {sales && (
               <a className="icon-control" aria-label="Winkelmand" href="/kassa/winkelmand">
                 <Bag />
@@ -216,7 +197,7 @@ export default function Navigation({
             >
               <ProductThumb photo="routine-set" />
               <span>
-                Stel je ochtendset samen<small>Jelly Serum, reinigingsmelk en dagcrème</small>
+                Stel je ochtendset samen<small>Reinigen, serum en crème</small>
               </span>
             </Link>
           )}
@@ -225,49 +206,32 @@ export default function Navigation({
               Start de keuzehulp
             </Link>
           )}
-          <nav aria-label="Producten en sets">
-            {[
-              [JELLY_URL, 'Jelly Serum', '30 ml · €52', 'flacon-en-doos'],
-              ['/products/reinigingsmelk', 'Reinigingsmelk', '190 ml · €26 bij je serum', 'reinigingsmelk'],
-              ['/products/dagcreme', 'Dagcrème', '50 ml · €36 bij je serum', 'dagcreme-pomp'],
-              ...(catalog
-                ? []
-                : [
-                    [
-                      JELLY_URL + '?extra=both&via=menu',
-                      'De complete routine',
-                      'Alle drie · €110',
-                      'routine-set',
-                    ],
-                  ]),
-              [JELLY_URL + '?set=duo&via=menu', 'Jelly Serum voor twee', '2 × 30 ml · €94', 'duo'],
-              [JELLY_URL + '?set=trio&via=menu', 'Jelly Serum voor drie', '3 × 30 ml · €132', 'trio'],
-            ].map(([href, name, price, image]) => (
-              <Link
-                className="shop-collection-link"
-                key={href}
-                href={href}
-                onClick={() => shop.current?.close()}
-              >
-                <Image src={'/jelly/' + image + '.webp'} width={86} height={95} alt="" sizes="86px" />
-                <span>
-                  {name}
-                  <small>{price}</small>
-                </span>
+          <nav className="menu-main" aria-label="Kies per routine">
+            {(catalog
+              ? [
+                  ['/routine/krullen', 'Voor je krullen'],
+                  ['/routine/tint-kiezen', 'Je tint kiezen'],
+                  ['/routine/avond', 'Je avondroutine'],
+                  ['/routine/cadeau', 'Cadeaus kiezen'],
+                ]
+              : [...productLinks, ...extrasLinks]
+            ).map(([href, name]) => (
+              <Link key={href} href={href} onClick={() => shop.current?.close()}>
+                {name}
               </Link>
             ))}
           </nav>
           {catalog ? (
             <nav className="menu-secondary" aria-label="Meer over MAUYI">
-              {[...productLinks.slice(1), brandLinks[0], brandLinks[2]].map(([href, label]) => (
+              {[brandLinks[1], brandLinks[2], serviceLinks[0]].map(([href, label]) => (
                 <Link key={href} href={href} onClick={() => shop.current?.close()}>
                   {label}
                 </Link>
               ))}
             </nav>
           ) : (
-            <Link className="text-link" href="/#jouw-routine" onClick={() => shop.current?.close()}>
-              Welke producten passen bij mijn routine?
+            <Link className="text-link" href="/shop" onClick={() => shop.current?.close()}>
+              Vergelijk de producten
             </Link>
           )}
         </div>
@@ -319,34 +283,21 @@ export default function Navigation({
             >
               <ProductThumb photo="routine-set" />
               <span>
-                Stel je ochtendset samen<small>Met Jelly Serum vanaf €52</small>
+                Stel je ochtendset samen<small>Reinigen, serum en crème</small>
               </span>
             </Link>
           )}
           <nav className="menu-main" aria-label={catalog ? 'Ontdek MAUYI' : 'Mobiele navigatie'}>
             {links([
               ...(catalog ? [['/keuzehulp', 'Keuzehulp']] : [['/shop', 'De collectie'], ...departments]),
-              ...productLinks,
-              ...brandLinks,
+              ...(catalog
+                ? [['/routine/tint-kiezen', 'Je tint kiezen'], ...brandLinks.slice(1)]
+                : [...productLinks, ...brandLinks]),
             ])}
           </nav>
           <nav className="menu-secondary" aria-label="Klantenservice">
             {links(serviceLinks)}
           </nav>
-          <Link href={JELLY_URL + '?via=menu'} onClick={() => menu.current?.close()} className="menu-product">
-            <Image
-              src="/jelly/in-de-hand.webp"
-              width={94}
-              height={94}
-              sizes="110px"
-              loading="eager"
-              fetchPriority="low"
-              alt=""
-            />
-            <span>
-              Jelly Serum <small>Bekijk de flacon van 30 ml</small>
-            </span>
-          </Link>
         </div>
       </dialog>
       <dialog

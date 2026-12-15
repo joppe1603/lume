@@ -14,6 +14,13 @@ function add_action($name,$callback,$priority=10,...$rest){$GLOBALS['hooks'][$na
 function remove_action($name,$callback,$priority=10){$GLOBALS['hooks'][$name][$priority]=array_filter($GLOBALS['hooks'][$name][$priority]??[],fn($v)=>$v!==$callback);}
 function fire_ma($name,...$args){$actions=$GLOBALS['hooks'][$name]??[];ksort($actions);foreach($actions as $list)foreach($list as $callback)$callback(...$args);}
 function mauyi_is_open(){return $GLOBALS['on'];}
+// The availability-local suite exercises the real catalogue and stock matrix.
+// Inject its output here so each dispatch checkpoint can lose availability.
+function mauyi_public_offers(){
+    $snapshot=array_shift($GLOBALS['offer_snapshots']);
+    if($snapshot==='error')throw new RuntimeException('Mock stock read failed');
+    return $snapshot ?? array_fill_keys(array_keys(mauyi_launch_options()),true);
+}
 function mauyi_mail_transport_ready(){return $GLOBALS['ready'];}
 function get_option($key,$default=''){return $GLOBALS['config'][$key]??$default;}
 function as_schedule_single_action($stamp,$hook,$args,$group,$unique){
@@ -91,7 +98,7 @@ $wpdb=new class{
 $on=$ready=$stock=$link=true;
 $read_failure=$failed_queue=false;
 $failure='';
-$jobs=$out=$orders=$purchases=$config=$hooks=[];
+$jobs=$out=$orders=$purchases=$config=$hooks=$offer_snapshots=[];
 $root=dirname(__DIR__).'/mu/';
 require $root.'mauyi-packs.php';
 // The core pack/cart fixture has its own integration suite.
@@ -146,6 +153,27 @@ check_ma(!mauyi_reminder_candidate('herhaal','hi@example.com','single','none',tr
 check_ma(!mauyi_reminder_candidate('newsletter','hi@example.com','single','none',true,time()),'Unsupported');
 check_ma(!mauyi_reminder_queue(mauyi_reminder_candidate('mandje','test@example.invalid','single','none',true,time())),'Never schedule a test fixture');
 check_ma(!$out && !$jobs,'Not queued');
+foreach ([[],['single-none'=>true],['duo-cream'=>1],['duo-cream'=>false],'error'] as $closed) {
+    $queueBefore=count($jobs);
+    $offer_snapshots=[$closed];
+    check_ma(!mauyi_reminder_queue(ma_candidate('keuze',null,'duo','cream')),'No unverified or unavailable choice');
+    check_ma(count($jobs)===$queueBefore && !$out && !$offer_snapshots,'Closed option must not enter the queue');
+    foreach([0,1] as $at) {
+        $blocked=ma_candidate('mandje',null,'duo','cream');
+        check_ma(mauyi_reminder_queue($blocked),'Precondition');
+        $offer_snapshots=$at ? [['duo-cream'=>true],$closed] : [$closed];
+        mauyi_reminder_dispatch($blocked['job'],$blocked['due']);
+        ma_state($blocked['job'],'blocked');
+        check_ma(!$out && !$offer_snapshots,'Unavailable set at dispatch');
+    }
+}
+$jobs=[];
+[$unavailable,$unavailableJob]=ma_delivery(611);
+$offer_snapshots=[['single-none'=>true,'duo-both'=>false]];
+fire_ma('mauyi_delivery_confirmed',$unavailable);
+ma_state($unavailableJob,'blocked');
+check_ma(!$out && !$jobs && !$offer_snapshots,'Unavailable reorder at delivery');
+echo "Unavailable sets rejected before scheduling, on delivery and at both dispatch checks\n";
 foreach(mauyi_launch_options() as $key=>$option)foreach(mauyi_followup_types() as $kind=>$_){
     $token=mauyi_reminder_token(bin2hex(random_bytes(16)));
     $m=mauyi_followup_message($kind,$key,$token);

@@ -1,6 +1,7 @@
 'use client'
 
 import { getConsent, trackEvent } from '@/lib/tracking'
+import { allowedEntry } from './entry-sources'
 
 /** GA4 measurement id, set in Vercel as NEXT_PUBLIC_GA_MEASUREMENT_ID (G-XXXXXXX). */
 export const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? ''
@@ -22,11 +23,14 @@ declare global {
  */
 export function entryVia(): string | null {
   if (typeof window === 'undefined' || !getConsent().analytics) return null
-  const tag = new URLSearchParams(location.search).get('via')?.toLowerCase()
-  const clean = tag && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(tag) && tag.length <= 60 ? tag : null
+  const params = new URLSearchParams(location.search).getAll('via')
+  const tag = params.length === 1 ? params[0].toLowerCase() : null
+  const clean = allowedEntry(tag) ? tag : null
   try {
     const stored = sessionStorage.getItem(VIA_KEY)
-    if (stored) return stored
+    if (allowedEntry(stored)) return stored
+    // Older tabs may contain unrestricted campaign text. Never pass it to the checkout.
+    if (stored !== null) sessionStorage.removeItem(VIA_KEY)
     if (clean) sessionStorage.setItem(VIA_KEY, clean)
   } catch {
     /* The URL still works when storage is disabled. */

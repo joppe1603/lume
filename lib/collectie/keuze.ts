@@ -1,3 +1,4 @@
+import { designFile } from './beeld'
 import {
   bySlug,
   collectionPreview,
@@ -107,7 +108,7 @@ const choices: Record<string, Branch[]> = {
     ],
     [
       'olie',
-      'Olie of olievrije gel',
+      'Olie of gel',
       'Welke textuur spreekt je aan?',
       [
         ['gezichtsolie', 'Een multifunctionele olie'],
@@ -116,7 +117,7 @@ const choices: Record<string, Branch[]> = {
         ['olieserum-retinol-alternatief', 'Een serum op oliebasis'],
         ['gezichtsgel-zink', 'Een gel met zink'],
         ['gelcreme-niacinamide', 'Een gelcrème met niacinamide'],
-        ['olievrije-gezichtsgel', 'Een olievrije gel'],
+        ['olievrije-gezichtsgel', 'Een gel met hyaluronaat'],
       ],
     ],
     [
@@ -409,7 +410,7 @@ const choices: Record<string, Branch[]> = {
 export type Suggestion = {
   label: string
   slug: string
-  image: number | string
+  image: string
   name: string
   href: string
   note: string
@@ -430,7 +431,7 @@ function result([slug, label, variant]: Answer): Suggestion {
   return {
     label,
     slug,
-    image: installed[slug]?.image ?? product.photo,
+    image: installed[slug]?.image ?? designFile(product, selected?.id),
     name: product.name,
     href: productUrl(product) + (selected ? '?variant=' + encodeURIComponent(selected.id) : ''),
     detail: [selected?.label, selected?.size || detailLabel(product)].filter(Boolean).join(' · '),

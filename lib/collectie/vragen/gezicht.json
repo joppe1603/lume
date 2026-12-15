@@ -1,0 +1,238 @@
+{
+  "reinigingsschuim": {
+    "question": "Past dit schuim bij een parfumvrije routine?",
+    "answer": "Het reinigingsschuim bevat parfum. Op het etiket vind je dat als Parfum/Fragrance."
+  },
+  "olie-naar-melk": {
+    "question": "Kan ik de textuur eerst uitproberen met een mini?",
+    "answer": "De mini bevat 2 ml reinigingsolie. De gewone pompflacon bevat 150 ml."
+  },
+  "tweefasen-makeup-remover": {
+    "question": "Hoeveel zit er in deze fles vergeleken met micellair water?",
+    "answer": "De fles tweefasenremover bevat 100 ml. In de fles micellair water zit met 200 ml twee keer zoveel."
+  },
+  "micellair-water": {
+    "question": "Kan ik micellair water als toner gebruiken?",
+    "answer": "Micellair water hoort bij het reinigen. Wil je ook een toner gebruiken, breng die dan na de reiniging aan."
+  },
+  "reinigingsgel-onzuivere-huid": {
+    "question": "Zit er in deze fles meer gel dan in de fles Clarifying Gel?",
+    "answer": "Deze flacon bevat 140 ml. Met de 200 ml van Clarifying Gel heb je 60 ml extra."
+  },
+  "glow-face-wash": {
+    "question": "Heb ik na het wassen ook Glow Serum nodig?",
+    "answer": "Je kunt na Glow Face Wash meteen je eigen crème aanbrengen. Het serum is een extra stap als je graag laagjes gebruikt."
+  },
+  "gezicht-lichaam-reiniger": {
+    "question": "Moet ik de fles onder de douche steeds openmaken?",
+    "answer": "De fles van 390 ml heeft een pompje. Je kunt de reiniger doseren terwijl de fles op de doucherand staat."
+  },
+  "reinigingsmousse": {
+    "question": "Krijg ik evenveel mousse als reinigingsmelk?",
+    "answer": "Beide flacons bevatten 190 ml. Je kunt dus op textuur kiezen."
+  },
+  "clarifying-gel": {
+    "question": "Is Clarifying Gel vrij van sulfaten?",
+    "answer": "De gel bevat Sodium Coco-Sulfate. Als je sulfaten wilt vermijden, valt deze reiniger af."
+  },
+  "hydraterende-toner": {
+    "question": "Zit er in deze toner ook salicylzuur?",
+    "answer": "Salicylzuur staat niet op de ingrediëntenlijst van de hydraterende toner. Zoek je juist een toner met salicylzuur, kies dan de zuiverende toner."
+  },
+  "zuiverende-toner": {
+    "question": "Zit er alcohol in de zuiverende toner?",
+    "answer": "Ja, op de ingrediëntenlijst staat Alcohol op de tweede plek. Verderop vind je ook Benzyl Alcohol."
+  },
+  "gezichtsmist-prebiotica": {
+    "question": "Zit er hyaluronzuur in de mist?",
+    "answer": "De mist bevat twee vormen van hyaluronzuur. Op het etiket staan Hydrolyzed Hyaluronic Acid en Sodium Hyaluronate."
+  },
+  "glycolzuur-toner": {
+    "question": "Hoe herken ik het verschil met de zuiverende toner?",
+    "answer": "De toner met glycolzuur zit in de fles van 250 ml. De zuiverende toner met salicylzuur herken je aan de 200 ml."
+  },
+  "cafeine-stick": {
+    "question": "Welke verzorging met cafeïne is speciaal voor onder mijn ogen?",
+    "answer": "Kies voor die plek de oogpatches met cafeïne en vitamine C. De stick is bedoeld voor je gezicht."
+  },
+  "centella-pdrn-serum": {
+    "question": "Is er ook een serum met centella én niacinamide?",
+    "answer": "Het serum met niacinamide en exosomen bevat ook een extract van het centellablad. Op het etiket staat Centella Asiatica Leaf Extract."
+  },
+  "peptidenserum": {
+    "question": "Wat krijg ik bij het serum in het Peptidenduo?",
+    "answer": "Het duo combineert het peptidenserum met de dagverzorging voor de rijpere huid. Zoek je de peptidencrème erbij, kijk dan bij de driedelige Peptidenset."
+  },
+  "niacinamide-exosomen-serum": {
+    "question": "Heb ik een aparte gel nodig als ik ook hyaluronzuur wil?",
+    "answer": "In dit serum zit al hyaluronzuur. Je herkent het onder meer aan Sodium Hyaluronate op het etiket."
+  },
+  "retinol-alternatief-serum": {
+    "question": "Hoe herken ik het gezichtsserum naast het oogserum?",
+    "answer": "De pompflacon van 30 ml is voor je gezicht. De kleinere van 15 ml is het oogserum."
+  },
+  "kojinezuur-plaatselijk": {
+    "question": "Bevat de plaatselijke variant parfum?",
+    "answer": "Ja, in de flacon van 15 ml zit parfum. Ook de gezichtscrème met kojinezuur vermeldt Parfum/Fragrance."
+  },
+  "cafeine-gel": {
+    "question": "Is een van de twee flesjes parfumvrij?",
+    "answer": "De cafeïnegel van 20 ml en die van 30 ml bevatten allebei parfum."
+  },
+  "ginkgo-gel": {
+    "question": "Welke kleur heeft het kleinste flesje ginkgogel?",
+    "answer": "Het flesje van 20 ml is amberkleurig. Het transparante flesje bevat 10 ml meer."
+  },
+  "teintserum": {
+    "question": "Kan ik eerst proberen hoe het teintserum onder mijn make-up zit?",
+    "answer": "Met de mini van 2 ml kun je het serum uitproberen met je eigen make-up. De gewone flacon bevat 30 ml."
+  },
+  "glow-serum": {
+    "question": "Zit het Glow Serum in het Glow Trio?",
+    "answer": "Het Glow Trio bestaat uit reinigingsmelk, dagcrème en voedende gezichtsolie. Het Glow Serum vind je apart in 2 ml en 30 ml."
+  },
+  "hyaluron-gel": {
+    "question": "In welke set zit de gel samen met een reiniger?",
+    "answer": "De Hydratatieset combineert de Hyalurongel met de olie-naar-melk reiniger en de dagcrème."
+  },
+  "vitamine-c-serum": {
+    "question": "Zit er amandelolie in het vitamine C-serum?",
+    "answer": "Ja, het serum bevat zoete amandelolie. Die staat op het etiket als Prunus Amygdalus Dulcis (Sweet Almond) Oil."
+  },
+  "hydraterend-serum": {
+    "question": "Krijg ik bij het Hydratatieduo ook een crème?",
+    "answer": "In het duo zitten het hydraterende serum en de Hyalurongel. Je kiest je crème er zelf bij."
+  },
+  "peptidencreme": {
+    "question": "Hoeveel crème zit er in de mini?",
+    "answer": "Het proefzakje bevat 2 ml peptidencrème. De pompflacon voor dagelijks gebruik bevat 50 ml."
+  },
+  "lichte-gezichtscreme": {
+    "question": "Is dit dezelfde crème als de lichte dagcrème?",
+    "answer": "Het zijn twee verschillende crèmes van 50 ml. De lichte gezichtscrème bevat maté-extract en de lichte dagcrème bevat squalaan."
+  },
+  "nachtcreme-zonder-parfum": {
+    "question": "Is de nachtcrème kleiner dan de dagcrème zonder parfum?",
+    "answer": "Beide pompflacons bevatten 50 ml. Kijk dus naar de naam op het etiket als je ze naast elkaar hebt staan."
+  },
+  "retinol-alternatief-creme": {
+    "question": "Welke variant kies ik als ik bakuchiol zoek?",
+    "answer": "Kies het olieserum met retinolalternatief. Bakuchiol staat op de ingrediëntenlijst van dat serum en ontbreekt bij deze crème."
+  },
+  "kojinezuur-gezichtscreme": {
+    "question": "Is er ook een product met kojinezuur voor mijn handen?",
+    "answer": "De scrub voor gezicht en handen bevat ook kojinezuur. Deze crème is voor je gezicht."
+  },
+  "gezichtscreme-zonder-parfum": {
+    "question": "Wat breng ik eerst aan, deze crème of mijn foundation?",
+    "answer": "Begin met de gezichtscrème en laat die even intrekken. Gebruik je ook zonbescherming, breng die dan tussen je crème en foundation aan."
+  },
+  "rijke-dagverzorging": {
+    "question": "Bevat de kleine flacon ook sheaboter?",
+    "answer": "Ja, de dagverzorging van 15 ml bevat net als beide grotere uitvoeringen sheaboter. Op het etiket staat Butyrospermum Parkii (Shea) Butter."
+  },
+  "gezichtsgel-zink": {
+    "question": "Zit er in de gel met zink ook parfum?",
+    "answer": "Deze gel bevat parfum en citroenschilolie. Je herkent ze op het etiket aan Parfum/Fragrance en Citrus Limon Peel Oil."
+  },
+  "gezichtscreme-hyaluronzuur": {
+    "question": "Welke oogcrème bevat ook hyaluronzuur?",
+    "answer": "De 3-in-1 oogcrème bevat net als deze gezichtscrème twee vormen van hyaluronzuur. De oogcrème zit in een aparte flacon van 15 ml."
+  },
+  "nachtverzorging": {
+    "question": "Is er ook een kleine nachtcrème van 15 ml?",
+    "answer": "De nachtverzorging voor de rijpere huid heeft één formaat van 50 ml. De kleine flacon van 15 ml hoort bij de dagverzorging."
+  },
+  "ceramiden-nachtcreme": {
+    "question": "Zit de nachtcrème in een pot of een pompflacon?",
+    "answer": "De crème van 50 ml zit in een pompflacon met dop. Je kunt de crème rechtstreeks op je vingertoppen pompen."
+  },
+  "gelcreme-niacinamide": {
+    "question": "Wat heeft deze gelcrème gemeen met de ginkgogel?",
+    "answer": "Beide bevatten extract van ginkgoblad. Kies de gelcrème als je dat wilt combineren met niacinamide in één product."
+  },
+  "olievrije-gezichtsgel": {
+    "question": "Wat breng ik eerst aan, de gel of mijn toner?",
+    "answer": "Gebruik je toner als eerste na het wassen. Verdeel daarna een dun laagje gezichtsgel over je huid."
+  },
+  "rijke-creme-zonder-parfum": {
+    "question": "Is de hele set Deep Moisture parfumvrij?",
+    "answer": "Alleen de rijke crème in die set is parfumvrij. De Hyalurongel en Glow oogcrème bevatten allebei parfum."
+  },
+  "lichte-dagcreme": {
+    "question": "Welke dagcrème kan ik in een kleiner formaat meenemen?",
+    "answer": "De lichte dagcrème heeft één formaat van 50 ml. Van de gewone dagcrème is er ook een witte flacon van 15 ml."
+  },
+  "voedende-gezichtsolie": {
+    "question": "Hoeveel kleiner is het reisflesje?",
+    "answer": "In het reisflesje zit 15 ml voedende gezichtsolie. Dat is precies de helft van de gewone fles van 30 ml."
+  },
+  "olieserum-retinol-alternatief": {
+    "question": "Welke set combineert dit olieserum met een reinigingsmousse?",
+    "answer": "Evening Glow bevat het olieserum, reinigingsmousse en Glow oogcrème. In Clear Complexion zit een reinigingsgel bij het olieserum."
+  },
+  "gezichtsolie": {
+    "question": "Is dit de olie die ik met water afspoel?",
+    "answer": "De multifunctionele gezichtsolie is een verzorgingsstap. Zoek je een olie om je gezicht mee te wassen, kies dan de olie-naar-melk reiniger."
+  },
+  "zachte-gezichtsolie": {
+    "question": "Heeft het flesje een pipet of een pompje?",
+    "answer": "Het glazen flesje van 20 ml heeft een pompje. Je kunt de olie rechtstreeks op je vingertoppen doseren."
+  },
+  "oogpatches-cafeine-vitamine-c": {
+    "question": "Bevatten de patches met cafeïne ook panthenol?",
+    "answer": "Ja, de hydrogel bevat naast cafeïne en vitamine C ook panthenol en glycerine."
+  },
+  "oogcreme-peptiden": {
+    "question": "Welke peptidenset bevat de oogcrème?",
+    "answer": "In de driedelige Peptidenset zit de oogcrème samen met het serum en de peptidencrème. In het Peptidenduo ontbreekt de oogcrème."
+  },
+  "lipmasker-hyaluronzuur": {
+    "question": "Is het lipmasker vrij van aroma’s?",
+    "answer": "Het masker bevat aroma en vanilline. Op het zakje herken je ze aan Aroma (Flavor) en Vanillin."
+  },
+  "hydrogel-oogpatches": {
+    "question": "Welke andere patches bevatten ook hyaluronzuur?",
+    "answer": "De verfrissende oogpatches bevatten ook natriumhyaluronaat. Bij die variant staat niacinamide niet op de ingrediëntenlijst."
+  },
+  "frisse-oogpatches": {
+    "question": "Zit er cafeïne in de verfrissende oogpatches?",
+    "answer": "Cafeïne staat niet op de ingrediëntenlijst van deze variant. Zoek je dat ingrediënt, bekijk dan de oogpatches met cafeïne en vitamine C."
+  },
+  "oogserum-retinol-alternatief": {
+    "question": "Bevat dit oogserum ook olie?",
+    "answer": "Ja, het oogserum bevat jojobaolie. Op het etiket herken je die aan Simmondsia Chinensis (Jojoba) Seed Oil."
+  },
+  "oogcreme-mannen": {
+    "question": "Welke producten zitten bij de oogcrème in het Verzorgingstrio?",
+    "answer": "Het trio bevat ook peptidenserum en dagverzorging voor de rijpere huid. De 3-in-1 oogcrème is de aparte stap voor je oogcontour."
+  },
+  "zachte-oogcreme": {
+    "question": "Zit er meer oogcrème in de 3-in-1 dan in deze flacon?",
+    "answer": "De zachte oogcrème en de 3-in-1 oogcrème zitten allebei in een pompflacon van 15 ml."
+  },
+  "glow-oogcreme": {
+    "question": "Welke set combineert Glow oogcrème met een gezichtsgel?",
+    "answer": "Deep Moisture bevat de oogcrème, Hyalurongel en de rijke crème zonder parfum. In Evening Glow krijg je een olieserum bij de oogcrème."
+  },
+  "gladmakende-oogcreme": {
+    "question": "Is dit de oogcrème met peptiden?",
+    "answer": "De oogcrème met peptiden is een andere variant van 15 ml. Je herkent die aan Hexapeptide-11 op de ingrediëntenlijst."
+  },
+  "kleimasker": {
+    "question": "Welke soorten klei zitten er in het masker?",
+    "answer": "De basis bevat kaolien en montmorilloniet. Op het etiket vind je ze als Kaolin en Montmorillonite."
+  },
+  "gezicht-hand-scrub": {
+    "question": "Welke handcrème kan ik na het scrubben gebruiken?",
+    "answer": "Na het afspoelen en afdrogen kun je Silk Skin handcrème aanbrengen. Kies de geur ‘Kruiden en sandelhout’ of ‘Amber en leer’."
+  },
+  "vulkanische-scrub": {
+    "question": "Welke scrub zit in een pot met deksel?",
+    "answer": "De vulkanische scrub zit in een pot van 170 ml. De scrub voor gezicht en handen heeft een pompflacon van 150 ml."
+  },
+  "aha-peeling": {
+    "question": "Wat zit er bij de peeling in de set Renewal?",
+    "answer": "In Renewal vind je naast de AHA-peeling ook Hyalurongel en peptidenserum."
+  }
+}

@@ -1,3 +1,4 @@
+import { designFile } from '@/lib/collectie/beeld'
 import Link from 'next/link'
 import { type ReactNode } from 'react'
 import {
@@ -9,7 +10,6 @@ import {
   productUrl,
   guideUrl,
   installed,
-  shortSize,
   catalogHighlights,
   onwardGuides,
   forGroup,
@@ -28,9 +28,13 @@ import { PackShot } from './Pack'
 import { Advice } from './Advice'
 import { Frame } from '@/components/jelly/Frame'
 import { BuildRoutine, Filter, VariantSelection } from './Controls'
-import { jellySalesOpen } from '@/lib/jelly-service'
+import { jellyStatus } from '@/lib/jelly-service'
+import { jellyOffer } from '@/lib/jelly'
+import { buyerQuestion } from '@/lib/collectie/vragen'
+import { detailLabel } from '@/lib/collectie/advies'
 import './collectie.css'
 import './advies.css'
+import './etalage.css'
 
 const root = 'https://mauyi.nl'
 const title = (x: string) => x.replace(/</g, '\\u003c')
@@ -122,25 +126,31 @@ export function Categories({ home = false }: { home?: boolean }) {
 function Pack({ item, hero = false }: { item: Product; hero?: boolean }) {
   return (
     <PackShot
-      photo={installed[item.slug]?.image ?? item.photo}
+      photo={installed[item.slug]?.image ?? designFile(item)}
       name={hero ? item.name : undefined}
       eager={hero}
     />
   )
 }
-function ProductCard({ item: p }: { item: Product }) {
+export function ProductCard({ item: p }: { item: Product }) {
   const live = installed[p.slug]
+  const extra = p.slug === 'dagcreme' ? 'cream' : p.slug === 'reinigingsmelk' ? 'milk' : 'none'
+  const detail = live ? detailLabel(p) : [detailLabel(p), 'Productgids'].filter(Boolean).join(' · ')
   return (
     <Link className="mc-product" href={productUrl(p)} prefetch={false}>
       <Pack item={p} />
       <div className="mc-line-name">
         <strong>{p.name}</strong>
-        {live && <span>{live.price}</span>}
       </div>
-      <small>
-        {shortSize(p)}
-        {!live && (shortSize(p) ? ' · Concept' : 'Concept')}
-      </small>
+      <small>{detail}</small>
+      <span className="mc-card-info">
+        {live ? (
+          <span>
+            {extra === 'none' ? 'Vanaf ' : 'Met serum vanaf '}€{jellyOffer('single', extra).total}
+          </span>
+        ) : null}
+        <span className="mc-look-inside">{live ? 'Bekijk product' : 'Bekijk gids'}</span>
+      </span>
     </Link>
   )
 }
@@ -176,23 +186,9 @@ export function Guides({ guides, title = 'Kies je routine' }: { guides: Routine[
 export function MoreCare({ item }: { item: string }) {
   const p = bySlug.get(item)
   if (!p || !collectionPreview) return null
-  const r = primaryGuide(p)
   return (
     <div className="mc-wrap mc-more" data-hide-sticky>
-      {item === 'dagcreme' && (
-        <section id="uitvoeringen" className="mc-versions">
-          <h2>Andere uitvoeringen</h2>
-          <p>Ontwerpvoorbeelden, niet te bestellen. Je selectie bij het serum blijft gelijk.</p>
-          <ul>
-            {p.options.map((opt) => (
-              <li key={opt.id}>{opt.label}</li>
-            ))}
-          </ul>
-        </section>
-      )}
       <Advice item={p} />
-      <Guides guides={r ? [r] : []} title="In je routine" />
-      <Cards title="Ook voor je gezicht" items={related(p).slice(0, 3)} />
       <Link className="text-link" href="/shop/gezicht">
         Alle gezichtsverzorging
       </Link>
@@ -207,21 +203,63 @@ function Page({ children }: { children: ReactNode }) {
   )
 }
 export async function AllCollections() {
+  const { sales, offers } = await jellyStatus()
+  const byDept = departments.map(groupItems)
+  const leading = [
+    'reinigingsmelk',
+    'krullenshampoo',
+    'dagcreme',
+    'hand-en-bodywash',
+    'jelly-serum',
+    'foundation-peptiden',
+    'krullen-set',
+    'geurkaars-sojawas',
+    'mini-keratine-shampoo',
+    'peptidenserum',
+    'krullenmist',
+    'lichaamsserum',
+  ]
+  const all = productLinks([
+    ...(sales ? ['jelly-serum', 'reinigingsmelk', 'dagcreme'] : []),
+    ...leading,
+    ...Array.from({ length: Math.max(...byDept.map((x) => x.length)) }, (_, i) =>
+      byDept.flatMap((items) => (items[i] ? [items[i].slug] : [])),
+    ).flat(),
+  ])
   return (
     <Page>
       <Crumbs trail={[]} />
-      <h1>De collectie</h1>
-      <Categories />
-      <Cards
-        title="Voor je gezicht"
-        items={productLinks([
-          'jelly-serum',
-          'reinigingsmelk',
-          'dagcreme',
-          ...(collectionPreview ? ['peptidenserum'] : []),
-        ])}
-      />
-      <BuildRoutine sales={await jellySalesOpen()} />
+      <div className="mc-shop-title">
+        <h1>De collectie</h1>
+        {collectionPreview && (
+          <Link className="action" href="/keuzehulp">
+            Help me kiezen
+          </Link>
+        )}
+      </div>
+      {collectionPreview && (
+        <nav className="mc-depts" aria-label="Alle categorieën">
+          {departments.map((g) => (
+            <Link key={g.slug} href={groupUrl(g)} prefetch={false}>
+              <Mood group={g} />
+              <span>{g.name}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+      <h2 className="sr-only">Alle producten</h2>
+      <Filter
+        rows={all.map((p) => ({
+          ...productSearchPage(p),
+          section: departments.find((g) => g.slug === p.group)!.name,
+        }))}
+        all
+      >
+        {all.map((p) => (
+          <ProductCard key={p.slug} item={p} />
+        ))}
+      </Filter>
+      <BuildRoutine sales={sales} offers={offers} />
       <Guides guides={catalogHighlights} title="Hulp bij het kiezen" />
     </Page>
   )
@@ -320,6 +358,7 @@ export function FamilyPage({ product: p }: { product: Product }) {
           '@type': 'WebPage',
           '@id': root + productUrl(p) + '#pagina',
           url: root + productUrl(p),
+          image: root + designFile(p),
           name: p.name,
           description: meta.description,
           inLanguage: 'nl-NL',
@@ -331,32 +370,17 @@ export function FamilyPage({ product: p }: { product: Product }) {
           ],
         }}
       />
-      <section className="mc-detail">
-        <Pack item={p} hero />
-        <div>
-          <Link href={groupUrl(g) + '?soort=' + encodeURIComponent(p.section)} className="mc-kicker">
-            {p.section}
-          </Link>
-          <h1>{p.name}</h1>
-          <p>{p.intro}</p>
-          {advice && (
-            <a className="mc-link-advice" href="#keuzeadvies">
-              Gebruik en keuzeadvies
-            </a>
-          )}
-          <VariantSelection items={readyChoices(p)} makeup={p.group === 'make-up'} />
-          <p className="mc-note">Ontwerpvoorbeeld · Nog niet te bestellen</p>
-          {guide ? (
-            <Link className="action" href={guideUrl(guide)}>
-              {guide.cta}
-            </Link>
-          ) : (
-            <Link href={groupUrl(g)} className="action">
-              Bekijk {g.name.toLowerCase()}
-            </Link>
-          )}
-        </div>
-      </section>
+      <VariantSelection
+        items={readyChoices(p).map((v) => ({ ...v, picture: designFile(p, v.id) }))}
+        name={p.name}
+        path={productUrl(p)}
+        group={p.group}
+        introduction={p.intro}
+        sectionUrl={groupUrl(g) + '?soort=' + encodeURIComponent(p.section)}
+        sectionName={p.section}
+        question={buyerQuestion(p.slug)}
+        topic={guide ? { href: guideUrl(guide), title: guide.cta } : undefined}
+      />
       <Advice item={p} />
       <Cards
         items={related(p).filter((x) => x !== advice?.other)}
@@ -384,6 +408,7 @@ export function FamilyPage({ product: p }: { product: Product }) {
 export async function RoutinePage({ guide }: { guide: Routine }) {
   const g = departments.find((z) => z.slug === guide.group)!
   const isMorning = guide.slug === 'ochtend'
+  const availability = isMorning ? await jellyStatus() : null
   const first = productLinks(guide.steps.map((s) => s.product))
   const alt = products.filter((p) => p.guide === guide.slug && !first.includes(p))
   const next = onwardGuides(guide)
@@ -435,8 +460,8 @@ export async function RoutinePage({ guide }: { guide: Routine }) {
           </Link>
         </article>
       </div>
-      {isMorning ? (
-        <BuildRoutine sales={await jellySalesOpen()} />
+      {isMorning && availability ? (
+        <BuildRoutine sales={availability.sales} offers={availability.offers} />
       ) : (
         <Cards title="Uit deze gids" items={first} />
       )}
