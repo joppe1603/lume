@@ -7,10 +7,6 @@
 .mc-second-view[data-visible='true'] {
   opacity: 1;
 }
-.mc-product .mc-image[data-photo='studio'] > img {
-  object-fit: contain;
-  transform: scale(1.45);
-}
 .mc-product .mc-image .mc-second-view[data-visible] img {
   width: 100%;
   height: 100%;

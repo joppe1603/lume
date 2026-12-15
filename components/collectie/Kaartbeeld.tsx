@@ -4,6 +4,7 @@ import { designViews, studioViews } from '@/lib/collectie/atelier'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { pictureSrc } from '@/lib/collectie/beeld'
+import { studioFraming } from './studio-uitsnede'
 import './kaartbeeld.css'
 
 const originals: Record<string, [string, string]> = {
@@ -65,6 +66,7 @@ export function Kaartbeeld({ href, photo, label, children }: Props) {
       >
         <img
           src={front?.src ?? pictureSrc(photo)}
+          style={studioFraming(front?.src)}
           alt={front?.alt ?? title}
           loading="lazy"
           decoding="async"

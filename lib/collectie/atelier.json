@@ -5,15 +5,23 @@
     "etiket"
   ],
   "amber-gourmand-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "baardolie": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "baby-bodylotion": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "baby-wasgel": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "baby-wasschuim": [
@@ -27,12 +35,18 @@
     "etiket"
   ],
   "badzout": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "badzout-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "badzout-v3": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "badzout-v4": [
@@ -41,21 +55,33 @@
     "etiket"
   ],
   "bodycreme-gevoelige-huid": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "bodycreme-ureum-panthenol": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "bodycreme-ureum-panthenol-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "bruisbal": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "bruisbal-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "bruisbal-v3": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "bruisbal-v4": [
@@ -64,9 +90,13 @@
     "etiket"
   ],
   "bruisballen-trio": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "bruisballen-trio-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "cafeine-gel": [
@@ -85,12 +115,18 @@
     "etiket"
   ],
   "cc-stick-ceramiden": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "cc-stick-ceramiden-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "cc-stick-ceramiden-v3": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "cc-stick-ceramiden-v4": [
@@ -119,24 +155,38 @@
     "etiket"
   ],
   "clear-complexion-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "concealer": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "concealer-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "concealer-v3": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "concealer-v4": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "concealer-v5": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "concealer-v6": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "concealer-v7": [
@@ -155,12 +205,18 @@
     "etiket"
   ],
   "daily-radiance-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "deep-moisture-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "deodorant-roller": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "deodorant-roller-v2": [
@@ -174,6 +230,8 @@
     "etiket"
   ],
   "evening-glow-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "flexibele-haargel": [
@@ -187,18 +245,28 @@
     "etiket"
   ],
   "forest-badset-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "foundation-peptiden": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "foundation-peptiden-v10": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "foundation-peptiden-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "foundation-peptiden-v3": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "foundation-peptiden-v4": [
@@ -212,18 +280,28 @@
     "etiket"
   ],
   "foundation-peptiden-v6": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "foundation-peptiden-v7": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "foundation-peptiden-v8": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "foundation-peptiden-v9": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "fresh-escape-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "frisse-oogpatches": [
@@ -242,12 +320,18 @@
     "etiket"
   ],
   "geurkaars-sojawas-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "geurkaars-sojawas-v3": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "geurkaars-sojawas-v4": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "gezicht-hand-scrub": [
@@ -336,40 +420,63 @@
     "etiket"
   ],
   "haar-en-bodywash": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "haarspray": [
     "licht",
+    "detail",
     "etiket"
   ],
   "hand-en-bodywash": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hand-en-bodywash-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hand-en-bodywash-v3": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hand-en-bodywash-v4": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hand-en-bodywash-v5": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hand-en-bodywash-v6": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hand-en-bodywash-v7": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hand-en-bodywash-v8": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "handcreme": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "handcreme-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hoofdhuid-haar-set": [
@@ -393,9 +500,13 @@
     "etiket"
   ],
   "hydratatie-duo": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hydratatie-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hydraterend-serum": [
@@ -439,6 +550,8 @@
     "etiket"
   ],
   "keratine-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "keratine-shampoo": [
@@ -487,9 +600,13 @@
     "etiket"
   ],
   "lichaamsserum": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "lichaamsserum-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "lichte-dagcreme": [
@@ -513,6 +630,8 @@
     "etiket"
   ],
   "matte-lippenstift": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "matte-lippenstift-v2": [
@@ -526,12 +645,18 @@
     "etiket"
   ],
   "mini-glow-serum": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "mini-keratine-conditioner": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "mini-keratine-masker": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "mini-keratine-shampoo": [
@@ -540,21 +665,33 @@
     "etiket"
   ],
   "mini-nachtcreme": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "mini-olie-naar-melk": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "mini-peptidencreme": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "mini-peptidenserum": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "mini-teintserum": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "mini-vitamine-c": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "nachtcreme-zonder-parfum": [
@@ -593,9 +730,13 @@
     "etiket"
   ],
   "omega-lichaamsolie": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "oog-en-gezicht-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "oogcreme-mannen": [
@@ -619,9 +760,13 @@
     "etiket"
   ],
   "peptiden-cadeauset": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "peptiden-duo": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "peptidencreme": [
@@ -650,6 +795,8 @@
     "etiket"
   ],
   "renewal-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "retinol-alternatief-creme": [
@@ -693,6 +840,8 @@
     "etiket"
   ],
   "teint-duo": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "teintserum": [
@@ -701,6 +850,8 @@
     "etiket"
   ],
   "timeless-radiance-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "tweefasen-makeup-remover": [
@@ -709,6 +860,8 @@
     "etiket"
   ],
   "verzorging-trio": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "vitamine-c-serum": [
@@ -732,6 +885,8 @@
     "etiket"
   ],
   "warm-spices-set": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "zachte-gezichtsolie": [

@@ -12,6 +12,7 @@ import {
 import { Close, Zoom } from '@/components/mauyi/icons'
 import type { MatchingLink } from '@/lib/collectie'
 import { PackShot } from './Pack'
+import { studioFraming } from './studio-uitsnede'
 import './ontwerp-galerij.css'
 
 type Photo = { src: string; title: string; alt: string; studio?: true }
@@ -42,6 +43,7 @@ function Picture({ view, thumb = false }: { view: View; thumb?: boolean }) {
     <span className="mc-image mc-printed" data-photo={view.studio ? 'studio' : 'ontwerp'}>
       <img
         src={view.src}
+        style={view.studio ? studioFraming(view.src) : undefined}
         alt={thumb ? '' : view.alt}
         width={view.studio ? 1500 : 696}
         height={view.studio ? 1990 : 870}
@@ -185,7 +187,8 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
           <Zoom size={20} />
         </span>
         <span className="mg-count" aria-hidden="true">
-          {studio.length ? view.title + ' · ' + number : number}
+          {studio.length > 0 && <span>{view.title} · </span>}
+          {number}
         </span>
         <span className="sr-only" aria-live="polite" aria-atomic="true">
           {labelNow}

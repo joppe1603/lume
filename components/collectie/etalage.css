@@ -73,6 +73,18 @@
 .mc-original > img {
   transition: transform 0.55s var(--ease);
 }
+/* Fit the element to the photo so the inset also removes the camera edge on a wide stage. */
+:is(.mc-product, .mg-gallery) .mc-image.mc-printed[data-photo='studio'] > img {
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  margin-inline: 0;
+  object-fit: contain;
+  clip-path: inset(1.5%);
+  transform: translateY(var(--studio-y, 0%)) scale(var(--studio-scale, 1.15));
+  transition: none;
+}
 .mc-product .mc-original[data-photo='flacon-en-doos'] > img {
   transform: scale(1.34);
   transform-origin: center 53%;

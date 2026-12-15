@@ -25,6 +25,9 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
+.mg-gallery[data-studio] > .mc-zoom {
+  container-type: inline-size;
+}
 .mg-gallery img {
   pointer-events: none;
 }
@@ -38,6 +41,11 @@
   background: rgb(255 255 255 / 90%);
   font: 500 13px/1.2 var(--sans);
   font-variant-numeric: tabular-nums;
+}
+@container (max-width: 410px) {
+  .mg-gallery .mg-count > span {
+    display: none;
+  }
 }
 .mc-photos.mg-gallery > .mg-film[role='group'] {
   grid-row: 1;
@@ -181,11 +189,6 @@
 .mg-view .mg-image > .mc-image > img {
   object-fit: contain;
 }
-/* The originals include the full studio backdrop. Frame the bottle without changing the source. */
-.mg-gallery .mc-image[data-photo='studio'] > img {
-  object-fit: contain;
-  transform: scale(1.45);
-}
 .mg-gallery[data-studio] .mg-image.mg-near:has([data-photo='studio']) {
   width: min(250cqw, 200cqh);
 }
@@ -241,9 +244,8 @@
     height: clamp(230px, 38svh, 390px);
   }
   .mg-gallery[data-studio] > .mc-zoom > .mc-image[data-photo='studio'] > img {
-    width: 100%;
-    mask-image: none;
-    -webkit-mask-image: none;
+    mask-image: linear-gradient(90deg, transparent 2%, black 13% 87%, transparent 98%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 2%, black 13% 87%, transparent 98%);
   }
   .mc-photos.mg-gallery[data-studio] > .mg-film[role='group'] {
     grid-row: 2;
