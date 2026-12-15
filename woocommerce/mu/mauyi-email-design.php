@@ -1,0 +1,147 @@
+<?php
+/** Plugin Name: MAUYI bestelberichten */
+defined('ABSPATH') || exit;
+
+// Keep the native order tables, payment URLs, customer notes and existing mail transport.
+function mauyi_order_mail_titles() {
+    return [
+        'customer_processing_order' => ['Bedankt voor je bestelling', 'Je bestelling is ontvangen'],
+        'customer_note'             => ['Nieuws over je bestelling', 'Een update over je bestelling'],
+        'customer_completed_order'  => ['Je bestelling is afgerond', 'Je bestelling is afgerond'],
+        'customer_on_hold_order'    => ['Betaling nog niet bevestigd', 'We wachten op de betaalbevestiging'],
+        'customer_failed_order'     => ['De betaling is niet gelukt', 'Je betaling is niet gelukt'],
+        'customer_invoice'          => ['Je besteloverzicht', 'Je besteloverzicht'],
+    ];
+}
+
+function mauyi_order_mail_title($email, $fallback) {
+    if ($email->id === 'customer_invoice' && $email->object instanceof WC_Order && $email->object->needs_payment()) {
+        return 'Je betaalverzoek';
+    }
+    if ($email->id !== 'customer_note') return $fallback;
+    $note = (string) ($email->customer_note ?? '');
+    if (str_starts_with($note, 'Je MAUYI Jelly Serum is verzonden.')) return 'Je serum is onderweg';
+    if (str_starts_with($note, 'Je Jelly Serum is geleverd. Je openstaande restbetaling bedraagt ')) {
+        return 'Je tweede betaling';
+    }
+    return $fallback;
+}
+
+function mauyi_order_mail_default($email, $field) {
+    if (!($email instanceof WC_Email) || !str_starts_with(get_locale(), 'nl')) return false;
+    $settings = (array) get_option($email->get_option_key(), []);
+    return !array_key_exists($field, $settings) || ($field !== 'additional_content' && $settings[$field] === '');
+}
+
+foreach (mauyi_order_mail_titles() as $mauyi_kind => [$mauyi_heading, $mauyi_subject]) {
+    add_filter('woocommerce_email_heading_' . $mauyi_kind, static function ($heading, $order, $email) use ($mauyi_heading) {
+        return mauyi_order_mail_default($email, 'heading') ? mauyi_order_mail_title($email, $mauyi_heading) : $heading;
+    }, 10, 3);
+
+    add_filter('woocommerce_email_subject_' . $mauyi_kind, static function ($subject, $order, $email) use ($mauyi_subject) {
+        if (!($order instanceof WC_Order) || !mauyi_order_mail_default($email, 'subject')) return $subject;
+        $number = sanitize_text_field($order->get_order_number());
+        return 'MAUYI · ' . mauyi_order_mail_title($email, $mauyi_subject) . ' (#' . $number . ')';
+    }, 10, 3);
+
+    add_filter('woocommerce_email_additional_content_' . $mauyi_kind, static function ($text, $order, $email) {
+        if (!mauyi_order_mail_default($email, 'additional_content')) return $text;
+        return 'Heb je een vraag? Mail ons op <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a> en vermeld je bestelnummer.';
+    }, 10, 3);
+}
+unset($mauyi_kind, $mauyi_heading, $mauyi_subject);
+
+function mauyi_order_mail_copy($translation, $original) {
+    static $copy = [
+        'Just to let you know &mdash; we’ve received your order, and it is now being processed.' => 'We hebben je bestelling ontvangen. Zodra je pakket onderweg is, mailen we je de verzendgegevens.',
+        'Here’s a reminder of what you’ve ordered:' => 'Controleer hieronder of je gegevens kloppen.',
+        'The following note has been added to your order:' => '',
+        'As a reminder, here are your order details:' => '',
+        'We have finished processing your order.' => 'We hebben je bestelling verwerkt. Bedankt dat je voor MAUYI koos.',
+        'We’ve received your order and it’s currently on hold until we can confirm your payment has been processed.' => 'Je bestelling is bij ons binnen. We wachten nog op de bevestiging van je betaling.',
+        "Unfortunately, we couldn't complete your order due to an issue with your payment method." => 'Je betaling is niet afgerond.',
+        "If you'd like to continue with your purchase, please return to %s and try a different method of payment." => 'Zie je al een afschrijving? Neem dan eerst contact op met %s. Anders kun je opnieuw afrekenen.',
+        'Your order details are as follows:' => 'Je vindt de gegevens van je bestelling hieronder.',
+        'An order has been created for you on %1$s. Your order details are below, with a link to make payment when you’re ready: %2$s' => 'Hieronder zie je welk bedrag je nog aan %1$s betaalt. %2$s',
+        'Pay for this order' => 'Ga naar de betaling',
+        'Free!' => '€0,00',
+    ];
+    return $copy[$original] ?? $translation;
+}
+
+function mauyi_order_mail_date() {
+    return 'j F Y';
+}
+
+function mauyi_order_mail_footer($text) {
+    return $text . "\n\n" . '<a href="https://mauyi.nl/retourbeleid">Verzending en retour</a> &nbsp; · &nbsp; <a href="https://mauyi.nl/community">Contact</a>';
+}
+
+// Limit language and date filters to the outer customer template, including its nested partials.
+function mauyi_order_mail_scope($template, $args) {
+    $email = $args['email'] ?? null;
+    return $email instanceof WC_Email && str_starts_with(get_locale(), 'nl')
+        && isset(mauyi_order_mail_titles()[$email->id])
+        && in_array($template, [$email->template_html, $email->template_plain], true);
+}
+add_action('woocommerce_before_template_part', static function ($template, $path, $file, $args) {
+    if (!mauyi_order_mail_scope($template, $args)) return;
+    add_filter('gettext_woocommerce', 'mauyi_order_mail_copy', 20, 2);
+    add_filter('woocommerce_date_format', 'mauyi_order_mail_date');
+    if (empty($args['plain_text'])) add_filter('woocommerce_email_footer_text', 'mauyi_order_mail_footer', 20);
+}, 10, 4);
+add_action('woocommerce_after_template_part', static function ($template, $path, $file, $args) {
+    if (!mauyi_order_mail_scope($template, $args)) return;
+    remove_filter('gettext_woocommerce', 'mauyi_order_mail_copy', 20);
+    remove_filter('woocommerce_date_format', 'mauyi_order_mail_date');
+    remove_filter('woocommerce_email_footer_text', 'mauyi_order_mail_footer', 20);
+}, 10, 4);
+
+add_filter('woocommerce_email_styles', static function ($css, $email) {
+    $file = __DIR__ . '/mauyi-email.css';
+    if (!($email instanceof WC_Email) || !$email->is_customer_email() || !is_readable($file)) return $css;
+    return $css . "\n" . file_get_contents($file);
+}, 20, 2);
+
+// Touch the rendered customer message only. Leave order data, note text and payment URLs intact.
+add_action('woocommerce_emogrifier', static function ($inliner, $email) {
+    if (!($email instanceof WC_Email) || !$email->is_customer_email()) return;
+    $doc = $inliner->getDomDocument();
+    $xpath = new DOMXPath($doc);
+
+    // Checkout-only form fields from Mollie's order-item hook do not belong in emails.
+    foreach ($xpath->query('//input[@type="hidden" and starts-with(@name, "mollie-")]') as $field) {
+        $field->parentNode->removeChild($field);
+    }
+
+    $wordmark = $xpath->query('//*[@id="template_header_image"]//p[@class="email-logo-text"]/a')->item(0);
+    if ($wordmark && trim($wordmark->textContent) === 'MAUYI') {
+        $mark = $doc->createElement('img');
+        $mark->setAttribute('alt', '');
+        $mark->setAttribute('src', 'https://mauyi.nl/logo.png');
+        $mark->setAttribute('width', '22');
+        $mark->setAttribute('height', '22');
+        $mark->setAttribute('style', 'width:22px;height:22px;vertical-align:-3px;margin:0 6px 0 0;border:0');
+        $wordmark->insertBefore($mark, $wordmark->firstChild);
+    }
+
+    if ($email->id !== 'customer_note' || !str_starts_with(get_locale(), 'nl')) return;
+    foreach ($xpath->query('//div[@class="email-introduction"]/p[not(node())]') as $empty) {
+        $empty->parentNode->removeChild($empty);
+    }
+    $note = (string) ($email->customer_note ?? '');
+    if (!str_starts_with($note, 'Je Jelly Serum is geleverd. Je openstaande restbetaling bedraagt ')) return;
+    $links = $xpath->query('//blockquote//a[starts-with(@href,"https://mauyi.nl/kassa/afrekenen/order-pay/")]');
+    foreach ($links as $link) {
+        if (trim($link->textContent) !== $link->getAttribute('href')) continue;
+        $caption = 'Betaal het resterende bedrag';
+        $lead = $link->previousSibling;
+        if ($lead instanceof DOMText && preg_match('/restbetaling bedraagt (EUR|€)([0-9.]+,[0-9]{2})\. Je kunt deze voldoen via\s*$/u', $lead->data, $match)) {
+            $amount = '€' . $match[2];
+            $caption = 'Betaal ' . $amount;
+            $lead->data = 'Je Jelly Serum is geleverd. Van het totaalbedrag hieronder staat nog ' . $amount . ' open.';
+        }
+        $link->textContent = $caption;
+        $link->setAttribute('style', 'display:block;color:#ffffff;background-color:#122831;padding:15px 10px;text-decoration:none;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:bold;line-height:125%;margin:16px 0 0');
+    }
+}, 20, 2);
