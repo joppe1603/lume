@@ -1,79 +1,231 @@
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { JELLY_URL, JELLY_INCI, JELLY_PRICE, jellyGuides } from '@/lib/jelly'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import { JELLY_URL, JELLY_INCI, JELLY_PRICE, JELLY_HALF, JELLY_PRICE_PER_ML, jellyGuides } from '@/lib/jelly'
+import { Faq } from '@/components/mauyi/Sections'
+import { Plus } from '@/components/mauyi/icons'
+import StickyBuy from '@/components/mauyi/StickyBuy'
 import { EntrySource, InterestForm } from './Forms'
-import ProductGallery from './ProductGallery'
-import { SerumFit, SerumRoutine } from './ProductDecision'
-import AvailabilityBar from './AvailabilityBar'
+import ProductGallery, { ProductTargets } from './ProductGallery'
+import { SerumRoutine } from './ProductDecision'
 import './store.css'
-import './decision.css'
-import { Faq, SplitPay, TrustRow } from '@/components/mauyi/Sections'
-import { Drop, Leaf, Shield, Truck } from '@/components/mauyi/icons'
 
 export function Frame({ children }: { children: ReactNode }) {
-  return <><Navbar/><div className="j-store">{children}</div><Footer/></>
+  return (
+    <>
+      <Navbar />
+      {children}
+      <Footer />
+    </>
+  )
 }
 
 function PaymentChoice({ sales }: { sales: boolean }) {
-  return <form className="ma-pay-choice" action="/kassa/start" method="post"><EntrySource/>
-    <fieldset><legend>Hoe wil je betalen?</legend>
-      <label><input type="radio" name="plan" value="deposit" defaultChecked/><span><strong>€26 nu</strong><small>€26 na levering</small></span></label>
-      <label><input type="radio" name="plan" value="full"/><span><strong>€52 ineens</strong><small>Volledige betaling</small></span></label>
-    </fieldset>
-    <button className="j-button">{sales ? 'Verder naar afrekenen' : 'Open de testcheckout'}</button>
-  </form>
+  return (
+    <form className="payment-choice" action="/kassa/start" method="post">
+      <EntrySource />
+      <fieldset>
+        <legend>Hoe wil je betalen?</legend>
+        <label>
+          <input type="radio" name="plan" value="deposit" defaultChecked />
+          <span>
+            €{JELLY_HALF} bij je bestelling <small>De overige €{JELLY_HALF} betaal je na levering.</small>
+          </span>
+        </label>
+        <label>
+          <input type="radio" name="plan" value="full" />
+          <span>
+            €{JELLY_PRICE} in één keer <small>Je betaalt direct het hele bedrag.</small>
+          </span>
+        </label>
+      </fieldset>
+      <button className="action" type="submit">
+        {sales ? 'Verder naar afrekenen' : 'Open de testcheckout'}
+      </button>
+    </form>
+  )
 }
 
 export function JellyStore({ sales }: { sales: boolean }) {
-  return <Frame><main>
-    <section className="j-hero">
-      <ProductGallery/>
-      <div className="j-intro"><p className="j-kicker">Hyaluronzuur serum · Gelserum · 30 ml</p><h1>Jelly <i>Serum</i></h1>
-        <p className="j-desc">Een lichte gel voor tussen je reiniger en je crème. Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden.</p>
-        <nav className="ma-product-jumps" aria-label="Op deze productpagina"><Link href="/serumtest?via=product">Past het bij mij? Doe de test</Link><a href="#formule">Formule en gebruik</a><a href="#levering">Bezorging</a></nav>
-        <div className="j-price" id="verkrijgbaar"><strong>€{JELLY_PRICE}</strong><span>voor 30 ml · inclusief btw en bezorging in Nederland</span></div>
-        {sales ? <PaymentChoice sales/> : <><InterestForm/><details className="ma-preview-buy" id="proefbestelling"><summary>Probeer de checkout met testgegevens</summary><p>Je kunt de betaalkeuzes bekijken en een testbestelling doorlopen. We schrijven niets af en versturen geen pakket.</p><PaymentChoice sales={false}/></details></>}
-        <div className="mx-pdp-trust"><TrustRow/></div>
+  return (
+    <Frame>
+      <main>
+        <section
+          className="product-view"
+          aria-labelledby="product-name"
+          data-sticky-start
+          data-track-product-impression="true"
+          data-product-slug="jelly-serum"
+          data-product-name="Jelly Serum"
+          data-product-list="product"
+        >
+          <ProductGallery />
+          <ProductTargets />
+          <div id="verkrijgbaar" className="product-info">
+            <div className="product-heading">
+              <h1 id="product-name">Jelly Serum</h1>
+              <strong>€{JELLY_PRICE}</strong>
+            </div>
+            <p className="product-unit">30 ml &nbsp; / &nbsp; €{JELLY_PRICE_PER_ML} per ml</p>
+            <p className="product-summary">
+              Een lichte gel voor onder je crème. Twee vormen van hyaluronzuur, glycerine en Sodium PCA helpen
+              je huid vocht vast te houden.
+            </p>
+            <p className="product-delivery">Inclusief btw en bezorging in Nederland</p>
+            <div className="product-purchase" data-buy-panel>
+              {sales ? (
+                <PaymentChoice sales />
+              ) : (
+                <>
+                  <h2>Binnenkort verkrijgbaar</h2>
+                  <InterestForm intro="Je krijgt één e-mail zodra je het serum kunt bestellen." />
+                  <details className="ma-preview-buy" id="proefbestelling">
+                    <summary>
+                      Probeer de checkout met testgegevens
+                      <Plus />
+                    </summary>
+                    <p>Deze proef gebruikt testgegevens. Er wordt niets afgeschreven of verzonden.</p>
+                    <PaymentChoice sales={false} />
+                  </details>
+                </>
+              )}
+            </div>
+            <div className="accordions product-details">
+              <details id="formule">
+                <summary>
+                  Ingrediënten en geur
+                  <Plus size={19} />
+                </summary>
+                <p>
+                  De gel bevat alcohol, parfum en patchoeli-olie. Geurstoffen liever vermijden? Kies dan een
+                  parfumvrij serum.
+                </p>
+                <p>{JELLY_INCI}.</p>
+                <Link href="/ingredients#inci">Lees de uitleg per ingrediënt</Link>
+              </details>
+              <details>
+                <summary>
+                  Gebruik en verpakking
+                  <Plus size={19} />
+                </summary>
+                <p>
+                  Breng na het reinigen een dun laagje aan en gebruik daarna je crème. De glazen flacon van 30
+                  ml heeft een pipet en zit in een kartonnen doosje.
+                </p>
+                <p>
+                  Het serum wordt in Letland gemaakt. Voor- en achterkant tonen het verpakkingsontwerp van de
+                  producent. De beelden van de gel, de hand en het aanbrengen zijn met AI gemaakt.
+                </p>
+                <a href="#zo-gebruik-je-het">Bekijk de routine</a>
+              </details>
+              <details id="levering">
+                <summary>
+                  Betaling, bezorging en retour
+                  <Plus size={19} />
+                </summary>
+                <p id="bezorging">
+                  {sales ? 'Je kunt' : 'Zodra de verkoop begint kun je'} €{JELLY_HALF} bij de bestelling en €
+                  {JELLY_HALF} na levering betalen, of €{JELLY_PRICE} in één keer.
+                </p>
+                <p>
+                  Na ontvangst van je betaling en vrijgave bij de producent duurt de bezorging doorgaans zes
+                  werkdagen. Na ontvangst heb je 14 dagen bedenktijd.
+                </p>
+                <Link href="/retourbeleid">Bekijk de verzend- en retourvoorwaarden</Link>
+              </details>
+            </div>
+          </div>
+        </section>
+        <section className="product-fit" id="past-het">
+          <figure>
+            <Image
+              src="/jelly/gel.webp"
+              alt="De doorschijnende gel in een dunne laag"
+              fill
+              sizes="(max-width: 760px) 100vw, 40vw"
+            />
+          </figure>
+          <div>
+            <h2 className="heading">Hoe voelt de gel?</h2>
+            <p className="lead">
+              De gel is iets dikker dan water. Hij blijft even op je vingertop liggen en laat zich dun
+              verdelen over je wangen en voorhoofd.
+            </p>
+            <p>
+              Houd je van een lichte laag onder je crème? Dan past de textuur bij je. Controleer ook de
+              geurstoffen op het etiket, vooral als je meestal parfumvrije verzorging gebruikt.
+            </p>
+            <Link className="action action-outline" href="/serumtest?via=product">
+              Doe de serumtest
+            </Link>
+          </div>
+        </section>
+        <SerumRoutine />
+        <Faq sales={sales} id="productvragen" />
+        <JournalShelf />
+        <aside className="product-return" data-hide-sticky>
+          <div>
+            <h2>Jelly Serum</h2>
+            <p>€{JELLY_PRICE} voor 30 ml, inclusief bezorging in Nederland</p>
+          </div>
+          <a className="action" href="#verkrijgbaar">
+            {sales ? 'Kies je betaling' : 'Mail me bij de lancering'}
+          </a>
+        </aside>
+      </main>
+      <StickyBuy sales={sales} via="product" href="#verkrijgbaar" />
+    </Frame>
+  )
+}
+
+export function JournalShelf() {
+  return (
+    <section id="het-journal" className="journal-shelf" aria-labelledby="shelf-heading">
+      <div className="shelf-header">
+        <h2 className="heading" id="shelf-heading">
+          Uit het Journal
+        </h2>
+        <Link className="text-link" href="/journal">
+          Alle artikelen
+        </Link>
+      </div>
+      <div className="shelf-items">
+        {jellyGuides.map((guide) => (
+          <Link key={guide.slug} href={'/journal/' + guide.slug}>
+            <figure>
+              <Image src={guide.image} alt="" fill sizes="(max-width: 640px) 34vw, 30vw" />
+            </figure>
+            <div>
+              <small>{guide.topic}</small>
+              <h3>{guide.name}</h3>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
-    <div className="mx-pdp-usp">
-      <div><Drop/><span>Lichte gel<small>Twee vormen hyaluronzuur</small></span></div>
-      <div><Leaf/><span>30 ml glazen pipet<small>Gemaakt in Letland, EU</small></span></div>
-      <div><Truck/><span>Bezorging inbegrepen<small>Doorgaans ±6 werkdagen</small></span></div>
-      <div><Shield/><span>14 dagen bedenktijd<small>Retour melden per mail</small></span></div>
-    </div>
-    <SerumFit/>
-    <SerumRoutine/>
-    <section className="j-section j-formula" id="formule"><div><p className="j-kicker">De formule</p><h2>Wat zit er <i>in?</i></h2>
-      <p>Glycerine en Sodium PCA helpen de huid vocht vast te houden. De formule combineert ze met twee vormen van hyaluronzuur en Lactobacillus Ferment Lysate.</p></div>
-      <div className="j-details"><details open><summary>Gebruik in je routine</summary><p>Breng het serum aan op een schone huid. Gebruik daarna je gezichtscrème.</p><Link className="ma-story-link" href="/routine">Bekijk de dagelijkse routine</Link></details>
-        <details><summary>Volledige ingrediëntenlijst</summary><p>{JELLY_INCI}.</p><p>Bevat alcohol en parfum. Controleer het etiket als je bepaalde ingrediënten vermijdt.</p><Link className="ma-story-link" href="/ingredients">Lees over de ingrediënten</Link></details>
-        <details id="bezorging"><summary>Betaling en bezorging</summary><p>{sales ? 'Je kunt bestellen voor levering in Nederland.' : 'Je kunt je nu aanmelden voor het lanceringsbericht.'} De prijs is €52 inclusief bezorging. Bij de start kun je €26 vooraf en €26 na levering betalen, of vrijwillig het volledige bedrag ineens.</p><p>Na bijschrijving en vrijgave bij de leverancier duurt verwerking en bezorging doorgaans zes werkdagen. Je ontvangt de verzendgegevens van MAUYI.</p><Link className="ma-story-link" href="/retourbeleid">Bekijk de verzending en retourvoorwaarden</Link></details>
-        <details><summary>Product en verpakking</summary><p>Het serum wordt geproduceerd in Letland. De glazen flacon bevat 30 ml. Op de productbeelden zie je het ontwerp van de flacon en het doosje.</p></details></div>
-    </section>
-    <SplitPay sales={sales} via="product-split"/>
-    <Faq id="productvragen" title="Vragen over het Jelly Serum"/>
-    <JournalShelf/>
-    <aside className="ma-return-product"><Link className="ma-cover-button" href="#verkrijgbaar">{sales ? "Bekijk de betaalkeuzes" : "Ontvang het lanceringsbericht"}</Link></aside>
-    <AvailabilityBar sales={sales}/>
-  </main></Frame>
+  )
 }
 
-export function JournalShelf(){
-  return <section id="het-journal" className="j-section j-journal"><p className="j-kicker">MAUYI Journal</p><div className="ma-shelf-head"><h2>Huidverzorging <i>uitgelegd.</i></h2><Link className="ma-textlink" href="/journal">Naar het Journal</Link></div><div className="j-cards">{jellyGuides.map(g=><Link key={g.slug} href={'/journal/'+g.slug}><div><Image src={g.image} alt="" fill sizes="(max-width: 760px) 90vw, 44vw"/></div><h3>{g.name}</h3></Link>)}</div></section>
-}
-
-export function GuideCard({slug}:{slug:string}) {
-  if (!jellyGuides.some(g=>g.slug===slug)) return null
-  return <aside className="journal-serum">
-    <Link href={JELLY_URL+'?via='+slug}>
-      <div className="journal-serum-photo"><Image src="/jelly/product.webp" alt="" fill sizes="(max-width: 760px) 28vw, 190px"/></div>
-      <div><h2>Jelly Serum</h2><p>Een lichte gel met hyaluronzuur voor tussen je reiniger en je crème.</p>
-        <p className="journal-serum-price">30 ml · €{JELLY_PRICE} inclusief bezorging in Nederland</p>
-        <span>Bekijk het serum</span></div>
-    </Link>
-  </aside>
+export function GuideCard({ slug }: { slug: string }) {
+  return (
+    <aside className="journal-serum">
+      <Link href={JELLY_URL + '?via=' + slug}>
+        <Image
+          src="/jelly/in-de-hand.webp"
+          alt=""
+          width={195}
+          height={195}
+          sizes="(max-width: 640px) 28vw, 195px"
+        />
+        <div>
+          <h2>Jelly Serum</h2>
+          <p>Hydraterende gel met hyaluronzuur en glycerine.</p>
+          <p>€{JELLY_PRICE} voor 30 ml, inclusief bezorging in Nederland</p>
+          <span className="text-link">Bekijk het serum</span>
+        </div>
+      </Link>
+    </aside>
+  )
 }

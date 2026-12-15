@@ -1,15 +1,97 @@
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
-import Editorial, { ProductLink } from '@/components/jelly/Editorial'
+import Editorial from '@/components/jelly/Editorial'
+import { Sun, Moon } from '@/components/mauyi/icons'
 
-export const metadata = pageMetadata('/routine', 'Jelly Serum gebruiken in je ochtend- of avondroutine', 'De volgorde van reinigen, serum en crème, met een voorbeeld voor de ochtend en avond en de ingrediënten op het etiket.', '/jelly/ritueel.webp')
+export const metadata = pageMetadata(
+  '/routine',
+  'Jelly Serum gebruiken in je ochtend- of avondroutine',
+  'Wanneer gebruik je het Jelly Serum? Bekijk de volgorde met je reiniger, serum, crème en zonbescherming, voor de ochtend en avond.',
+  '/jelly/aanbrengen.webp',
+)
 
 export default function Page() {
-  return <Editorial category="De routine" title="Na je reiniger," accent="vóór je crème." intro="Je kunt het Jelly Serum tussen twee vertrouwde producten gebruiken. Kies het moment dat je routine het makkelijkst maakt." image="/jelly/ritueel.webp" alt="Gezichtsverzorging aanbrengen op de wang" next={{href:'/journal/huidverzorging-routine-ochtend-avond',label:'Lees de volledige routinegids'}}>
-    <nav className="ma-story-jumps" aria-label="Kies je moment"><a href="#ochtend">Mijn ochtendroutine</a><a href="#avond">Mijn avondroutine</a><a href="#etiket">Het etiket</a></nav>
-    <section id="ochtend"><h2>Op de badkamerplank in de ochtend</h2><p>Begin met een schone huid. Verdeel het Jelly Serum met je vingertoppen over je gezicht, breng daarna je dagcrème aan en eindig met je zonbescherming.</p><p>Gebruik je al een hydraterend serum? Kijk eerst welke stap je wilt vervangen. Je kunt je eigen reiniger en crème blijven gebruiken.</p></section>
-    <section id="avond"><h2>Een korte avondroutine</h2><p>Verwijder make-up en reinig je gezicht zoals je gewend bent. Breng een dunne laag jelly aan en sluit af met je gezichtscrème.</p><p>De gel vormt de lichte stap tussen het reinigen en de crème. Als je een eenvoudige routine wilt houden, kies dan één moment van de dag waarop deze stap goed uitkomt.</p></section>
-    <section id="etiket"><h2>Past de formule op jouw plank?</h2><p>Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden. Het serum bevat ook alcohol en parfum. Kies je doorgaans alleen geurvrije verzorging, neem dat mee bij je keuze.</p><Link className="ma-story-link" href="/ingredients#inci">Bekijk de volledige ingrediëntenlijst</Link></section>
-    <ProductLink via="routine"/>
-  </Editorial>
+  return (
+    <Editorial
+      title="Na het reinigen, vóór je crème"
+      intro="Een dun laagje Jelly Serum past tussen twee stappen die je waarschijnlijk al kent. Kies het moment waarop je er tijd voor hebt."
+      image="/jelly/aanbrengen.webp"
+      alt="Een vrouw verdeelt de gel met haar vingertoppen over haar wang"
+      actions={
+        <nav className="story-nav" aria-label="Kies je moment">
+          <a href="#ochtend">In de ochtend</a>
+          <a href="#avond">In de avond</a>
+          <a href="#etiket">Op het etiket</a>
+        </nav>
+      }
+      product="routine"
+      next={{ href: '/journal/huidverzorging-routine-ochtend-avond', label: 'Lees de routinegids' }}
+    >
+      <section id="ochtend">
+        <h2>
+          <Sun size={30} />
+          In de ochtend
+        </h2>
+        <ol>
+          <li>
+            <strong>Reinig je gezicht.</strong> Dep het droog met een schone handdoek.
+          </li>
+          <li>
+            <strong>Breng de gel aan.</strong> Druppel een beetje op je vingertoppen en verdeel een dun laagje
+            over je voorhoofd, wangen en kin.
+          </li>
+          <li>
+            <strong>Gebruik je dagcrème.</strong> Wacht even tot de gel zich heeft gezet als je crème
+            eroverheen rolt.
+          </li>
+          <li>
+            <strong>Sluit af met zonbescherming.</strong> Gebruik daarna eventueel je make-up.
+          </li>
+        </ol>
+      </section>
+      <section id="avond">
+        <h2>
+          <Moon size={30} />
+          In de avond
+        </h2>
+        <ol>
+          <li>
+            <strong>Haal je make-up en zonnebrand eraf.</strong> Gebruik je vertrouwde reiniger.
+          </li>
+          <li>
+            <strong>Verdeel de gel.</strong> Laat de pipet boven je vingertoppen hangen, zodat hij je huid
+            niet raakt.
+          </li>
+          <li>
+            <strong>Breng je crème aan.</strong> Je kunt dezelfde gezichtscrème gebruiken als overdag, als die
+            geen zonnefilter bevat.
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>Gebruik je al een serum?</h2>
+        <p>
+          Kijk eens op het etiket. Staan daar glycerine of hyaluronzuur op en bevalt je serum goed? Dan heb je
+          misschien al genoeg aan die ene flacon.
+        </p>
+        <p>
+          Wil je wisselen omdat je een lichtere textuur zoekt? Vervang eerst alleen het serum. Zo voel je wat
+          de gel doet onder je eigen crème.
+        </p>
+        <Link className="text-link" href="/serumtest?via=routine">
+          Doe de serumtest
+        </Link>
+      </section>
+      <section id="etiket">
+        <h2>Op het etiket</h2>
+        <p>
+          Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden. In de formule
+          zitten ook alcohol, parfum en patchoeli-olie. Houd daar rekening mee als je geurstoffen vermijdt.
+        </p>
+        <Link className="text-link" href="/ingredients#inci">
+          Bekijk de volledige ingrediëntenlijst
+        </Link>
+      </section>
+    </Editorial>
+  )
 }

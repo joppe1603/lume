@@ -6,7 +6,7 @@ import { pageMetadata, PRODUCT_IMAGE, SITE_URL } from '@/lib/site-metadata'
 export const metadata = pageMetadata(
   JELLY_URL,
   'Jelly Serum met hyaluronzuur · 30 ml · €52 incl. bezorging',
-  'MAUYI Jelly Serum: lichte gel met twee vormen hyaluronzuur, glycerine en fermentlysaat. 30 ml voor €52 inclusief bezorging. Betaal €26 nu en €26 na levering.',
+  'Een lichte gel met hyaluronzuur en glycerine. Bekijk het etiket, lees hoe je het serum gebruikt en check de beschikbaarheid. €52 voor 30 ml inclusief bezorging.',
 )
 
 export default async function Product() {
@@ -20,14 +20,21 @@ export default async function Product() {
     description: 'Licht gelserum met hyaluronzuur, glycerine en Sodium PCA in een glazen flacon van 30 ml.',
     sku: 'MAU-JELLY-30',
     size: '30 ml',
-    image: [SITE_URL + PRODUCT_IMAGE, SITE_URL + '/jelly/achterzijde.webp', SITE_URL + '/jelly/campagne.webp'],
+    image: [
+      SITE_URL + '/jelly/flacon-en-doos.webp',
+      SITE_URL + '/jelly/achterzijde.webp',
+      SITE_URL + PRODUCT_IMAGE,
+    ],
     category: 'Gezichtsserum',
     countryOfOrigin: 'LV',
     brand: { '@type': 'Brand', name: 'MAUYI' },
     url,
     offers: {
-      '@type': 'Offer', url, price: JELLY_PRICE, priceCurrency: 'EUR',
-      availability: sales ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+      '@type': 'Offer',
+      url,
+      price: JELLY_PRICE,
+      priceCurrency: 'EUR',
+      availability: sales ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: 'MAUYI' },
       shippingDetails: {
@@ -50,16 +57,10 @@ export default async function Product() {
       },
     },
   }
-  const breadcrumbs = {
-    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Jelly Serum', item: url },
-    ],
-  }
-  return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}/>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product) }}/>
-    <JellyStore sales={sales}/>
-  </>
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product) }} />
+      <JellyStore sales={sales} />
+    </>
+  )
 }

@@ -139,6 +139,14 @@ export function getDeviceContext() {
   }
 }
 
+export function privatePage(path: string) {
+  return /^\/(?:jelly\/afmelden|orders|order-confirmed|kassa|unsubscribe|admin)(?:\/|$)/.test(path)
+}
+
+function pageWithoutHash() {
+  return location.origin + location.pathname + location.search
+}
+
 export function getAttributionContext() {
   const current = typeof window !== 'undefined' ? new URL(window.location.href) : null
   const query = current?.searchParams
@@ -168,9 +176,9 @@ export function getAttributionContext() {
   if (!hasNewAttribution && parsedStored) return parsedStored
 
   const attribution = {
-    firstLandingPage: parsedStored?.firstLandingPage ?? window.location.href,
+    firstLandingPage: parsedStored?.firstLandingPage ?? pageWithoutHash(),
     firstReferrer: parsedStored?.firstReferrer ?? document.referrer ?? '',
-    latestLandingPage: window.location.href,
+    latestLandingPage: pageWithoutHash(),
     latestReferrer: document.referrer ?? '',
     utm,
     clickIds,
@@ -241,15 +249,19 @@ export async function buildFingerprint() {
   }
 }
 
+// Limit requests if the optional event store is temporarily unavailable.
+let retryEventsAfter = 0
+
 export async function trackEvent(event: TrackingEvent) {
+  if (Date.now() < retryEventsAfter) return
   const consent = getConsent()
-  if (!consent.analytics && !consent.marketing) return
+  if ((!consent.analytics && !consent.marketing) || privatePage(location.pathname)) return
   const attribution = consent.analytics || consent.marketing ? getAttributionContext() : {}
   const payload = {
     anonymous_id: getAnonymousId(),
     session_id: getSessionId(),
     event_name: event.event_name,
-    page_url: event.page_url ?? window.location.href,
+    page_url: event.page_url ?? pageWithoutHash(),
     page_path: event.page_path ?? window.location.pathname,
     referrer: event.referrer ?? document.referrer,
     properties: event.properties ?? {},
@@ -259,14 +271,15 @@ export async function trackEvent(event: TrackingEvent) {
   }
 
   try {
-    await fetch('/api/tracking/events', {
+    const response = await fetch('/api/tracking/events', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       keepalive: true,
       body: JSON.stringify({ events: [payload] }),
     })
+    if (!response.ok || (await response.json()).persisted === false) retryEventsAfter = Date.now() + 60_000
   } catch {
-    // Tracking should never break the storefront.
+    retryEventsAfter = Date.now() + 60_000
   }
 }
 

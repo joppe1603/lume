@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 
@@ -13,103 +13,66 @@ export default function UnsubscribeContent() {
   const [errorMsg, setErrorMsg] = useState('')
 
   useEffect(() => {
-    const e = searchParams.get('email')
-    if (e) setEmail(decodeURIComponent(e))
+    const value = searchParams.get('email')
+    if (value) setEmail(value)
   }, [searchParams])
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault()
+    if (state === 'loading') return
     setErrorMsg('')
     setState('loading')
-
-    const res = await fetch('/api/unsubscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.trim().toLowerCase() }),
-    })
-
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}))
+    try {
+      const res = await fetch('/api/unsubscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim().toLowerCase() }),
+      })
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        setErrorMsg(data.error ?? 'Het afmelden is niet gelukt. Probeer het nog een keer.')
+        setState('error')
+        return
+      }
+      setState('done')
+    } catch {
+      setErrorMsg('Controleer je verbinding en probeer het opnieuw.')
       setState('error')
-      setErrorMsg(data.error ?? 'Er ging iets mis. Probeer het opnieuw.')
-      return
     }
-
-    setState('done')
   }
 
   return (
-    <main className="bg-[#FAF8F5] min-h-screen flex items-center justify-center px-6 py-24">
-        <div className="max-w-md w-full text-center">
-
-          {state === 'done' ? (
-            <>
-              <div className="w-12 h-12 rounded-full bg-stone-100 flex items-center justify-center mx-auto mb-6">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9A9590" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
-              </div>
-              <h1
-                className="text-3xl font-semibold text-[#1A1A1A] mb-3"
-                style={{ fontFamily: 'var(--font-cormorant)' }}
-              >
-                Uitgeschreven.
-              </h1>
-              <p className="text-[14px] text-[#9A9590] font-light mb-8">
-                Je e-mailadres is verwijderd van de wachtlijst. Je ontvangt geen berichten meer van ons.
-              </p>
-              <Link
-                href="/"
-                className="text-[13px] text-[#C9A96E] underline underline-offset-2 hover:opacity-70 transition-opacity"
-              >
-                Terug naar home
-              </Link>
-            </>
-          ) : (
-            <>
-              <div className="flex items-center justify-center gap-3 mb-6">
-                <div className="w-5 h-px bg-[#C9A96E]/40" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#C9A96E]">Wachtlijst</span>
-                <div className="w-5 h-px bg-[#C9A96E]/40" />
-              </div>
-              <h1
-                className="text-3xl font-semibold text-[#1A1A1A] mb-3"
-                style={{ fontFamily: 'var(--font-cormorant)' }}
-              >
-                Uitschrijven
-              </h1>
-              <p className="text-[14px] text-[#9A9590] font-light mb-8">
-                Vul je e-mailadres in om je uit te schrijven van de MAUYI wachtlijst.
-              </p>
-
-              <form onSubmit={handleSubmit} className="text-left">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="jouw@email.nl"
-                  required
-                  disabled={state === 'loading'}
-                  className="w-full bg-white border border-stone-200 rounded-xl px-4 py-3.5 text-[14px] text-[#1A1A1A] placeholder-stone-300 focus:outline-none focus:border-[#C9A96E] focus:ring-1 focus:ring-[#C9A96E]/30 transition-colors disabled:opacity-60 mb-3"
-                />
-                <button
-                  type="submit"
-                  disabled={state === 'loading'}
-                  className="w-full bg-[#1A1A1A] text-white rounded-xl px-4 py-3.5 text-[14px] font-semibold disabled:opacity-60 hover:bg-[#2A2A2A] transition-colors"
-                >
-                  {state === 'loading' ? 'Bezig...' : 'Uitschrijven bevestigen'}
-                </button>
-                {errorMsg && (
-                  <p className="mt-2 text-[12px] text-red-400 font-light">{errorMsg}</p>
-                )}
-              </form>
-
-              <p className="mt-6 text-[12px] text-[#9A9590] font-light">
-                Na uitschrijven ontvang je geen berichten meer van MAUYI.
-              </p>
-            </>
-          )}
-        </div>
+    <main className="j-page">
+      <h1>{state === 'done' ? 'Afmelding verwerkt' : 'Afmelden voor de wachtlijst'}</h1>
+      {state === 'done' ? (
+        <p role="status">Je verzoek om je van de eerdere MAUYI-wachtlijst af te melden is verwerkt.</p>
+      ) : (
+        <>
+          <p>Vul het adres in waarmee je je hebt aangemeld voor de eerdere wachtlijst van MAUYI.</p>
+          <form className="j-form" onSubmit={handleSubmit}>
+            <label htmlFor="oude-lijst">E-mailadres</label>
+            <input
+              id="oude-lijst"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+            {state === 'error' && <p role="alert">{errorMsg}</p>}
+            <button className="action" disabled={state === 'loading'}>
+              {state === 'loading' ? 'Bezig met afmelden…' : 'Meld me af'}
+            </button>
+          </form>
+        </>
+      )}
+      <p>
+        Voor het lanceringsbericht van het Jelly Serum gebruik je de afmeldlink van je aanmelding. Link kwijt?
+        Mail <a href="mailto:hallo@mauyi.nl?subject=Afmelden%20Jelly%20Serum">hallo@mauyi.nl</a>.
+      </p>
+      <Link href="/" className="text-link">
+        Naar de homepage
+      </Link>
     </main>
   )
 }

@@ -14,11 +14,11 @@ export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
     { path: '/alternatives', label: 'Een serum kiezen' },
     { path: '/serumtest', label: 'Serumtest' },
   ] },
-  { title: 'Hyaluronzuur serum', pages: [
-    { path: HUB_URL, label: 'Hyaluronzuur serum kiezen' },
+  { title: 'Hyaluronzuur', pages: [
+    { path: HUB_URL, label: 'Een serum met hyaluronzuur kiezen' },
     ...guides.map(g => ({ path: `${HUB_URL}/${g.slug}`, label: `${g.title} ${g.accent}` })),
   ] },
-  { title: 'Serums vergelijken', pages: competitors.map(c => ({ path: `/alternatives/${c.slug}`, label: `${c.brand} ${c.product} alternatief` })) },
+  { title: 'Serums vergelijken', pages: competitors.map(c => ({ path: `/alternatives/${c.slug}`, label: `${c.brand} ${c.product} of MAUYI?` })) },
   { title: 'Over MAUYI', pages: [
     { path: '/', label: 'Home' },
     { path: '/waarom-mauyi', label: 'Het verhaal van MAUYI' },

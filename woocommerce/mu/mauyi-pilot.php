@@ -42,7 +42,7 @@ add_action('rest_api_init', function () {
             $bucket = 'mauyi_interest_' . gmdate('YmdH');
             $count = (int) get_transient($bucket);
             if ($count >= 150) return new WP_Error('busy', 'Probeer het over een uur opnieuw.', ['status'=>429]);
-            $source = sanitize_key($input['source'] ?? 'product');
+            $source = $input['source'] ?? 'product';
 
             $token = bin2hex(random_bytes(26));
             $table = $wpdb->prefix . 'mauyi_interest';
@@ -100,8 +100,20 @@ add_filter('woocommerce_available_payment_gateways', function ($gateways) {
     return $gateways;
 });
 function mauyi_entry_source($source) {
-    $allowed = ['homepage','routine','ingredients','faq','science','community','press','philosophy','waarom-mauyi','alternatives','hyaluronzuur-serum-gids','huidverzorging-routine-ochtend-avond','huidbarriere-herstellen'];
-    return in_array($source,$allowed,true) ? $source : 'product';
+    $allowed = [
+        'product', 'homepage', 'routine', 'ingredients', 'faq', 'science', 'community', 'press',
+        'philosophy', 'waarom-mauyi', 'alternatives', 'hyaluronzuur-serum-gids',
+        'huidverzorging-routine-ochtend-avond', 'huidbarriere-herstellen', 'aankondiging',
+        'menu', 'serumtest', 'journal', 'hub', 'hub-tabel', 'hub-balk', 'product-balk',
+        'home-hero', 'home-quiz', 'home-final', 'home-balk',
+    ];
+    if (!is_string($source) || strlen($source) > 60) return 'product';
+    if (in_array($source, $allowed, true)) return $source;
+    // Accept known guide and campaign names only, never raw URLs or free-form answer text.
+    if (preg_match('/^(?:gids|vs|journal|meta|instagram|ig|tiktok|google|ads)-[a-z0-9]+(?:-[a-z0-9]+)*$/D', $source)) {
+        return $source;
+    }
+    return 'product';
 }
 add_action('woocommerce_checkout_create_order', function ($order) {
     if (WC()->session) $order->update_meta_data('_mauyi_herkomst', WC()->session->get('mauyi_source', 'product'));
@@ -165,7 +177,7 @@ add_action('template_redirect', function () {
         }
         $_POST['awcdp_deposit_option'] = $_REQUEST['awcdp_deposit_option'] = $choice === 'deposit' ? 'yes' : 'no';
         if (!WC()->cart->add_to_cart($product_id,1)) wp_die('Het toevoegen is niet gelukt.', '', ['response'=>409]);
-        WC()->session->set('mauyi_source', mauyi_entry_source(sanitize_key(wp_unslash($_POST['via'] ?? 'product'))));
+        WC()->session->set('mauyi_source', mauyi_entry_source(wp_unslash($_POST['via'] ?? 'product')));
         WC()->cart->calculate_totals();
         WC()->cart->set_session();
         wp_safe_redirect(wc_get_checkout_url(),303);exit;

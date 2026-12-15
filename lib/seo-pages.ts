@@ -1,23 +1,16 @@
-/**
- * Content for the search landing pages. One record = one indexable URL.
- * Rule of thumb for new entries: answer the search question in the first two sentences,
- * say when the Jelly Serum is NOT the right pick, and never claim something the label can't back up.
- */
-
-export type SeoSection = { h: string, p: string[] }
-export type SeoFaq = { q: string, a: string }
+export type SeoSection = { h: string; p: string[] }
+export type SeoFaq = { q: string; a: string }
 export type SeoGuide = {
   slug: string
-  keyword: string
   title: string
   accent: string
   metaTitle: string
   description: string
   answer: string
-  sections: SeoSection[]
-  fit: { yes: string[], no: string[] }
-  faq: SeoFaq[]
   image: string
+  source: [label: string, url: string]
+  sections: SeoSection[]
+  faq: SeoFaq[]
 }
 
 export const HUB_URL = '/hyaluronzuur-serum'
@@ -25,312 +18,458 @@ export const HUB_URL = '/hyaluronzuur-serum'
 export const guides: SeoGuide[] = [
   {
     slug: 'ochtend-of-avond',
-    keyword: 'wanneer hyaluronzuur gebruiken',
-    title: 'Hyaluronzuur: ochtend',
-    accent: 'of avond?',
-    metaTitle: 'Hyaluronzuur ochtend of avond gebruiken?',
-    description: 'Hyaluronzuur kun je ochtend én avond gebruiken. Lees wanneer het het meest oplevert, op welke huid je het aanbrengt en waar het in je volgorde hoort.',
-    answer: 'Allebei. Hyaluronzuur is geen actief ingrediënt dat je moet doseren zoals retinol of zuren, dus je kunt het twee keer per dag gebruiken. In de ochtend breng je het aan vóór je crème en zonbescherming, in de avond vóór je nachtcrème.',
+    title: 'Hyaluronzuur in de ochtend',
+    accent: 'of de avond?',
+    metaTitle: 'Wanneer gebruik je een serum met hyaluronzuur?',
+    description:
+      'Je kunt de gel ’s ochtends of ’s avonds aanbrengen. Het prettigste moment hangt af van wat je daarna op je gezicht doet.',
+    answer:
+      'Je kunt de gel ’s ochtends of ’s avonds aanbrengen. Het prettigste moment hangt af van wat je daarna op je gezicht doet.',
+    image: '/jelly/aanbrengen.webp',
+    source: [
+      'American Academy of Dermatology over de volgorde van huidverzorging',
+      'https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order',
+    ],
     sections: [
-      { h: 'Waarom het moment minder uitmaakt dan de volgorde', p: [
-        'Hyaluronzuur bindt water. Het doet dat ’s ochtends net zo goed als ’s avonds. Wat wél uitmaakt: het moet onder een crème zitten. Zonder afsluitende laag verdampt een deel van het vocht weer, zeker in een droge, verwarmde kamer.',
-        'De vaste regel is dus: reinigen, serum, crème. In de ochtend sluit je af met SPF.',
-      ] },
-      { h: 'Breng het aan op een licht vochtige huid', p: [
-        'Na het reinigen hoef je je gezicht niet helemaal droog te deppen. Een licht vochtige huid neemt een gel makkelijker op en je hebt minder product nodig.',
-        'Een dunne laag is genoeg. Voelt je huid na een minuut plakkerig, dan heb je te veel gebruikt.',
-      ] },
-      { h: 'Gebruik je ook retinol of vitamine C?', p: [
-        'Vitamine C gebruik je meestal in de ochtend, retinol in de avond. Hyaluronzuur past bij allebei. Breng eerst het actieve serum aan, laat het even intrekken, en daarna de hydraterende gel. Bij een gevoelige huid kan het andersom prettiger zijn: eerst de gel als buffer.',
-      ] },
+      {
+        h: 'Een ochtend met make-up',
+        p: [
+          'Breng een dun laagje serum aan op je schone gezicht. Laat de gel even liggen terwijl je bijvoorbeeld je tanden poetst. Gebruik vervolgens je dagcrème en zonbescherming. Make-up komt als laatste.',
+          'Merk je tijdens het aanbrengen van foundation dat er kleine rolletjes ontstaan? Probeer de volgende ochtend iets minder serum. Houd de hoeveelheid zonnebrand gelijk.',
+        ],
+      },
+      {
+        h: 'Een avond met meer tijd',
+        p: [
+          'Verwijder make-up en zonnebrand. Was je gezicht en verdeel de gel over je wangen, kin en voorhoofd. Sluit af met je gezichtscrème.',
+          'Gebruik je ’s avonds een ander product met eigen instructies, zoals retinol? Dan kun je je hydraterende serum voor de ochtend bewaren.',
+        ],
+      },
+      {
+        h: 'Kies één vast moment',
+        p: [
+          'Zet de flacon naast het product dat je direct na de gel gebruikt. Dan heb je een geheugensteuntje en merk je na een paar keer of deze stap bij je past.',
+        ],
+      },
     ],
-    fit: {
-      yes: ['Je wilt één hydraterende stap die je ochtend en avond kunt gebruiken', 'Je houdt van een lichte gel onder je crème'],
-      no: ['Je zoekt een product dat je crème vervangt: een serum doet dat niet', 'Je vermijdt parfum: het Jelly Serum bevat geurstoffen'],
-    },
     faq: [
-      { q: 'Kan ik hyaluronzuur elke dag gebruiken?', a: 'Ja. Hyaluronzuur is mild en kan ochtend en avond, elke dag. Breng het altijd aan vóór je crème.' },
-      { q: 'Moet ik hyaluronzuur afsluiten met een crème?', a: 'Ja, dat is aan te raden. De crème houdt het vocht in de huid vast. Zonder crème kan een deel weer verdampen.' },
-      { q: 'Komt hyaluronzuur voor of na vitamine C?', a: 'Meestal na. Eerst het actieve serum met vitamine C, dan de hydraterende gel, dan je crème en SPF.' },
+      {
+        q: 'Moet ik de gel twee keer per dag gebruiken?',
+        a: 'Dat hoeft niet. Kies eerst de ochtend of de avond en kijk hoe de gel aanvoelt met de rest van je routine.',
+      },
+      {
+        q: 'Kan mijn serum onder zonnebrand?',
+        a: 'Ja. Laat het serum zich eerst zetten. Breng je zonnebrand daarna als aparte laag aan.',
+      },
     ],
-    image: '/jelly/ritueel.webp',
   },
   {
     slug: 'met-niacinamide',
-    keyword: 'hyaluronzuur en niacinamide combineren',
     title: 'Hyaluronzuur en niacinamide',
-    accent: 'combineren',
-    metaTitle: 'Hyaluronzuur en niacinamide combineren',
-    description: 'Mag je hyaluronzuur en niacinamide samen gebruiken? Ja. Lees in welke volgorde, wanneer je moet opletten en hoe je je routine kort houdt.',
-    answer: 'Ja, die combinatie is veilig en populair. Gebruik eerst het dunste product en daarna het dikkere. Bij twee waterige serums maakt de volgorde weinig uit. Wacht wel even tot de eerste laag is ingetrokken.',
+    accent: 'in één routine',
+    metaTitle: 'Hoe gebruik je hyaluronzuur en niacinamide samen?',
+    description:
+      'Kijk eerst of je crème al niacinamide bevat. Misschien heb je aan die crème en een hydraterend serum genoeg.',
+    answer:
+      'Kijk eerst of je crème al niacinamide bevat. Misschien heb je aan die crème en een hydraterend serum genoeg.',
+    image: '/jelly/druppel.webp',
+    source: [
+      'Cleveland Clinic over serums, crème en zonbescherming',
+      'https://health.clevelandclinic.org/proper-skin-care-product-order',
+    ],
     sections: [
-      { h: 'Waarom ze goed samengaan', p: [
-        'Niacinamide is vitamine B3. Je ziet het in serums voor een egalere huid en voor wie snel glimt. Hyaluronzuur is een vochtbinder. Ze werken niet tegen elkaar in en hebben geen speciale pH nodig.',
-      ] },
-      { h: 'De volgorde in de praktijk', p: [
-        'Reinigen, niacinamideserum, één minuut wachten, hyaluronzuur-gel, crème. In de ochtend sluit je af met SPF.',
-        'Gebruik je al een crème met niacinamide? Dan heb je geen apart niacinamideserum nodig. Minder stappen betekent minder kans op pilling en irritatie.',
-      ] },
-      { h: 'Wanneer je oplet', p: [
-        'Hoge percentages niacinamide (10% en hoger) geven bij sommige mensen rode, warme plekken. Dat ligt dan niet aan de hyaluronzuur. Bouw op met een lager percentage als je huid zo reageert.',
-      ] },
+      {
+        h: 'Wat staat er al op je plank?',
+        p: [
+          'De stof niacinamide heet op het etiket meestal Niacinamide. Voor hyaluronzuur kun je ook zoeken naar Sodium Hyaluronate of Hydrolyzed Hyaluronic Acid.',
+          'Pak je reiniger, serum en crème er eens bij. Je ziet dan snel of een ingrediënt al op meerdere plekken terugkomt.',
+        ],
+      },
+      {
+        h: 'Een combinatie met twee producten',
+        p: [
+          'Zit er niacinamide in je crème? Dan kun je na het reinigen eerst een serum met hyaluronzuur aanbrengen, gevolgd door je crème. Zo heb je beide ingrediënten in twee stappen.',
+        ],
+      },
+      {
+        h: 'Als beide producten serums zijn',
+        p: [
+          'Volg de gebruiksaanwijzingen van de twee flacons. Krijg je steeds een plakkerig laagje, dan kun je het ene serum ’s ochtends proberen en het andere ’s avonds.',
+        ],
+      },
     ],
-    fit: {
-      yes: ['Je gebruikt al niacinamide en zoekt een hydraterende laag ernaast', 'Je wilt een gel die niet zwaar voelt in een routine met meerdere stappen'],
-      no: ['Je wilt een serum mét niacinamide erin: het Jelly Serum bevat geen niacinamide', 'Je vermijdt parfum'],
-    },
     faq: [
-      { q: 'Wat eerst: niacinamide of hyaluronzuur?', a: 'Meestal eerst niacinamide en daarna hyaluronzuur. Bij twee waterige serums maakt het weinig uit, zolang je de crème als laatste aanbrengt.' },
-      { q: 'Kan ik beide elke dag gebruiken?', a: 'Ja, zolang je huid rustig blijft. Krijg je rode plekken, verlaag dan eerst het percentage niacinamide.' },
-      { q: 'Zit er niacinamide in het Jelly Serum?', a: 'Nee. Het Jelly Serum bevat hyaluronzuur, glycerine, Sodium PCA en fermentlysaat.' },
+      {
+        q: 'Zit er niacinamide in Jelly Serum?',
+        a: 'Op het etiket staat geen niacinamide. De gel bevat onder meer glycerine, Sodium PCA en twee vormen van hyaluronzuur.',
+      },
+      {
+        q: 'Kan ik de twee serums in mijn hand mengen?',
+        a: 'Gebruik ze afzonderlijk, tenzij de fabrikant expliciet beschrijft dat je ze kunt mengen. Zo kun je de hoeveelheid van elk product apart bepalen.',
+      },
     ],
-    image: '/jelly/textuur.webp',
   },
   {
     slug: 'met-retinol',
-    keyword: 'hyaluronzuur en retinol',
-    title: 'Hyaluronzuur en retinol',
-    accent: 'samen gebruiken',
-    metaTitle: 'Hyaluronzuur en retinol samen: volgorde en tips',
-    description: 'Retinol droogt uit, hyaluronzuur helpt vocht vasthouden. Lees hoe je ze combineert, in welke volgorde en waarom de crème het belangrijkste is.',
-    answer: 'Ze vullen elkaar goed aan. Retinol gebruik je ’s avonds en kan uitdrogen. Een hydraterende gel ervoor of erna, plus een crème, maakt de opbouwperiode vaak een stuk prettiger.',
-    sections: [
-      { h: 'Twee manieren om te laggen', p: [
-        'Standaard: reinigen, retinol, een paar minuten wachten, hyaluronzuur-gel, crème.',
-        'Bij een gevoelige huid: reinigen, hydraterende gel, retinol, crème. De gel werkt dan als buffer, zodat de retinol wat milder aankomt.',
-      ] },
-      { h: 'In de ochtend: alleen hydratatie en SPF', p: [
-        'Retinol maakt je huid gevoeliger voor zon. Gebruik retinol daarom alleen ’s avonds. ’s Ochtends houd je het simpel: hyaluronzuur, crème, zonbescherming.',
-      ] },
-      { h: 'Let op bij alcohol en geur', p: [
-        'Tijdens het opbouwen van retinol is je huid sneller geïrriteerd. Het Jelly Serum bevat alcohol en parfum. Prikt het in die weken, gebruik het dan alleen ’s ochtends en kies ’s avonds een parfumvrije hydratatie.',
-      ] },
-    ],
-    fit: {
-      yes: ['Je gebruikt al langer retinol en je huid is eraan gewend', 'Je zoekt een lichte hydraterende stap voor de ochtend'],
-      no: ['Je bent net begonnen met retinol en je huid prikt snel', 'Je zoekt een serum mét retinol: het Jelly Serum bevat geen retinol'],
-    },
-    faq: [
-      { q: 'Moet hyaluronzuur voor of na retinol?', a: 'Allebei kan. Na retinol is standaard. Ervoor werkt als buffer bij een gevoelige huid.' },
-      { q: 'Kan ik retinol in de ochtend gebruiken?', a: 'Liever niet. Gebruik retinol ’s avonds en bescherm je huid overdag met SPF.' },
-      { q: 'Helpt hyaluronzuur tegen retinol-schilfers?', a: 'Het kan de trekkerigheid verzachten. Een goede crème doet daarbij het meeste werk.' },
-    ],
+    title: 'Hyaluronzuur naast',
+    accent: 'je retinol',
+    metaTitle: 'Hyaluronzuur en retinol gebruiken in dezelfde routine',
+    description:
+      'Gebruik je retinol in de avond? De eenvoudigste manier om er een hydraterend serum naast te gebruiken is om de gel naar de ochtend te verplaatsen.',
+    answer:
+      'Gebruik je retinol in de avond? De eenvoudigste manier om er een hydraterend serum naast te gebruiken is om de gel naar de ochtend te verplaatsen.',
     image: '/jelly/ritueel.webp',
+    source: [
+      'American Academy of Dermatology over retinoïden',
+      'https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol',
+    ],
+    sections: [
+      {
+        h: 'Houd de aanwijzingen op je retinol aan',
+        p: [
+          'Een gezichtscrème met retinol, een serum en een voorgeschreven product hebben elk hun eigen gebruiksaanwijzing. Die instructies gaan voor op een algemeen voorbeeld.',
+          'Heb je een product op recept, vraag dan aan je arts of apotheker hoe je dit combineert met je verzorging.',
+        ],
+      },
+      {
+        h: 'Verdeel de stappen over de dag',
+        p: [
+          'Gebruik je hydraterende gel ’s ochtends op een schoon gezicht. Breng daarna je crème en zonbescherming aan. Laat je avondroutine zoals je die gewend bent.',
+        ],
+      },
+      {
+        h: 'Let op geur en alcohol',
+        p: [
+          'In Jelly Serum zitten parfum, patchoeli-olie en alcohol. Voelt je huid al gevoelig aan of zoek je vooral een geurvrije basis, kijk dan eerst naar de parfumvrije opties.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Bevat Jelly Serum retinol?',
+        a: 'Nee, er staat geen retinol op de ingrediëntenlijst van het Jelly Serum.',
+      },
+      {
+        q: 'Voorkomt hyaluronzuur irritatie van retinol?',
+        a: 'Je kunt er niet op rekenen dat een hydraterend serum irritatie voorkomt. Blijf een product dat je huid irriteert niet gebruiken om aan de reactie te wennen. Bespreek aanhoudende klachten met een arts.',
+      },
+    ],
   },
   {
     slug: 'onder-make-up',
-    keyword: 'serum onder make-up',
-    title: 'Serum onder',
+    title: 'Een serum onder',
     accent: 'je make-up',
-    metaTitle: 'Serum onder make-up: zo voorkom je pilling',
-    description: 'Een hyaluronzuur-gel onder je foundation? Zo gebruik je de juiste hoeveelheid, hoe lang je wacht en wat je doet als je make-up gaat rollen.',
-    answer: 'Een lichte gel onder make-up werkt prima als je weinig gebruikt en even wacht. De meeste pilling komt door te veel lagen of te weinig wachttijd, niet door het serum zelf.',
+    metaTitle: 'Zo gebruik je hyaluronzuur onder make-up',
+    description:
+      'Begin met een dunne laag gel. Als die zich heeft gezet, kun je verder met je crème, zonbescherming en make-up.',
+    answer:
+      'Begin met een dunne laag gel. Als die zich heeft gezet, kun je verder met je crème, zonbescherming en make-up.',
+    image: '/jelly/gel.webp',
+    source: [
+      'American Academy of Dermatology over de volgorde van huidverzorging',
+      'https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order',
+    ],
     sections: [
-      { h: 'De volgorde', p: [
-        'Reinigen, een dunne laag gel, crème, SPF, en dan pas make-up. Wacht na elke stap ongeveer een minuut. Zo laat je elke laag zich zetten.',
-      ] },
-      { h: 'Als je make-up gaat rollen', p: [
-        'Gebruik minder product. De meeste mensen nemen te veel serum. Druk het aan met je handpalmen in plaats van het in te wrijven.',
-        'Werk je met een siliconenrijke primer? Combineer die liever niet met veel waterige lagen eronder. Soms helpt het om de crème over te slaan als je SPF al hydrateert.',
-      ] },
-      { h: 'Waarom een gel prettig is onder make-up', p: [
-        'Een gel laat geen vette film achter. Je huid voelt gehydrateerd maar niet glad. Daardoor hecht foundation beter dan op een rijke olie.',
-      ] },
+      {
+        h: 'Hoeveel gel heb je nodig?',
+        p: [
+          'Begin bij één wang en verdeel de gel met je vingertoppen. Als je vinger na een paar streken nog veel product meeneemt, kun je de rest over je andere wang verdelen.',
+        ],
+      },
+      {
+        h: 'Als er kleine rolletjes ontstaan',
+        p: [
+          'Soms komen bij het uitsmeren van foundation kleine vlokjes van de lagen eronder los. Dat wordt ook wel pilling genoemd. Het kan aan de hoeveelheid liggen, aan de combinatie van texturen of aan wrijven.',
+          'Probeer één ochtend minder serum. Geef de lagen de volgende keer iets meer tijd. Verander één ding per keer, dan weet je wat voor jou verschil maakt.',
+        ],
+      },
+      {
+        h: 'Een alternatief op drukke ochtenden',
+        p: [
+          'Houd je make-upbasis zoals je die kent en gebruik de gel na het afhalen van je make-up in de avond. Dan hoef je geen extra tijd te plannen voor het intrekken.',
+        ],
+      },
     ],
-    fit: {
-      yes: ['Je wilt een frisse basis onder foundation of tinted SPF', 'Je hebt een normale tot gemengde huid'],
-      no: ['Je ogen tranen van geurstoffen: het Jelly Serum bevat parfum', 'Je wilt make-up en verzorging in één: neem dan een getinte SPF'],
-    },
     faq: [
-      { q: 'Hoe lang wacht ik voor ik make-up opbreng?', a: 'Ongeveer een minuut na elke laag. Na je SPF iets langer, zodat die goed kan zetten.' },
-      { q: 'Waarom rolt mijn foundation?', a: 'Meestal door te veel product of te weinig wachttijd. Gebruik minder serum en druk het aan.' },
-      { q: 'Kan ik hyaluronzuur over make-up gebruiken?', a: 'Dat is niet de bedoeling. Een hydraterende mist werkt dan beter dan een serum.' },
+      {
+        q: 'Moet ik wachten met foundation?',
+        a: 'Wacht tot de producten eronder niet meer verschuiven als je ze zacht aanraakt. Hoe lang dat duurt, verschilt per combinatie.',
+      },
+      {
+        q: 'Kan ik het serum door mijn zonnebrand mengen?',
+        a: 'Breng je zonnebrand altijd apart aan en houd de gebruiksaanwijzing aan. Zo kun je de aanbevolen hoeveelheid gelijkmatig verdelen.',
+      },
     ],
-    image: '/jelly/campagne.webp',
   },
   {
     slug: 'mannen',
-    keyword: 'serum voor mannen',
-    title: 'Hyaluronzuur serum',
-    accent: 'voor mannen',
-    metaTitle: 'Hyaluronzuur serum voor mannen: simpel en licht',
-    description: 'Een serum voor mannen hoeft niet ingewikkeld te zijn. Wat hyaluronzuur doet, hoe je het gebruikt na het scheren en waarom een gel prettig is.',
-    answer: 'De mannenhuid heeft dezelfde basis nodig: reinigen, hydrateren, beschermen. Een lichte gel met hyaluronzuur is een makkelijke eerste stap. Breng hem niet direct na het scheren aan als er alcohol in zit.',
+    title: 'Een serum gebruiken',
+    accent: 'na het scheren',
+    metaTitle: 'Hyaluronzuur voor mannen en je scheerroutine',
+    description:
+      'Gebruik je een serum op de plekken waar je scheert, dan tellen de geur en de alcohol op het etiket mee. Je kunt ook een ander moment van de dag kiezen.',
+    answer:
+      'Gebruik je een serum op de plekken waar je scheert, dan tellen de geur en de alcohol op het etiket mee. Je kunt ook een ander moment van de dag kiezen.',
+    image: '/jelly/ochtend.webp',
+    source: [
+      'Thuisarts over de verzorging van een droge huid',
+      'https://www.thuisarts.nl/droge-huid/ik-heb-droge-huid',
+    ],
     sections: [
-      { h: 'Drie stappen, niet meer', p: [
-        'Gezicht wassen, een paar druppels gel, crème met SPF. Dat is de hele routine. Een gel trekt snel in en voelt niet vet, ook in een baard.',
-      ] },
-      { h: 'Na het scheren', p: [
-        'Een vers geschoren huid is gevoeliger. Producten met alcohol of parfum kunnen dan prikken. Het Jelly Serum bevat allebei. Wacht daarom na het scheren een kwartier, of gebruik het op dagen dat je niet scheert.',
-      ] },
-      { h: 'Met een baard', p: [
-        'Verdeel de gel ook onder de baardharen. De huid daar droogt vaak uit en jeukt. Een lichte textuur maakt je baard niet plakkerig.',
-      ] },
+      {
+        h: 'Begin bij je scheerroutine',
+        p: [
+          'Pak je scheergel, aftershave en gezichtscrème erbij. Zie je bij meerdere producten Parfum of Alcohol op de verpakking? Kijk dan of je nog een geparfumeerde laag wilt toevoegen.',
+        ],
+      },
+      {
+        h: 'Op een ochtend dat je scheert',
+        p: [
+          'Reageert je huid snel op aftershave of parfum, laat het Jelly Serum op de pas geschoren plekken dan staan. De formule bevat alcohol, parfum en patchoeli-olie. Een parfumvrije crème sluit dan wellicht beter aan.',
+        ],
+      },
+      {
+        h: 'Met een korte baard',
+        p: [
+          'Druppel eerst een beetje gel op je vingertoppen. Verdeel het over je voorhoofd en de vrije delen van je wangen. Voor de huid onder je baard kun je je haren opzij duwen zodat de gel op de huid komt.',
+        ],
+      },
     ],
-    fit: {
-      yes: ['Je wilt een simpele, lichte stap zonder vet gevoel', 'Je hebt een baard en een huid die strak trekt'],
-      no: ['Je scheert dagelijks en je huid prikt snel', 'Je wilt geurvrij: het Jelly Serum heeft een zachte geur'],
-    },
     faq: [
-      { q: 'Hebben mannen een ander serum nodig?', a: 'Nee. De basis is hetzelfde. Kies vooral een textuur die je prettig vindt, zodat je het ook echt gebruikt.' },
-      { q: 'Kan ik het als aftershave gebruiken?', a: 'Liever niet direct na het scheren als er alcohol in zit. Wacht even of gebruik een parfumvrije aftershave-balsem.' },
-      { q: 'Hoeveel heb ik nodig?', a: 'Een dunne laag voor je hele gezicht, met een baard iets meer.' },
+      {
+        q: 'Heb ik een apart mannenserum nodig?',
+        a: 'Kies vooral op geur, textuur en op wat al in je routine zit. De ingrediënten op het etiket vertellen je daar meer over dan de doelgroep op de doos.',
+      },
+      {
+        q: 'Is een serum ook een aftershave?',
+        a: 'Het Jelly Serum is een hydraterende gel voor onder je crème. Het is niet ontwikkeld als aftershave.',
+      },
     ],
-    image: '/jelly/hero.webp',
   },
   {
     slug: 'serum-of-creme',
-    keyword: 'serum of crème verschil',
-    title: 'Serum of crème:',
-    accent: 'wat is het verschil?',
-    metaTitle: 'Serum of crème: wat is het verschil?',
-    description: 'Een serum is licht en geconcentreerd, een crème sluit af. Lees wat het verschil is, in welke volgorde je ze gebruikt en wanneer je er één kunt overslaan.',
-    answer: 'Een serum is een lichte, waterige of gelachtige laag met een paar gerichte ingrediënten. Een crème bevat meer vetten en sluit je huid af. Je gebruikt ze samen: eerst het serum, dan de crème.',
+    title: 'Een serum, een crème',
+    accent: 'of allebei?',
+    metaTitle: 'Wat is het verschil tussen een serum en een crème?',
+    description:
+      'Een serum kun je dun aanbrengen onder je crème. Als je maar één hydraterend product wilt gebruiken, is een gezichtscrème een goed begin.',
+    answer:
+      'Een serum kun je dun aanbrengen onder je crème. Als je maar één hydraterend product wilt gebruiken, is een gezichtscrème een goed begin.',
+    image: '/jelly/plank.webp',
+    source: [
+      'Cleveland Clinic over serums, crème en zonbescherming',
+      'https://health.clevelandclinic.org/proper-skin-care-product-order',
+    ],
     sections: [
-      { h: 'Wat een serum doet', p: [
-        'Een serum heeft een dunne textuur en dringt makkelijk in de bovenste huidlaag. Je kiest het voor één doel: vocht vasthouden, een egalere huid, een actief ingrediënt zoals retinol.',
-      ] },
-      { h: 'Wat een crème doet', p: [
-        'Een crème bevat oliën en vetten. Die vormen een laagje dat verdamping remt. Daarom komt de crème altijd na het serum. Andersom zou de crème het serum tegenhouden.',
-      ] },
-      { h: 'Kun je er één overslaan?', p: [
-        'Een crème overslaan raden we af, zeker met hyaluronzuur. Een serum overslaan kan prima als je huid tevreden is met alleen een crème. Een serum is een extra, geen verplichting.',
-      ] },
+      {
+        h: 'Wat zit er in je crème?',
+        p: [
+          'Pak je potje of tube erbij. Zie je Glycerin of Sodium Hyaluronate op het etiket? Dan bevat je crème al vochtbinders die je ook in een serum kunt vinden. Een crème bevat vaak ook vetten of oliën die helpen het verlies van vocht te beperken.',
+        ],
+      },
+      {
+        h: 'Wanneer voegt een serum iets toe?',
+        p: [
+          'Misschien vind je de crème die je gebruikt prettig maar wil je op je wangen een extra, lichte laag. Je kunt het serum plaatselijk aanbrengen en dan zoals gewoonlijk je crème verdelen.',
+        ],
+      },
+      {
+        h: 'Vergelijk de textuur',
+        p: [
+          'Een gelserum zoals Jelly Serum blijft als een druppel op je vingertop liggen. Een gelcrème kan in het potje ook doorschijnend lijken, maar is bedoeld als crème. Kijk daarom ook naar de gebruiksaanwijzing.',
+        ],
+      },
     ],
-    fit: {
-      yes: ['Je hebt al een crème die je fijn vindt en wilt er een lichte vochtlaag onder', 'Je huid voelt aan het eind van de dag strak'],
-      no: ['Je wilt maar één product gebruiken: kies dan een goede crème', 'Je vermijdt parfum'],
-    },
     faq: [
-      { q: 'Moet een serum voor of na de crème?', a: 'Voor de crème. Altijd van dun naar dik.' },
-      { q: 'Kan ik een serum zonder crème gebruiken?', a: 'Bij hyaluronzuur liever niet. Een crème zorgt dat het vocht in je huid blijft.' },
-      { q: 'Hoeveel serums kan ik combineren?', a: 'Twee is voor de meeste mensen genoeg. Meer lagen geven meer kans op pilling en irritatie.' },
+      {
+        q: 'Kan ik mijn crème vervangen door Jelly Serum?',
+        a: 'Jelly Serum is gemaakt voor onder een crème. Wil je één product, kijk dan ook naar een hydraterende gezichtscrème.',
+      },
+      {
+        q: 'Wat breng ik eerst aan?',
+        a: 'Breng het serum na het reinigen aan. Gebruik daarna je crème. Overdag komt je zonbescherming daar weer overheen.',
+      },
     ],
-    image: '/jelly/achterzijde.webp',
   },
   {
     slug: 'vochtarme-huid',
-    keyword: 'vochtarme huid',
-    title: 'Een vochtarme huid:',
-    accent: 'herkennen en verzorgen',
-    metaTitle: 'Vochtarme huid herkennen en verzorgen',
-    description: 'Strak na het douchen maar toch glimmen? Dan is je huid misschien vochtarm. Zo herken je het en zo verzorg je het met vochtbinders en een crème.',
-    answer: 'Een vochtarme huid heeft te weinig water, niet per se te weinig vet. Je herkent het aan een strak gevoel, fijne lijntjes die verdwijnen na het smeren en een huid die toch kan glimmen. Vochtbinders zoals hyaluronzuur en glycerine helpen, met een lichte crème erover.',
+    title: 'Als je huid',
+    accent: 'trekkerig aanvoelt',
+    metaTitle: 'Een trekkerige huid en een serum met hyaluronzuur',
+    description:
+      'Een trekkerig gevoel na het wassen kan verschillende oorzaken hebben. Kijk eerst naar je reiniger en crème voordat je een nieuw serum toevoegt.',
+    answer:
+      'Een trekkerig gevoel na het wassen kan verschillende oorzaken hebben. Kijk eerst naar je reiniger en crème voordat je een nieuw serum toevoegt.',
+    image: '/jelly/aanbrengen.webp',
+    source: [
+      'Thuisarts over de verzorging van een droge huid',
+      'https://www.thuisarts.nl/droge-huid/ik-heb-droge-huid',
+    ],
     sections: [
-      { h: 'Zo herken je het', p: [
-        'Je huid trekt na het wassen, maar je T-zone glimt halverwege de dag. Foundation zakt in fijne lijntjes. In de winter of na een vlucht is het erger.',
-        'Een vochtarme huid is een toestand, geen huidtype. Ook een vette huid kan vochtarm zijn.',
-      ] },
-      { h: 'Wat helpt', p: [
-        'Een milde reiniger die niet uitdroogt. Een serum met vochtbinders op een licht vochtige huid. Een crème die past bij je huidtype: licht als je snel glimt, rijker als je huid ook droog is.',
-        'Drink je weinig, dan helpt water drinken je hele lijf, maar je huid merkt het minder dan je zou hopen. Verzorging van buitenaf doet meer.',
-      ] },
-      { h: 'Wat het erger maakt', p: [
-        'Heet douchen, schuimende reinigers, te vaak scrubben en verwarmde, droge lucht. Een luchtbevochtiger in de slaapkamer kan in de winter echt verschil maken.',
-      ] },
+      {
+        h: 'Het moment waarop je het merkt',
+        p: [
+          'Voelt je huid meteen na het douchen strak? Let eens op de temperatuur van het water en hoe lang je doucht. Thuisarts adviseert bij een droge huid kort en lauw te douchen en weinig zeep te gebruiken.',
+        ],
+      },
+      {
+        h: 'Wat een vochtbinder doet',
+        p: [
+          'Hyaluronzuur en glycerine helpen water vast te houden in de bovenste huidlaag. Je vindt ze in serums, maar ook in veel gezichtscrèmes. Heb je al een crème die goed bevalt, kijk dan eens of ze daar al in zitten.',
+        ],
+      },
+      {
+        h: 'Als je huid snel reageert',
+        p: [
+          'Kies bij een droge, gevoelige huid bij voorkeur een ongeparfumeerde crème. Jelly Serum bevat parfum, patchoeli-olie en alcohol. Dat is belangrijk om te weten als je die stoffen wilt vermijden.',
+        ],
+      },
     ],
-    fit: {
-      yes: ['Je huid trekt maar glimt ook', 'Je wilt een lichte gel in plaats van een rijke olie'],
-      no: ['Je huid reageert op geurstoffen', 'Je zoekt alleen een rijke crème voor een zeer droge huid'],
-    },
     faq: [
-      { q: 'Wat is het verschil tussen droog en vochtarm?', a: 'Een droge huid maakt weinig talg aan. Een vochtarme huid heeft te weinig water. Je kunt allebei tegelijk hebben.' },
-      { q: 'Kan een vette huid vochtarm zijn?', a: 'Ja. Juist dan is een lichte gel met vochtbinders prettig, omdat die geen extra vet toevoegt.' },
-      { q: 'Helpt meer water drinken?', a: 'Een beetje, maar verzorging met vochtbinders en een crème heeft meer direct effect op je huid.' },
+      {
+        q: 'Kan mijn huid glimmen en toch trekkerig voelen?',
+        a: 'Ja, je kunt bijvoorbeeld een glimmend voorhoofd en droge wangen hebben. Je hoeft op elk deel van je gezicht niet evenveel product aan te brengen.',
+      },
+      {
+        q: 'Wanneer kan ik beter advies vragen?',
+        a: 'Neem contact op met je huisarts als de droogte aanhoudt of als je veel last hebt van jeuk, pijn of kloven.',
+      },
     ],
-    image: '/jelly/textuur.webp',
   },
   {
     slug: 'winter',
-    keyword: 'huidverzorging winter',
-    title: 'Huidverzorging',
+    title: 'Je gezichtsverzorging',
     accent: 'in de winter',
-    metaTitle: 'Huidverzorging in de winter: 3 aanpassingen',
-    description: 'Kou buiten, droge verwarming binnen. Zo pas je je routine aan in de winter: mildere reiniger, een vochtlaag en een rijkere crème.',
-    answer: 'In de winter verliest je huid sneller vocht door koude buitenlucht en droge verwarming. Pas drie dingen aan: reinig milder, voeg een hydraterend serum toe en kies een rijkere crème. SPF blijft nodig.',
+    metaTitle: 'Hyaluronzuur in de winter en bij droge lucht',
+    description:
+      'Fietsen in de kou en daarna een dag in een verwarmde kamer. Als je wangen dan strak aanvoelen, begin bij de crème die je na het wassen gebruikt.',
+    answer:
+      'Fietsen in de kou en daarna een dag in een verwarmde kamer. Als je wangen dan strak aanvoelen, begin bij de crème die je na het wassen gebruikt.',
+    image: '/jelly/plank.webp',
+    source: [
+      'American Academy of Dermatology over een droge huid',
+      'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin',
+    ],
     sections: [
-      { h: 'Drie aanpassingen', p: [
-        'Reiniger: kies een milde, niet-schuimende variant, zeker ’s ochtends. Serum: een vochtlaag met hyaluronzuur of glycerine op een licht vochtige huid. Crème: een stap rijker dan in de zomer.',
-      ] },
-      { h: 'Binnen en buiten', p: [
-        'Centrale verwarming droogt de lucht uit. Een luchtbevochtiger of een bak water op de verwarming helpt. Buiten beschermt een sjaal je wangen tegen wind.',
-        'Ga je skiën of ben je lang buiten in de sneeuw? Dan is SPF extra belangrijk: sneeuw weerkaatst zonlicht.',
-      ] },
-      { h: 'Minder is vaak beter', p: [
-        'Scrubs en zuren kunnen een winterhuid extra prikkelen. Gebruik ze minder vaak. Merk je schilfers, laat exfoliëren dan een week weg en focus op vocht en een goede crème.',
-      ] },
+      {
+        h: 'Van buiten naar binnen',
+        p: [
+          'Een lange, hete douche is verleidelijk als je net uit de kou komt. Bij een droge huid is een korte, lauwe douche prettiger. Dep je gezicht voorzichtig droog en gebruik een crème.',
+        ],
+      },
+      {
+        h: 'Je gel onder een rijkere crème',
+        p: [
+          'Gebruik je al een hydraterend serum? Kijk dan eerst wat een andere crème op je wangen doet. Je kunt de gel dun aanbrengen en er een rijkere crème over verdelen.',
+        ],
+      },
+      {
+        h: 'Een andere avondroutine',
+        p: [
+          'Vind je meerdere laagjes lastig onder een sjaal of make-up? Bewaar het serum voor de avond, als je je gezicht hebt gereinigd. Kijk of je met je gewone dagcrème en zonbescherming de ochtend prettig doorkomt.',
+        ],
+      },
     ],
-    fit: {
-      yes: ['Je huid trekt in de winter en je verdraagt geur goed', 'Je wilt een vochtlaag onder een rijkere wintercrème'],
-      no: ['Je huid is in de winter rood en prikkelbaar: kies dan parfumvrij', 'Je zoekt alleen een crème'],
-    },
     faq: [
-      { q: 'Moet ik in de winter een andere crème gebruiken?', a: 'Vaak wel een iets rijkere. Je serum kun je meestal blijven gebruiken.' },
-      { q: 'Heb ik in de winter SPF nodig?', a: 'Ja. Ook in de winter is er UV-straling, zeker bij sneeuw.' },
-      { q: 'Helpt hyaluronzuur in droge lucht?', a: 'Ja, als je er een crème over gebruikt. Zonder crème kan het vocht in droge lucht weer verdampen.' },
+      {
+        q: 'Heb ik een apart winterserum nodig?',
+        a: 'Als je gebruikelijke producten prettig aanvoelen, kun je daar gewoon mee doorgaan. Je kunt ook alleen op droge plekken wat meer crème aanbrengen.',
+      },
+      {
+        q: 'Past Jelly Serum bij een heel droge huid?',
+        a: 'Kies als basis een verzorgende crème die je goed verdraagt. De gel van MAUYI bevat alcohol, parfum en patchoeli-olie. Houd daar rekening mee als je huid snel reageert.',
+      },
     ],
-    image: '/jelly/campagne.webp',
   },
   {
     slug: 'vette-huid',
-    keyword: 'serum vette huid',
-    title: 'Hyaluronzuur bij',
-    accent: 'een vette huid',
-    metaTitle: 'Hyaluronzuur bij een vette huid: zonder te glimmen',
-    description: 'Een vette huid heeft ook vocht nodig. Waarom een lichte gel met hyaluronzuur goed past bij een glimmende huid en hoe je hem combineert.',
-    answer: 'Ja, een vette huid kan hyaluronzuur goed gebruiken. Vet en vocht zijn twee verschillende dingen. Een lichte gel geeft vocht zonder extra vet, waardoor je huid minder hoeft te compenseren.',
+    title: 'Hydratatie voor een huid',
+    accent: 'die snel glimt',
+    metaTitle: 'Hyaluronzuur gebruiken bij een vette huid',
+    description:
+      'Een glimmend voorhoofd en wangen die droog aanvoelen, kunnen op hetzelfde gezicht voorkomen. Je kunt per plek bepalen waar je de gel prettig vindt.',
+    answer:
+      'Een glimmend voorhoofd en wangen die droog aanvoelen, kunnen op hetzelfde gezicht voorkomen. Je kunt per plek bepalen waar je de gel prettig vindt.',
+    image: '/jelly/ochtend.webp',
+    source: [
+      'Cleveland Clinic over serums, crème en zonbescherming',
+      'https://health.clevelandclinic.org/proper-skin-care-product-order',
+    ],
     sections: [
-      { h: 'Waarom een vette huid vocht nodig heeft', p: [
-        'Wie snel glimt, gaat vaak strenger reinigen en slaat de crème over. Een huid die uitdroogt kan daarop reageren met strakheid en irritatie. Een lichte vochtlaag houdt het in balans.',
-      ] },
-      { h: 'Zo gebruik je het', p: [
-        'Reinig met een milde gel. Breng een dunne laag serum aan. Kies daarna een lichte gel-crème of een vloeibare crème. In de ochtend een SPF met matte afwerking.',
-        'Heb je last van onzuiverheden? Een serum met niacinamide of salicylzuur kun je ervoor gebruiken.',
-      ] },
-      { h: 'Gel of serum', p: [
-        'Een gel voelt fris en laat geen film achter. Voor een vette huid is dat vaak prettiger dan een rijke serumolie.',
-      ] },
+      {
+        h: 'Wat wil je veranderen?',
+        p: [
+          'Wil je vooral minder glans, of voelt je gezicht na het reinigen strak aan? Hyaluronzuur is een vochtbinder. Een hydraterend serum is dus een andere keuze dan een matterende crème.',
+        ],
+      },
+      {
+        h: 'Een dunne laag op je wangen',
+        p: [
+          'Breng na het reinigen een beetje gel aan op de plekken waar je die wilt voelen. Strijk het uit met je vingertoppen. Gebruik daarna je crème en overdag ook je zonbescherming.',
+        ],
+      },
+      {
+        h: 'Lees verder dan het woord gel',
+        p: [
+          'Een geltextuur zegt op zichzelf weinig over de aanwezigheid van geurstoffen. In Jelly Serum zitten parfum, patchoeli-olie en alcohol. Kies je liever parfumvrij, vergelijk dan de etiketten.',
+        ],
+      },
     ],
-    fit: {
-      yes: ['Je glimt snel maar je huid trekt na het wassen', 'Je wilt een lichte, frisse textuur'],
-      no: ['Je zoekt een serum tegen puistjes: het Jelly Serum bevat geen salicylzuur of niacinamide', 'Je vermijdt parfum'],
-    },
     faq: [
-      { q: 'Maakt hyaluronzuur een vette huid vetter?', a: 'Nee. Hyaluronzuur bindt water, geen vet. Kies er wel een lichte crème bij.' },
-      { q: 'Kan ik de crème overslaan bij een vette huid?', a: 'Liever niet. Kies een lichte gel-crème zodat het vocht in je huid blijft.' },
-      { q: 'Veroorzaakt hyaluronzuur puistjes?', a: 'Hyaluronzuur zelf staat daar niet om bekend. Reageer je toch, kijk dan naar de andere ingrediënten in het product.' },
+      {
+        q: 'Werkt de gel tegen puistjes?',
+        a: 'Het Jelly Serum is bedoeld voor hydratatie. Bij aanhoudende acne kan je huisarts je helpen een behandeling te kiezen.',
+      },
+      {
+        q: 'Moet er gel op mijn hele gezicht?',
+        a: 'Je kunt beginnen op je wangen en je voorhoofd of neus overslaan als extra verzorging daar te zwaar aanvoelt.',
+      },
     ],
-    image: '/jelly/hero.webp',
   },
   {
     slug: 'gel-serum',
-    keyword: 'gel serum',
-    title: 'Wat is',
-    accent: 'een gel serum?',
-    metaTitle: 'Gel serum: wat is het en voor wie past het?',
-    description: 'Een gel serum is een serum met een stevigere, geleiachtige textuur. Waar die textuur vandaan komt, voor wie het prettig is en hoe je het gebruikt.',
-    answer: 'Een gel serum is een serum met een geleiachtige textuur. Die komt van verdikkers zoals algin of cellulosegom. Het voelt frisser en steviger dan een waterig serum en verdeelt makkelijk over je hele gezicht.',
+    title: 'Wat maakt een serum',
+    accent: 'een gel?',
+    metaTitle: 'Gel of vloeibaar serum met hyaluronzuur',
+    description:
+      'Het verschil voel je al voordat de druppel je gezicht raakt. Een vloeibaar serum loopt snel uit. Een gel blijft even op je vingertop liggen.',
+    answer:
+      'Het verschil voel je al voordat de druppel je gezicht raakt. Een vloeibaar serum loopt snel uit. Een gel blijft even op je vingertop liggen.',
+    image: '/jelly/gel.webp',
+    source: [
+      'Cleveland Clinic over serums, crème en zonbescherming',
+      'https://health.clevelandclinic.org/proper-skin-care-product-order',
+    ],
     sections: [
-      { h: 'Waar de jelly-textuur vandaan komt', p: [
-        'In het Jelly Serum zorgen algin (uit zeewier) en cellulosegom voor de geleiachtige textuur. Ze maken het serum niet vet, alleen dikker. Daardoor druppelt het niet van je vingers.',
-      ] },
-      { h: 'Voor wie een gel prettig is', p: [
-        'Voor wie van een fris gevoel houdt, snel glimt, of een serum zoekt dat onder make-up niet zwaar voelt. Een gel is ook makkelijk te doseren: één pipet is genoeg voor je hele gezicht.',
-      ] },
-      { h: 'Gel, serum of gel-crème', p: [
-        'Een waterig serum is dunner en trekt sneller in. Een gel serum zit ertussenin. Een gel-crème is eigenlijk een lichte dagcrème. Gel serum en gel-crème kun je dus prima combineren.',
-      ] },
+      {
+        h: 'Hoe de gel zijn vorm houdt',
+        p: [
+          'In het Jelly Serum zorgen Cellulose Gum en Algin voor structuur. Aan de pipet zie je de gel eerst iets uitrekken. Onder je vingers verdeelt hij zich in een dunne laag.',
+        ],
+      },
+      {
+        h: 'Wat dikte je vertelt',
+        p: [
+          'De dikte zegt iets over het aanbrengen. Bij een gel kun je rustig eerst één wang doen. Een dun serum kun je snel tussen je handpalmen verdelen. Hoeveel hyaluronzuur erin zit, kun je niet aan de dikte aflezen.',
+        ],
+      },
+      {
+        h: 'Wat je merkt onder je crème',
+        p: [
+          'Blijft het laagje lang plakken, probeer dan de volgende keer een kleinere hoeveelheid. Wacht tot de gel minder glad aanvoelt voordat je je crème aanbrengt.',
+        ],
+      },
     ],
-    fit: {
-      yes: ['Je houdt van een frisse, geleiachtige textuur', 'Je wilt een serum dat je makkelijk doseert'],
-      no: ['Je zoekt een olie of rijke textuur', 'Je vermijdt parfum'],
-    },
     faq: [
-      { q: 'Is een gel serum beter dan een gewoon serum?', a: 'Niet beter, wel anders. Kies de textuur die je prettig vindt, zodat je het elke dag gebruikt.' },
-      { q: 'Gebruik ik een gel serum voor of na mijn crème?', a: 'Voor je crème, na het reinigen.' },
-      { q: 'Waarom heet het Jelly Serum zo?', a: 'Door de geleiachtige textuur van algin en cellulosegom.' },
+      {
+        q: 'Is een jelly hetzelfde als een gelcrème?',
+        a: 'Jelly beschrijft hier de textuur van een serum. Een gelcrème gebruik je doorgaans op de plek van je gezichtscrème.',
+      },
+      {
+        q: 'Waar staan de verdikkers op het etiket?',
+        a: 'Bij MAUYI staan Cellulose Gum en Algin na Sodium PCA en vóór Lactobacillus Ferment Lysate. Je vindt de hele lijst bij de ingrediënten.',
+      },
     ],
-    image: '/jelly/textuur.webp',
   },
 ]
 
@@ -340,78 +479,101 @@ export type Competitor = {
   product: string
   type: string
   fragrance: string
-  strengths: string[]
-  pickThem: string[]
-  pickUs: string[]
+  summary: string
+  tip: string
   note: string
+  source: string
+  inci?: string
 }
 
-/** Facts below come from brand pages and public INCI databases (December 2026). Formulas change: always say "check het etiket". */
+// Each entry describes one identified variant. Keep the product link in sync with its INCI.
 export const competitors: Competitor[] = [
   {
-    slug: 'the-ordinary', brand: 'The Ordinary', product: 'Hyaluronic Acid 2% + B5',
-    type: 'Waterig serum met meerdere vormen hyaluronzuur en panthenol (B5). Sinds 2024 ook met ceramiden.',
-    fragrance: 'Parfumvrij volgens het merk',
-    strengths: ['Lage prijs per ml', 'Parfumvrij', 'Meerdere vormen hyaluronzuur'],
-    pickThem: ['je zo goedkoop mogelijk wilt hydrateren', 'je geurstoffen vermijdt'],
-    pickUs: ['je een stevigere gel wilt in plaats van een dun serum', 'je juist een serum met een zachte geur zoekt'],
-    note: 'Het serum is in 2024 vernieuwd. Op de verpakking staat of je de oude of nieuwe formule hebt.',
+    slug: 'the-ordinary',
+    brand: 'The Ordinary',
+    product: 'Hyaluronic Acid 2% + B5 (with Ceramides)',
+    type: 'Waterig serum met hyaluronzuur, ceramiden en provitamine B5.',
+    fragrance: 'Geen parfum vermeld',
+    summary:
+      'Deze variant van The Ordinary combineert meerdere vormen van hyaluronzuur met ceramiden en panthenol. Bij MAUYI geven algin en cellulosegom de gel zijn structuur. De formule bevat ook parfum en patchoeli-olie.',
+    tip: 'Geef je de voorkeur aan ceramiden en panthenol in dezelfde stap? Kijk dan naar de versie met ceramiden.',
+    note: 'De naam lijkt sterk op die van de Original Formulation. Controleer of er “with Ceramides” op je verpakking staat.',
+    source: 'https://theordinary.com/en-nl/hyaluronic-acid-2-b5-serum-with-ceramides-100637.html',
+    inci: 'https://www.douglas.nl/nl/p/5011256017',
   },
   {
-    slug: 'cerave', brand: 'CeraVe', product: 'Hydrating Hyaluronic Acid Serum',
-    type: 'Serum met hyaluronzuur, vitamine B5 en ceramiden.',
-    fragrance: 'Parfumvrij volgens het merk',
-    strengths: ['Ceramiden voor de huidbarrière', 'Parfumvrij', 'Breed verkrijgbaar bij drogisten'],
-    pickThem: ['je een gevoelige of eczeemgevoelige huid hebt', 'je ceramiden in je serum wilt'],
-    pickUs: ['je een lichtere, frissere gel zoekt', 'je al een crème met ceramiden gebruikt en geen dubbele lagen wilt'],
-    note: 'CeraVe richt zich op de huidbarrière. Gebruik je al een CeraVe-crème, dan zit je met ceramiden al goed.',
+    slug: 'cerave',
+    brand: 'CeraVe',
+    product: 'Hydrating Hyaluronic Acid Serum',
+    type: 'Hydraterend serum met ceramiden, hyaluronzuur en vitamine B5.',
+    fragrance: 'Parfumvrij',
+    summary:
+      'CeraVe combineert hyaluronzuur met ceramiden en geeft aan dat dit serum parfumvrij is. MAUYI combineert hyaluronzuur met glycerine en Sodium PCA in een geparfumeerde gel.',
+    tip: 'Kies je verzorging op de afwezigheid van parfum? Dan sluit dit serum van CeraVe beter aan op je wensen.',
+    note: 'CeraVe heeft ook hydraterende gezichtscrèmes. De ingrediënten hieronder horen bij het serum.',
+    source: 'https://www.cerave.nl/huidverzorging/serum-hydratant-acide-hyaluronique',
   },
   {
-    slug: 'la-roche-posay', brand: 'La Roche-Posay', product: 'Hyalu B5 Serum',
-    type: 'Serum met hyaluronzuur, vitamine B5 en madecassoside.',
-    fragrance: 'Parfumvrij volgens het merk',
-    strengths: ['Dermatologisch merk', 'Parfumvrij', 'Kalmerende madecassoside'],
-    pickThem: ['je huid snel rood of geprikkeld is', 'je het liefst bij de apotheek of drogist koopt'],
-    pickUs: ['je een gel wilt die minder rijk voelt', 'je geurstoffen goed verdraagt'],
-    note: 'La Roche-Posay is een apotheekmerk met een uitgebreide lijn. Vergelijk prijzen per ml, flaconformaten verschillen.',
+    slug: 'la-roche-posay',
+    brand: 'La Roche-Posay',
+    product: 'Hyalu B5 Suractivated Serum',
+    type: 'Serum met hyaluronzuur, panthenol en madecassoside.',
+    fragrance: 'Bevat parfum',
+    summary:
+      'Op beide etiketten staat parfum. Bij de Nederlandse Hyalu B5 Suractivated vind je ook panthenol en madecassoside. In Jelly Serum lees je onder meer Sodium PCA, algin en patchoeli-olie.',
+    tip: 'Let je op vitamine B5? Je herkent deze in de formule van La Roche-Posay aan de naam Panthenol. Als je parfum wilt vermijden, kun je beter verder vergelijken.',
+    note: 'We gebruiken de Nederlandse ingrediëntenlijst van Hyalu B5 Suractivated Serum. Andere versies, zoals oogproducten uit de Hyalu B5-lijn, hebben een eigen samenstelling.',
+    source: 'https://www.laroche-posay.nl/hyalu-b5/hyalu-b5-suractivated-serum',
   },
   {
-    slug: 'vichy', brand: 'Vichy', product: 'Minéral 89 Booster',
-    type: 'Gelachtige booster met vulkanisch water en hyaluronzuur.',
-    fragrance: 'Wordt als parfumvrij verkocht',
-    strengths: ['Bekend product met een lichte gel', 'Parfumvrij', 'Grote flaconformaten'],
-    pickThem: ['je een groot formaat wilt', 'je geurstoffen vermijdt'],
-    pickUs: ['je naast hyaluronzuur ook glycerine, Sodium PCA en fermentlysaat wilt', 'je liever bij een klein merk koopt dat je mail zelf beantwoordt'],
-    note: 'Minéral 89 en het Jelly Serum zijn qua gebruik vergelijkbaar: allebei een lichte gel vóór je crème.',
+    slug: 'vichy',
+    brand: 'Vichy',
+    product: 'Minéral 89 Booster',
+    type: 'Booster met vulkanisch water, glycerine en Sodium Hyaluronate.',
+    fragrance: 'Parfumvrij',
+    summary:
+      'De Minéral 89 Booster en Jelly Serum bevatten allebei glycerine en Sodium Hyaluronate. De booster van Vichy is parfumvrij. De gel van MAUYI bevat parfum en patchoeli-olie.',
+    tip: 'Heb je liever een pompje? Vichy beschrijft het gebruik met een pompje. De flacon van MAUYI heeft een pipet waarmee je druppels op je vingertoppen laat vallen.',
+    note: 'Kijk naar de Booster uit de Minéral 89-lijn. Er zijn ook crèmes en producten met een zonnefilter onder die naam.',
+    source: 'https://www.vichy.nl/alle-producten/huidverzorging/gezichtsserums/droge-huid/mineral-89-booster',
   },
   {
-    slug: 'neutrogena', brand: 'Neutrogena', product: 'Hydro Boost Water Gel',
-    type: 'Gel-crème met hyaluronzuur. Dit is een dagcrème, geen serum.',
-    fragrance: 'Klassieke versie met parfum, er is ook een parfumvrije variant',
-    strengths: ['Betaalbaar', 'Combineert hydratatie en crème in één', 'Overal verkrijgbaar'],
-    pickThem: ['je maar één product wilt gebruiken', 'je een vette huid hebt en geen extra laag wilt'],
-    pickUs: ['je een serum ónder je crème wilt', 'je huid aan het eind van de dag trekt, ondanks je gel-crème'],
-    note: 'Hydro Boost en het Jelly Serum zijn geen alternatieven maar buren: de gel-crème kan prima óver het serum.',
+    slug: 'neutrogena',
+    brand: 'Neutrogena',
+    product: 'Hydro Boost Water Gel',
+    type: 'Hydraterende gelcrème met glycerine, dimethicone en hyaluronzuur.',
+    fragrance: 'Bevat parfum',
+    summary:
+      'Hydro Boost Water Gel is een gelcrème. Je kunt hem dus op de plek van je gezichtscrème gebruiken. Jelly Serum is een gel die je vóór je eigen crème aanbrengt. Bij beide staat parfum op het etiket.',
+    tip: 'Wil je na het wassen van je gezicht één hydraterend product gebruiken? Kijk dan eerst naar de gelcrème. Als je al een crème hebt die je graag gebruikt, kun je een serum eronder overwegen.',
+    note: 'Bron voor de Water Gel is de Britse productpagina. Beschikbaarheid en samenstelling kunnen per land verschillen. Controleer bij aankoop je lokale verpakking.',
+    source: 'https://www.neutrogena.co.uk/skincare/moisturisers/hydro-boost-water-gel',
   },
   {
-    slug: 'paulas-choice', brand: "Paula's Choice", product: 'Hyaluronic Acid Booster',
-    type: 'Lichte booster met hyaluronzuur, bedoeld om los te gebruiken of door je crème te mengen.',
-    fragrance: 'Parfumvrij volgens het merk',
-    strengths: ['Flexibel: los of door je crème', 'Parfumvrij', 'Uitgebreide ingrediëntuitleg op de site'],
-    pickThem: ['je je bestaande crème wilt opwaarderen', 'je geurstoffen vermijdt'],
-    pickUs: ['je een aparte serumstap met een gelgevoel wilt', 'je een prijs inclusief bezorging zoekt, zonder minimumbedrag'],
-    note: 'Een booster gebruik je vaak in kleine hoeveelheden. Reken de prijs per toepassing uit, niet alleen per ml.',
+    slug: 'paulas-choice',
+    brand: 'Paula’s Choice',
+    product: 'Hyaluronic Acid Booster',
+    type: 'Booster met onder meer hyaluronzuur, glycerine en ceramiden.',
+    fragrance: 'Parfumvrij',
+    summary:
+      'De booster van Paula’s Choice kun je volgens het merk apart gebruiken of door je serum of nachtcrème mengen. Jelly Serum is bedoeld als losse laag tussen het reinigen en je crème.',
+    tip: 'Zoek je een parfumvrije booster om door je nachtcrème te mengen? Paula’s Choice geeft hiervoor een gebruiksaanwijzing op de productpagina.',
+    note: 'Gebruik de instructies van de betreffende booster. Dat je één product kunt mengen, geldt niet automatisch voor andere producten.',
+    source: 'https://www.paulaschoice.nl/nl/hyaluronic-acid-booster/m7860.html',
   },
   {
-    slug: 'indeed-labs', brand: 'Indeed Labs', product: 'Hydraluron Moisture Serum',
-    type: 'Serum met verschillende vormen hyaluronzuur.',
-    fragrance: 'Controleer het etiket van je verpakking',
-    strengths: ['Specialist in hyaluronzuur', 'Lichte textuur', 'Verkrijgbaar bij drogisten'],
-    pickThem: ['je een merk wilt dat volledig om hyaluronzuur draait', 'je graag bij de drogist koopt'],
-    pickUs: ['je een formule wilt met meerdere vochtbinders naast hyaluronzuur', 'je de helft pas na levering wilt betalen'],
-    note: 'Indeed Labs past formules regelmatig aan. Lees de ingrediëntenlijst op het doosje.',
+    slug: 'indeed-labs',
+    brand: 'Indeed Labs',
+    product: 'Hydraluron Moisture Serum',
+    type: 'Serum op waterbasis met Sodium Hyaluronate en een extract van rode alg.',
+    fragrance: 'Parfumvrij',
+    summary:
+      'Beide producten hebben een geltextuur. Indeed Labs vermeldt een parfumvrije formule met Sodium Hyaluronate en rode-algenextract. In het Jelly Serum zitten twee vormen van hyaluronzuur en parfum.',
+    tip: 'Wie de textuur van een gel zoekt én parfum vermijdt, kan de Hydraluron Moisture Serum bekijken.',
+    note: 'De vergelijking gaat over het serum. De producten met vergelijkbare namen uit de Hydraluron-lijn hebben elk een eigen etiket.',
+    source: 'https://indeedlabs.com/products/hydraluron-moisture-serum',
   },
 ]
 
-export const competitorBySlug = (slug: string) => competitors.find(c => c.slug === slug)
-export const guideBySlug = (slug: string) => guides.find(g => g.slug === slug)
+export const competitorBySlug = (slug: string) => competitors.find((c) => c.slug === slug)
+export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug)

@@ -1,32 +1,181 @@
 'use client'
 
 import Image from 'next/image'
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect, type MouseEvent, type KeyboardEvent, type TouchEvent } from 'react'
+import { Close, Zoom } from '@/components/mauyi/icons'
 
 const views = [
-  { src: '/jelly/hero.webp', label: 'Flacon en doos', alt: 'De MAUYI Jelly Serum pipetflacon naast het doosje op travertin' },
-  { src: '/jelly/product.webp', label: 'Flacon', alt: 'De MAUYI Jelly Serum glazen pipetflacon van 30 ml in zonlicht' },
-  { src: '/jelly/flacon-en-doos.webp', label: 'Verpakking', alt: 'De MAUYI-flacon en het doosje op een lichte achtergrond' },
-  { src: '/jelly/achterzijde.webp', label: 'Achterzijde', alt: 'Achterkant van het MAUYI-doosje en de flacon met etiket' },
-  { src: '/jelly/campagne.webp', label: 'Campagnebeeld', alt: 'Campagnebeeld van het Jelly Serum op een donkere steen' },
-  { src: '/jelly/textuur.webp', label: 'Textuurbeeld', alt: 'Illustratief textuurbeeld van een pipet boven heldere gel' },
+  {
+    src: '/jelly/flacon-en-doos.webp',
+    label: 'Flacon en doos',
+    alt: 'Voorkant van de witte MAUYI-verpakking en glazen pipetflacon',
+  },
+  {
+    src: '/jelly/in-de-hand.webp',
+    label: 'In de hand',
+    alt: 'De flacon van 30 ml tussen duim en wijsvinger',
+  },
+  {
+    src: '/jelly/druppel.webp',
+    label: 'Textuur',
+    alt: 'Een transparante druppel aan het uiteinde van een pipet',
+  },
+  { src: '/jelly/aanbrengen.webp', label: 'Aanbrengen', alt: 'Een dun laagje gel op de wang' },
+  {
+    src: '/jelly/achterzijde.webp',
+    label: 'Achterzijde',
+    alt: 'De ingrediënten en productgegevens op de achterkant van de verpakking',
+  },
 ]
 
 export default function ProductGallery() {
   const [active, setActive] = useState(0)
+  const [zoomed, setZoomed] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
-  const view = views[active]
-  return <section className="product-gallery" aria-label="Productbeelden">
-    <button className={'product-gallery-stage' + (active === 2 || active === 3 ? ' packaging' : ' editorial')} onClick={() => dialog.current?.showModal()} aria-label={view.label+' vergroten'}>
-      <Image key={view.src} src={view.src} alt={view.alt} fill sizes="(max-width: 760px) 100vw, 53vw" priority={active===0}/>
-      <span className="product-gallery-zoom" aria-hidden="true">Vergroten</span>
-    </button>
-    <div className="product-gallery-choices" role="group" aria-label="Kies een beeld">
-      {views.map((v, index) => <button key={v.src} aria-pressed={index===active} onClick={()=>setActive(index)} aria-label={v.label}><Image src={v.src} alt="" width={50} height={50} sizes="50px"/><span>{v.label}</span></button>)}
-    </div>
-    <dialog ref={dialog} className="product-gallery-dialog" aria-label={view.label} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
-      <button onClick={()=>dialog.current?.close()} autoFocus>Sluiten</button>
-      <Image src={view.src} alt={view.alt} width={1200} height={1200} sizes="90vw"/>
-    </dialog>
-  </section>
+  const start = useRef<{ x: number; y: number } | null>(null)
+  const current = views[active]
+
+  function toggleZoom(event: MouseEvent<HTMLButtonElement>) {
+    const button = event.currentTarget
+    const viewport = button.parentElement
+    const img = button.querySelector('img')
+    if (!viewport || !img?.naturalWidth || !img.naturalHeight) return
+    const rect = img.getBoundingClientRect()
+    const scale = Math.min(rect.width / img.naturalWidth, rect.height / img.naturalHeight)
+    const x = event.detail
+      ? 0.5 + (event.clientX - rect.left - rect.width / 2) / (img.naturalWidth * scale)
+      : 0.5
+    const y = event.detail
+      ? 0.5 + (event.clientY - rect.top - rect.height / 2) / (img.naturalHeight * scale)
+      : 0.5
+    setZoomed(!zoomed)
+    requestAnimationFrame(() => {
+      viewport.scrollLeft = zoomed ? 0 : x * viewport.scrollWidth - viewport.clientWidth / 2
+      viewport.scrollTop = zoomed ? 0 : y * viewport.scrollHeight - viewport.clientHeight / 2
+    })
+  }
+
+  function select(index: number) {
+    setActive((index + views.length) % views.length)
+    setZoomed(false)
+  }
+
+  function onKey(event: KeyboardEvent) {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      select(active + (event.key === 'ArrowRight' ? 1 : -1))
+    }
+  }
+
+  function touchStart(event: TouchEvent) {
+    const point = event.touches[0]
+    start.current = event.touches.length === 1 && !zoomed ? { x: point.clientX, y: point.clientY } : null
+  }
+
+  function touchEnd(event: TouchEvent) {
+    if (!start.current || !event.changedTouches.length) return
+    const dx = event.changedTouches[0].clientX - start.current.x
+    const dy = event.changedTouches[0].clientY - start.current.y
+    start.current = null
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) select(active + (dx < 0 ? 1 : -1))
+  }
+
+  function thumbnails() {
+    return (
+      <div className="product-thumbs" role="group" aria-label="Kies een beeld">
+        {views.map((view, index) => (
+          <button
+            key={view.src}
+            type="button"
+            aria-pressed={index === active}
+            aria-label={view.label}
+            onClick={() => select(index)}
+          >
+            <Image src={view.src} alt="" width={84} height={96} sizes="84px" />
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  return (
+    <section className="product-gallery" aria-label="Productbeelden" onKeyDown={onKey}>
+      <button
+        type="button"
+        className="gallery-stage"
+        onTouchStart={touchStart}
+        onTouchEnd={touchEnd}
+        aria-haspopup="dialog"
+        aria-label={current.label + ' vergroten'}
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true })
+          dialog.current?.showModal()
+        }}
+      >
+        <Image
+          key={current.src}
+          src={current.src}
+          alt={current.alt}
+          fill
+          sizes="(max-width: 800px) 100vw, 45vw"
+          priority={active === 0}
+        />
+        <span className="gallery-lens">
+          <Zoom />
+        </span>
+        <span className="sr-only" aria-live="polite">
+          {current.label}, {active + 1} van {views.length}
+        </span>
+      </button>
+      {thumbnails()}
+      <dialog
+        ref={dialog}
+        className="gallery-lightbox"
+        aria-label="Vergrote productbeelden"
+        onClose={() => setZoomed(false)}
+      >
+        <div className="lightbox-head">
+          <span aria-live="polite">
+            {current.label} &nbsp; {active + 1} / {views.length}
+          </span>
+          <button
+            type="button"
+            aria-label="Sluiten"
+            className="icon-control"
+            onClick={() => dialog.current?.close()}
+          >
+            <Close />
+          </button>
+        </div>
+        <div className="lightbox-scroll" key={current.src} onTouchStart={touchStart} onTouchEnd={touchEnd}>
+          <button
+            type="button"
+            className={'lightbox-image' + (zoomed ? ' enlarged' : '')}
+            onClick={toggleZoom}
+            aria-label={zoomed ? 'Uitzoomen' : 'Verder inzoomen'}
+          >
+            <Image src={current.src} alt={current.alt} width={1300} height={1450} unoptimized />
+          </button>
+        </div>
+        {thumbnails()}
+      </dialog>
+    </section>
+  )
+}
+
+export function ProductTargets() {
+  useEffect(() => {
+    function reveal() {
+      const hash = window.location.hash
+      if (!['#formule', '#levering', '#bezorging', '#proefbestelling'].includes(hash)) return
+      const panel = document.getElementById(hash.slice(1))?.closest('details')
+      if (!panel) return
+      panel.open = true
+      requestAnimationFrame(() => panel.scrollIntoView({ block: 'start' }))
+    }
+    reveal()
+    window.addEventListener('hashchange', reveal)
+    return () => window.removeEventListener('hashchange', reveal)
+  }, [])
+  return null
 }

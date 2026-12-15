@@ -1,16 +1,19 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import { Frame } from '@/components/jelly/Store'
 import OrderConfirmedContent from './OrderConfirmedContent'
 
 export const metadata: Metadata = {
-  title: 'Bestelling bevestigd — MAUYI',
+  title: 'Je bestelling',
   robots: { index: false, follow: false },
 }
 
 export default function OrderConfirmedPage() {
   return (
-    <Suspense>
-      <OrderConfirmedContent />
-    </Suspense>
+    <Frame>
+      <Suspense>
+        <OrderConfirmedContent />
+      </Suspense>
+    </Frame>
   )
 }

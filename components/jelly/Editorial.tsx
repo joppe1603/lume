@@ -1,28 +1,76 @@
 import Link from 'next/link'
-import './editorial.css'
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { Frame } from './Store'
-import { JELLY_URL } from '@/lib/jelly'
+import { JELLY_URL, JELLY_PRICE } from '@/lib/jelly'
+import './editorial.css'
 
 type Story = {
-  category: string
   title: string
-  accent: string
   intro: string
-  image: string
-  alt: string
+  image?: string
+  alt?: string
   children: ReactNode
-  next: {href: string, label: string}
+  actions?: ReactNode
+  next?: { href: string; label: string }
+  product?: string
 }
-export default function Editorial({ category, title, accent, intro, image, alt, children, next }: Story) {
-  return <Frame><main className="ma-story" data-service={category === 'Klantenservice' || undefined}>
-    <header className="ma-story-head"><div><p className="j-kicker">{category}</p><h1>{title} <i>{accent}</i></h1><p>{intro}</p></div>
-      <figure><Image src={image} alt={alt} fill sizes="(max-width: 700px) 100vw, 45vw" priority/></figure></header>
-    <div className="ma-story-body">{children}</div>
-    <aside className="ma-story-next"><Link href={next.href}>{next.label}</Link></aside>
-  </main></Frame>
+
+export default function Editorial({ title, intro, image, alt, children, actions, next, product }: Story) {
+  return (
+    <Frame>
+      <main className="story">
+        <header className={image ? 'story-hero' : 'service-intro'}>
+          <div>
+            <h1>{title}</h1>
+            <p className="lead">{intro}</p>
+            {actions && <div className="action-row">{actions}</div>}
+          </div>
+          {image && (
+            <figure>
+              <Image src={image} alt={alt || ''} fill sizes="(max-width: 720px) 100vw, 46vw" priority />
+            </figure>
+          )}
+        </header>
+        <div className="story-body">{children}</div>
+        {product && <ProductLink via={product} next={next} />}
+        {next && !product && (
+          <div className="service-next">
+            <Link className="action action-outline" href={next.href}>
+              {next.label}
+            </Link>
+          </div>
+        )}
+      </main>
+    </Frame>
+  )
 }
-export function ProductLink({via}:{via:string}) {
-  return <Link className="ma-story-link" href={JELLY_URL+'?via='+via}>Ontdek het Jelly Serum</Link>
+
+function ProductLink({ via, next }: { via: string; next?: Story['next'] }) {
+  return (
+    <aside className="story-product" aria-label="Het serum">
+      <figure>
+        <Image
+          src="/jelly/flacon-en-doos.webp"
+          alt="Jelly Serum in de MAUYI-verpakking"
+          fill
+          sizes="(max-width: 720px) 100vw, 40vw"
+        />
+      </figure>
+      <div>
+        <h2 className="heading">Jelly Serum</h2>
+        <p className="lead">€{JELLY_PRICE} voor 30 ml, inclusief bezorging in Nederland</p>
+        <div className="action-row">
+          <Link className="action" href={JELLY_URL + '?via=' + via}>
+            Bekijk het serum
+          </Link>
+          {next && (
+            <Link className="text-link" href={next.href}>
+              {next.label}
+            </Link>
+          )}
+        </div>
+      </div>
+    </aside>
+  )
 }

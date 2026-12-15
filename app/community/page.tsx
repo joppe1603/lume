@@ -2,14 +2,65 @@ import Link from 'next/link'
 import Editorial from '@/components/jelly/Editorial'
 import { pageMetadata } from '@/lib/site-metadata'
 
-const description = 'Een vraag over het Jelly Serum of hulp bij een levering? Hier vind je het e-mailadres van MAUYI en de informatie over bezorging en retourneren.'
-export const metadata = pageMetadata('/community', 'Contact met MAUYI', description, '/editorial-skin.jpg')
+const description =
+  'Een vraag over het Jelly Serum of hulp bij een levering? Hier vind je het e-mailadres van MAUYI en de informatie over bezorging en retourneren.'
+export const metadata = pageMetadata('/community', 'Contact met MAUYI', description)
 
 export default function ContactPage() {
-  return <Editorial category="Klantenservice" title="Contact met" accent="MAUYI." intro="Twijfel je over een ingrediënt of heb je een vraag over je bestelling? Mail ons gerust."
-    image="/editorial-skin.jpg" alt="Huid in zacht daglicht" next={{href:'/faq',label:'Bekijk alle veelgestelde vragen'}}>
-    <section><h2>Stuur ons een e-mail</h2><p>Je bereikt ons op <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a>. Gaat het over een bestelling? Vermeld je bestelnummer, zodat we die kunnen terugvinden.</p></section>
-    <section><h2>Hulp bij je levering</h2><p>Wil je weten wanneer je pakket komt, een beschadiging melden of je flacon terugsturen? Op één pagina lees je welke stappen je kunt nemen.</p><Link className="ma-story-link" href="/retourbeleid">Naar verzending en retourneren</Link></section>
-    <section><h2>Een vraag over de formule?</h2><p>Op de ingrediëntenpagina staat de volledige lijst, met uitleg over de geur en de geltextuur.</p><Link className="ma-story-link" href="/ingredients">Lees het etiket</Link></section>
-  </Editorial>
+  return (
+    <Editorial
+      title="Hoe kunnen we je helpen?"
+      intro="Stel je vraag aan MAUYI via hallo@mauyi.nl. Gaat het om een bestelling? Stuur je bestelnummer mee, dan kunnen we meteen met je meekijken."
+      actions={
+        <a className="action" href="mailto:hallo@mauyi.nl">
+          Mail MAUYI
+        </a>
+      }
+      next={{ href: '/faq', label: 'Bekijk alle veelgestelde vragen' }}
+    >
+      <section>
+        <h2>Over het serum</h2>
+        <p>
+          Benieuwd naar de geur van het serum of de volgorde van je routine? Bekijk de ingrediënten op het
+          doosje of lees hoe je de gel aanbrengt.
+        </p>
+        <nav className="story-nav" aria-label="Over het serum">
+          <Link href="/ingredients#inci">Ingrediënten</Link>
+          <Link href="/routine">Gebruik</Link>
+          <Link href="/serumtest">Serumtest</Link>
+        </nav>
+      </section>
+      <section>
+        <h2>Over een bestelling</h2>
+        <p>
+          Is een pakket beschadigd aangekomen, heb je een andere flacon ontvangen of wil je je bestelling
+          terugsturen? Mail ons wat er aan de hand is. Een foto kan helpen bij een beschadiging.
+        </p>
+        <nav className="story-nav" aria-label="Bestellingen">
+          <Link href="/retourbeleid">Verzending en retour</Link>
+          <a href="mailto:hallo@mauyi.nl?subject=Vraag%20over%20mijn%20bestelling">Mail over je bestelling</a>
+        </nav>
+      </section>
+      <section>
+        <h2>Pers en publicatie</h2>
+        <p>
+          Vraag beeld of productinformatie aan voor je artikel. Vermeld de naam van je publicatie en je
+          deadline.
+        </p>
+        <Link className="text-link" href="/press">
+          Naar persinformatie
+        </Link>
+      </section>
+      <section>
+        <h2>Wie zit er achter MAUYI?</h2>
+        <p>
+          MAUYI is een merk van Clamz uit Alphen aan den Rijn. Clamz staat bij de Kamer van Koophandel
+          ingeschreven onder nummer 42225744.
+        </p>
+        <a className="text-link" href="https://clamz.nl/contact">
+          Bedrijfsgegevens van Clamz
+        </a>
+      </section>
+    </Editorial>
+  )
 }

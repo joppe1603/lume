@@ -1,25 +1,42 @@
 import Link from 'next/link'
 import { HUB_URL, guides } from '@/lib/seo-pages'
-import { Arrow } from './icons'
 
-/** Sends readers of older Journal articles to the closest hyaluronic guide, so their traffic reaches the product route. */
 const rules: [RegExp, string][] = [
   [/retinol|bakuchiol/, 'met-retinol'],
   [/niacinamide/, 'met-niacinamide'],
-  [/droge|vochtarm/, 'vochtarme-huid'],
-  [/volgorde|routine|opbouwen/, 'ochtend-of-avond'],
-  [/vitamine-?c|spf|zon/, 'ochtend-of-avond'],
+  [/droge|vochtarm|barriere/, 'vochtarme-huid'],
+  [/volgorde|routine|opbouwen|vitamine-?c|spf|zon/, 'ochtend-of-avond'],
   [/porie|acne|puist|vet/, 'vette-huid'],
 ]
 
 export default function GuideBridge({ slug }: { slug: string }) {
+  if (/zwangerschap|littekens|bijwerkingen|pigmentvlekken/.test(slug)) {
+    return (
+      <aside className="reading-bridge">
+        <h2>Je dagelijkse verzorging</h2>
+        <p>Lees welke stappen bij elkaar passen en waar je bij een gevoelige huid op kunt letten.</p>
+        <Link className="text-link" href="/journal/waarom-minder-beter-werkt">
+          Lees over een korte routine
+        </Link>
+      </aside>
+    )
+  }
   const match = rules.find(([re]) => re.test(slug))
-  const guide = guides.find(g => g.slug === match?.[1])
-  const href = guide ? `${HUB_URL}/${guide.slug}` : HUB_URL
-  const title = guide ? `${guide.title} ${guide.accent}` : 'Hyaluronzuur serum: zo kies je er een'
-  return <aside className="mx-bridge">
-    <p className="mx-kicker">Verder in je routine</p>
-    <Link href={href + '?via=journal-' + slug}><strong>{title}</strong><span>{guide ? guide.answer.split('. ')[0] + '.' : 'Waar je op let en acht producten eerlijk vergeleken.'}</span><Arrow/></Link>
-    <Link className="mx-link" href={'/serumtest?via=journal-' + slug}>Of doe de serumtest: past een hyaluronzuur-gel bij jou?</Link>
-  </aside>
+  const guide = guides.find((g) => g.slug === match?.[1])
+  const href = guide ? HUB_URL + '/' + guide.slug : HUB_URL
+  const title = guide ? guide.title + ' ' + guide.accent : 'Een serum met hyaluronzuur kiezen'
+  return (
+    <aside className="reading-bridge">
+      <h2>{title}</h2>
+      <p>{guide ? guide.answer : 'Vergelijk acht producten op formule, textuur en geur.'}</p>
+      <div className="action-row">
+        <Link className="action action-outline" href={href + '?via=journal-' + slug}>
+          Lees de gids
+        </Link>
+        <Link className="text-link" href={'/serumtest?via=journal-' + slug}>
+          Doe de serumtest
+        </Link>
+      </div>
+    </aside>
+  )
 }

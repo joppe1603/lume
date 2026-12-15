@@ -1,19 +1,61 @@
 export const JELLY_URL = '/products/jelly-serum'
 export const JELLY_PRICE = 52
-export const JELLY_INCI = 'Aqua/Water, Alcohol, Glycerin, Sodium PCA, Cellulose Gum, Algin, Lactobacillus Ferment Lysate, Parfum/Fragrance, Sodium Phytate, Potassium Sorbate, Sodium Benzoate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Pogostemon Cablin Oil'
-export const jellyGuides = [
-  { slug: 'hyaluronzuur-serum-gids', name: 'Wat doet hyaluronzuur?', image: '/jelly/textuur.webp' },
-  { slug: 'huidverzorging-routine-ochtend-avond', name: 'Wanneer gebruik je een serum?', image: '/jelly/ritueel.webp' },
-  { slug: 'huidbarriere-herstellen', name: 'Hoe werkt je huidbarrière?', image: '/journal-barriere.jpg' },
-]
-export const JELLY_PRICE_PER_ML = '1,73'
 export const JELLY_HALF = JELLY_PRICE / 2
+export const JELLY_PRICE_PER_ML = (JELLY_PRICE / 30).toFixed(2).replace('.', ',')
+export const JELLY_INCI =
+  'Aqua/Water, Alcohol, Glycerin, Sodium PCA, Cellulose Gum, Algin, Lactobacillus Ferment Lysate, Parfum/Fragrance, Sodium Phytate, Potassium Sorbate, Sodium Benzoate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Pogostemon Cablin Oil'
 
-export const jellyFaq = [
-  { q: 'Wanneer gebruik ik het Jelly Serum?', a: 'Na het reinigen en vóór je crème. Verdeel een dunne laag over je schone gezicht en breng daarna je vertrouwde crème aan. Gebruik je het in de ochtend, sluit dan af met zonbescherming.' },
-  { q: 'Hoe werkt betalen in twee delen?', a: 'Je betaalt €26 bij je bestelling. Zodra je flacon is bezorgd, ontvang je een betaallink voor de tweede €26. Liever alles in één keer? Kies dan €52 ineens. Betalen gaat via iDEAL.' },
-  { q: 'Wanneer heb ik mijn serum in huis?', a: 'Na je betaling geven we de bestelling vrij bij onze producent in Letland. Vanaf dat moment duren productie en bezorging doorgaans zes werkdagen. Je krijgt de verzendgegevens per e-mail.' },
-  { q: 'Zit er parfum of alcohol in?', a: 'Ja. Op het etiket staan alcohol, parfum en patchoeli-olie, die de jelly een zachte geur geven. De volledige ingrediëntenlijst staat op de productpagina. Vermijd je geurstoffen, kies dan een parfumvrij serum.' },
-  { q: 'Kan ik mijn bestelling retourneren?', a: 'Je hebt 14 dagen bedenktijd na ontvangst. Meld je retour via hallo@mauyi.nl. Laat een eventuele hygiëneverzegeling intact; de kosten voor terugzending zijn voor jezelf.' },
-  { q: 'Waar wordt het Jelly Serum gemaakt?', a: 'In Letland, binnen de EU. Je ontvangt één glazen pipetflacon van 30 ml in een MAUYI-doosje, inclusief bezorging in Nederland.' },
+export const jellyGuides = [
+  {
+    slug: 'hyaluronzuur-serum-gids',
+    name: 'Wat doet hyaluronzuur?',
+    image: '/jelly/gel.webp',
+    topic: 'Ingrediënten',
+  },
+  {
+    slug: 'huidverzorging-routine-ochtend-avond',
+    name: 'Wanneer gebruik je een serum?',
+    image: '/jelly/ritueel.webp',
+    topic: 'Routine',
+  },
+  {
+    slug: 'huidbarriere-herstellen',
+    name: 'Hoe verzorg je een droge huid?',
+    image: '/journal-barriere.jpg',
+    topic: 'Huidverzorging',
+  },
 ]
+
+export function jellyFaq(sales: boolean) {
+  return [
+    sales
+      ? {
+          q: 'Kan ik in twee delen betalen?',
+          a: 'Ja. Je kunt €26 bij je bestelling betalen en €26 na ontvangst, of meteen de volledige €52. Na levering ontvang je een betaallink voor het eventuele restant.',
+        }
+      : {
+          q: 'Wanneer kan ik het serum bestellen?',
+          a: 'De verkoopdatum is nog niet bekend. Laat je e-mailadres achter als je één bericht wilt zodra de verkoop begint. Je reserveert daarmee geen flacon.',
+        },
+    {
+      q: 'Waar past het serum in mijn routine?',
+      a: 'Na het reinigen en vóór je gezichtscrème. Verdeel met je vingertoppen een dunne laag over je gezicht. Gebruik je het ’s ochtends, sluit dan af met zonbescherming.',
+    },
+    {
+      q: 'Zit er parfum of alcohol in?',
+      a: 'Ja, de gel bevat alcohol, parfum en patchoeli-olie. Als je geurstoffen vermijdt, past een parfumvrij serum beter bij je.',
+    },
+    {
+      q: 'Wat krijg ik voor €52?',
+      a: 'Je krijgt een glazen pipetflacon van 30 ml in een kartonnen doosje. De prijs is inclusief btw en standaardbezorging in Nederland. Het serum wordt gemaakt in Letland.',
+    },
+    {
+      q: 'Hoe lang duurt de bezorging?',
+      a: 'Zodra je betaling binnen is, geven we de bestelling door aan onze producent. Reken vanaf dat moment op ongeveer zes werkdagen voor de verwerking en bezorging. We mailen je de verzendgegevens.',
+    },
+    {
+      q: 'Hoe meld ik een retour aan?',
+      a: 'Mail binnen 14 dagen na ontvangst je naam en bestelnummer naar hallo@mauyi.nl. We sturen je het retouradres. Laat een eventuele hygiëneverzegeling intact. Bij een gewone retour betaal je de terugzending zelf.',
+    },
+  ]
+}

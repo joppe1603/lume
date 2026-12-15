@@ -1,13 +1,98 @@
+import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
-import Editorial, { ProductLink } from '@/components/jelly/Editorial'
+import Editorial from '@/components/jelly/Editorial'
 import { JELLY_INCI } from '@/lib/jelly'
-export const metadata = pageMetadata('/ingredients', 'Ingrediënten van het Jelly Serum en de volledige INCI-lijst', 'De textuur, de vochtbinders en de geur van het Jelly Serum, uitgelegd aan de hand van de ingrediëntenlijst.', '/jelly/textuur.webp')
+import { Plus } from '@/components/mauyi/icons'
+
+export const metadata = pageMetadata(
+  '/ingredients',
+  'Ingrediënten van het Jelly Serum en de volledige INCI-lijst',
+  'Lees welke ingrediënten vocht helpen vasthouden, waar de geltextuur vandaan komt en welke geurstoffen er in het MAUYI Jelly Serum zitten.',
+  '/jelly/druppel.webp',
+)
+
+const groups = [
+  [
+    'Glycerin en Sodium PCA',
+    'Glycerine en Sodium PCA zijn vochtbinders. Ze helpen de bovenste laag van je huid water vast te houden.',
+  ],
+  [
+    'Hydrolyzed Hyaluronic Acid en Sodium Hyaluronate',
+    'Twee vormen van hyaluronzuur. De eerste is opgesplitst in kleinere deeltjes, de tweede is het natriumzout van hyaluronzuur. Beide binden water.',
+  ],
+  [
+    'Cellulose Gum en Algin',
+    'Deze twee ingrediënten maken de waterige basis dikker. Daardoor blijft de gel even als een druppel op je vingertop liggen.',
+  ],
+  [
+    'Aqua/Water en Alcohol',
+    'Water vormt de basis van de gel. Alcohol staat als tweede op het etiket. Het kan in verzorgingsproducten onder meer als oplosmiddel dienen.',
+  ],
+  [
+    'Parfum/Fragrance en Pogostemon Cablin Oil',
+    'De gel bevat parfum en patchoeli-olie. Die laatste herken je aan de botanische naam Pogostemon Cablin Oil. Kies een parfumvrije optie als je geurstoffen wilt vermijden.',
+  ],
+  [
+    'Lactobacillus Ferment Lysate',
+    'Dit ingrediënt is afkomstig van een fermentatie met melkzuurbacteriën. De naam verwijst naar de bestanddelen van die bacteriën.',
+  ],
+  [
+    'Sodium Phytate, Potassium Sorbate en Sodium Benzoate',
+    'Sodium Phytate bindt metaalionen. Potassium Sorbate en Sodium Benzoate zijn conserveermiddelen die de formule helpen beschermen tegen bederf.',
+  ],
+]
+
 export default function Page() {
-  return <Editorial category="De ingrediënten" title="Wat zit er" accent="in de flacon?" intro="De textuur, de vochtbinders en de geur van het Jelly Serum, uitgelegd aan de hand van de ingrediëntenlijst." image="/jelly/textuur.webp" alt="Redactioneel detail van een pipet en heldere gel" next={{href:"/journal/hyaluronzuur-serum-gids",label:"Lees de gids over hyaluronzuur"}}>
-    <section><h2>Glycerine en Sodium PCA</h2><p>Deze vochtbindende ingrediënten helpen water vast te houden in de bovenste huidlaag. Op het etiket vind je ze als Glycerin en Sodium PCA.</p></section>
-    <section><h2>Twee vormen van hyaluronzuur</h2><p>Hydrolyzed Hyaluronic Acid en Sodium Hyaluronate zijn de twee vormen in deze formule. Samen met de andere vochtbinders geven ze het serum zijn hydraterende karakter.</p></section>
-    <section><h2>Geltextuur en geur</h2><p>Cellulose Gum en Algin geven de formule structuur. Je vindt ook Lactobacillus Ferment Lysate op het etiket. De formule bevat alcohol, parfum en patchoeli-olie.</p></section>
-    <section id="inci"><h2>De volledige ingrediëntenlijst</h2><p>{JELLY_INCI}.</p><p>Vermijd je parfum? Let dan ook op de vermelding van patchoeli-olie aan het eind van het etiket.</p></section>
-    <ProductLink via="ingredients"/>
-  </Editorial>
+  return (
+    <Editorial
+      title="Wat zit er in de flacon?"
+      intro="Veertien ingrediënten geven het Jelly Serum zijn textuur, geur en hydraterende werking. Hier lees je wat de namen op het doosje betekenen."
+      image="/jelly/druppel.webp"
+      alt="Een druppel gel aan het uiteinde van een pipet"
+      actions={
+        <nav className="story-nav" aria-label="Op deze pagina">
+          <a href="#uitleg">Uitleg per ingrediënt</a>
+          <a href="#inci">Volledige INCI-lijst</a>
+        </nav>
+      }
+      product="ingredients"
+      next={{ href: '/science', label: 'Hoe ontstaat de gel?' }}
+    >
+      <section id="uitleg">
+        <h2>Van glycerine tot patchoeli</h2>
+        <div className="accordions">
+          {groups.map(([name, text]) => (
+            <details key={name}>
+              <summary>
+                {name}
+                <Plus size={19} />
+              </summary>
+              <p>{text}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section id="inci">
+        <h2>De volledige INCI-lijst</h2>
+        <p lang="en">{JELLY_INCI}.</p>
+        <p>
+          INCI is de internationale naamgeving voor cosmetica-ingrediënten. De volgorde hierboven volgt het
+          etiket van het Jelly Serum. Controleer bij ontvangst ook het doosje van je eigen flacon.
+        </p>
+        <Link className="text-link" href="/products/jelly-serum?via=ingredients#formule">
+          Bekijk de verpakking en de formule
+        </Link>
+      </section>
+      <section id="geur">
+        <h2>Gebruik je liever parfumvrij?</h2>
+        <p>
+          In dit serum zitten parfum en patchoeli-olie. In de vergelijking kun je per product zien wat er op
+          het etiket staat.
+        </p>
+        <Link className="text-link" href="/hyaluronzuur-serum#vergelijken">
+          Vergelijk serums op geur en textuur
+        </Link>
+      </section>
+    </Editorial>
+  )
 }

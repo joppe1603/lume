@@ -3,7 +3,8 @@ import { JELLY_URL } from '@/lib/jelly'
 
 const labels: Record<string, string> = {
   [JELLY_URL]: 'Jelly Serum',
-  '/routine': 'De routine',
+  '/routine': 'Routine',
+  '/serumtest': 'Serumtest',
   '/ingredients': 'Ingrediënten',
   '/science': 'De formule',
   '/alternatives': 'Serums vergelijken',
@@ -35,16 +36,25 @@ export default function Breadcrumbs({ path }: { path: string }) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: trail.map(({ href, label }, index) => ({
-      '@type': 'ListItem', position: index + 1, name: label, item: 'https://mauyi.nl' + href,
+      '@type': 'ListItem',
+      position: index + 1,
+      name: label,
+      item: 'https://mauyi.nl' + href,
     })),
   }
-  return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-    <nav className="ma-breadcrumbs" aria-label="Kruimelpad">
-      <ol>{trail.map(({ href, label }, index) => <li key={href}>
-        {index > 0 && <span aria-hidden="true">/</span>}
-        {href === path ? <span aria-current="page">{label}</span> : <Link href={href}>{label}</Link>}
-      </li>)}</ol>
-    </nav>
-  </>
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <nav className="ma-breadcrumbs" aria-label="Kruimelpad">
+        <ol>
+          {trail.map(({ href, label }, index) => (
+            <li key={href}>
+              {index > 0 && <span aria-hidden="true">/</span>}
+              {href === path ? <span aria-current="page">{label}</span> : <Link href={href}>{label}</Link>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </>
+  )
 }

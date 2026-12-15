@@ -1,31 +1,30 @@
 import type { Metadata } from 'next'
-import { Inter, Cormorant_Garamond } from 'next/font/google'
+import { DM_Sans, Instrument_Serif } from 'next/font/google'
 import { SITE_URL as BASE_URL, PRODUCT_IMAGE } from '@/lib/site-metadata'
 import './globals.css'
-import '@/components/jelly/campaign.css'
+import '@/components/mauyi/shell.css'
 import '@/components/mauyi/mauyi.css'
-import RevealRoot from '@/components/mauyi/Reveal'
-import SiteChrome from '@/components/SiteChrome'
+import '@/components/jelly/forms.css'
 import Providers from '@/components/Providers'
 import CookieBanner from '@/components/CookieBanner'
 
-const inter = Inter({
+const sans = DM_Sans({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-sans',
 })
 
-const cormorant = Cormorant_Garamond({
+const display = Instrument_Serif({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-cormorant',
-  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-display',
+  weight: '400',
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'MAUYI — Jelly Serum',
+    default: 'MAUYI Jelly Serum',
     template: '%s | MAUYI',
   },
   description: 'MAUYI Jelly Serum en het journal over dagelijkse huidverzorging.',
@@ -47,7 +46,7 @@ export const metadata: Metadata = {
     locale: 'nl_NL',
     siteName: 'MAUYI',
     title: 'MAUYI Jelly Serum',
-    description: 'Een lichte gel met prebiotica en hyaluronzuur.',
+    description: 'Een licht gezichtsserum met hyaluronzuur en glycerine, voor onder je crème.',
     images: [PRODUCT_IMAGE],
   },
   twitter: { card: 'summary_large_image', images: [PRODUCT_IMAGE] },
@@ -86,7 +85,7 @@ const websiteSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl" className={`${inter.variable} ${cormorant.variable}`}>
+    <html lang="nl" className={`${sans.variable} ${display.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -97,12 +96,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
-      <body className={`${inter.className} antialiased`}>
-        <SiteChrome />
-        <RevealRoot />
-        <Providers>
-          {children}
-        </Providers>
+      <body className={`${sans.className} antialiased`}>
+        <Providers>{children}</Providers>
         <CookieBanner />
       </body>
     </html>

@@ -1,21 +1,74 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import { ImageResponse } from 'next/og'
 
 export const ogSize = { width: 1200, height: 630 }
 
-/** Branded social preview: warm paper, kicker, large title, price line. */
-export function ogCard(kicker: string, title: string, accent: string) {
+export async function ogCard(kicker: string, title: string, accent: string) {
+  const [type, image] = await Promise.all([
+    readFile(path.join(process.cwd(), 'lib/og/instrument-serif.ttf')),
+    readFile(path.join(process.cwd(), 'lib/og/jelly.jpg')),
+  ])
+  const label = [title, accent].filter(Boolean).join(' ')
+  const size = label.length > 56 ? 63 : label.length > 39 ? 73 : label.length > 22 ? 83 : 108
   return new ImageResponse(
-    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px', background: 'linear-gradient(135deg, #faf6ef 0%, #efe4d3 100%)', color: '#2a211a', fontFamily: 'serif' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 30, letterSpacing: 8 }}>
-        <div style={{ width: 30, height: 30, borderRadius: 30, border: '3px solid #7a5139' }}/>MAUYI
+    <div style={{ display: 'flex', background: '#edf5f8', color: '#122831', height: '100%', width: '100%' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '46px 54px',
+          width: 650,
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 16,
+            fontSize: 37,
+            letterSpacing: 8,
+            fontFamily: 'Instrument',
+          }}
+        >
+          <div
+            style={{
+              width: 32,
+              height: 32,
+              borderRadius: 32,
+              background: '#c9a96e',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+            }}
+          >
+            <div style={{ width: 23, height: 23, borderRadius: 23, background: '#edf5f8' }} />
+          </div>
+          MAUYI
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: 24, color: '#4a606a', fontFamily: 'sans-serif', marginBottom: 15 }}>
+            {kicker}
+          </div>
+          <div
+            style={{ fontFamily: 'Instrument', fontSize: size, lineHeight: 1.04, letterSpacing: '-0.02em' }}
+          >
+            {label}
+          </div>
+        </div>
+        <div style={{ display: 'flex', fontSize: 24, fontFamily: 'sans-serif', color: '#4a606a' }}>
+          mauyi.nl
+        </div>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div style={{ fontSize: 24, letterSpacing: 5, textTransform: 'uppercase', color: '#7a5139', fontFamily: 'sans-serif' }}>{kicker}</div>
-        <div style={{ fontSize: 78, lineHeight: 1.02, marginTop: 18, maxWidth: 1000 }}>{title}</div>
-        <div style={{ fontSize: 78, lineHeight: 1.02, fontStyle: 'italic', color: '#7a5139', maxWidth: 1000 }}>{accent}</div>
-      </div>
-      <div style={{ display: 'flex', fontSize: 26, fontFamily: 'sans-serif', color: '#5a4d40' }}>Jelly Serum · 30 ml · €52 inclusief bezorging · mauyi.nl</div>
+      <img
+        src={'data:image/jpeg;base64,' + image.toString('base64')}
+        width="550"
+        height="630"
+        style={{ objectFit: 'cover' }}
+        alt=""
+      />
     </div>,
-    ogSize,
+    { ...ogSize, fonts: [{ name: 'Instrument', data: type, weight: 400, style: 'normal' }] },
   )
 }

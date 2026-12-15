@@ -8,6 +8,12 @@ const securityHeaders = [
 ]
 
 const nextConfig = {
+  experimental: {
+    // The dynamic share cards read these assets from the server filesystem.
+    outputFileTracingIncludes: {
+      '/**/opengraph-image': ['./lib/og/instrument-serif.ttf', './lib/og/jelly.jpg'],
+    },
+  },
   images: {
     remotePatterns: [
       {

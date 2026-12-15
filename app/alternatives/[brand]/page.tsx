@@ -5,17 +5,23 @@ import { competitorBySlug, competitors } from '@/lib/seo-pages'
 import { CompetitorPage } from '@/components/mauyi/SeoTemplates'
 
 export const dynamicParams = false
-export function generateStaticParams() { return competitors.map(c => ({ brand: c.slug })) }
+export function generateStaticParams() {
+  return competitors.map((c) => ({ brand: c.slug }))
+}
 
 export function generateMetadata({ params }: { params: { brand: string } }) {
   const c = competitorBySlug(params.brand)
-  return c ? pageMetadataOwnImage(`/alternatives/${c.slug}`,
-    `${c.brand} alternatief: eerlijk vergeleken | MAUYI`,
-    `${c.brand} ${c.product} of het MAUYI Jelly Serum? Textuur, parfum en prijs per ml naast elkaar, plus wanneer je beter voor ${c.brand} kiest.`) : {}
+  return c
+    ? pageMetadataOwnImage(
+        `/alternatives/${c.slug}`,
+        `${c.brand} of MAUYI? Vergelijk textuur en geur`,
+        `${c.brand} ${c.product} of het MAUYI Jelly Serum? Vergelijk de textuur en ingrediënten en bereken zelf de prijs per ml.`,
+      )
+    : {}
 }
 
 export default async function Page({ params }: { params: { brand: string } }) {
   const c = competitorBySlug(params.brand)
   if (!c) notFound()
-  return <CompetitorPage c={c} sales={await jellySalesOpen()}/>
+  return <CompetitorPage c={c} sales={await jellySalesOpen()} />
 }

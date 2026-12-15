@@ -9,13 +9,24 @@ export const metadata: Metadata = {
 }
 
 export default function NotFound() {
-  return <Frame><main className="mx-auto max-w-3xl px-6 py-24 sm:py-32">
-    <p className="j-kicker">404</p>
-    <h1 className="mt-3 font-serif text-5xl sm:text-6xl">Pagina niet gevonden</h1>
-    <p className="mt-5 max-w-lg text-stone-700">Via het paginaoverzicht vind je onze ingrediënten, artikelen en klantenservice.</p>
-    <div className="mt-8 flex flex-wrap items-center gap-6">
-      <Link href="/sitemap" className="j-button">Bekijk het paginaoverzicht</Link>
-      <Link href={JELLY_URL} className="underline underline-offset-4">Naar het Jelly Serum</Link>
-    </div>
-  </main></Frame>
+  return (
+    <Frame>
+      <main className="j-page">
+        <p className="j-kicker">404</p>
+        <h1>Pagina niet gevonden</h1>
+        <p>
+          Deze link werkt niet meer. In het paginaoverzicht kun je zoeken naar een product, artikel of
+          antwoord op je vraag.
+        </p>
+        <div className="action-row">
+          <Link href={JELLY_URL} className="action">
+            Bekijk het Jelly Serum
+          </Link>
+          <Link href="/sitemap" className="text-link">
+            Alle pagina’s
+          </Link>
+        </div>
+      </main>
+    </Frame>
+  )
 }

@@ -1,179 +1,394 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import { JELLY_URL, JELLY_PRICE, JELLY_PRICE_PER_ML } from '@/lib/jelly'
+import { Frame } from '@/components/jelly/Store'
+import { JELLY_URL, JELLY_PRICE } from '@/lib/jelly'
 import { SITE_URL } from '@/lib/site-metadata'
 import { HUB_URL, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
-import { ShopButton, TrustRow } from './Sections'
-import { Check, Plus } from './icons'
+import { Plus } from './icons'
+import { ProductTable, PriceCompare } from './Compare'
 import StickyBuy from './StickyBuy'
+import { LaunchButton } from './LaunchPanel'
 import './seo.css'
 
-const cap = (t: string) => t[0].toUpperCase() + t.slice(1)
-const json = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') })
+type Trail = [string, string][]
+type BuyProps = { sales: boolean; via: string }
 
-function Schema({ crumbs, faq, headline, description, url }: { crumbs: [string, string][], faq: SeoFaq[], headline: string, description: string, url: string }) {
+function TrailHead({
+  crumbs,
+  faq,
+  headline,
+  description,
+}: {
+  crumbs: Trail
+  faq: SeoFaq[]
+  headline: string
+  description: string
+}) {
   const graph = [
-    { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE_URL + path })) },
-    { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
-    { '@type': 'Article', headline, description, url: SITE_URL + url, inLanguage: 'nl-NL', dateModified: '2026-12-10', author: { '@type': 'Organization', name: 'MAUYI' }, publisher: { '@type': 'Organization', name: 'MAUYI', logo: { '@type': 'ImageObject', url: SITE_URL + '/logo.png' } } },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(([name, path], i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name,
+        item: SITE_URL + path,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    {
+      '@type': 'Article',
+      headline,
+      description,
+      url: SITE_URL + crumbs[crumbs.length - 1][1],
+      inLanguage: 'nl-NL',
+      dateModified: '2026-12-15',
+      author: { '@type': 'Organization', name: 'MAUYI' },
+      publisher: { '@type': 'Organization', name: 'MAUYI' },
+    },
   ]
-  return <script type="application/ld+json" dangerouslySetInnerHTML={json({ '@context': 'https://schema.org', '@graph': graph })}/>
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+            /</g,
+            '\\u003c',
+          ),
+        }}
+      />
+      <nav className="ma-breadcrumbs" aria-label="Kruimelpad">
+        <ol>
+          {crumbs.map(([label, href], i) => (
+            <li key={href}>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {i < crumbs.length - 1 ? (
+                <Link href={href}>{label}</Link>
+              ) : (
+                <span aria-current="page">{label}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </>
+  )
 }
 
-function Crumbs({ items }: { items: [string, string][] }) {
-  return <nav className="sx-crumbs" aria-label="Kruimelpad"><ol>{items.map(([label, href], i) => <li key={href}>{i < items.length - 1 ? <Link href={href}>{label}</Link> : <span aria-current="page">{label}</span>}</li>)}</ol></nav>
+function ProductCard({ sales, via }: BuyProps) {
+  return (
+    <aside className="sx-product" data-hide-sticky aria-label="Het MAUYI Jelly Serum">
+      <Link href={JELLY_URL + '?via=' + via} aria-label="Bekijk het Jelly Serum">
+        <figure>
+          <Image src="/jelly/in-de-hand.webp" alt="" fill sizes="(max-width: 760px) 90vw, 29vw" />
+        </figure>
+      </Link>
+      <div>
+        <h2>Jelly Serum</h2>
+        <p>Een lichte gel met hyaluronzuur en glycerine, voor onder je crème. Bevat parfum.</p>
+        <strong>€{JELLY_PRICE} voor 30 ml</strong>
+        <small>Inclusief bezorging in Nederland</small>
+        <Link className="action" href={JELLY_URL + '?via=' + via}>
+          Bekijk het serum
+        </Link>
+        {sales ? (
+          <Link className="text-link" href="/serumtest">
+            Doe de serumtest
+          </Link>
+        ) : (
+          <LaunchButton source={via} className="text-link">
+            Geef me een seintje
+          </LaunchButton>
+        )}
+      </div>
+    </aside>
+  )
 }
 
-function Shell({ children }: { children: ReactNode }) {
-  return <><Navbar/><main className="sx">{children}</main><Footer/></>
+function GuideFaq({ items }: { items: SeoFaq[] }) {
+  return (
+    <section className="sx-faq">
+      <h2>Veelgestelde vragen</h2>
+      <div className="accordions">
+        {items.map((f) => (
+          <details key={f.q}>
+            <summary>
+              {f.q}
+              <Plus size={19} />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
 }
 
-function ProductCard({ sales, via }: { sales: boolean, via: string }) {
-  return <aside className="sx-product" aria-label="Het MAUYI Jelly Serum">
-    <div className="sx-product-img"><Image src="/jelly/product.webp" alt="MAUYI Jelly Serum pipetflacon" fill sizes="160px"/></div>
-    <div>
-      <p className="mx-kicker">Van MAUYI</p>
-      <h2>Jelly Serum</h2>
-      <p>Lichte gel met twee vormen hyaluronzuur, glycerine, Sodium PCA en fermentlysaat. Bevat parfum.</p>
-      <p className="sx-product-price"><strong>€{JELLY_PRICE}</strong> · 30 ml · €{JELLY_PRICE_PER_ML}/ml · bezorging inbegrepen</p>
-      <ShopButton sales={sales} via={via}/>
-      <Link className="mx-link" href={'/serumtest?via=' + via}>Twijfel je? Doe de serumtest</Link>
-    </div>
-  </aside>
+function Topics({ guide }: { guide: SeoGuide }) {
+  const current = guides.indexOf(guide)
+  return (
+    <nav className="sx-related" aria-label="Meer over hyaluronzuur">
+      <h2>Verder lezen</h2>
+      <ul>
+        {[1, 2].map((n) => {
+          const g = guides[(current + n) % guides.length]
+          return (
+            <li key={g.slug}>
+              <Link href={HUB_URL + '/' + g.slug}>
+                {g.title} {g.accent}
+              </Link>
+            </li>
+          )
+        })}
+        <li>
+          <Link href={HUB_URL}>Alle gidsen en vergelijkingen</Link>
+        </li>
+      </ul>
+    </nav>
+  )
 }
 
-function Fit({ yes, no }: { yes: string[], no: string[] }) {
-  return <section className="sx-fit" aria-label="Past het Jelly Serum bij jou?">
-    <div><h2>Het Jelly Serum past bij je</h2><ul>{yes.map(t => <li key={t}><Check/>{t}</li>)}</ul></div>
-    <div><h2>Kies liever iets anders</h2><ul>{no.map(t => <li key={t}><Plus/>{t}</li>)}</ul></div>
-  </section>
-}
-
-function FaqList({ faq }: { faq: SeoFaq[] }) {
-  return <section className="sx-faq"><h2>Veelgestelde vragen</h2>{faq.map(f => <details key={f.q}><summary>{f.q}<Plus/></summary><p>{f.a}</p></details>)}</section>
-}
-
-function Related({ current }: { current?: string }) {
-  return <nav className="sx-related" aria-label="Meer over hyaluronzuur">
-    <h2>Lees ook</h2>
-    <ul>
-      {guides.filter(g => g.slug !== current).slice(0, 4).map(g => <li key={g.slug}><Link href={`${HUB_URL}/${g.slug}`}>{g.title} {g.accent}</Link></li>)}
-      <li><Link href={HUB_URL}>Alle hyaluronzuur-serums vergeleken</Link></li>
-    </ul>
-  </nav>
-}
-
-export function GuidePage({ guide, sales }: { guide: SeoGuide, sales: boolean }) {
-  const url = `${HUB_URL}/${guide.slug}`
-  const crumbs: [string, string][] = [['Home', '/'], ['Hyaluronzuur serum', HUB_URL], [guide.title + ' ' + guide.accent, url]]
+export function GuidePage({ guide, sales }: { guide: SeoGuide; sales: boolean }) {
   const via = 'gids-' + guide.slug
-  return <Shell>
-    <Schema crumbs={crumbs} faq={guide.faq} headline={guide.metaTitle} description={guide.description} url={url}/>
-    <header className="sx-head">
-      <div><Crumbs items={crumbs}/><h1>{guide.title} <em>{guide.accent}</em></h1>
-        <div className="sx-answer"><strong>Kort antwoord</strong><p>{guide.answer}</p></div></div>
-      <figure><Image src={guide.image} alt="" fill priority sizes="(max-width: 860px) 100vw, 42vw"/></figure>
-    </header>
-    <div className="sx-body">
-      <article>{guide.sections.map(s => <section key={s.h}><h2>{s.h}</h2>{s.p.map(p => <p key={p.slice(0, 24)}>{p}</p>)}</section>)}
-        <Fit {...guide.fit}/>
-        <FaqList faq={guide.faq}/>
-      </article>
-      <div className="sx-side"><ProductCard sales={sales} via={via}/></div>
-    </div>
-    <Related current={guide.slug}/>
-    <StickyBuy sales={sales} via={via}/>
-  </Shell>
-}
-
-export function CompetitorPage({ c, sales }: { c: Competitor, sales: boolean }) {
-  const url = `/alternatives/${c.slug}`
-  const crumbs: [string, string][] = [['Home', '/'], ['Serums vergelijken', '/alternatives'], [`${c.brand} alternatief`, url]]
-  const faq: SeoFaq[] = [
-    { q: `Wat is een alternatief voor ${c.brand} ${c.product}?`, a: `Zoek je ook een hydraterende stap met hyaluronzuur maar een andere textuur, dan is het MAUYI Jelly Serum een optie: een lichte gel met hyaluronzuur, glycerine en Sodium PCA. Let op: het Jelly Serum bevat parfum. ${c.brand} ${c.product}: ${c.fragrance.toLowerCase()}.` },
-    { q: `Is ${c.brand} of MAUYI beter?`, a: `Dat hangt af van wat je zoekt. Kies ${c.brand} als ${c.pickThem[0]}. Kies het Jelly Serum als ${c.pickUs[0]}.` },
-    { q: 'Kan ik ze samen gebruiken?', a: 'Dat kan, maar twee hydraterende serums na elkaar voegen weinig toe. Kies er één en gebruik daarna een crème.' },
+  const title = guide.title + ' ' + guide.accent
+  const crumbs: Trail = [
+    ['Home', '/'],
+    ['Hyaluronzuur', HUB_URL],
+    [title, HUB_URL + '/' + guide.slug],
   ]
-  return <Shell>
-    <Schema crumbs={crumbs} faq={faq} headline={`${c.brand} ${c.product} alternatief`} description={c.type} url={url}/>
-    <header className="sx-head sx-head-compare">
-      <div><Crumbs items={crumbs}/><h1>{c.brand} {c.product} <em>of het Jelly Serum?</em></h1>
-        <div className="sx-answer"><strong>Kort antwoord</strong><p>Allebei zijn het hydraterende stappen met hyaluronzuur. {c.brand} kies je als {c.pickThem[0]}. Het Jelly Serum kies je als {c.pickUs[0]}.</p></div></div>
-    </header>
-    <div className="sx-body">
-      <article>
-        <section><h2>Naast elkaar</h2>
-          <div className="sx-table" role="region" aria-label="Vergelijking" tabIndex={0}><table>
-            <thead><tr><th scope="col"></th><th scope="col">{c.brand}</th><th scope="col">MAUYI Jelly Serum</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Product</th><td>{c.product}</td><td>Jelly Serum, 30 ml</td></tr>
-              <tr><th scope="row">Type</th><td>{c.type}</td><td>Lichte gel met twee vormen hyaluronzuur, glycerine, Sodium PCA en fermentlysaat.</td></tr>
-              <tr><th scope="row">Parfum</th><td>{c.fragrance}</td><td>Bevat parfum en patchoeli-olie</td></tr>
-              <tr><th scope="row">Prijs</th><td>Wisselt per winkel. Reken per ml.</td><td>€{JELLY_PRICE} incl. bezorging (€{JELLY_PRICE_PER_ML}/ml)</td></tr>
-            </tbody>
-          </table></div>
-          <p className="sx-note">{c.note} Formules veranderen; controleer altijd het actuele etiket.</p>
-        </section>
-        <section><h2>Waar {c.brand} sterk in is</h2><ul className="sx-list">{c.strengths.map(s => <li key={s}><Check/>{s}</li>)}</ul></section>
-        <div className="sx-fit">
-          <div><h2>Kies {c.brand} als…</h2><ul>{c.pickThem.map(t => <li key={t}><Check/>{cap(t)}</li>)}</ul></div>
-          <div><h2>Kies het Jelly Serum als…</h2><ul>{c.pickUs.map(t => <li key={t}><Check/>{cap(t)}</li>)}</ul></div>
+  return (
+    <Frame>
+      <main className="sx">
+        <TrailHead crumbs={crumbs} faq={guide.faq} headline={title} description={guide.description} />
+        <header className="sx-head" data-sticky-start>
+          <div>
+            <h1>{title}</h1>
+            <p className="lead">{guide.answer}</p>
+            <Link className="text-link" href={'/serumtest?via=' + via}>
+              Welk serum past bij je?
+            </Link>
+          </div>
+          <figure>
+            <Image src={guide.image} alt="" fill sizes="(max-width:760px) 100vw, 40vw" priority />
+          </figure>
+        </header>
+        <div className="sx-body">
+          <article>
+            {guide.sections.map((section) => (
+              <section key={section.h}>
+                <h2>{section.h}</h2>
+                {section.p.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </section>
+            ))}
+            <GuideFaq items={guide.faq} />
+            <p className="reference">
+              Meer informatie bij <a href={guide.source[1]}>{guide.source[0]}</a>.
+            </p>
+          </article>
+          <ProductCard sales={sales} via={via} />
         </div>
-        <FaqList faq={faq}/>
-      </article>
-      <div className="sx-side"><ProductCard sales={sales} via={'vs-' + c.slug}/></div>
-    </div>
-    <nav className="sx-related" aria-label="Andere vergelijkingen"><h2>Andere vergelijkingen</h2><ul>
-      {competitors.filter(x => x.slug !== c.slug).map(x => <li key={x.slug}><Link href={`/alternatives/${x.slug}`}>{x.brand} alternatief</Link></li>)}
-    </ul></nav>
-    <StickyBuy sales={sales} via={'vs-' + c.slug}/>
-  </Shell>
+        <Topics guide={guide} />
+        <StickyBuy sales={sales} via={via} />
+      </main>
+    </Frame>
+  )
 }
 
-export const hubFaq: SeoFaq[] = [
-  { q: 'Wat doet een hyaluronzuur serum?', a: 'Hyaluronzuur bindt water. Een serum ermee helpt je huid vocht vast te houden, waardoor die soepeler en minder trekkerig aanvoelt. Gebruik het altijd onder een crème.' },
-  { q: 'Wat is het beste hyaluronzuur serum?', a: 'Dat hangt af van je voorkeur. Vermijd je geur, kies dan een parfumvrij serum. Wil je een stevigere gel, kijk dan naar de textuur. Vergelijk prijzen per ml, inclusief verzendkosten.' },
-  { q: 'Wanneer gebruik je hyaluronzuur?', a: 'Ochtend en avond, na het reinigen en vóór je crème. In de ochtend sluit je af met SPF.' },
-  { q: 'Is meer procent hyaluronzuur beter?', a: 'Niet per se. Hyaluronzuur werkt al in lage concentraties. Belangrijker zijn de andere vochtbinders, de textuur en of je er een crème overheen gebruikt.' },
+export function CompetitorPage({ c, sales }: { c: Competitor; sales: boolean }) {
+  const via = 'vs-' + c.slug
+  const title = c.brand + ' of MAUYI?'
+  const crumbs: Trail = [
+    ['Home', '/'],
+    ['Serums vergelijken', '/alternatives'],
+    [c.brand, '/alternatives/' + c.slug],
+  ]
+  const faq = [
+    { q: 'Waar moet ik op letten bij ' + c.brand + '?', a: c.note },
+    {
+      q: 'Wat kost een flacon van MAUYI?',
+      a: 'Jelly Serum kost €52 voor 30 ml, inclusief btw en standaardbezorging in Nederland. Dat is afgerond €1,73 per ml.',
+    },
+  ]
+  return (
+    <Frame>
+      <main className="sx">
+        <TrailHead crumbs={crumbs} faq={faq} headline={title} description={c.summary} />
+        <header className="sx-head sx-compare" data-sticky-start>
+          <div>
+            <h1>{title}</h1>
+            <p className="lead">
+              We vergelijken {c.product} van {c.brand} met ons Jelly Serum.
+            </p>
+            <nav aria-label="In deze vergelijking">
+              <a className="text-link" href="#verschil">
+                Formule en geur
+              </a>
+              <a className="text-link" href="#prijs">
+                Bereken prijs per ml
+              </a>
+            </nav>
+          </div>
+        </header>
+        <div className="sx-body">
+          <article>
+            <section id="verschil">
+              <h2>Wat is het verschil?</h2>
+              <p>{c.summary}</p>
+              <div className="compare-pair">
+                <section>
+                  <h3>{c.brand}</h3>
+                  <strong>{c.product}</strong>
+                  <p>{c.type}</p>
+                  <p>{c.fragrance}</p>
+                  <a className="text-link" href={c.source}>
+                    Bron bij {c.brand}
+                  </a>
+                  {c.inci && (
+                    <a className="text-link" href={c.inci}>
+                      Etiket bij Douglas
+                    </a>
+                  )}
+                </section>
+                <section>
+                  <h3>MAUYI</h3>
+                  <strong>Jelly Serum</strong>
+                  <p>Gel met glycerine, Sodium PCA en twee vormen van hyaluronzuur.</p>
+                  <p>Bevat parfum en patchoeli-olie</p>
+                  <Link className="text-link" href="/ingredients#inci">
+                    Etiket van MAUYI
+                  </Link>
+                </section>
+              </div>
+              <p>{c.tip}</p>
+            </section>
+            <PriceCompare label={c.brand} />
+            <GuideFaq items={faq} />
+          </article>
+          <ProductCard sales={sales} via={via} />
+        </div>
+        <nav className="sx-related" aria-label="Andere vergelijkingen">
+          <h2>Verder vergelijken</h2>
+          <ul>
+            <li>
+              <Link href={HUB_URL + '#vergelijken'}>Alle acht producten in één tabel</Link>
+            </li>
+            {competitors
+              .filter((x) => x.slug !== c.slug)
+              .map((x) => (
+                <li key={x.slug}>
+                  <Link href={'/alternatives/' + x.slug}>{x.brand} of MAUYI?</Link>
+                </li>
+              ))}
+            <li>
+              <Link href={'/serumtest?via=' + via}>Doe de serumtest</Link>
+            </li>
+          </ul>
+        </nav>
+        <StickyBuy sales={sales} via={via} />
+      </main>
+    </Frame>
+  )
+}
+
+const hubFaq = [
+  {
+    q: 'Waarom staat er ook een gelcrème in de vergelijking?',
+    a: 'Een gelcrème en een gelserum kunnen erg op elkaar lijken in de verpakking. Bij gebruik is het verschil belangrijk. Een gelcrème gebruik je als crème, een serum komt er doorgaans onder.',
+  },
+  {
+    q: 'Hoe herken ik hyaluronzuur op het etiket?',
+    a: 'Kijk onder meer naar Hyaluronic Acid, Sodium Hyaluronate en Hydrolyzed Hyaluronic Acid. In het Jelly Serum vind je de laatste twee.',
+  },
+  {
+    q: 'Is het Jelly Serum parfumvrij?',
+    a: 'Het Jelly Serum bevat parfum en patchoeli-olie. Gebruik het filter in de vergelijking voor de producten die door het merk als parfumvrij worden aangeduid.',
+  },
 ]
 
 export function HubPage({ sales }: { sales: boolean }) {
-  const crumbs: [string, string][] = [['Home', '/'], ['Hyaluronzuur serum', HUB_URL]]
-  return <Shell>
-    <Schema crumbs={crumbs} faq={hubFaq} headline="Hyaluronzuur serum kiezen" description="Hoe je een hyaluronzuur serum kiest en hoe populaire serums zich verhouden." url={HUB_URL}/>
-    <header className="sx-head">
-      <div><Crumbs items={crumbs}/><h1>Hyaluronzuur serum: <em>zo kies je er een</em></h1>
-        <div className="sx-answer"><strong>Kort antwoord</strong><p>Let op drie dingen: welke vochtbinders er naast hyaluronzuur in zitten, of er parfum in zit, en wat je per ml betaalt. Gebruik het serum op een licht vochtige huid en altijd onder een crème.</p></div></div>
-      <figure><Image src="/jelly/textuur.webp" alt="Pipet boven heldere gel" fill priority sizes="(max-width: 860px) 100vw, 42vw"/></figure>
-    </header>
-    <div className="sx-body">
-      <article>
-        <section><h2>Waar je op let</h2>
-          <p><strong>Meer dan alleen hyaluronzuur.</strong> Glycerine en Sodium PCA zijn ook vochtbinders. Ze staan vaak hoger op het etiket dan het hyaluronzuur zelf en doen een groot deel van het werk.</p>
-          <p><strong>Geur.</strong> Sommige serums zijn parfumvrij, andere niet. Een gevoelige huid reageert vaker op parfum en alcohol. Staat er Parfum/Fragrance op het etiket, dan zit er geur in.</p>
-          <p><strong>Textuur.</strong> Een waterig serum trekt direct in. Een gel voelt steviger en frisser. Een gel-crème is eigenlijk een dagcrème.</p>
-          <p><strong>Prijs per ml.</strong> Deel de totaalprijs, inclusief bezorging, door het aantal ml. Pas dan kun je eerlijk vergelijken.</p>
-        </section>
-        <section><h2>Populaire hyaluronzuur-producten vergeleken</h2>
-          <div className="sx-table" role="region" aria-label="Vergelijking van hyaluronzuur-producten" tabIndex={0}><table>
-            <thead><tr><th scope="col">Product</th><th scope="col">Type</th><th scope="col">Parfum</th><th scope="col"></th></tr></thead>
-            <tbody>
-              <tr className="sx-us"><th scope="row">MAUYI Jelly Serum</th><td>Lichte gel met hyaluronzuur, glycerine, Sodium PCA</td><td>Ja</td><td><Link href={JELLY_URL + '?via=hub-tabel'}>Bekijk</Link></td></tr>
-              {competitors.map(c => <tr key={c.slug}><th scope="row">{c.brand} {c.product}</th><td>{c.type}</td><td>{c.fragrance}</td><td><Link href={`/alternatives/${c.slug}`}>Vergelijk</Link></td></tr>)}
-            </tbody>
-          </table></div>
-          <p className="sx-note">Gebaseerd op merkinformatie en openbare ingrediëntenlijsten, december 2026. Formules veranderen; controleer het etiket.</p>
-        </section>
-        <section><h2>Gebruik en combinaties</h2>
-          <ul className="sx-cards">{guides.map(g => <li key={g.slug}><Link href={`${HUB_URL}/${g.slug}`}><span>{g.title} <em>{g.accent}</em></span><small>{g.answer.split('. ')[0]}.</small></Link></li>)}</ul>
-        </section>
-        <FaqList faq={hubFaq}/>
-      </article>
-      <div className="sx-side"><ProductCard sales={sales} via="hub"/><TrustRow/></div>
-    </div>
-    <StickyBuy sales={sales} via="hub"/>
-  </Shell>
+  const crumbs: Trail = [
+    ['Home', '/'],
+    ['Hyaluronzuur', HUB_URL],
+  ]
+  const title = 'Een serum met hyaluronzuur kiezen'
+  const intro =
+    'Zoek je een lichte gel, een parfumvrije booster of een crème? Vergelijk acht producten op textuur, ingrediënten en geur.'
+  const products = [
+    {
+      slug: 'jelly-serum',
+      brand: 'MAUYI',
+      product: 'Jelly Serum',
+      type: 'Gel met glycerine, Sodium PCA en twee vormen van hyaluronzuur.',
+      fragrance: 'Bevat parfum',
+    },
+    ...competitors.map(({ slug, brand, product, type, fragrance }) => ({
+      slug,
+      brand,
+      product,
+      type,
+      fragrance,
+    })),
+  ]
+  return (
+    <Frame>
+      <main className="sx">
+        <TrailHead crumbs={crumbs} faq={hubFaq} headline={title} description={intro} />
+        <header className="sx-head" data-sticky-start>
+          <div>
+            <h1>{title}</h1>
+            <p className="lead">{intro}</p>
+            <div className="action-row">
+              <a href="#vergelijken" className="action">
+                Vergelijk producten
+              </a>
+              <a className="text-link" href="#gidsen">
+                Lees de gidsen
+              </a>
+            </div>
+          </div>
+          <figure>
+            <Image
+              src="/jelly/druppel.webp"
+              alt="Druppel gel boven een vingertop"
+              fill
+              sizes="(max-width:760px) 100vw, 40vw"
+              priority
+            />
+          </figure>
+        </header>
+        <div className="sx-table-area">
+          <ProductTable products={products} />
+        </div>
+        <div className="sx-body">
+          <article>
+            <PriceCompare />
+            <section id="gidsen">
+              <h2>Hyaluronzuur in je routine</h2>
+              <ul className="guide-index">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={HUB_URL + '/' + g.slug}>
+                      {g.title} {g.accent}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <GuideFaq items={hubFaq} />
+          </article>
+          <ProductCard sales={sales} via="hub" />
+        </div>
+        <StickyBuy sales={sales} via="hub" />
+      </main>
+    </Frame>
+  )
 }

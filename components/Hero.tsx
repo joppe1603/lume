@@ -1,24 +1,49 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { ShopButton, TrustRow } from '@/components/mauyi/Sections'
-import { InterestForm } from '@/components/jelly/Forms'
-import { JELLY_PRICE } from '@/lib/jelly'
+import { JELLY_PRICE, JELLY_URL } from '@/lib/jelly'
+import { LaunchButton } from './mauyi/LaunchPanel'
 
 export default function Hero({ sales }: { sales: boolean }) {
-  return <section className="mx-lux" aria-labelledby="home-title" data-hide-sticky>
-    <div className="mx-lux-copy">
-      <p className="mx-lux-badge"><span className="mx-pulse" aria-hidden/>{sales ? 'Nu verkrijgbaar' : 'Lancering binnenkort'}</p>
-      <h1 id="home-title"><span className="mx-lux-sub">Jelly Serum met hyaluronzuur</span>Hydratatie,<br/><em>druppel voor druppel.</em></h1>
-      <p className="mx-lux-intro">Een heldere gel met twee vormen hyaluronzuur, glycerine en fermentlysaat. Eén stap tussen reiniger en crème.</p>
-      {sales
-        ? <div className="mx-row"><ShopButton sales via="homepage"/></div>
-        : <div className="mx-signup mx-signup-light mx-lux-form"><InterestForm source="home-hero" id="hero-email" intro="Zet je op de lijst. Je krijgt één e-mail op de dag dat het Jelly Serum te bestellen is."/></div>}
-      <Link className="mx-link" href="/serumtest?via=homepage">Twijfel je? Doe de serumtest in 30 seconden</Link>
-      <TrustRow/>
-    </div>
-    <div className="mx-lux-media">
-      <Image src="/jelly/hero.webp" alt="De MAUYI Jelly Serum pipetflacon naast het doosje op travertin in zacht zonlicht" fill sizes="(max-width: 900px) 100vw, 55vw" priority quality={90}/>
-      <div className="mx-lux-tag" aria-hidden="true"><span>Jelly Serum</span><strong>30 ml · €{JELLY_PRICE}</strong><small>inclusief bezorging</small></div>
-    </div>
-  </section>
+  return (
+    <section
+      className="water-cover"
+      aria-labelledby="home-title"
+      data-hide-sticky
+      data-product-slug="jelly-serum"
+      data-product-name="Jelly Serum"
+      data-product-list="homepage"
+      data-track-product-impression="true"
+    >
+      <picture>
+        <source media="(max-width: 575px)" srcSet="/jelly/water-mobiel.webp" />
+        <img
+          src="/jelly/water.webp"
+          width="1774"
+          height="887"
+          fetchPriority="high"
+          alt="MAUYI Jelly Serum in een glazen pipetflacon in ondiep water"
+        />
+      </picture>
+      <div className="cover-copy">
+        <h1 id="home-title">Jelly Serum</h1>
+        <p>Een lichte, hydraterende gel met hyaluronzuur en glycerine. Voor onder je crème.</p>
+        <div className="cover-price">
+          <strong>€{JELLY_PRICE}</strong> voor 30 ml <span>Inclusief bezorging in Nederland</span>
+        </div>
+        <div className="action-row">
+          <Link className="action" href={JELLY_URL + '?via=homepage' + (sales ? '#verkrijgbaar' : '')}>
+            {sales ? 'Bestel het serum' : 'Bekijk het serum'}
+          </Link>
+          {sales ? (
+            <Link className="text-link" href="/serumtest?via=homepage">
+              Doe de serumtest
+            </Link>
+          ) : (
+            <LaunchButton source="home-hero" className="text-link">
+              Geef me een seintje
+            </LaunchButton>
+          )}
+        </div>
+      </div>
+    </section>
+  )
 }

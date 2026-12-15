@@ -1,0 +1,47 @@
+.j-form, .signup-success { font: 400 16px/1.5 var(--sans); color: var(--ink); }
+.j-form > p:first-child { margin: 0 0 20px; color: var(--muted); line-height: 1.5; font-size: 16px; }
+.j-form > label:first-of-type { display: block; font-size: 14px; margin-bottom: 7px; font-weight: 550; }
+.j-form > input, .account-form input {
+  width: 100%; padding: 14px 16px; background: white; border: 1px solid #879ba4; border-radius: 3px;
+  min-height: 52px; font-size: 16px; color: var(--ink); line-height: 1.3;
+}
+.j-check { display: flex; padding: 15px 0 18px; font-size: 14px; line-height: 1.5; gap: 10px; align-items: flex-start; cursor: pointer; }
+.j-check input { flex: 0 0 18px; width: 18px; height: 18px; margin: 1px 0 0; cursor: pointer; }
+.j-check a, .signup-success a { text-decoration: underline; }
+.j-form > .j-button { width: 100%; }
+.j-form [role=alert], .account-form [role=alert] { color: #98311e; margin: 0 0 14px; font-size: 15px; }
+.signup-success { padding: 23px 0; animation: enter-detail .4s var(--ease); }
+.signup-success strong { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 550; }
+.signup-success p { margin-top: 10px; }
+.signup-success p:last-child { color: var(--muted); font-size: 14px; }
+.cookie-options {
+  position: fixed;
+  z-index: 60;
+  bottom: 0;
+  inset-inline: 0;
+  background: white;
+  border-top: 1px solid var(--line);
+  padding: 15px var(--gutter) max(15px,env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 46px;
+  font: 400 14px/1.45 var(--sans);
+  color: var(--ink);
+  animation: enter-detail .22s var(--ease);
+}
+.cookie-options p { max-width: 76ch; }
+.cookie-options p a { text-decoration: underline; white-space: nowrap; }
+.cookie-options > div { display: flex; gap: 10px; flex: none; }
+.cookie-options button { flex: 1 0 auto; border: 1px solid #718690; border-radius: 3px; padding: 11px 18px; font-weight: 500; min-height: 44px; }
+.cookie-options button:hover { background: var(--wash); }
+body:has(.cookie-options, dialog[open]) .quick-shop { display:none; }
+@media (max-width: 770px) {
+  .cookie-options { display: grid; gap: 10px; font-size: 13px; padding-block: 12px max(12px,env(safe-area-inset-bottom)); }
+  .cookie-options button { padding: 10px 6px; flex: 1 1 0; }
+}
+@media (max-width: 380px) {
+  .cookie-options { font-size: 12px; }
+  .cookie-options > div { gap: 5px; }
+}
+.j-page .j-form > input { margin-bottom: 20px; }

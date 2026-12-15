@@ -20,7 +20,7 @@ function textLabel(element: Element) {
 }
 
 function nearestTrackableElement(target: EventTarget | null) {
-  if (!(target instanceof Element)) return null
+  if (!(target instanceof Element) || target.closest('[data-private]')) return null
   return target.closest('a, button, [data-track], input, select, textarea')
 }
 
@@ -274,6 +274,7 @@ export default function TrackingProvider() {
     function handleSubmit(event: SubmitEvent) {
       if (!(event.target instanceof HTMLFormElement)) return
       const form = event.target
+      if (form.closest('[data-private]')) return
       void trackEvent({
         event_name: form.getAttribute('data-track-submit') ?? 'form_submitted',
         properties: {
@@ -286,6 +287,7 @@ export default function TrackingProvider() {
 
     function handleFocusOut(event: FocusEvent) {
       const element = event.target
+      if (element instanceof Element && element.closest('[data-private]')) return
       if (!(element instanceof HTMLInputElement || element instanceof HTMLSelectElement || element instanceof HTMLTextAreaElement)) return
       const type = element instanceof HTMLInputElement ? element.type : element.tagName.toLowerCase()
       if (type === 'password') return
@@ -321,7 +323,7 @@ export default function TrackingProvider() {
         event_name: 'internal_search_performed',
         properties: {
           field: element.getAttribute('name') || element.id || 'search',
-          query: element.value.slice(0, 180),
+          has_query: element.value.trim().length > 0,
         },
       })
     }

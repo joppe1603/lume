@@ -1,0 +1,14 @@
+.legal-page header { padding: clamp(42px,5vw,110px) var(--edge); background: var(--wash); }
+.legal-page header h1 { font: 400 clamp(46px,6.6vw,120px)/1.01 var(--display); letter-spacing: -.025em; }
+.legal-page header p { margin-top: 21px; font-size: 15px; color: var(--muted); }
+.legal-page > div { max-width: 760px; margin-inline: auto; width: calc(100% - var(--gutter)*2); padding-block: clamp(43px,6vw,108px) var(--section); }
+.legal-page h2 { font: 400 clamp(33px,3.55vw,52px)/1.08 var(--display); margin-bottom: 17px; }
+.legal-page :is(p,ul) { font: 400 clamp(17px,1.25vw,19px)/1.68 var(--sans); }
+.legal-page div p + p, .legal-page ul, .legal-page ul + p { margin-top: 15px; }
+.legal-page ul { list-style: disc; padding-left: 1.12em; }
+.legal-page li { padding-left: 7px; }
+.legal-page li + li { margin-top: 10px; }
+.legal-page strong { font-weight: 550; }
+.legal-page :is(a,button) { text-decoration: underline; text-underline-offset: .25em; }
+.legal-page button { margin: 8px 0 15px; }
+.legal-page :is(section + section,nav) { margin-top: clamp(33px,4vw,70px); }

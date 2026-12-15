@@ -1,57 +1,225 @@
 'use client'
-import { useEffect, useState, FormEvent } from 'react'
+
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { entryVia, gaEvent } from '@/lib/analytics'
+import { Check } from '@/components/mauyi/icons'
 
-async function request(action: string, values: object) {
-  const res = await fetch('/api/jelly/'+action, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(values)})
-  const data = await res.json()
-  if (!res.ok || !data.ok) throw new Error(data.message || data.error || 'Probeer het later opnieuw.')
+async function request(action: 'interest' | 'unsubscribe', values: object) {
+  const response = await fetch('/api/jelly/' + action, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(values),
+  })
+  const data = await response.json().catch(() => null)
+  if (!response.ok || !data?.ok) {
+    throw new Error(
+      data?.message || data?.error || 'Het lukt nu niet. Probeer het over een paar minuten opnieuw.',
+    )
+  }
   return data
 }
 
-export function InterestForm({ source, intro = 'Je kunt het serum binnenkort bestellen. We sturen je één e-mail zodra het verkrijgbaar is.', id = 'j-email' }: { source?: string, intro?: string, id?: string } = {}) {
+type SignupProps = {
+  source?: string
+  intro?: string
+  id?: string
+}
+
+export function InterestForm({
+  source,
+  intro = 'Je krijgt één e-mail zodra je het Jelly Serum kunt bestellen.',
+  id = 'j-email',
+}: SignupProps) {
   const [busy, setBusy] = useState(false)
-  const [error,setError] = useState('')
-  const [done,setDone] = useState(false)
-  const [cancel,setCancel] = useState('')
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
+  const [error, setError] = useState('')
+  const [cancel, setCancel] = useState('')
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
+  const confirmation = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (cancel) confirmation.current?.focus({ preventScroll: true })
+  }, [cancel])
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
     if (busy) return
-    const data = new FormData(e.currentTarget)
-    setBusy(true); setError('')
+    const data = new FormData(event.currentTarget)
+    const email = String(data.get('email')).trim().toLowerCase()
+    const placement = source || 'product'
+    const via = entryVia() || placement
+    setBusy(true)
+    setError('')
     try {
-      // The landing ?via= tag (ads, journal, comparisons) wins; otherwise the form's own placement.
-      const placement = source || new URLSearchParams(location.search).get('via') || 'product'
-      const via = entryVia()
-      const result = await request('interest', {email:data.get('email'),consent:data.get('consent') === 'on',source:via || placement})
-      gaEvent('generate_lead', { method: 'launch_list', form_placement: placement, via: via || placement, page_path: location.pathname })
-      let original: string | null = null
-      try { if (sessionStorage.getItem('jelly-email') === data.get('email')) original = sessionStorage.getItem('jelly-token') } catch {}
-      const token = original || result.token
-      setCancel('/jelly/afmelden#'+token); setDone(true)
-      try { sessionStorage.setItem('jelly-email', String(data.get('email')));sessionStorage.setItem('jelly-token',token) } catch {}
-    } catch (e) {setError(e instanceof Error ? e.message : 'Aanmelden is niet gelukt.')} finally {setBusy(false)}
+      const result = await request('interest', { email, consent: data.get('consent') === 'on', source: via })
+      let token = result.token
+      if (typeof token !== 'string' || !/^[a-f0-9]{52}$/.test(token)) {
+        throw new Error('Controleer je aanmelding via hallo@mauyi.nl. We konden de afmeldlink niet maken.')
+      }
+      try {
+        // Repeating a signup must not replace the first private cancellation link.
+        if (sessionStorage.getItem('jelly-email')?.toLowerCase() === email) {
+          token = sessionStorage.getItem('jelly-token') || token
+        }
+        sessionStorage.setItem('jelly-email', email)
+        sessionStorage.setItem('jelly-token', token)
+      } catch {
+        /* The confirmation still works without browser storage. */
+      }
+      setCancel('/jelly/afmelden#' + token)
+      gaEvent('generate_lead', {
+        method: 'launch_list',
+        form_placement: placement,
+        via,
+        page_path: location.pathname,
+      })
+    } catch (reason) {
+      setError(
+        reason instanceof TypeError
+          ? 'Controleer je verbinding en probeer het opnieuw.'
+          : reason instanceof Error
+            ? reason.message
+            : 'Aanmelden is niet gelukt. Probeer het opnieuw.',
+      )
+    } finally {
+      setBusy(false)
+    }
   }
-  if (done) return <div className="j-confirm" role="status"><strong>Bedankt voor je interesse.</strong><p>We bewaren je aanvraag voor het lanceringsbericht. Bewaar je <a href={cancel}>afmeldlink</a> of mail hallo@mauyi.nl om je af te melden.</p></div>
-  return <form className="j-form" onSubmit={submit}><p>{intro}</p>
-    <label htmlFor={id}>E-mailadres</label><div className="j-inputRow"><input id={id} name="email" type="email" autoComplete="email" placeholder="jij@voorbeeld.nl" required maxLength={254}/><button className="j-button" disabled={busy}>{busy?'Even geduld…':'Mail me bij de lancering'}</button></div>
-    <label className="j-check"><input name="consent" type="checkbox" required/> <span>Ik ontvang graag het lanceringsbericht. <Link href="/privacy">Privacybeleid</Link></span></label>
-    {error && <p role="alert">{error}</p>}</form>
+
+  if (cancel)
+    return (
+      <div className="signup-success" role="status" tabIndex={-1} ref={confirmation}>
+        <strong>
+          <Check size={20} />
+          Je staat op de lijst.
+        </strong>
+        <p>We mailen je zodra het Jelly Serum verkrijgbaar is.</p>
+        <p>
+          Bewaar je{' '}
+          <a data-private href={cancel}>
+            afmeldlink
+          </a>
+          . Eerder aangemeld? Gebruik dan je eerste link of mail{' '}
+          <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a>.
+        </p>
+      </div>
+    )
+
+  return (
+    <form className="j-form" method="post" onSubmit={submit} aria-busy={busy}>
+      {intro && <p>{intro}</p>}
+      <label htmlFor={id}>E-mailadres</label>
+      <input
+        id={id}
+        type="email"
+        name="email"
+        placeholder="jij@voorbeeld.nl"
+        autoComplete="email"
+        required
+        maxLength={254}
+        aria-describedby={error ? id + '-error' : undefined}
+        onChange={() => {
+          if (error) setError('')
+        }}
+      />
+      <label className="j-check">
+        <input type="checkbox" required name="consent" />
+        <span>
+          Ja, ik wil één e-mail bij de lancering. <Link href="/privacy">Privacybeleid</Link>
+        </span>
+      </label>
+      {error && (
+        <p role="alert" id={id + '-error'}>
+          {error}
+        </p>
+      )}
+      <button className="j-button" type="submit" disabled={!ready || busy}>
+        {busy ? 'Je aanmelding wordt verwerkt…' : 'Mail me bij de lancering'}
+      </button>
+      <noscript>
+        Zet JavaScript aan of mail <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a> om je aan te melden.
+      </noscript>
+    </form>
+  )
 }
 
 export function Unsubscribe() {
-  const [message,setMessage] = useState('');const [busy,setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState(false)
+  const [token, setToken] = useState<string | null>(null)
+
+  useEffect(() => {
+    function checkLink() {
+      const value = location.hash.slice(1)
+      setToken(/^[a-f0-9]{52}$/.test(value) ? value : '')
+      setMessage('')
+      setDone(false)
+    }
+    checkLink()
+    window.addEventListener('hashchange', checkLink)
+    return () => window.removeEventListener('hashchange', checkLink)
+  }, [])
+
   async function remove() {
+    if (busy || !token) return
     setBusy(true)
-    try {await request('unsubscribe',{token:location.hash.slice(1)});setMessage('De afmeldlink is verwerkt. Voor hulp kun je mailen naar hallo@mauyi.nl.')}
-    catch(e){setMessage(e instanceof Error?e.message:'Afmelden is niet gelukt.')} finally{setBusy(false)}
+    try {
+      await request('unsubscribe', { token })
+      try {
+        if (sessionStorage.getItem('jelly-token') === token) {
+          sessionStorage.removeItem('jelly-email')
+          sessionStorage.removeItem('jelly-token')
+        }
+      } catch {
+        /* Storage may be disabled. */
+      }
+      setDone(true)
+      setMessage(
+        'We hebben je afmeldlink verwerkt. Als je je meer dan eens hebt aangemeld, geldt de eerste afmeldlink.',
+      )
+    } catch {
+      setMessage('Controleer je afmeldlink of mail ons via hallo@mauyi.nl. Dan helpen we je verder.')
+    } finally {
+      setBusy(false)
+    }
   }
-  return <><button className="j-button" disabled={busy} onClick={remove}>Meld me af</button><p role="status">{message}</p></>
+
+  return (
+    <>
+      {!done &&
+        (token === '' ? (
+          <p>
+            Gebruik de volledige link uit je aanmeldbevestiging of mail{' '}
+            <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a>. Dan melden we je af.
+          </p>
+        ) : (
+          <>
+            <p>Wil je geen e-mail meer ontvangen zodra het Jelly Serum verkrijgbaar is?</p>
+            <button className="j-button" type="button" disabled={!token || busy} onClick={remove}>
+              {busy ? 'Bezig met afmelden…' : 'Meld me af'}
+            </button>
+            <noscript>
+              Zet JavaScript aan of mail <a href="mailto:hallo@mauyi.nl">hallo@mauyi.nl</a> om je af te
+              melden.
+            </noscript>
+          </>
+        ))}
+      <p role="status">{message}</p>
+      {done && (
+        <Link href="/" className="text-link">
+          Terug naar de homepage
+        </Link>
+      )}
+    </>
+  )
 }
 
 export function EntrySource() {
-  const [source,setSource] = useState('product')
-  useEffect(()=>setSource(new URLSearchParams(location.search).get('via') || 'product'),[])
-  return <input type="hidden" name="via" value={source}/>
+  const [source, setSource] = useState('product')
+  useEffect(() => {
+    setSource(entryVia() || 'product')
+  }, [])
+  return <input type="hidden" name="via" value={source} />
 }
