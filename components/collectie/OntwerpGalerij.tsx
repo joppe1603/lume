@@ -1,0 +1,249 @@
+'use client'
+
+import { designViews } from '@/lib/collectie/atelier'
+import {
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+} from 'react'
+import { Close, Zoom } from '@/components/mauyi/icons'
+import type { MatchingLink } from '@/lib/collectie'
+import { PackShot } from './Pack'
+import './ontwerp-galerij.css'
+
+type Photo = { src: string; title: string; alt: string }
+type View = Photo | { title: string; inside: MatchingLink[] }
+type Props = {
+  photo: string
+  name: string
+  label: string
+  inside: MatchingLink[]
+  extra?: Photo
+}
+
+function Picture({ view, thumb = false }: { view: View; thumb?: boolean }) {
+  if ('inside' in view) {
+    return (
+      <span className="mc-inbox">
+        {view.inside.map((item) => (
+          <PackShot
+            key={item.href}
+            photo={item.photo}
+            name={thumb ? undefined : [item.name, item.detail].filter(Boolean).join(' · ')}
+          />
+        ))}
+      </span>
+    )
+  }
+  return (
+    <span className="mc-image mc-printed" data-photo="ontwerp">
+      <img
+        src={view.src}
+        alt={thumb ? '' : view.alt}
+        width={696}
+        height={870}
+        draggable={false}
+        loading={thumb ? 'lazy' : 'eager'}
+        fetchPriority={thumb ? 'low' : 'high'}
+        decoding="async"
+      />
+    </span>
+  )
+}
+
+type Gesture = { id: number; x: number; y: number; sx: number; sy: number }
+
+export default function OntwerpGalerij({ photo, name, label, inside, extra }: Props) {
+  const product = [name, label].filter(Boolean).join(' · ')
+  const views: View[] = [
+    { src: photo, title: 'Verpakking', alt: 'MAUYI-verpakkingsontwerp voor ' + product },
+    ...designViews(photo, product, inside.length > 0),
+  ]
+  if (extra) views.splice(views[views.length - 1].title === 'Etiket' ? views.length - 1 : views.length, 0, extra)
+  if (inside.length) views.push({ title: 'In de set', inside })
+  const [active, setActive] = useState(0)
+  const [zoom, setZoom] = useState(false)
+  const stage = useRef<HTMLButtonElement>(null)
+  const viewer = useRef<HTMLDialogElement>(null)
+  const film = useRef<HTMLDivElement>(null)
+  const drag = useRef<Gesture | null>(null)
+  const suppressClick = useRef(false)
+  const view = views[active] || views[0]
+  const number = active + 1 + ' / ' + views.length
+  const labelNow = view.title + ', ' + (active + 1) + ' van ' + views.length
+  const src = 'src' in view ? view.src : photo
+
+  function select(index: number) {
+    const target = (index + views.length) % views.length
+    setZoom(false)
+    setActive(target)
+    return target
+  }
+
+  function onKey(e: KeyboardEvent) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+    const next =
+      e.key === 'Home'
+        ? 0
+        : e.key === 'End'
+          ? views.length - 1
+          : e.key === 'ArrowRight'
+            ? active + 1
+            : e.key === 'ArrowLeft'
+              ? active - 1
+              : null
+    if (next === null) return
+    e.preventDefault()
+    const index = select(next)
+    if (film.current?.contains(e.target as Node)) {
+      film.current.querySelectorAll('button')[index]?.focus({ preventScroll: true })
+    }
+  }
+
+  function start(e: PointerEvent<HTMLButtonElement>) {
+    drag.current = null
+    suppressClick.current = false
+    if (!e.isPrimary || e.button !== 0) return
+    const el = e.currentTarget
+    const panel = el.parentElement!
+    if (el.hasPointerCapture(e.pointerId) === false) el.setPointerCapture(e.pointerId)
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: panel.scrollLeft, sy: panel.scrollTop }
+  }
+  function move(e: PointerEvent<HTMLButtonElement>) {
+    const g = drag.current
+    if (!g || g.id !== e.pointerId || !zoom || e.pointerType !== 'mouse') return
+    const panel = e.currentTarget.parentElement!
+    panel.scrollLeft = g.sx + g.x - e.clientX
+    panel.scrollTop = g.sy + g.y - e.clientY
+  }
+  function end(e: PointerEvent<HTMLButtonElement>) {
+    const g = drag.current
+    drag.current = null
+    if (!g || g.id !== e.pointerId) return
+    const dx = e.clientX - g.x,
+      dy = e.clientY - g.y
+    suppressClick.current = Math.abs(dx) > 9 || Math.abs(dy) > 9
+    if (!zoom && Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) select(active + (dx < 0 ? 1 : -1))
+  }
+  const gestures = {
+    onPointerDown: start,
+    onPointerMove: move,
+    onPointerUp: end,
+    onPointerCancel: () => {
+      drag.current = null
+    },
+  }
+
+  function open(e: MouseEvent<HTMLButtonElement>) {
+    if (e.detail && suppressClick.current) return
+    stage.current?.focus({ preventScroll: true })
+    viewer.current?.showModal()
+  }
+  function enlarge(e: MouseEvent<HTMLButtonElement>) {
+    if (e.detail && suppressClick.current) return
+    const button = e.currentTarget
+    const panel = button.parentElement!
+    const rect = button.getBoundingClientRect()
+    const x = e.detail ? (e.clientX - rect.left) / rect.width : 0.5
+    const y = e.detail ? (e.clientY - rect.top) / rect.height : 0.5
+    setZoom(!zoom)
+    requestAnimationFrame(() => {
+      panel.scrollLeft = zoom ? 0 : x * button.offsetWidth - panel.clientWidth / 2
+      panel.scrollTop = zoom ? 0 : y * button.offsetHeight - panel.clientHeight / 2
+    })
+  }
+  function dismiss(e: MouseEvent<HTMLElement>) {
+    if (e.target === e.currentTarget) viewer.current?.close()
+  }
+
+  return (
+    <div
+      className="mc-photos mg-gallery"
+      role="region"
+      aria-label={'Productbeelden van ' + product}
+      onKeyDown={onKey}
+    >
+      <button
+        className="mc-zoom"
+        type="button"
+        ref={stage}
+        aria-haspopup="dialog"
+        aria-label={'Vergroot het ontwerp van ' + product + ' · ' + view.title}
+        style={{ '--mc-blur': 'url("' + src + '")' } as CSSProperties}
+        {...gestures}
+        onClick={open}
+      >
+        <Picture key={src + view.title} view={view} />
+        <span className="mc-glass" aria-hidden="true">
+          <Zoom size={20} />
+        </span>
+        <span className="mg-count" aria-hidden="true">
+          {number}
+        </span>
+        <span className="sr-only" aria-live="polite" aria-atomic="true">
+          {labelNow}
+        </span>
+      </button>
+      <div role="group" aria-label="Productbeeld" className="mg-film" ref={film}>
+        {views.map((item, i) => (
+          <button
+            type="button"
+            key={item.title}
+            title={item.title}
+            aria-label={item.title}
+            aria-pressed={i === active}
+            onClick={() => select(i)}
+          >
+            <Picture view={item} thumb />
+          </button>
+        ))}
+      </div>
+      <dialog
+        className="mc-viewer mg-view"
+        ref={viewer}
+        aria-label={'Ontwerp van ' + product}
+        onClick={dismiss}
+        onClose={() => {
+          setZoom(false)
+          stage.current?.focus({ preventScroll: true })
+        }}
+      >
+        <div className="mg-top">
+          <span>
+            {product}
+            <small>Ontwerp</small>
+          </span>
+          <button type="button" aria-label="Vergroting sluiten" onClick={() => viewer.current?.close()}>
+            <Close />
+          </button>
+        </div>
+        <div className="mg-canvas" onClick={dismiss}>
+          <button
+            type="button"
+            className={'mg-image' + (zoom ? ' mg-near' : '')}
+            aria-label={zoom ? 'Uitzoomen' : 'Inzoomen'}
+            {...gestures}
+            onClick={enlarge}
+          >
+            <Picture key={src + view.title} view={view} />
+          </button>
+        </div>
+        <div className="mg-controls">
+          <button type="button" aria-label="Vorig beeld" onClick={() => select(active - 1)}>
+            Vorige
+          </button>
+          <span aria-live="polite" aria-atomic="true">
+            {view.title}
+            <small>{number}</small>
+          </span>
+          <button type="button" aria-label="Volgend beeld" onClick={() => select(active + 1)}>
+            Volgende
+          </button>
+        </div>
+      </dialog>
+    </div>
+  )
+}

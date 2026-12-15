@@ -24,7 +24,7 @@ import {
 } from '@/lib/collectie'
 import { productSearchPage } from '@/lib/page-search'
 import { guidance, productGuideMeta } from '@/lib/collectie/advies'
-import { PackShot } from './Pack'
+import { Kaartbeeld } from './Kaartbeeld'
 import { Advice } from './Advice'
 import { Frame } from '@/components/jelly/Frame'
 import { BuildRoutine, Filter, VariantSelection } from './Controls'
@@ -123,22 +123,17 @@ export function Categories({ home = false }: { home?: boolean }) {
     </section>
   )
 }
-function Pack({ item, hero = false }: { item: Product; hero?: boolean }) {
-  return (
-    <PackShot
-      photo={installed[item.slug]?.image ?? designFile(item)}
-      name={hero ? item.name : undefined}
-      eager={hero}
-    />
-  )
-}
 export function ProductCard({ item: p }: { item: Product }) {
   const live = installed[p.slug]
+  const first = p.options.find((option) => !option.incomplete)
   const extra = p.slug === 'dagcreme' ? 'cream' : p.slug === 'reinigingsmelk' ? 'milk' : 'none'
   const detail = live ? detailLabel(p) : [detailLabel(p), 'Productgids'].filter(Boolean).join(' · ')
   return (
-    <Link className="mc-product" href={productUrl(p)} prefetch={false}>
-      <Pack item={p} />
+    <Kaartbeeld
+      href={productUrl(p)}
+      photo={live?.image ?? designFile(p)}
+      label={[p.name, first?.label === 'Standaard' ? first.size : first?.label].filter(Boolean).join(' · ')}
+    >
       <div className="mc-line-name">
         <strong>{p.name}</strong>
       </div>
@@ -151,7 +146,7 @@ export function ProductCard({ item: p }: { item: Product }) {
         ) : null}
         <span className="mc-look-inside">{live ? 'Bekijk product' : 'Bekijk gids'}</span>
       </span>
-    </Link>
+    </Kaartbeeld>
   )
 }
 function Cards({ title, items }: { title: string; items: Product[] }) {

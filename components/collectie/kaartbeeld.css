@@ -1,0 +1,20 @@
+.mc-second-view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.mc-second-view[data-visible='true'] {
+  opacity: 1;
+}
+.mc-product .mc-image .mc-second-view[data-visible] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mc-second-view {
+    transition: opacity 230ms ease;
+  }
+}

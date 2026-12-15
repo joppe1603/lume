@@ -20,6 +20,7 @@ import { guidance } from '@/lib/collectie/advies'
 import StickyBuy from '@/components/mauyi/StickyBuy'
 import { Plus } from '@/components/mauyi/icons'
 import { Frame } from './Frame'
+import CreamVariants from './CreamVariants'
 import ProductGallery, { ProductTargets } from './ProductGallery'
 import './companion.css'
 
@@ -244,6 +245,11 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
                 <p>
                   De producent toont onze etiketten op de verpakking. De sfeerbeelden zijn gemaakt met AI.
                 </p>
+                {id === 'cream' && collectionPreview && item && (
+                  <p>
+                    <a href="#uitvoeringen">Vergelijk de flacons</a>
+                  </p>
+                )}
                 <Link href="/retourbeleid">Bezorging en retourneren</Link>
               </details>
             </div>
@@ -274,6 +280,23 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
             </Link>
           </div>
         </section>
+
+        {id === 'cream' && collectionPreview && item && (
+          <CreamVariants
+            photos={detail.cream.photos}
+            variants={item.options
+              .filter((option) => !option.incomplete)
+              .map(({ id, label }) => {
+                const inSet = id === 'moisturising-day-cream-2'
+                return {
+                  id,
+                  label,
+                  inSet,
+                  image: inSet ? PRODUCTS.cream.image : designFile(item, id),
+                }
+              })}
+          />
+        )}
 
         <div className="companion-next" data-hide-sticky>
           <section id="de-producten">
@@ -320,38 +343,6 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
                     </Link>
                   </>
                 )}
-              </details>
-            )}
-            {id === 'cream' && collectionPreview && item && (
-              <details id="uitvoeringen">
-                <summary>
-                  In welke maten bestaat de dagcrème?
-                  <Plus size={19} />
-                </summary>
-                <p>
-                  Bij het serum hoort de witte flacon van 50 ml. De andere uitvoeringen hieronder zijn
-                  ontwerpen en veranderen je keuze niet.
-                </p>
-                <ul className="ma-cream-types">
-                  {item.options
-                    .filter((option) => !option.incomplete)
-                    .map((option) => (
-                      <li key={option.id}>
-                        <img
-                          loading="lazy"
-                          src={
-                            option.id === 'moisturising-day-cream-2'
-                              ? '/jelly/dagcreme-pomp.webp'
-                              : designFile(item, option.id)
-                          }
-                          width={110}
-                          height={138}
-                          alt=""
-                        />
-                        {option.label}
-                      </li>
-                    ))}
-                </ul>
               </details>
             )}
             <details>

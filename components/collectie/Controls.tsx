@@ -1,14 +1,16 @@
 'use client'
 
 import Link from 'next/link'
-import { Children, useEffect, useState, useRef, type ReactNode, type CSSProperties } from 'react'
+import { Children, useEffect, useState, type ReactNode } from 'react'
 import type { MatchedChoice, MatchingLink } from '@/lib/collectie'
 import { jellyOffer, PRODUCTS, type JellyExtras } from '@/lib/jelly'
 import OrderButton from '@/components/jelly/OrderButton'
 import { PackShot } from './Pack'
+import { Kaartbeeld } from './Kaartbeeld'
 import { SaveFavourite } from './Favourites'
 import { canOrder, type Offers } from '@/lib/offer-state'
-import { Close, Plus } from '@/components/mauyi/icons'
+import OntwerpGalerij from './OntwerpGalerij'
+import { Plus } from '@/components/mauyi/icons'
 import { findPage, searchTerms, type SearchPage } from '@/lib/page-search'
 
 function useSelection(field: string, ids: string[]) {
@@ -69,90 +71,6 @@ type DetailProps = {
   topic?: { href: string; title: string }
 }
 
-function Gallery({
-  photo,
-  name,
-  label,
-  inside,
-}: {
-  photo: string
-  name: string
-  label: string
-  inside: MatchingLink[]
-}) {
-  const [detail, choose] = useState(false)
-  const modal = useRef<HTMLDialogElement>(null)
-  const parts = inside.length > 0
-  const alternate = parts ? 'In de set' : 'Etiket'
-  return (
-    <div className="mc-photos">
-      <button
-        style={{ '--mc-blur': `url("${photo}")` } as CSSProperties}
-        className={'mc-zoom' + (detail && !parts ? ' mc-enlarge' : '')}
-        type="button"
-        onClick={() => modal.current?.showModal()}
-        aria-label={'Vergroot het ontwerp van ' + name}
-      >
-        {parts && detail ? (
-          <span className="mc-inbox">
-            {inside.map((line) => (
-              <PackShot key={line.href} photo={line.photo} name={line.name} />
-            ))}
-          </span>
-        ) : (
-          <PackShot name={name + (label ? ' · ' + label : '')} eager photo={photo} />
-        )}
-        <span className="mc-glass" aria-hidden="true">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.55"
-          >
-            <circle cx="10" cy="10" r="7.5" />
-            <path d="M15.5 15.5 22 22M6 10h8m-4-4v8" />
-          </svg>
-        </span>
-      </button>
-      <div role="group" aria-label="Productbeeld">
-        <button type="button" aria-pressed={!detail} onClick={() => choose(false)}>
-          Verpakking
-        </button>
-        <button type="button" aria-pressed={detail} onClick={() => choose(true)}>
-          {alternate}
-        </button>
-      </div>
-      <dialog
-        className="mc-viewer"
-        ref={modal}
-        aria-label={'Verpakkingsontwerp voor ' + name}
-        onClick={(e) => {
-          if (e.target === e.currentTarget) modal.current?.close()
-        }}
-      >
-        <button type="button" aria-label="Vergroting sluiten" onClick={() => modal.current?.close()}>
-          <Close />
-        </button>
-        {parts && detail ? (
-          <span className="mc-inbox">
-            {inside.map((line) => (
-              <PackShot key={line.href} photo={line.photo} name={line.name} />
-            ))}
-          </span>
-        ) : (
-          <img src={photo} loading="lazy" alt={'Ontwerp van ' + name} />
-        )}
-        <p>
-          {name}
-          {label ? ' · ' + label : ''} · Ontwerp
-        </p>
-      </dialog>
-    </div>
-  )
-}
-
 export function VariantSelection({
   items,
   name,
@@ -186,7 +104,13 @@ export function VariantSelection({
       : 'Kies je uitvoering'
   return (
     <section className="mc-detail mc-focus" aria-labelledby="product-heading">
-      <Gallery photo={v.picture} name={name} label={multiple ? v.label : v.size} inside={v.inside} />
+      <OntwerpGalerij
+        key={v.picture}
+        photo={v.picture}
+        name={name}
+        label={multiple ? v.label : v.size}
+        inside={v.inside}
+      />
       <div className="mc-sheet">
         <div className="mc-meta">
           <Link href={sectionUrl}>{sectionName}</Link>
@@ -312,23 +236,32 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
     // The day cream has only one orderable size, its alternatives are informational.
     if (result.path !== row.path && result.photo && result.photo.startsWith('/ontwerpen/')) {
       const day = result.path.includes('#uitvoeringen')
+      // The cream link stays informational even when exactly one design matches.
+      const options = day ? row.options ?? [] : []
+      const cream = options.filter((option) => findPage({ ...row, options: [option] }, terms))
+      const index = cream.length === 1 ? options.indexOf(cream[0]) : -1
+      const variant =
+        index >= 0 ? cream[0].label : 'variant' in result && typeof result.variant === 'string' ? result.variant : ''
+      const photo = day
+        ? index > 0
+          ? result.photo.replace('.webp', '-v' + (index + 1) + '.webp')
+          : 'dagcreme-pomp'
+        : result.photo
       return [
-        <Link key={result.path} className="mc-product" href={result.path} prefetch={false}>
-          <PackShot photo={day ? 'dagcreme-pomp' : result.photo} />
+        <Kaartbeeld
+          key={result.path + photo}
+          href={result.path}
+          photo={photo}
+          label={[row.label, variant].filter(Boolean).join(' · ')}
+        >
           <div className="mc-line-name">
             <strong>{row.label}</strong>
           </div>
-          <small>
-            {day
-              ? 'Andere uitvoeringen'
-              : 'variant' in result && typeof result.variant === 'string'
-                ? result.variant
-                : 'Productgids'}
-          </small>
+          <small>{variant || (day ? 'Andere uitvoeringen' : 'Productgids')}</small>
           <span className="mc-card-info">
             <span className="mc-look-inside">{day ? 'Bekijk uitvoeringen' : 'Bekijk gids'}</span>
           </span>
-        </Link>,
+        </Kaartbeeld>,
       ]
     }
     return [card]
