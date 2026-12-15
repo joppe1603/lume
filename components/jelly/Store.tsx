@@ -35,11 +35,13 @@ export function JellyStore({
   initial,
   extras,
   shared,
+  reminders = false,
 }: {
   sales: boolean
   initial: JellyPack
   extras: JellyExtras
   shared: boolean
+  reminders?: boolean
 }) {
   return (
     <OfferProvider initial={initial} extras={extras}>
@@ -57,7 +59,7 @@ export function JellyStore({
             <ProductGallery />
             <ProductTargets />
             <div id="verkrijgbaar" className="product-info">
-              <ProductOffer sales={sales} shared={shared} />
+              <ProductOffer sales={sales} shared={shared} reminders={reminders} />
               <div className="accordions product-details">
                 <details id="formule">
                   <summary>

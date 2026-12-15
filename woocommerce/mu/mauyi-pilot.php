@@ -33,7 +33,7 @@ add_action('init', function () {
 add_action('rest_api_init', function () {
     register_rest_route('mauyi/v1', '/availability', [
         'methods' => 'GET', 'permission_callback' => '__return_true',
-        'callback' => function () { return ['sales' => mauyi_is_open()]; }
+        'callback' => function () { return ['sales' => mauyi_is_open(),'reminders'=>function_exists('mauyi_reminder_available') && mauyi_reminder_available()]; }
     ]);
     register_rest_route('mauyi/v1', '/interest', [
         'methods' => 'POST', 'permission_callback' => '__return_true',
@@ -97,7 +97,7 @@ function mauyi_entry_source($source) {
         'product', 'homepage', 'routine', 'ingredients', 'faq', 'science', 'community', 'press',
         'philosophy', 'waarom-mauyi', 'alternatives', 'hyaluronzuur-serum-gids',
         'huidverzorging-routine-ochtend-avond', 'huidbarriere-herstellen', 'aankondiging',
-        'menu', 'serumtest', 'journal', 'hub', 'hub-tabel', 'hub-balk', 'product-balk',
+        'bewaard', 'menu', 'serumtest', 'journal', 'hub', 'hub-tabel', 'hub-balk', 'product-balk',
         'home-hero', 'home-quiz', 'home-final', 'home-balk', 'home-duo', 'hub-prijs',
         'samen', 'gedeeld', 'gedeeld-duo', 'gedeeld-trio', 'gedeeld-routine', 'routinekaart', 'herhaal',
         'lancering', 'lancering-duo', 'lancering-trio', 'lancering-milk', 'lancering-cream', 'lancering-both',
@@ -105,7 +105,7 @@ function mauyi_entry_source($source) {
     ];
     if (!is_string($source) || strlen($source) > 60) return 'product';
     if (in_array($source, $allowed, true)) return $source;
-    if (preg_match('/^lancering-[ab]-(single|duo|trio)-(none|milk|cream|both)$/D', $source)) return $source;
+    if (preg_match('/^(?:lancering-[ab]|mail-(?:keuze|mandje|herhaal))-(single|duo|trio)-(none|milk|cream|both)$/D', $source)) return $source;
     // Accept known guide and campaign names only, never raw URLs or free-form answer text.
     if (preg_match('/^(?:gids|vs|journal|meta|instagram|ig|tiktok|google|ads)-[a-z0-9]+(?:-[a-z0-9]+)*$/D', $source)) {
         return $source;

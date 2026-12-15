@@ -14,12 +14,16 @@ type Stage =
   | 'cream'
   | 'both'
   | 'share'
+  | 'save'
   | 'form'
   | 'checkout'
 
 function channel() {
   const tag = entryVia() || ''
   if (tag === 'gedeeld' || tag.startsWith('gedeeld-')) return 'shared'
+  if (tag === 'bewaard') return 'saved'
+  const reminder = /^mail-(keuze|mandje|herhaal)-(single|duo|trio)-(none|milk|cream|both)$/.exec(tag)
+  if (reminder) return 'mail-' + reminder[1]
   const creative = /^lancering-([ab])-(single|duo|trio)-(none|milk|cream|both)$/.exec(tag)
   if (creative) return 'launch-' + creative[1]
   if (tag.startsWith('lancering')) return 'launch'

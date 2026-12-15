@@ -208,6 +208,7 @@ function mauyi_job_transition($id, $action, array $data) {
             }
         }
         $order->add_order_note('De levering is bevestigd in de MAUYI-werkbank.');
+        do_action('mauyi_delivery_confirmed',$order);
     } elseif (!$test) {
         $order->add_order_note('MAUYI fulfilment: ' . mauyi_job_labels()[$changes['state']]);
     }

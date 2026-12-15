@@ -3,7 +3,7 @@
 defined('ABSPATH') || exit;
 
 function mauyi_interest_assets() {
-    $version = '1.4.0';
+    $version = '1.5.0';
     wp_enqueue_style('mauyi-interest', plugins_url('mauyi-interest.css', __FILE__), [], $version);
     wp_enqueue_script('mauyi-interest', plugins_url('mauyi-interest.js', __FILE__), [], $version, true);
 }
@@ -116,6 +116,7 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
         <?php if (function_exists('mauyi_flow_report')) mauyi_flow_report($range); ?>
         <?php if (function_exists('mauyi_pack_dashboard')) mauyi_pack_dashboard($range); ?>
         <?php mauyi_launch_panel($groups,$filter,$range,$source); ?>
+        <?php if (function_exists('mauyi_reminder_panel')) mauyi_reminder_panel($filter); ?>
         <div class="ma-report-columns">
             <section aria-labelledby="ma-sources">
                 <h2 id="ma-sources">Waar kwamen ze binnen?</h2>

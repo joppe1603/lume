@@ -12,6 +12,10 @@ const channels = new Set([
   'launch',
   'launch-a',
   'launch-b',
+  'saved',
+  'mail-keuze',
+  'mail-mandje',
+  'mail-herhaal',
   'guide',
   'quiz',
   'store',
@@ -27,25 +31,51 @@ const steps = new Set([
   'quiz',
   'routine',
   'share',
+  'save',
   'form',
   'checkout',
 ])
-const actions = new Set(['interest', 'unsubscribe', 'flow'])
+const actions = new Set(['interest', 'unsubscribe', 'flow', 'stop', 'remember'])
 export async function POST(request: NextRequest, { params }: { params: { action: string } }) {
   if (!actions.has(params.action)) return new Response(null, { status: 404 })
+  const source = request.nextUrl.searchParams.get('c')
+  const oneClick = params.action === 'stop' && source !== null
   const origin = request.headers.get('origin')
-  if (origin) {
+  if (origin && !oneClick) {
     try {
       if (new URL(origin).host !== request.headers.get('host')) return new Response(null, { status: 403 })
     } catch {
       return new Response(null, { status: 400 })
     }
   }
-  if (!request.headers.get('content-type')?.startsWith('application/json'))
+  if (Number(request.headers.get('content-length')) > 5000) return new Response(null, { status: 413 })
+  const type = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
+  if (
+    oneClick
+      ? type !== 'application/x-www-form-urlencoded' && type !== 'multipart/form-data'
+      : type !== 'application/json'
+  )
     return new Response(null, { status: 415 })
   try {
-    const payload = await request.text()
-    if (payload.length > 5000) return new Response(null, { status: 413 })
+    const bytes = await request.arrayBuffer()
+    if (bytes.byteLength > 5000) return new Response(null, { status: 413 })
+    let payload: string
+    if (oneClick) {
+      // A mail provider can POST a signed, single-purpose token. Link previews
+      // and normal browser GETs cannot cancel a request.
+      if (!/^[a-f0-9]{52}$/.test(source)) return new Response(null, { status: 400 })
+      try {
+        const data = await new Response(bytes, {
+          headers: { 'Content-Type': request.headers.get('content-type')! },
+        }).formData()
+        if (data.get('List-Unsubscribe') !== 'One-Click') return new Response(null, { status: 400 })
+      } catch {
+        return new Response(null, { status: 400 })
+      }
+      payload = JSON.stringify({ token: source })
+    } else {
+      payload = new TextDecoder().decode(bytes)
+    }
     if (params.action === 'flow') {
       let row
       try {
@@ -75,7 +105,7 @@ export async function POST(request: NextRequest, { params }: { params: { action:
     })
     return NextResponse.json(await response.json(), {
       status: response.status,
-      headers: { 'Cache-Control': 'no-store' },
+      headers: { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' },
     })
   } catch {
     return NextResponse.json({ error: 'De verbinding is onderbroken. Probeer het opnieuw.' }, { status: 503 })

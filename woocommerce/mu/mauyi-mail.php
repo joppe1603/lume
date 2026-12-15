@@ -2,6 +2,11 @@
 /** Plugin Name: MAUYI bestelmail */
 defined('ABSPATH') || exit;
 
+function mauyi_mail_transport_ready() {
+    $file='/run/mauyi-secrets/resend';
+    return is_readable($file) && trim((string)file_get_contents($file))!=='';
+}
+
 add_action('phpmailer_init', function ($mail) {
     $mail->isSMTP();
     $mail->Host = 'smtp.resend.com';

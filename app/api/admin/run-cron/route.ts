@@ -3,11 +3,10 @@ import { NextRequest, NextResponse } from 'next/server'
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://www.mauyi.nl'
 
 function taskMessage(task: string, count: number): string {
-  if (task === 'tips')     return count > 0 ? `${count} tips-e-mail(s) verstuurd.`           : 'Geen bestellingen in venster.'
-  if (task === 'tracking') return count > 0 ? `${count} track & trace-e-mail(s) verstuurd.`  : 'Geen nieuwe tracking codes.'
-  if (task === 'reviews')  return count > 0 ? `${count} review-e-mail(s) verstuurd.`         : 'Geen bestellingen in venster.'
-  if (task === 'winback')  return count > 0 ? `${count} nabestel-e-mail(s) verstuurd.`       : 'Geen bestellingen in venster.'
-  if (task === 'lowstock') return count > 0 ? `${count} product(en) onder drempel — melding verstuurd.` : 'Voorraad is op peil.'
+  if (task === 'tracking')
+    return count > 0 ? `${count} track & trace-e-mail(s) verstuurd.` : 'Geen nieuwe tracking codes.'
+  if (task === 'lowstock')
+    return count > 0 ? `${count} product(en) onder drempel — melding verstuurd.` : 'Voorraad is op peil.'
   return 'Klaar.'
 }
 
@@ -19,15 +18,8 @@ export async function POST(req: NextRequest) {
 
   const { task } = (await req.json()) as { task: string }
 
-  // Launch email uses its own dedicated endpoint
-  if (task === 'launch') {
-    const res = await fetch(`${BASE_URL}/api/admin/send-launch`, {
-      method: 'POST',
-      headers: { 'x-admin-password': password },
-    })
-    const data = await res.json()
-    if (!res.ok) return NextResponse.json({ error: data.error ?? 'Fout.' }, { status: res.status })
-    return NextResponse.json({ message: data.message })
+  if (!['tracking', 'lowstock'].includes(task)) {
+    return NextResponse.json({ error: 'De eerdere campagnes voor Reset zijn afgesloten.' }, { status: 410 })
   }
 
   // All other tasks proxy through the cron with ?task= filter

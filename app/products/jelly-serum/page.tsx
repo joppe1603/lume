@@ -1,6 +1,6 @@
 import { JellyStore } from '@/components/jelly/Store'
 import { JELLY_URL, jellyOffer, readSelection, selectionPath, PRODUCTS } from '@/lib/jelly'
-import { jellySalesOpen } from '@/lib/jelly-service'
+import { jellyStatus } from '@/lib/jelly-service'
 import { pageMetadata, PRODUCT_IMAGE, SITE_URL } from '@/lib/site-metadata'
 
 type Props = { searchParams: { set?: string | string[]; extra?: string | string[]; via?: string | string[] } }
@@ -40,7 +40,7 @@ export function generateMetadata({ searchParams }: Props) {
 export default async function Product({ searchParams }: Props) {
   const { pack, extras } = readSelection(searchParams.set, searchParams.extra)
   const offer = jellyOffer(pack, extras)
-  const sales = await jellySalesOpen()
+  const { sales, reminders } = await jellyStatus()
   const url = SITE_URL + selectionPath(pack, extras)
   const mixed = extras !== 'none'
   const product = {
@@ -103,6 +103,7 @@ export default async function Product({ searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product) }} />
       <JellyStore
         sales={sales}
+        reminders={reminders}
         initial={pack}
         extras={extras}
         shared={typeof searchParams.via === 'string' && searchParams.via.startsWith('gedeeld-')}

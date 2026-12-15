@@ -15,6 +15,7 @@ import {
   type JellyExtras,
 } from '@/lib/jelly'
 import { countStep } from '@/lib/jelly-flow'
+import { KeepChoice } from './KeepChoice'
 import { EntrySource, InterestForm } from './Forms'
 import { ShareDuo } from './Share'
 import { Plus, Check } from '@/components/mauyi/icons'
@@ -235,7 +236,15 @@ function PaymentChoice({ sales }: { sales: boolean }) {
   )
 }
 
-export function ProductOffer({ sales, shared }: { sales: boolean; shared: boolean }) {
+export function ProductOffer({
+  sales,
+  shared,
+  reminders,
+}: {
+  sales: boolean
+  shared: boolean
+  reminders: boolean
+}) {
   const { pack, extras, quantity, unit, total, perMl, volume, contents, saving } = useOffer()
   return (
     <>
@@ -308,6 +317,7 @@ export function ProductOffer({ sales, shared }: { sales: boolean; shared: boolea
             </>
           )}
         </div>
+        <KeepChoice pack={pack} extras={extras} reminders={sales && reminders} />
         {(quantity > 1 || extras !== 'none') && (
           <ShareDuo
             key={pack + extras}

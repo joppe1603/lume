@@ -7,14 +7,19 @@ export const wooBase = (process.env.MAUYI_WOO_URL || 'https://mauyi-winkel.13-14
 export function jellyService(action: string) {
   return wooBase + '/wp-json/mauyi/v1/' + action
 }
-export const jellySalesOpen = cache(async function jellySalesOpen() {
+export const jellyStatus = cache(async function jellyStatus() {
   try {
     const response = await fetch(jellyService('availability'), {
       next: { revalidate: 60 },
       signal: AbortSignal.timeout(3500),
     })
-    return response.ok && (await response.json()).sales === true
+    const data = response.ok ? await response.json() : null
+    const sales = data?.sales === true
+    return { sales, reminders: sales && data?.reminders === true }
   } catch {
-    return false
+    return { sales: false, reminders: false }
   }
 })
+export async function jellySalesOpen() {
+  return (await jellyStatus()).sales
+}

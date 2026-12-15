@@ -28,6 +28,10 @@ function mauyi_launch_html($m) {
     $a = $m['variant'] === 'a';
     $ink = $a ? '#10263d' : '#361e13';
     $paper = $a ? '#e5eefc' : '#faf1e3';
+    $kind = $m['kind'] ?? '';
+    if ($kind==='keuze') { $ink='#193e37'; $paper='#e8f3e7'; }
+    if ($kind==='mandje') { $ink='#1c253e'; $paper='#f3f0fc'; }
+    if ($kind==='herhaal') { $ink='#54271d'; $paper='#fff1e0'; }
     $white = '#fffefa';
     $link = $e($m['link']);
     $hero = mauyi_campaign_pic($m['image'], $m['imageAlt']);
@@ -114,7 +118,37 @@ h1,h2,.pitch{text-wrap:balance}
 <td align="center" class="outer" style="padding:24px 0">
 <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="624" align="center"><tr><td><![endif]-->
 <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="<?= $paper ?>" style="width:100%;max-width:624px;table-layout:fixed;background-color:<?= $paper ?>;color:<?= $ink ?>">
-<?php if ($a) : ?>
+<?php if ($kind==='mandje') : ?>
+<tr><td align="center" class="logo" style="padding:25px 20px 21px;background-color:<?= $ink ?>">
+<a href="<?= $link ?>" class="mast" style="font:400 40px/1 'Times New Roman',serif;color:#fffefa;text-decoration:none;letter-spacing:6px" target="_blank">MAUYI</a>
+</td></tr>
+<tr><td class="intro" style="padding:26px 18px 30px">
+<p class="caption" style="margin:0 0 15px;<?= $small ?>;color:<?= $ink ?>">Je winkelmand</p>
+<h1 class="displayB" style="margin:0;color:<?= $ink ?>;font:400 40px/1.03 <?= $serif ?>;letter-spacing:-.9px"><?= $e($h[0]) ?> <em><?= $e($h[1]) ?></em></h1>
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr>
+<td valign="middle" width="37%" style="padding:24px 0"><?= $imageLink.mauyi_campaign_pic($m['image'],$m['imageAlt'],208) ?></a></td>
+<td valign="middle" width="63%" class="bodycopy" style="padding:19px 0 19px 18px;color:<?= $ink ?>;font:400 17px/1.38 <?= $sans ?>"><?= $e($m['pitch']) ?></td>
+</tr></table>
+<?= mauyi_campaign_button($m,$ink,$white,true,true) ?>
+<p style="color:<?= $ink ?>;margin:16px 0 0;font:400 14px/1.5 <?= $sans ?>"><?= $e($m['use']) ?></p>
+</td></tr>
+<?php elseif ($kind==='keuze' || $kind==='herhaal') : ?>
+<tr><td align="center" class="logo" style="padding:24px 0 20px;border-bottom:1px solid <?= $ink ?>">
+<a href="<?= $link ?>" target="_blank" class="mast" style="font:400 40px/1 'Times New Roman',serif;color:<?= $ink ?>;text-decoration:none;letter-spacing:6px">MAUYI</a>
+</td></tr>
+<?php if ($kind==='herhaal') : ?>
+<tr><td><?= $imageLink.mauyi_campaign_pic('water','Een flacon Jelly Serum van 30 ml op het water') ?></a></td></tr>
+<?php endif; ?>
+<tr><td class="intro" align="center" style="padding:26px 16px 30px">
+<p class="caption" style="margin:0 0 12px;<?= $small ?>;color:<?= $ink ?>"><?= $kind==='herhaal'?'Je eenmalige seintje':'Bewaard bij MAUYI' ?></p>
+<h1 class="title" style="margin:0;color:<?= $ink ?>;font:400 48px/1 <?= $serif ?>;letter-spacing:-1.6px"><?= $e($h[0]) ?> <em><?= $e($h[1]) ?></em></h1>
+<p class="pitch" style="margin:16px auto 23px;font:400 16px/1.43 <?= $sans ?>;max-width:380px;color:<?= $ink ?>"><?= $e($m['pitch']) ?></p>
+<?= mauyi_campaign_button($m,$ink,$white,$kind==='keuze') ?>
+</td></tr>
+<?php if ($kind==='keuze') : ?>
+<tr><td><?= $imageLink.$hero ?></a></td></tr>
+<?php endif; ?>
+<?php elseif ($a) : ?>
 <tr><td style="padding:0 6%">
 <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0"><tr>
 <td class="logo" align="center" style="padding:17px 0 15px;border-bottom:1px solid #8199ae">
@@ -141,7 +175,8 @@ h1,h2,.pitch{text-wrap:balance}
 <tr><td class="edition" align="center" bgcolor="<?= $ink ?>" style="font:400 14px/1.45 <?= $sans ?>;background-color:<?= $ink ?>;color:<?= $white ?>;padding:16px 25px">
 Bezorging inbegrepen op één Nederlands adres
 </td></tr>
-<?php if ($a) : ?>
+<?php if ($kind==='mandje') : ?>
+<?php elseif ($a) : ?>
 <tr><td class="pair" align="center" bgcolor="<?= $white ?>" style="padding:27px 17px 30px;color:<?= $ink ?>">
 <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr>
 <td width="49%" align="center" valign="middle"><?= $left ?></td>
@@ -158,7 +193,7 @@ Bezorging inbegrepen op één Nederlands adres
 <td width="49%" style="padding-bottom:22px"><?= $left ?></td><td width="2%"></td><td width="49%" style="padding-bottom:22px"><?= $right ?></td>
 </tr></table>
 <?php endif; ?>
-<h2 class="tip" style="font:400 37px/1.01 <?= $serif ?>;letter-spacing:-1px;margin:0 0 15px;color:<?= $ink ?>"><?= $e($m['title'][0]) ?> <em style="font-weight:400;margin-left:2px"><?= $e($m['title'][1]) ?></em></h2>
+<h2 class="tip" style="font:400 37px/1.01 <?= $serif ?>;letter-spacing:-1px;margin:0 0 15px;color:<?= $ink ?>"><?= $e($kind==='herhaal'?$m['tip'][0]:$m['title'][0]) ?> <em style="font-weight:400;margin-left:2px"><?= $e($kind==='herhaal'?$m['tip'][1]:$m['title'][1]) ?></em></h2>
 <p class="bodycopy" style="font:400 18px/1.47 <?= $sans ?>;margin:0;color:<?= $ink ?>"><?= $e($m['use']) ?></p>
 </td></tr>
 <tr><td style="font-size:0"><?= $imageLink.$hero ?></a></td></tr>
@@ -182,6 +217,9 @@ Bezorging inbegrepen op één Nederlands adres
 </table>
 <p style="margin:14px 0 23px;font:400 15px/1.45 <?= $sans ?>;color:<?= $ink ?>"><?= $e($m['payment']) ?></p>
 <?= mauyi_campaign_button($m,$ink,$white,$a,true) ?>
+<?php if (!empty($m['secondary'])) : ?>
+<p style="margin:21px 0 0;font:400 15px/1.5 <?= $sans ?>"><a style="color:<?= $ink ?>;text-decoration:underline" target="_blank" href="<?= $e($m['secondary']) ?>"><?= $e($m['secondary_label']) ?></a></p>
+<?php endif; ?>
 <p style="margin:20px auto 0;font:400 14px/1.5 <?= $sans ?>;color:<?= $ink ?>"><?= $e($m['inci']) ?> <a style="color:<?= $ink ?>;text-decoration:underline" href="https://mauyi.nl/ingredients#inci" target="_blank">Alle ingrediënten</a></p>
 </td></tr>
 <tr><td class="fine" align="center" bgcolor="<?= $ink ?>" style="padding:35px 36px 36px;font:400 14px/1.55 <?= $sans ?>;background-color:<?= $ink ?>;color:<?= $white ?>">

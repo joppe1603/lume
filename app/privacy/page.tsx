@@ -36,6 +36,30 @@ export default function PrivacyPage() {
             </p>
           </section>
           <section>
+            <h2>Je keuze bewaren en herinneringen</h2>
+            <p>
+              Kies je ‘Bewaar mijn keuze’, dan slaat deze browser alleen de producten en de vervaldatum op. Na
+              30 dagen vervalt je keuze en bij je volgende bezoek ruimen we die op. Je kunt je keuze ook
+              eerder verwijderen. Hiervoor hebben we geen e-mailadres nodig.
+            </p>
+            <p>
+              Zodra we herinneringen aanbieden, kies je er apart voor. Je kunt je selectie de volgende dag
+              laten mailen of bij de kassa één herinnering vragen als je niet bestelt. Die komt na ongeveer
+              drie uur of de volgende ochtend. Een nieuwe bestelling met hetzelfde adres stopt die
+              herinnering. Je kunt ook kiezen voor één seintje om opnieuw te bestellen na 6, 8 of 12 weken
+              vanaf de bevestigde bezorging. Een inschrijving voor de lancering geeft hiervoor geen
+              toestemming.
+            </p>
+            <p>
+              Voor de herinnering gebruiken we je e-mailadres, productkeuze, tijdstip van toestemming en waar
+              nodig het bestelnummer. Je kunt dit verzoek intrekken met de afmeldlink of via hallo@mauyi.nl.
+              Na afmelding of overdracht aan onze maildienst wissen we het adres uit de wachtrij. De
+              technische registratie met een gehashte controlecode wordt daarna bij de dagelijkse opschoning
+              na 30 dagen verwijderd. Zonder bevestiging van bezorging vervalt het verzoek na 90 dagen. De
+              administratie van je bestelling staat hier los van.
+            </p>
+          </section>
+          <section>
             <h2>1. Wie zijn wij</h2>
             <p>
               Clamz, de onderneming achter MAUYI, is verantwoordelijk voor de verwerking van persoonsgegevens

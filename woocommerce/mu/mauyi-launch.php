@@ -130,6 +130,29 @@ function mauyi_draft_variant($id) {
     return ord($bin[0]) < 128 ? 'a' : 'b';
 }
 
+// Sandboxed local drafts share copy controls. Never expose a customer token.
+function mauyi_preview_pane($preview,$slug,$name,$option,$show_subject=false) {
+    ?>
+<div class="ma-design">
+        <h4><?= esc_html($name) ?></h4>
+        <?php if ($show_subject) : ?>
+        <p class="ma-card-subject"><?= esc_html($preview['subject']) ?></p>
+        <p class="ma-card-preview"><?= esc_html($preview['preheader']) ?></p>
+        <?php endif; ?>
+        <iframe loading="lazy" referrerpolicy="no-referrer" sandbox="" title="<?= esc_attr('Voorbeeld '.$name.' · '.$option['label']) ?>"></iframe>
+        <div class="ma-copy-actions">
+            <textarea aria-label="HTML van het concept" hidden readonly id="ma-html-<?= esc_attr($slug) ?>"><?= esc_textarea($preview['html']) ?></textarea>
+            <textarea aria-label="Platte tekst met onderwerp" hidden readonly id="ma-plain-<?= esc_attr($slug) ?>"><?= esc_textarea($preview['txt']) ?></textarea>
+            <button class="button button-primary ma-draft-copy" type="button" aria-controls="ma-html-<?= esc_attr($slug) ?>">Kopieer HTML</button>
+            <button class="button ma-draft-copy" type="button" aria-controls="ma-plain-<?= esc_attr($slug) ?>">Kopieer tekst</button>
+            <a target="_blank" rel="noopener noreferrer" href="<?= esc_url($preview['link']) ?>">Open productkeuze</a>
+            <span role="status"></span>
+        </div>
+    </div>
+
+    <?php
+}
+
 function mauyi_launch_panel($groups,$filter,$range,$source) {
     $counts = [];
     foreach ((array)$groups as $g) {
@@ -170,18 +193,7 @@ function mauyi_launch_panel($groups,$filter,$range,$source) {
                         $preview = $variant === 'a' ? $mail : mauyi_launch_message($key,'b');
                         $slug = $key.'-'.$variant;
                         ?>
-                        <div class="ma-design">
-                            <h4><?= esc_html($name) ?></h4>
-                            <iframe loading="lazy" referrerpolicy="no-referrer" sandbox="" title="<?= esc_attr('Voorbeeld '.$name.' · '.$option['label']) ?>"></iframe>
-                            <div class="ma-copy-actions">
-                                <textarea aria-label="HTML van het concept" hidden readonly id="ma-html-<?= esc_attr($slug) ?>"><?= esc_textarea($preview['html']) ?></textarea>
-                                <textarea aria-label="Platte tekst met onderwerp" hidden readonly id="ma-plain-<?= esc_attr($slug) ?>"><?= esc_textarea($preview['txt']) ?></textarea>
-                                <button class="button button-primary ma-draft-copy" type="button" aria-controls="ma-html-<?= esc_attr($slug) ?>">Kopieer HTML</button>
-                                <button class="button ma-draft-copy" type="button" aria-controls="ma-plain-<?= esc_attr($slug) ?>">Kopieer tekst</button>
-                                <a target="_blank" rel="noopener noreferrer" href="<?= esc_url($preview['link']) ?>">Open productkeuze</a>
-                                <span role="status"></span>
-                            </div>
-                        </div>
+                        <?php mauyi_preview_pane($preview,$slug,$name,$option); ?>
                     <?php endforeach; ?>
                     </div>
                     <noscript><p>Schakel JavaScript in voor de visuele voorbeelden. Je kunt beide productlinks al openen.</p></noscript>

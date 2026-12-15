@@ -1,6 +1,6 @@
 /*
 Theme Name: MAUYI Winkel
-Version: 2.3.1
+Version: 2.4.0
 */
 @font-face {
   font-family: "DM Sans";
@@ -271,3 +271,16 @@ h1 { font-size: clamp(55px,5.6vw,92px); letter-spacing: -.025em; margin: 0 0 36p
   .mauyi-main form .mauyi-choice.mauyi-addons .mauyi-options label { grid-template-columns: auto minmax(0,1fr); }
   .mauyi-addons label > span:last-child { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; grid-column: 2; text-align: left; }
 }
+
+.ma-reminder-choices {grid-column:1/-1;margin:24px 0 0;color:var(--ink);font:400 15px/1.5 "DM Sans",Arial,sans-serif;}
+.ma-reminder-choices summary {min-height:44px;cursor:pointer;font-weight:600;}
+.ma-reminder-choices summary span {font-weight:400;color:var(--muted);}
+.ma-reminder-choices p {font-size:14px;line-height:1.55;margin:9px 0 14px;}
+.ma-reminder-choices [hidden] {display:none!important;}
+.ma-mandje {padding:16px;background:var(--wash);margin:7px 0 19px;}
+.ma-mandje label {display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15px;}
+.ma-mandje input[type=checkbox] {flex:0 0 20px;width:20px;height:20px;margin-top:3px;accent-color:var(--ink);}
+.ma-reminder-choices .ma-remember-cart {font:600 15px/1.25 "DM Sans",Arial,sans-serif;color:white;background:var(--night);cursor:pointer;min-height:46px;border-radius:4px;padding:12px 17px;border:none;margin-top:13px;}
+.ma-mandje .ma-reminder-state:empty {display:none;}
+.ma-refill label {display:block;font-weight:500;line-height:1.4;margin-bottom:9px;}
+.ma-reminder-choices .ma-refill select {min-height:47px;font-size:16px;width:100%;background:white;color:var(--ink);border:1px solid #728891;border-radius:3px;padding:8px 12px;}

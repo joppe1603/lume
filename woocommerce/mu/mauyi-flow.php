@@ -7,6 +7,7 @@ function mauyi_flow_channels() {
         'instagram'=>'Instagram', 'tiktok'=>'TikTok', 'meta'=>'Meta Ads', 'google'=>'Google-campagne',
         'ads'=>'Overige advertenties', 'shared'=>'Gedeelde link', 'launch'=>'Lanceringsmail',
         'launch-a'=>'Mail A · Product', 'launch-b'=>'Mail B · Gebruik',
+        'saved'=>'Bewaard op apparaat','mail-keuze'=>'Bewaarde keuze','mail-mandje'=>'Winkelmandmail','mail-herhaal'=>'Herhaalmail',
         'guide'=>'Gids of Journal', 'quiz'=>'Serumtest', 'store'=>'Winkel en overig',
     ];
 }
@@ -16,7 +17,7 @@ function mauyi_flow_stages() {
         'visit'=>'Bezoek', 'quiz'=>'Test afgerond', 'routine'=>'Routinekaart opgevraagd',
         'product'=>'Product bekeken', 'duo'=>'Duo bekeken', 'trio'=>'Trio bekeken',
         'milk'=>'Met melk', 'cream'=>'Met crème', 'both'=>'Beide erbij', 'share'=>'Deellink gebruikt',
-        'form'=>'Aanmelding bevestigd', 'checkout'=>'Door naar kassa',
+        'save'=>'Keuze lokaal bewaard','form'=>'Aanmelding bevestigd', 'checkout'=>'Door naar kassa',
     ];
 }
 
@@ -113,6 +114,8 @@ function mauyi_flow_report($range) {
 // payment nor a waitlist entry contributes to the order figures.
 function mauyi_pack_results($orders) {
     $result = ['single'=>0, 'duo'=>0, 'trio'=>0, 'upgrade'=>0, 'downgrade'=>0,
+        'keuze_orders'=>0,'keuze_paid'=>0,'keuze_full'=>0,'mandje_orders'=>0,'mandje_paid'=>0,'mandje_full'=>0,
+        'herhaal_orders'=>0,'herhaal_paid'=>0,'herhaal_full'=>0,'bewaard_orders'=>0,'bewaard_paid'=>0,'bewaard_full'=>0,
         'a_orders'=>0,'a_paid'=>0,'a_full'=>0,'b_orders'=>0,'b_paid'=>0,'b_full'=>0,
         'milk'=>0, 'cream'=>0, 'both'=>0, 'added'=>0, 'dropped'=>0, 'delta'=>0, 'value'=>0, 'paid'=>0];
     foreach ($orders as $order) {
@@ -126,10 +129,13 @@ function mauyi_pack_results($orders) {
         if ($paid < 1) continue;
         $result[$pack]++;
         $tag = (string) $order->get_meta('_mauyi_herkomst');
-        if (preg_match('/^lancering-([ab])-(single|duo|trio)-(none|milk|cream|both)$/D',$tag,$match)) {
-            $result[$match[1].'_orders']++;
-            $result[$match[1].'_paid'] += $paid;
-            if ($paid >= (int)round(100*(float)$order->get_total())) $result[$match[1].'_full']++;
+        $group = '';
+        if ($tag==='bewaard') $group = 'bewaard';
+        elseif (preg_match('/^(?:lancering-([ab])|mail-(keuze|mandje|herhaal))-(single|duo|trio)-(none|milk|cream|both)$/D',$tag,$match)) $group=$match[1] ?: $match[2];
+        if ($group) {
+            $result[$group.'_orders']++;
+            $result[$group.'_paid'] += $paid;
+            if ($paid >= (int)round(100*(float)$order->get_total())) $result[$group.'_full']++;
         }
         if ($extras !== 'none') $result[$extras]++;
         if (mauyi_basket($first,$before)) {
@@ -184,9 +190,9 @@ function mauyi_pack_dashboard($range) {
               Over alle orders samen is <b><?php echo esc_html(mauyi_order_money($numbers['paid'])); ?></b> via WooCommerce betaald
               van <b><?php echo esc_html(mauyi_order_money($numbers['value'])); ?></b> aan bestellingen.</p>
         <?php endif; ?>
-        <h3>Bestellingen via de lanceringsmail</h3>
+        <h3>Bestellingen na een mail of bewaarde keuze</h3>
         <div class="ma-ab-results">
-        <?php foreach (['a'=>'A · Product','b'=>'B · Gebruik'] as $v=>$label) : ?>
+        <?php foreach (['a'=>'A · Product','b'=>'B · Gebruik','keuze'=>'Bewaarde keuze per mail','mandje'=>'Winkelmandmail','herhaal'=>'Herhaalmail','bewaard'=>'Bewaard op apparaat'] as $v=>$label) : ?>
             <div>
                 <h4><?= esc_html($label) ?></h4>
                 <p><b><?= (int)$numbers[$v.'_orders'] ?></b> met een betaling, waarvan <?= (int)$numbers[$v.'_full'] ?> volledig betaald</p>

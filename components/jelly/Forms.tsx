@@ -8,7 +8,7 @@ import { countStep } from '@/lib/jelly-flow'
 import { ShareDuo } from './Share'
 import { Check } from '@/components/mauyi/icons'
 
-async function request(action: 'interest' | 'unsubscribe', values: object) {
+export async function request(action: 'interest' | 'unsubscribe' | 'remember' | 'stop', values: object) {
   const response = await fetch('/api/jelly/' + action, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -204,10 +204,13 @@ export function Unsubscribe() {
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(false)
   const [token, setToken] = useState<string | null>(null)
+  const [reminder, setReminder] = useState(false)
 
   useEffect(() => {
     function checkLink() {
-      const value = location.hash.slice(1)
+      const raw = location.hash.slice(1)
+      setReminder(raw.startsWith('mail-'))
+      const value = raw.replace(/^mail-/, '')
       setToken(/^[a-f0-9]{52}$/.test(value) ? value : '')
       setMessage('')
       setDone(false)
@@ -221,7 +224,7 @@ export function Unsubscribe() {
     if (busy || !token) return
     setBusy(true)
     try {
-      await request('unsubscribe', { token })
+      await request(reminder ? 'stop' : 'unsubscribe', { token })
       try {
         if (sessionStorage.getItem('jelly-token') === token) {
           sessionStorage.removeItem('jelly-email')
@@ -232,7 +235,9 @@ export function Unsubscribe() {
       }
       setDone(true)
       setMessage(
-        'We hebben je afmeldlink verwerkt. Als je je meer dan eens hebt aangemeld, geldt de eerste afmeldlink.',
+        reminder
+          ? 'Je afmeldlink is verwerkt. Je bestelmails blijven gewoon komen.'
+          : 'We hebben je afmeldlink verwerkt. Als je je meer dan eens hebt aangemeld, geldt de eerste afmeldlink.',
       )
     } catch {
       setMessage('Controleer je afmeldlink of mail ons via hallo@mauyi.nl. Dan helpen we je verder.')
@@ -251,7 +256,11 @@ export function Unsubscribe() {
           </p>
         ) : (
           <>
-            <p>Wil je geen e-mail meer ontvangen zodra het Jelly Serum verkrijgbaar is?</p>
+            <p>
+              {reminder
+                ? 'Wil je deze herinnering van MAUYI stopzetten? Je ontvangt nog wel de berichten over je bestelling.'
+                : 'Wil je geen e-mail meer ontvangen zodra het Jelly Serum verkrijgbaar is?'}
+            </p>
             <button className="j-button" type="button" disabled={!token || busy} onClick={remove}>
               {busy ? 'Bezig met afmelden…' : 'Meld me af'}
             </button>

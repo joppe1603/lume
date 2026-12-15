@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/site-metadata'
 import { jellySalesOpen } from '@/lib/jelly-service'
+import { SavedOnReturn } from '@/components/jelly/KeepChoice'
 import Hero from '@/components/Hero'
 import { Frame, JournalShelf } from '@/components/jelly/Store'
 import { Faq, FinalCta, Formula, QuizBand } from '@/components/mauyi/Sections'
@@ -18,6 +19,7 @@ export default async function Home() {
     <Frame>
       <main>
         <Hero sales={sales} />
+        <SavedOnReturn />
         <Formula />
         <RoutineShelf />
         <QuizBand />

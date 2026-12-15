@@ -58,7 +58,12 @@ try {
         $check(!str_contains($html,'notice-error') && substr_count($html,$seed.'-'.$key.'@example.invalid')===1 && substr_count($html,'@example.invalid')===1,'Exclusive registration');
         $check(substr_count($html,'class="ma-draft"')===1 && str_contains($html,esc_html($mail['subject'])) && str_contains($html,esc_url($mail['link'])),'Preview '.$key);
         $check(!str_contains($html,'cancel_hash'),'No private cancellation hashes');
-        $check(substr_count($html,'sandbox=""')===2 && substr_count($html,'ma-draft-copy')===4 && str_contains($html,esc_url($second['link'])),'Both previews and copy actions');
+        [$launch,$later]=explode('id="ma-followups"',$html,2);
+        $check(substr_count($launch,'sandbox=""')===2 && substr_count($launch,'ma-draft-copy')===4 && str_contains($launch,esc_url($second['link'])),'Both previews and copy actions');
+        $check(substr_count($later,'sandbox=""')===3 && substr_count($later,'ma-draft-copy')===6,'Three requested previews');
+        foreach (array_keys(mauyi_followup_types()) as $kind) {
+            $check(str_contains($later,'via=mail-'.$kind.'-'.$key),'Follow-up '.$key);
+        }
     }
     $_GET=['periode'=>7,'ingang'=>$seed];
     ob_start();mauyi_interest_report();$html=ob_get_clean();

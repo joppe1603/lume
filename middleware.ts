@@ -12,6 +12,7 @@ export function middleware(req: NextRequest) {
     '/admin/orders': 'admin.php?page=wc-orders',
     '/admin/inventory': 'edit.php?post_type=product',
     '/admin/fulfilment': 'admin.php?page=mauyi-fulfilment',
+    '/admin/waitlist': 'admin.php?page=mauyi-interest',
     '/admin/jelly-interesse': 'admin.php?page=mauyi-interest',
   }
   if (shopScreens[pathname]) {
