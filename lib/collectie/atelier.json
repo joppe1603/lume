@@ -1,5 +1,7 @@
 {
   "aha-peeling": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "amber-gourmand-set": [
@@ -102,9 +104,13 @@
     "etiket"
   ],
   "ceramiden-nachtcreme": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "citrus-conditioner": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "clarifying-gel": [
@@ -171,6 +177,8 @@
     "etiket"
   ],
   "flexibele-haargel": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "forest-badset": [
@@ -224,6 +232,8 @@
     "etiket"
   ],
   "gelcreme-niacinamide": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "geurkaars-sojawas": [
@@ -241,6 +251,8 @@
     "etiket"
   ],
   "gezicht-hand-scrub": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "gezicht-lichaam-reiniger": [
@@ -249,6 +261,8 @@
     "etiket"
   ],
   "gezichtscreme-hyaluronzuur": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "gezichtscreme-zonder-parfum": [
@@ -258,6 +272,7 @@
   ],
   "gezichtsgel-zink": [
     "licht",
+    "detail",
     "etiket"
   ],
   "gezichtsmist-prebiotica": [
@@ -266,6 +281,8 @@
     "etiket"
   ],
   "gezichtsolie": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "ginkgo-gel": [
@@ -279,12 +296,18 @@
     "etiket"
   ],
   "gladmakende-oogcreme": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "glansconditioner-vetiver": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "glansshampoo-vetiver": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "glow-face-wash": [
@@ -293,6 +316,8 @@
     "etiket"
   ],
   "glow-oogcreme": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "glow-serum": [
@@ -314,6 +339,7 @@
     "etiket"
   ],
   "haarspray": [
+    "licht",
     "etiket"
   ],
   "hand-en-bodywash": [
@@ -352,9 +378,13 @@
     "etiket"
   ],
   "hoofdhuid-scrub": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hoofdhuid-serum": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hyaluron-gel": [
@@ -379,6 +409,8 @@
     "etiket"
   ],
   "hydraterende-shampoo": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "hydraterende-toner": [
@@ -387,24 +419,36 @@
     "etiket"
   ],
   "hydrogel-oogpatches": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "keratine-conditioner": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "keratine-haarmasker": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "keratine-leave-in": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "keratine-set": [
     "etiket"
   ],
   "keratine-shampoo": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "kleimasker": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "kojinezuur-gezichtscreme": [
@@ -423,6 +467,8 @@
     "etiket"
   ],
   "krullenmist": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "krullenshampoo": [
@@ -431,9 +477,13 @@
     "etiket"
   ],
   "krullenverzorging-3-in-1": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "leave-in-conditioner": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "lichaamsserum": [
@@ -443,6 +493,8 @@
     "etiket"
   ],
   "lichte-dagcreme": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "lichte-gezichtscreme": [
@@ -451,6 +503,8 @@
     "etiket"
   ],
   "lipmasker-hyaluronzuur": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "mascara": [
@@ -509,6 +563,8 @@
     "etiket"
   ],
   "nachtverzorging": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "niacinamide-exosomen-serum": [
@@ -522,12 +578,18 @@
     "etiket"
   ],
   "olieserum-retinol-alternatief": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "olievrije-gezichtsgel": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "olievrije-gezichtsgel-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "omega-lichaamsolie": [
@@ -537,15 +599,23 @@
     "etiket"
   ],
   "oogcreme-mannen": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "oogcreme-peptiden": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "oogpatches-cafeine-vitamine-c": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "oogserum-retinol-alternatief": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "peptiden-cadeauset": [
@@ -593,6 +663,8 @@
     "etiket"
   ],
   "rijke-creme-zonder-parfum": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "rijke-dagverzorging": [
@@ -616,6 +688,8 @@
     "etiket"
   ],
   "shampoo-gevoelige-hoofdhuid": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "teint-duo": [
@@ -643,21 +717,31 @@
     "etiket"
   ],
   "voedende-gezichtsolie": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "voedende-gezichtsolie-v2": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "vulkanische-scrub": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "warm-spices-set": [
     "etiket"
   ],
   "zachte-gezichtsolie": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "zachte-oogcreme": [
+    "licht",
+    "detail",
     "etiket"
   ],
   "zuiverende-toner": [

@@ -6,9 +6,16 @@ const available: Record<string, readonly string[]> = manifest
 
 export function designViews(photo: string, product: string, group = false) {
   const name = /^\/ontwerpen\/([a-z0-9][a-z0-9-]*)\.webp$/.exec(photo)?.[1]
-  if (!name || !Object.prototype.hasOwnProperty.call(available, name)) return []
-  const options = available[name]
+  if (!name) return []
   const images: { src: string; title: string; alt: string }[] = []
+  if (name === 'leave-in-conditioner')
+    images.push({
+      src: '/zelf/leave-in-conditioner.jpg',
+      title: 'Fles',
+      alt: 'MAUYI op de sprayflacon van ' + product,
+    })
+  if (!Object.prototype.hasOwnProperty.call(available, name)) return images
+  const options = available[name]
   if (options.includes('licht'))
     images.push({
       src: '/atelier/' + name + '-licht.webp',
