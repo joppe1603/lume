@@ -4,9 +4,10 @@ import Link from 'next/link'
 import { searchPages, searchTerms, type SearchPage } from '@/lib/page-search'
 import './catalog-nav.css'
 import { pictureSrc } from '@/lib/collectie/beeld'
+import { sheetControl } from './sheetControl'
 import { Favourites } from '@/components/collectie/Favourites'
 import { usePathname } from 'next/navigation'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { JELLY_URL } from '@/lib/jelly'
 import Breadcrumbs from '../Breadcrumbs'
 import { Bag, Close, Menu, Search } from './icons'
@@ -56,6 +57,11 @@ export default function Navigation({
   const path = usePathname()
   const menu = useRef<HTMLDialogElement>(null)
   const search = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    // Preserve typing in a search opened before hydration.
+    const input = search.current?.querySelector('input')
+    if (input?.value) setQuery(input.value.slice(0, 70))
+  }, [])
   const shop = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const words = searchTerms(query)
@@ -104,7 +110,9 @@ export default function Navigation({
             className="icon-control mobile-trigger"
             aria-label="Menu openen"
             aria-haspopup="dialog"
+            {...sheetControl('ma-menu')}
             onClick={(event) => {
+              event.preventDefault()
               event.currentTarget.focus({ preventScroll: true })
               menu.current?.showModal()
             }}
@@ -116,7 +124,9 @@ export default function Navigation({
               type="button"
               className="shop-trigger"
               aria-haspopup="dialog"
+              {...sheetControl('ma-shop')}
               onClick={(event) => {
+                event.preventDefault()
                 event.currentTarget.focus({ preventScroll: true })
                 shop.current?.showModal()
               }}
@@ -138,7 +148,9 @@ export default function Navigation({
               className="icon-control"
               aria-label="Zoeken"
               aria-haspopup="dialog"
+              {...sheetControl('ma-search')}
               onClick={(event) => {
+                event.preventDefault()
                 event.currentTarget.focus({ preventScroll: true })
                 search.current?.showModal()
                 search.current?.querySelector('input')?.focus()
@@ -157,6 +169,7 @@ export default function Navigation({
       </header>
       <dialog
         ref={shop}
+        id="ma-shop"
         className={'shop-sheet menu-sheet shop-collection' + (catalog ? ' cn-menu' : '')}
         aria-labelledby="shop-heading"
         onClick={(event) => {
@@ -170,6 +183,7 @@ export default function Navigation({
               type="button"
               className="icon-control"
               aria-label="Collectie sluiten"
+              {...sheetControl('ma-shop', 'close')}
               onClick={() => shop.current?.close()}
             >
               <Close />
@@ -238,6 +252,7 @@ export default function Navigation({
       </dialog>
       <dialog
         ref={menu}
+        id="ma-menu"
         className={'shop-sheet menu-sheet' + (catalog ? ' cn-menu' : '')}
         aria-label="Menu"
         onClick={(event) => {
@@ -251,6 +266,7 @@ export default function Navigation({
               className="icon-control"
               type="button"
               aria-label="Menu sluiten"
+              {...sheetControl('ma-menu', 'close')}
               onClick={() => menu.current?.close()}
             >
               <Close />
@@ -302,6 +318,7 @@ export default function Navigation({
       </dialog>
       <dialog
         ref={search}
+        id="ma-search"
         className={'shop-sheet site-search' + (catalog ? ' cn-search' : '')}
         aria-labelledby="search-title"
         onClose={() => setQuery('')}
@@ -317,6 +334,7 @@ export default function Navigation({
             <button
               className="icon-control"
               aria-label="Zoeken sluiten"
+              {...sheetControl('ma-search', 'close')}
               onClick={() => search.current?.close()}
             >
               <Close />

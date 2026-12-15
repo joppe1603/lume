@@ -6,6 +6,7 @@ import { jellyOffer, selectionPath } from '@/lib/jelly'
 import { pictureSrc } from '@/lib/collectie/beeld'
 import { useSaved } from '@/components/jelly/KeepChoice'
 import type { SearchPage } from '@/lib/page-search'
+import { sheetControl } from '@/components/mauyi/sheetControl'
 import { Close } from '@/components/mauyi/icons'
 import './favorieten.css'
 
@@ -131,6 +132,7 @@ function resolve(page: SearchPage | undefined, path: string) {
 
 export function Favourites({ pages }: { pages: SearchPage[] }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const [ready, setReady] = useState(false)
   const [picked, setPicked] = useState<string[]>([])
   const { saved, write, error: setError } = useSaved()
   const { list, toggle, error } = useList()
@@ -152,6 +154,7 @@ export function Favourites({ pages }: { pages: SearchPage[] }) {
   const offer = saved ? jellyOffer(saved.pack, saved.extras) : null
   const n = picks.length + (offer ? 1 : 0)
   useEffect(() => {
+    setReady(true)
     const show = () => ref.current?.showModal()
     window.addEventListener('mauyi:open', show)
     return () => window.removeEventListener('mauyi:open', show)
@@ -164,7 +167,9 @@ export function Favourites({ pages }: { pages: SearchPage[] }) {
         className="icon-control mf-heart"
         aria-label={'Bewaard, ' + n}
         aria-haspopup="dialog"
+        {...sheetControl('ma-saved')}
         onClick={(e) => {
+          e.preventDefault()
           e.currentTarget.focus({ preventScroll: true })
           ref.current?.showModal()
         }}
@@ -174,6 +179,7 @@ export function Favourites({ pages }: { pages: SearchPage[] }) {
       </button>
       <dialog
         className="shop-sheet mf-drawer"
+        id="ma-saved"
         ref={ref}
         aria-labelledby="mf-title"
         onClose={() => setPicked([])}
@@ -188,15 +194,18 @@ export function Favourites({ pages }: { pages: SearchPage[] }) {
               type="button"
               className="icon-control"
               aria-label="Bewaarde producten sluiten"
+              {...sheetControl('ma-saved', 'close')}
               onClick={close}
             >
               <Close />
             </button>
           </div>
           <p>
-            {n
-              ? '30 dagen op dit apparaat. Je hebt nog niets besteld.'
-              : 'Bewaar een product of set om hier later verder te gaan.'}
+            {!ready
+              ? 'Je bewaarde keuzes worden geladen.'
+              : n
+                ? '30 dagen op dit apparaat. Je hebt nog niets besteld.'
+                : 'Bewaar een product of set om hier later verder te gaan.'}
           </p>
           <div role="status">{error || setError}</div>
           {offer && (

@@ -215,9 +215,9 @@ export function SavedOnReturn() {
         </p>
       </div>
       <div className="saved-buttons">
-        <a className="action" href={selectionPath(saved.pack, saved.extras, 'bewaard') + '#verkrijgbaar'}>
+        <Link prefetch={false} className="action" href={selectionPath(saved.pack, saved.extras, 'bewaard') + '#verkrijgbaar'}>
           Bekijk mijn keuze
-        </a>
+        </Link>
         <button type="button" onClick={() => write(null)} aria-label="Verwijder bewaarde keuze">
           Verwijder
         </button>
