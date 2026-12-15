@@ -77,6 +77,74 @@ function mauyi_order_mail_footer($text) {
     return $text . "\n\n" . '<a href="https://mauyi.nl/retourbeleid">Verzending en retour</a> &nbsp; · &nbsp; <a href="https://mauyi.nl/community">Contact</a>';
 }
 
+// Some gateway versions inject checkout-only hidden inputs in the shared
+// order-item hook, even when WooCommerce requests plain text. Limit the
+// cleanup to the email table. Never change fields on payment pages.
+add_filter('woocommerce_email_order_items_table', static function ($table) {
+    return preg_replace('~<input\b(?=[^>]*\btype=["\']hidden["\'])(?=[^>]*\bname=["\']mollie-[^"\']+["\'])[^>]*>~i','',$table);
+}, 99);
+
+// WordPress esc_url() may encode the ampersand in plain-text invoices.
+// Decode only our payment links. The HTML version keeps its escaped attributes.
+add_filter('woocommerce_mail_content', static function ($content) {
+    if (stripos($content,'<html') !== false || !str_contains($content,'/afrekenen/order-pay')) return $content;
+    return preg_replace_callback('~https://mauyi\.nl/kassa/afrekenen/order-pay(?:/[0-9]+)?/?\?[^\s<>"\']+~i',
+        static fn($match)=>str_replace(['&#38;','&#038;','&amp;'],'&',$match[0]),$content);
+}, 20);
+
+function mauyi_order_mail_image($html, $item) {
+    if (!($item instanceof WC_Order_Item_Product) || !($product = $item->get_product())) return $html;
+    $name = ['MAU-JELLY-30'=>'serum','MAU-MILK-190'=>'melk','MAU-DAY-50'=>'creme'][$product->get_sku()] ?? null;
+    if (!$name) return $html;
+    // The accessible name is already in the adjacent native order cell.
+    return '<img src="https://mauyi.nl/mail/jelly-01/bon-'.$name.'.jpg" alt="" width="58" style="border:0;width:58px;height:auto;display:block;margin:0 10px 0 0">';
+}
+
+function mauyi_order_mail_header($doc, $xpath, $email) {
+    if (!($email->object instanceof WC_Order) || !isset(mauyi_order_mail_titles()[$email->id]) || !str_starts_with(get_locale(),'nl')) return;
+    $header = $xpath->query('//*[@id="header_wrapper"]')->item(0);
+    $headline = $xpath->query('//*[@id="header_wrapper"]/h1')->item(0);
+    if (!$header || !$headline) return;
+    $serum=false;
+    foreach ($email->object->get_items() as $item) {
+        if ($item instanceof WC_Order_Item_Product && ($product = $item->get_product()) && $product->get_sku()==='MAU-JELLY-30') {
+            $serum=true; break;
+        }
+    }
+    $isDispatch = $email->id==='customer_note' && str_starts_with((string)($email->customer_note ?? ''),'Je bestelling is verzonden.');
+    $photo = $serum && ($isDispatch || in_array($email->id,['customer_processing_order','customer_completed_order'],true)) && mauyi_order_mail_default($email,'heading');
+    $number = sanitize_text_field($email->object->get_order_number());
+    $strap = $doc->createElement('p');
+    $strap->appendChild($doc->createTextNode('BESTELLING  #'.$number));
+    $strap->setAttribute('style','margin:0 0 12px;font:600 11px/1.35 Arial,Helvetica,sans-serif;letter-spacing:1.55px;color:#213e4e;text-align:left;overflow-wrap:anywhere;');
+    $header->insertBefore($strap,$headline);
+    if ($photo) {
+        $asset = 'https://mauyi.nl/mail/jelly-01/water.jpg';
+        $header->setAttribute('class',trim($header->getAttribute('class').' mauyi-water'));
+        $header->setAttribute('background',$asset);
+        $header->setAttribute('style',$header->getAttribute('style').';background-color:#dbe8f2;background-image:url('.$asset.');background-size:cover;background-position:center center;background-repeat:no-repeat;');
+        $headline->setAttribute('style',$headline->getAttribute('style').';max-width:52%;background-color:transparent;');
+    }
+    $headline->removeAttribute('bgcolor');
+}
+
+// Instructions are part of the service message, only for products the customer bought.
+add_action('woocommerce_email_after_order_table', static function ($order,$admin,$plain,$email) {
+    if ($admin || !($email instanceof WC_Email) || $email->id!=='customer_completed_order' || !($order instanceof WC_Order) || !str_starts_with(get_locale(),'nl')) return;
+    $bought = [];
+    foreach ($order->get_items() as $item) {
+        if ($item instanceof WC_Order_Item_Product && ($product=$item->get_product())) $bought[$product->get_sku()]=true;
+    }
+    if (empty($bought['MAU-JELLY-30'])) return;
+    $tips = [];
+    if (!empty($bought['MAU-MILK-190'])) $tips[] = 'Masseer de reinigingsmelk in, spoel af en dep je gezicht droog.';
+    $tips[] = 'Verdeel een dun laagje Jelly Serum over je schone gezicht.';
+    $tips[] = !empty($bought['MAU-DAY-50']) ? 'Breng daarna de dagcrème aan. Gebruik overdag ook je eigen zonbescherming.' : 'Voelt de gel niet meer nat aan? Dan kan je eigen crème erover.';
+    $text=implode(' ',$tips);
+    if ($plain) { echo "\nZo gebruik je het serum\n".$text."\n\n"; return; }
+    echo '<div class="ma-order-tip" style="background-color:#e5eefc;padding:22px;margin:12px 0 26px"><h2>Zo gebruik je het serum</h2><p style="margin:0">'.esc_html($text).'</p></div>';
+}, 12, 4);
+
 // Limit language and date filters to the outer customer template, including its nested partials.
 function mauyi_order_mail_scope($template, $args) {
     $email = $args['email'] ?? null;
@@ -86,12 +154,14 @@ function mauyi_order_mail_scope($template, $args) {
 }
 add_action('woocommerce_before_template_part', static function ($template, $path, $file, $args) {
     if (!mauyi_order_mail_scope($template, $args)) return;
+    add_filter('woocommerce_order_item_thumbnail', 'mauyi_order_mail_image', 20, 2);
     add_filter('gettext_woocommerce', 'mauyi_order_mail_copy', 20, 2);
     add_filter('woocommerce_date_format', 'mauyi_order_mail_date');
     if (empty($args['plain_text'])) add_filter('woocommerce_email_footer_text', 'mauyi_order_mail_footer', 20);
 }, 10, 4);
 add_action('woocommerce_after_template_part', static function ($template, $path, $file, $args) {
     if (!mauyi_order_mail_scope($template, $args)) return;
+    remove_filter('woocommerce_order_item_thumbnail', 'mauyi_order_mail_image', 20);
     remove_filter('gettext_woocommerce', 'mauyi_order_mail_copy', 20);
     remove_filter('woocommerce_date_format', 'mauyi_order_mail_date');
     remove_filter('woocommerce_email_footer_text', 'mauyi_order_mail_footer', 20);
@@ -109,6 +179,7 @@ add_action('woocommerce_emogrifier', static function ($inliner, $email) {
     $doc = $inliner->getDomDocument();
     $xpath = new DOMXPath($doc);
 
+    mauyi_order_mail_header($doc,$xpath,$email);
     // Checkout-only form fields from Mollie's order-item hook do not belong in emails.
     foreach ($xpath->query('//input[@type="hidden" and starts-with(@name, "mollie-")]') as $field) {
         $field->parentNode->removeChild($field);
@@ -121,7 +192,7 @@ add_action('woocommerce_emogrifier', static function ($inliner, $email) {
         $mark->setAttribute('src', 'https://mauyi.nl/logo.png');
         $mark->setAttribute('width', '22');
         $mark->setAttribute('height', '22');
-        $mark->setAttribute('style', 'width:22px;height:22px;vertical-align:-3px;margin:0 6px 0 0;border:0');
+        $mark->setAttribute('style', 'width:22px;height:22px;vertical-align:-1px;margin:0 7px 0 0;border:0;border-radius:50%');
         $wordmark->insertBefore($mark, $wordmark->firstChild);
     }
 
@@ -142,6 +213,6 @@ add_action('woocommerce_emogrifier', static function ($inliner, $email) {
             $lead->data = 'Je bestelling is geleverd. Van het totaalbedrag hieronder staat nog ' . $amount . ' open.';
         }
         $link->textContent = $caption;
-        $link->setAttribute('style', 'display:block;color:#ffffff;background-color:#122831;padding:15px 10px;text-decoration:none;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:bold;line-height:125%;margin:16px 0 0');
+        $link->setAttribute('style', 'display:block;color:#ffffff;background-color:#10263d;padding:17px 10px;border-radius:45px;text-decoration:none;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:bold;line-height:125%;margin:16px 0 0');
     }
 }, 20, 2);

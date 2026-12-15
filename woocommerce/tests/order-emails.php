@@ -25,6 +25,7 @@ foreach (array_keys(MAUYI_JELLY_PACKS) as $pack) foreach (array_keys(MAUYI_ADDON
     };
     $order->set_address(['first_name' => 'Robin', 'country' => 'NL', 'email' => 'robin@example.invalid'], 'billing');
     $order->set_date_created(strtotime('2026-12-15 09:00:00 UTC'));
+    $order->set_order_key('wc_order_voorbeeld');
     $order->set_currency('EUR');
     $names = [];
     foreach (mauyi_basket($pack,$extras) as $sku=>$line) {
@@ -62,7 +63,14 @@ foreach (array_keys(MAUYI_JELLY_PACKS) as $pack) foreach (array_keys(MAUYI_ADDON
         foreach ($notes as $kind => [$note, $title]) {
             if ($note !== null) $email->customer_note = $note;
             $html = apply_filters('woocommerce_mail_content', $email->style_inline($email->get_content_html()));
-            $plain = $email->get_content_plain();
+            $plain = apply_filters('woocommerce_mail_content',$email->get_content_plain());
+            $check(!str_contains($plain,'<input') && !str_contains($plain,'mollie-woocommerce-orderKey'),'Checkout fields in text');
+            $check(str_contains($html,'/mail/jelly-01/bon-serum.jpg') && str_contains($html,'BESTELLING'),'Order design and product thumbnail');
+            if ($email->id === 'customer_completed_order') {
+                $check(str_contains($html,'Zo gebruik je het serum') && str_contains($plain,'Zo gebruik je het serum'),'Care instructions');
+                $check(str_contains($plain,'Masseer de reinigingsmelk')===in_array($extras,['milk','both'],true),'Milk care');
+                $check(str_contains($plain,'Breng daarna de dagcrème')===in_array($extras,['cream','both'],true),'Cream care');
+            }
             $check(str_contains($html, '15 december 2026') && str_contains($html, $total . ',00'), 'Date or total');
             foreach ($names as $product_name) {
                 $check(str_contains(html_entity_decode($html), $product_name) && str_contains(html_entity_decode($plain), $product_name), 'Expected product in both templates for '.$email->id.' '.$product_name);
@@ -78,12 +86,13 @@ foreach (array_keys(MAUYI_JELLY_PACKS) as $pack) foreach (array_keys(MAUYI_ADDON
             }
             if ($email->id === 'customer_invoice') {
                 $check(str_contains($html, 'https://mauyi.nl/kassa/afrekenen/order-pay'), 'Native invoice URL');
+                $check(str_contains($plain,'pay_for_order=true&key=wc_order_voorbeeld') && !str_contains($plain,'&#38;key='),'Plain-text invoice URL');
             }
             $count++;
         }
     }
     $check($count === 8, 'Missing template');
-    foreach (['gettext_woocommerce' => 'mauyi_order_mail_copy', 'woocommerce_date_format' => 'mauyi_order_mail_date', 'woocommerce_email_footer_text' => 'mauyi_order_mail_footer'] as $hook => $filter) {
+    foreach (['gettext_woocommerce' => 'mauyi_order_mail_copy', 'woocommerce_date_format' => 'mauyi_order_mail_date', 'woocommerce_order_item_thumbnail'=>'mauyi_order_mail_image', 'woocommerce_email_footer_text' => 'mauyi_order_mail_footer'] as $hook => $filter) {
         $check(has_filter($hook, $filter) === false, 'Filter left active after message');
     }
     $sets++;
