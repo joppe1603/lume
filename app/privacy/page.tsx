@@ -175,9 +175,9 @@ export default function PrivacyPage() {
             </p>
             <p>
               Voor betalingen gebruiken wij Mollie. Voor e-mailcommunicatie kunnen wij Resend gebruiken. Voor
-              hosting en technische analytics gebruiken wij Vercel. Met jouw toestemming voor analytics
-              gebruiken wij ook Google Analytics 4 om bezoeken en aanmeldingen te meten, met ingekort IP-adres
-              en zonder advertentiecookies. Wij delen gegevens niet met derden voor verkoop, en beperken
+              hosting en bezoekstatistieken gebruiken we Vercel. Als Google Analytics 4 is ingeschakeld,
+              meten we daarmee bezoeken en aanmeldingen na je toestemming. Daarbij staan advertentiecookies
+              uit. Wij delen gegevens niet met derden voor verkoop, en beperken
               iedere verwerking tot wat nodig is voor de genoemde doeleinden of waarvoor jij toestemming hebt
               gegeven.
             </p>

@@ -1,0 +1,65 @@
+.ma-report {
+  --ink: #122831;
+  --line: #cdd9dd;
+  --wash: #edf5f8;
+  color: var(--ink);
+  max-width: 1180px;
+  padding: 18px 0 42px;
+}
+.ma-report * { box-sizing: border-box; }
+.ma-report a { color: #155878; text-underline-offset: 3px; }
+.ma-report a:focus-visible, .ma-report button:focus-visible { outline: 2px solid #166188; outline-offset: 3px; }
+.ma-report-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+.ma-report-head span { font-size: 13px; font-weight: 500; letter-spacing: .05em; }
+.ma-report h1 { font: 400 clamp(36px,4vw,55px)/1.1 Georgia,serif; color: var(--ink); margin: 8px 0 0; padding: 0; }
+.ma-report h2 { font: 400 clamp(23px,2.4vw,31px)/1.2 Georgia,serif; color: var(--ink); margin: 0 0 12px; overflow-wrap: anywhere; }
+.ma-report h2 span { color: #466271; }
+.ma-report p { font-size: 14px; max-width: 75ch; line-height: 1.55; margin: 12px 0; }
+.ma-report-counts { margin: 22px 0 14px; display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); }
+.ma-report-counts > div { background: white; padding: 22px clamp(15px,2.5vw,36px); }
+.ma-report-counts > div:first-child { color: white; background: var(--ink); }
+.ma-report-counts dt { font-size: 14px; line-height: 1.4; }
+.ma-report-counts dd { font: 400 39px/1.1 Georgia,serif; margin: 9px 0 0; }
+.ma-period, .ma-report-pages { display: flex; gap: 8px 22px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+.ma-period { margin-bottom: 20px; }
+.ma-period a { font-size: 14px; padding-block: 9px; text-decoration: none; border-bottom: 2px solid transparent; }
+.ma-period a:hover, .ma-period [aria-current] { color: var(--ink); border-color: var(--ink); }
+.ma-report-columns { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); gap: 18px; }
+.ma-report section { background: white; padding: clamp(18px,2.65vw,34px); min-width: 0; }
+.ma-report-columns section:last-child { background: var(--wash); }
+.ma-source-list { max-height: 330px; overflow: auto; margin: 18px 0 0; padding: 0 6px 0 4px; list-style: none; }
+.ma-source-list a { display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 10px 0; }
+.ma-source-list a[aria-current] { font-weight: 600; color: var(--ink); }
+.ma-source-list span { overflow-wrap: anywhere; }
+.ma-source-list strong { color: var(--ink); }
+.ma-source-list meter { grid-column: 1 / -1; width: 100%; height: 11px; background: none; border: 0; }
+.ma-source-list meter::-webkit-meter-bar { background: var(--wash); border: none; border-radius: 0; }
+.ma-source-list meter::-webkit-meter-optimum-value { background: #406876; }
+.ma-source-list meter::-moz-meter-bar { background: #406876; }
+.ma-builder { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; align-items: center; }
+.ma-builder label { min-width: 0; font-size: 13px; font-weight: 500; }
+.ma-builder label:nth-child(n+3) { grid-column: 1 / -1; }
+.ma-builder input, .ma-builder select { display: block; min-height: 42px; margin: 5px 0 0; width: 100%; max-width: none; font-size: 14px; border: 1px solid #8096a1; padding-inline: 9px; border-radius: 3px; background-color: white; color: var(--ink); }
+.ma-builder select { padding-right: 23px; }
+.ma-copy { min-height: 44px; padding: 10px; font-size: 14px; background: var(--ink); color: white; border: 0; cursor: pointer; border-radius: 3px; }
+.ma-copy:disabled { opacity: .65; cursor: auto; }
+#ma-registrations { margin-top: 18px; scroll-margin-top: 62px; }
+.ma-report-scroll { overflow: auto; }
+.ma-report-scroll :is(th,td) { padding: 12px 14px; }
+.ma-report-scroll table { border-color: var(--line); min-width: 540px; }
+.ma-report-scroll :is(th,td):last-child { white-space: nowrap; }
+.ma-report-scroll td { overflow-wrap: anywhere; }
+@media (max-width: 985px) {
+  .ma-report-columns { grid-template-columns: 1fr; }
+  .ma-report-counts dt { min-height: 40px; }
+  .ma-period { gap: 3px 14px; }
+}
+@media (max-width: 550px) {
+  .ma-report-counts { grid-template-columns: 1fr 1fr; }
+  .ma-report-counts > div { padding: 16px; }
+  .ma-report-counts > div:first-child { grid-column: 1 / -1; }
+  .ma-report-counts dt { min-height: 0; font-size: 13px; }
+  .ma-report-counts dd { font-size: 32px; }
+  .ma-builder { grid-template-columns: 1fr; }
+  .ma-builder input, .ma-builder select { font-size: 16px; }
+}

@@ -140,7 +140,7 @@ export function getDeviceContext() {
 }
 
 export function privatePage(path: string) {
-  return /^\/(?:jelly\/afmelden|orders|order-confirmed|kassa|unsubscribe|admin)(?:\/|$)/.test(path)
+  return /^\/(?:jelly\/afmelden|orders|order-confirmed|thanks|checkout|kassa|unsubscribe|admin)(?:\/|$)/.test(path)
 }
 
 function pageWithoutHash() {

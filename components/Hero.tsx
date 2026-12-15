@@ -14,7 +14,10 @@ export default function Hero({ sales }: { sales: boolean }) {
       data-track-product-impression="true"
     >
       <picture>
-        <source media="(max-width: 575px)" srcSet="/jelly/water-mobiel.webp" />
+        <source
+          media="(max-width: 575px) and (min-height: 790px) and (max-aspect-ratio: 15/32)"
+          srcSet="/jelly/water-mobiel.webp"
+        />
         <img
           src="/jelly/water.webp"
           width="1774"
@@ -25,9 +28,9 @@ export default function Hero({ sales }: { sales: boolean }) {
       </picture>
       <div className="cover-copy">
         <h1 id="home-title">Jelly Serum</h1>
-        <p>Een lichte, hydraterende gel met hyaluronzuur en glycerine. Voor onder je crème.</p>
+        <p>Een hydraterende gel met hyaluronzuur en glycerine voor onder je crème.</p>
         <div className="cover-price">
-          <strong>€{JELLY_PRICE}</strong> voor 30 ml <span>Inclusief bezorging in Nederland</span>
+          <strong>€{JELLY_PRICE}</strong> voor 30 ml <span>Incl. bezorging in Nederland</span>
         </div>
         <div className="action-row">
           <Link className="action" href={JELLY_URL + '?via=homepage' + (sales ? '#verkrijgbaar' : '')}>

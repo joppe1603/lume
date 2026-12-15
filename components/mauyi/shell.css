@@ -115,3 +115,7 @@ dialog[open]::backdrop { animation: backdrop-in .25s ease; }
   .wordmark { font-size: 22px; }
   .site-tools .icon-control { min-width: 33px; }
 }
+@media (max-width: 575px) and (max-height: 704px) {
+  :root { --header: 52px; }
+  .store-note > a { min-height: 30px; }
+}

@@ -1,12 +1,21 @@
 'use client'
 
 import { Suspense, useEffect, useState } from 'react'
-import { Analytics } from '@vercel/analytics/next'
+import { Analytics, type BeforeSend } from '@vercel/analytics/next'
 import TrackingProvider from './TrackingProvider'
 import GoogleAnalytics from './GoogleAnalytics'
 import { getConsent, privatePage } from '@/lib/tracking'
 import { usePathname } from 'next/navigation'
 import { entryVia, GA_ID } from '@/lib/analytics'
+
+// A script may remain in the page after the visitor changes their preference.
+const allowPage: BeforeSend = (event) => {
+  if (!getConsent().analytics) return null
+  const url = new URL(event.url, window.location.origin)
+  if (privatePage(url.pathname) || privatePage(window.location.pathname)) return null
+  url.hash = ''
+  return { ...event, url: url.href }
+}
 
 export default function ConsentAnalytics() {
   const [enabled, setEnabled] = useState(false)
@@ -28,7 +37,7 @@ export default function ConsentAnalytics() {
 
   return enabled && !privatePage(pathname) ? (
     <>
-      <Analytics />
+      <Analytics beforeSend={allowPage} />
       <GoogleAnalytics />
       <Suspense fallback={null}>
         <TrackingProvider />
