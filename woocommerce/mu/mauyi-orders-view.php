@@ -88,7 +88,7 @@ function mauyi_order_desk_page() {
             <div><dt>Selfnamed</dt><dd><?php echo $linked ? 'Gekoppeld' : 'Controle nodig'; ?></dd></div>
             <div><dt>Na vrijgave</dt><dd><?php echo $send_enabled ? 'Automatisch' : 'Handmatig'; ?></dd></div>
         </dl>
-        <p>Controleer het aantal flacons en de bijschrijving op de bankrekening. Vergelijk dat met het bedrag dat Selfnamed voor die order rekent, inclusief bezorging, toeslagen en btw.</p>
+        <p>Controleer alle producten en de bijschrijving op de bankrekening. Vergelijk dat met het bedrag dat Selfnamed voor die order rekent, inclusief bezorging, toeslagen en btw.</p>
         <details class="ma-estimate">
             <summary>Dekking berekenen zonder bestelling</summary>
             <p>Probeer hier een scenario. De bedragen blijven in dit venster. Een positief verschil zegt alleen of je nu genoeg hebt voor de leverancier.</p>
@@ -149,7 +149,13 @@ function mauyi_order_card($row, $send_enabled, $open, $linked) {
         <?php if (!$valid) : ?>
             <p>Controleer het artikel, de winkelmodus, de betaalstatus en eventuele terugbetalingen.</p>
         <?php else : ?>
-            <p><b><?php echo $order->get_meta('_mauyi_pack') === 'duo' ? 'Duo · 2 × 30 ml' : 'Eén flacon · 30 ml'; ?></b> naar één adres. Gebruik de volledige prijs voor dit aantal bij Selfnamed.</p>
+            <p>Gebruik het eindbedrag voor alle producten op dit adres, inclusief verzending en btw.</p>
+            <ul><?php foreach ($order->get_items() as $item) :
+                $product = $item->get_product();
+                $total = (int)round(100*((float)$item->get_total()+(float)$item->get_total_tax())); ?>
+                <li><b><?php echo (int)$item->get_quantity().' × '.esc_html($item->get_name()); ?></b> · <?php echo esc_html(mauyi_order_money($total)); ?>
+                    <small>Selfnamed <?php echo esc_html((string)$product->get_meta('_selfnamed_product_id')); ?></small></li>
+            <?php endforeach; ?></ul>
             <p>Betaald via de kassa <b><?php echo esc_html(mauyi_order_money($collectable)); ?></b> van <?php echo esc_html(mauyi_order_money((int) round((float) $order->get_total() * 100))); ?>.</p>
             <?php if ($row->supplier_ref) : ?><p>Leveranciersreferentie <b><?php echo esc_html($row->supplier_ref); ?></b></p><?php endif; ?>
             <?php if ($row->tracking) : ?><p>Verzendgegevens <b><?php echo esc_html($row->tracking); ?></b></p><?php endif; ?>

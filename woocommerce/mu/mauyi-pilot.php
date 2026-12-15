@@ -9,7 +9,7 @@ function mauyi_is_open() {
 }
 
 add_action('init', function () {
-    if (!is_blog_installed() || get_option('mauyi_interest_version') === '2') return;
+    if (!is_blog_installed() || get_option('mauyi_interest_version') === '3') return;
     global $wpdb;
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     $table = $wpdb->prefix . 'mauyi_interest';
@@ -18,6 +18,7 @@ add_action('init', function () {
         email varchar(254) NOT NULL,
         source varchar(90) NOT NULL,
         pack varchar(8) NOT NULL DEFAULT '',
+        extras varchar(8) NOT NULL DEFAULT '',
         placement varchar(24) NOT NULL DEFAULT '',
         created_at datetime NOT NULL,
         cancel_hash char(64) NOT NULL,
@@ -26,7 +27,7 @@ add_action('init', function () {
         UNIQUE KEY cancel_hash (cancel_hash)
     ) " . $wpdb->get_charset_collate() . ';');
     $columns = $wpdb->get_col("SHOW COLUMNS FROM $table");
-    if (in_array('pack',$columns,true) && in_array('placement',$columns,true)) update_option('mauyi_interest_version', '2');
+    if (in_array('pack',$columns,true) && in_array('placement',$columns,true) && in_array('extras',$columns,true)) update_option('mauyi_interest_version', '3');
 });
 
 add_action('rest_api_init', function () {
@@ -47,13 +48,14 @@ add_action('rest_api_init', function () {
             if ($count >= 150) return new WP_Error('busy', 'Probeer het over een uur opnieuw.', ['status'=>429]);
             $source = $input['source'] ?? 'product';
             $pack = $input['pack'] ?? '';
+            $extras = $input['extras'] ?? 'none';
             $placement = $input['placement'] ?? '';
-            if (!in_array($pack, ['', 'single', 'duo'], true)) return new WP_Error('invalid', 'Kies één flacon of het duo.', ['status'=>400]);
-            if (!in_array($placement, ['product','serumtest','menu','home-balk','home-final','aankondiging','hub-balk','samen','gids','overig'], true)) $placement = '';
+            if (!mauyi_basket($pack === '' ? 'single' : $pack, $extras)) return new WP_Error('invalid', 'Controleer je productkeuze.', ['status'=>400]);
+            if (!in_array($placement, ['product','serumtest','menu','home-balk','home-final','aankondiging','hub-balk','samen','gids','overig','routine','melk','dagcreme'], true)) $placement = '';
 
             $token = bin2hex(random_bytes(26));
             $table = $wpdb->prefix . 'mauyi_interest';
-            $ok = $wpdb->query($wpdb->prepare("INSERT INTO $table (email, source, pack, placement, created_at, cancel_hash) VALUES (%s,%s,%s,%s,UTC_TIMESTAMP(),%s) ON DUPLICATE KEY UPDATE id=id", $email, mauyi_entry_source($source), $pack, $placement, hash('sha256', $token)));
+            $ok = $wpdb->query($wpdb->prepare("INSERT INTO $table (email, source, pack, extras, placement, created_at, cancel_hash) VALUES (%s,%s,%s,%s,%s,UTC_TIMESTAMP(),%s) ON DUPLICATE KEY UPDATE id=id", $email, mauyi_entry_source($source), $pack, $extras, $placement, hash('sha256', $token)));
             if ($ok === false) return new WP_Error('storage', 'Opslaan is niet gelukt. Probeer het later opnieuw.', ['status' => 503]);
             if ($ok === 1) set_transient($bucket, $count+1, 2*HOUR_IN_SECONDS);
             return ['ok' => true, 'token' => $token];
@@ -97,7 +99,9 @@ function mauyi_entry_source($source) {
         'huidverzorging-routine-ochtend-avond', 'huidbarriere-herstellen', 'aankondiging',
         'menu', 'serumtest', 'journal', 'hub', 'hub-tabel', 'hub-balk', 'product-balk',
         'home-hero', 'home-quiz', 'home-final', 'home-balk', 'home-duo', 'hub-prijs',
-        'samen', 'gedeeld', 'gedeeld-duo', 'routinekaart', 'herhaal', 'lancering', 'lancering-duo',
+        'samen', 'gedeeld', 'gedeeld-duo', 'gedeeld-trio', 'gedeeld-routine', 'routinekaart', 'herhaal',
+        'lancering', 'lancering-duo', 'lancering-trio', 'lancering-milk', 'lancering-cream', 'lancering-both',
+        'home-trio', 'home-routine', 'reinigingsmelk', 'dagcreme', 'routine-set', 'ochtendroutine',
     ];
     if (!is_string($source) || strlen($source) > 60) return 'product';
     if (in_array($source, $allowed, true)) return $source;
@@ -156,7 +160,8 @@ add_action('template_redirect', function () {
     if ($path === '/kassa/start') {
         $choice = $_POST['plan'] ?? '';
         $pack = $_POST['pack'] ?? 'single';
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($choice,['deposit','full'],true) || !in_array($pack,['single','duo'],true)) {
+        $extras = $_POST['extras'] ?? 'none';
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($choice,['deposit','full'],true) || !mauyi_basket($pack, $extras)) {
             wp_safe_redirect('https://mauyi.nl/products/jelly-serum');exit;
         }
         $product_id = wc_get_product_id_by_sku('MAU-JELLY-30');
@@ -164,9 +169,10 @@ add_action('template_redirect', function () {
         if (!$product || !$product->is_purchasable() || !$product->is_in_stock()) {
             wp_die('Dit serum is momenteel niet beschikbaar.', '', ['response'=>409]);
         }
-        if (!mauyi_set_jelly_pack($product_id, $pack, $choice)) wp_die('Dit aantal is nu niet beschikbaar.', '', ['response'=>409]);
+        if (!mauyi_set_jelly_pack($product_id, $pack, $choice, $extras)) wp_die('Deze combinatie is nu niet beschikbaar. Kies opnieuw op de serumpagina.', '', ['response'=>409]);
         if (($_POST['from_cart'] ?? '') !== 'yes' || !WC()->session->get('mauyi_first_pack')) {
             WC()->session->set('mauyi_first_pack', $pack);
+            WC()->session->set('mauyi_first_extras', $extras);
             WC()->session->set('mauyi_source', mauyi_entry_source(wp_unslash($_POST['via'] ?? 'product')));
         }
         WC()->cart->set_session();
@@ -199,7 +205,13 @@ add_action('template_redirect', function () {
 
 add_filter('woocommerce_return_to_shop_redirect',function(){ return 'https://mauyi.nl/products/jelly-serum'; });
 add_filter('woocommerce_cart_item_permalink',function($link,$line){
-    return 'https://mauyi.nl/products/jelly-serum' . (mauyi_jelly_pack($line) === 'duo' ? '?set=duo' : '');
+    $main = mauyi_current_line();
+    $pack = mauyi_jelly_pack($main) ?: 'single';
+    $extras = $main['mauyi_extras'] ?? 'none';
+    $args = [];
+    if ($pack !== 'single') $args['set'] = $pack;
+    if ($extras !== 'none') $args['extra'] = $extras;
+    return add_query_arg($args,'https://mauyi.nl/products/jelly-serum');
 }, 10, 2);
 add_filter('woocommerce_breadcrumb_defaults',function($args){$args['home']='MAUYI';return $args;});
 

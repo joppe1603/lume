@@ -16,19 +16,27 @@ $check = static function ($ok, $test) {
     if (!$ok) throw new RuntimeException($test);
 };
 
-foreach ([[1,52,'26,00'], [2,94,'47,00']] as [$quantity,$total,$remaining]) {
+$sets = 0;
+foreach (array_keys(MAUYI_JELLY_PACKS) as $pack) foreach (array_keys(MAUYI_ADDONS) as $extras) {
+    $total = mauyi_basket_total($pack,$extras);
+    $remaining = number_format($total / 2, 2, ',', '.');
     $order = new class extends WC_Order {
         public function get_order_number() { return 'VOORBEELD'; }
     };
     $order->set_address(['first_name' => 'Robin', 'country' => 'NL', 'email' => 'robin@example.invalid'], 'billing');
     $order->set_date_created(strtotime('2026-12-15 09:00:00 UTC'));
     $order->set_currency('EUR');
-    $item = new WC_Order_Item_Product();
-    $item->set_product(wc_get_product(wc_get_product_id_by_sku('MAU-JELLY-30')));
-    $item->set_quantity($quantity);
-    $item->set_subtotal($total);
-    $item->set_total($total);
-    $order->add_item($item);
+    $names = [];
+    foreach (mauyi_basket($pack,$extras) as $sku=>$line) {
+        $item = new WC_Order_Item_Product();
+        $product = wc_get_product(wc_get_product_id_by_sku($sku));
+        $names[] = $product->get_name();
+        $item->set_product($product);
+        $item->set_quantity($line['quantity']);
+        $item->set_subtotal($line['unit']*$line['quantity']);
+        $item->set_total($line['unit']*$line['quantity']);
+        $order->add_item($item);
+    }
     $order->set_total($total);
     $statuses = [
         'customer_processing_order' => 'processing',
@@ -41,8 +49,8 @@ foreach ([[1,52,'26,00'], [2,94,'47,00']] as [$quantity,$total,$remaining]) {
     $pay_url = 'https://mauyi.nl/kassa/afrekenen/order-pay/0?pay_for_order=true&key=voorbeeld';
     $examples = [
         'generic' => ['Je adres is aangepast.', 'Nieuws over je bestelling'],
-        'shipping' => ['Je MAUYI Jelly Serum is verzonden. Je verzendgegevens: TEST', 'Je serum is onderweg'],
-        'balance' => ['Je Jelly Serum is geleverd. Je openstaande restbetaling bedraagt €' . $remaining . '. Je kunt deze voldoen via ' . $pay_url, 'Je tweede betaling'],
+        'shipping' => ['Je bestelling is verzonden. Je verzendgegevens: TEST', 'Je pakket is onderweg'],
+        'balance' => ['Je bestelling is geleverd. Je openstaande restbetaling bedraagt €' . $remaining . '. Je kunt deze voldoen via ' . $pay_url, 'Je tweede betaling'],
     ];
     $count = 0;
     foreach (WC()->mailer()->get_emails() as $email) {
@@ -56,6 +64,9 @@ foreach ([[1,52,'26,00'], [2,94,'47,00']] as [$quantity,$total,$remaining]) {
             $html = apply_filters('woocommerce_mail_content', $email->style_inline($email->get_content_html()));
             $plain = $email->get_content_plain();
             $check(str_contains($html, '15 december 2026') && str_contains($html, $total . ',00'), 'Date or total');
+            foreach ($names as $product_name) {
+                $check(str_contains(html_entity_decode($html), $product_name) && str_contains(html_entity_decode($plain), $product_name), 'Expected product in both templates for '.$email->id.' '.$product_name);
+            }
             $check(str_contains($html, 'https://mauyi.nl/logo.png') && str_contains($html, 'mailto:hallo@mauyi.nl'), 'Brand and contact');
             $check(!str_contains($html, 'sslip.io') && !str_contains($html, '<input'), 'Private host or checkout field');
             $check(str_contains($email->get_subject(), 'VOORBEELD'), 'Order number in subject');
@@ -75,6 +86,9 @@ foreach ([[1,52,'26,00'], [2,94,'47,00']] as [$quantity,$total,$remaining]) {
     foreach (['gettext_woocommerce' => 'mauyi_order_mail_copy', 'woocommerce_date_format' => 'mauyi_order_mail_date', 'woocommerce_email_footer_text' => 'mauyi_order_mail_footer'] as $hook => $filter) {
         $check(has_filter($hook, $filter) === false, 'Filter left active after message');
     }
+    $sets++;
+    WP_CLI::log($pack.' '.$extras.' '.$total.' EUR · 8 previews in HTML and text OK');
     $check(!$order->get_id() && !$item->get_id(), 'Unexpected persistent IDs');
 }
-WP_CLI::success('All sixteen MAUYI mail previews for single and duo passed. No emails sent or orders saved.');
+$check($sets === 12,'Missing combinations');
+WP_CLI::success('All 96 templates passed in HTML and plain text. No emails sent or orders saved.');

@@ -20,8 +20,8 @@ function mauyi_order_mail_title($email, $fallback) {
     }
     if ($email->id !== 'customer_note') return $fallback;
     $note = (string) ($email->customer_note ?? '');
-    if (str_starts_with($note, 'Je MAUYI Jelly Serum is verzonden.')) return 'Je serum is onderweg';
-    if (str_starts_with($note, 'Je Jelly Serum is geleverd. Je openstaande restbetaling bedraagt ')) {
+    if (str_starts_with($note, 'Je bestelling is verzonden.')) return 'Je pakket is onderweg';
+    if (str_starts_with($note, 'Je bestelling is geleverd. Je openstaande restbetaling bedraagt ')) {
         return 'Je tweede betaling';
     }
     return $fallback;
@@ -130,7 +130,7 @@ add_action('woocommerce_emogrifier', static function ($inliner, $email) {
         $empty->parentNode->removeChild($empty);
     }
     $note = (string) ($email->customer_note ?? '');
-    if (!str_starts_with($note, 'Je Jelly Serum is geleverd. Je openstaande restbetaling bedraagt ')) return;
+    if (!str_starts_with($note, 'Je bestelling is geleverd. Je openstaande restbetaling bedraagt ')) return;
     $links = $xpath->query('//blockquote//a[starts-with(@href,"https://mauyi.nl/kassa/afrekenen/order-pay/")]');
     foreach ($links as $link) {
         if (trim($link->textContent) !== $link->getAttribute('href')) continue;
@@ -139,7 +139,7 @@ add_action('woocommerce_emogrifier', static function ($inliner, $email) {
         if ($lead instanceof DOMText && preg_match('/restbetaling bedraagt (EUR|€)([0-9.]+,[0-9]{2})\. Je kunt deze voldoen via\s*$/u', $lead->data, $match)) {
             $amount = '€' . $match[2];
             $caption = 'Betaal ' . $amount;
-            $lead->data = 'Je Jelly Serum is geleverd. Van het totaalbedrag hieronder staat nog ' . $amount . ' open.';
+            $lead->data = 'Je bestelling is geleverd. Van het totaalbedrag hieronder staat nog ' . $amount . ' open.';
         }
         $link->textContent = $caption;
         $link->setAttribute('style', 'display:block;color:#ffffff;background-color:#122831;padding:15px 10px;text-decoration:none;text-align:center;font-family:Arial,Helvetica,sans-serif;font-weight:bold;line-height:125%;margin:16px 0 0');

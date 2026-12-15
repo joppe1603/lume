@@ -24,8 +24,9 @@ class MauyiExampleOrder {
     public function get_items() {return [$this];}
     public function get_product() {return $this;}
     public function get_quantity() {return $this->qty;}
+    public function get_total_tax() {return 0;}
     public function get_sku() {return 'MAU-JELLY-30';}
-    public function get_meta($key) {return $key === '_mauyi_testorder' ? 'yes' : ($key === '_mauyi_pack' ? $this->pack : '');}
+    public function get_meta($key) {return ['_selfnamed_product_id'=>'310278','_mauyi_testorder'=>'yes','_mauyi_pack'=>$this->pack][$key] ?? '';}
     public function get_total() {return $this->total;}
     public function get_parent_id() {return $this->parent;}
     public function get_total_refunded() {return $this->refunded;}

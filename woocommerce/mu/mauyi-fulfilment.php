@@ -35,17 +35,27 @@ function mauyi_fulfilment_order($order_id) {
     if (!$order) return false;
     if ($order->get_parent_id()) $order = wc_get_order($order->get_parent_id());
     if (!$order || $order->get_type() !== 'shop_order' || $order->get_currency() !== 'EUR') return false;
-    $items = $order->get_items();
-    if (count($items) !== 1) return false;
-    $item = reset($items);
-    $product = $item->get_product();
-    if (!$product || $product->get_sku() !== MAUYI_JELLY_SKU) return false;
+    return mauyi_order_matches($order) ? $order : false;
+}
+
+function mauyi_order_matches($order) {
     $pack = $order->get_meta('_mauyi_pack') ?: 'single';
-    if (!is_string($pack) || !isset(MAUYI_JELLY_PACKS[$pack])) return false;
-    $expected = MAUYI_JELLY_PACKS[$pack];
-    if ((float)$item->get_quantity() !== (float)$expected['quantity']) return false;
-    if ((int)round(100*(float)$order->get_total()) !== $expected['quantity'] * $expected['unit'] * 100) return false;
-    return $order;
+    $extras = $order->get_meta('_mauyi_extras') ?: 'none';
+    $expected = mauyi_basket($pack,$extras);
+    $lines = $order->get_items();
+    if (!$expected || count($lines) !== count($expected)) return false;
+    foreach ($lines as $item) {
+        $product = $item->get_product();
+        if (!mauyi_supplier_product($product)) return false;
+        $sku = $product->get_sku();
+        if (!isset($expected[$sku])) return false;
+        $line = $expected[$sku];
+        $gross = (float)$item->get_total() + (float)$item->get_total_tax();
+        if ((float)$item->get_quantity() !== (float)$line['quantity']
+            || (int)round(100*$gross) !== $line['quantity'] * $line['unit'] * 100) return false;
+        unset($expected[$sku]);
+    }
+    return !$expected && (int)round(100*(float)$order->get_total()) === mauyi_basket_total($pack,$extras) * 100;
 }
 
 function mauyi_fulfilment_paid($order) {
@@ -188,12 +198,12 @@ function mauyi_job_transition($id, $action, array $data) {
         as_enqueue_async_action('mauyi_dispatch_reserved', ['order_id'=>$id], 'mauyi', true);
     }
     if ($action === 'shipped' && !$test) {
-        $order->add_order_note('Je MAUYI Jelly Serum is verzonden. Je verzendgegevens: ' . $changes['tracking'], true);
+        $order->add_order_note('Je bestelling is verzonden. Je verzendgegevens: ' . $changes['tracking'], true);
     } elseif ($action === 'delivered' && !$test) {
         $children = wc_get_orders(['type'=>'awcdp_payment','parent'=>$id,'limit'=>-1]);
         foreach ($children as $child) {
             if ($child->needs_payment() && $child->get_total() > 0) {
-                $order->add_order_note('Je Jelly Serum is geleverd. Je openstaande restbetaling bedraagt €' . number_format((float)$child->get_total(),2,',','.') . '. Je kunt deze voldoen via ' . $child->get_checkout_payment_url(), true);
+                $order->add_order_note('Je bestelling is geleverd. Je openstaande restbetaling bedraagt €' . number_format((float)$child->get_total(),2,',','.') . '. Je kunt deze voldoen via ' . $child->get_checkout_payment_url(), true);
                 break;
             }
         }
@@ -265,9 +275,7 @@ function mauyi_dispatch_reserved($order_id) {
     if (!$test) {
         if (!mauyi_is_open() || get_option('mauyi_selfnamed_dispatch_enabled') !== 'yes') return;
         if (!class_exists('Selfnamed\Model\Orders_Sync') || !(new Selfnamed\Model\Setup())->is_ready()) return;
-        $items = $order->get_items();
-        $item = reset($items);
-        if (!$item->get_product()->get_meta('_selfnamed_product_id')) return;
+        if (!mauyi_order_matches($order)) return;
         if (!$order->get_shipping_address_1() && get_option('woocommerce_ship_to_destination') === 'billing_only') {
             $order->set_address($order->get_address('billing'), 'shipping');
             $order->save();
