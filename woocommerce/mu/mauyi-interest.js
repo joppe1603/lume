@@ -1,4 +1,19 @@
 (() => {
+  document.querySelectorAll('.ma-draft-copy').forEach((copy) => {
+    copy.addEventListener('click', async () => {
+      const area = copy.parentElement.querySelector('textarea')
+      const status = copy.parentElement.querySelector('[role=status]')
+      try {
+        await navigator.clipboard.writeText(area.value)
+        status.textContent = 'Concept gekopieerd.'
+      } catch {
+        area.hidden = false
+        area.focus()
+        area.select()
+        status.textContent = 'Tekst geselecteerd. Kopieer met je toetsenbord.'
+      }
+    })
+  })
   const panel = document.querySelector('.ma-report .ma-builder')
   if (!panel) return
   const channel = panel.querySelector('#ma-channel')
@@ -10,9 +25,14 @@
 
   const routes = {
     samen: ['samen', '/products/jelly-serum?set=duo', 'Met wie deel jij je badkamerplank? Twee flacons Jelly Serum voor €94, ieder €47. Eén pakket op één adres. Bekijk het duo.'],
+    trio: ['trio', '/products/jelly-serum?set=trio', 'Wie zijn de twee mensen met wie je dit serum zou delen? Drie flacons voor €132, één pakket. Ieder €44 per stuk.'],
+    set: ['ochtend', '/products/jelly-serum?extra=both', 'Eerst reinigingsmelk, dan serum en daarna dagcrème. Alle drie voor €110 op één adres. Bekijk de volgorde en wat erin zit.'],
+    wastafel: ['wastafel', '/#jouw-routine', 'Wat staat er al bij je wastafel? Kies wat je al hebt en zie in één tik welke stap je nog kunt toevoegen.'],
+    milk: ['reinigen', '/products/reinigingsmelk', 'Reinigingsmelk laten zitten of afspoelen? Kijk mee hoe je deze melk vóór je serum gebruikt.'],
+    cream: ['dagcreme', '/products/dagcreme', 'Eerst dagcrème of eerst serum? Dit is de volgorde voor je ochtend, tot en met zonbescherming.'],
     kaart: ['routinekaart', '/serumtest', 'Crème of serum eerst? Na vier vragen heb je de volgorde voor jouw ochtend en avond op je telefoon. Zonder e-mailadres.'],
     makeup: ['onder-makeup', '/hyaluronzuur-serum/onder-make-up', 'Gaat je foundation rollen? Kijk wat je vóór je make-up aanbrengt en in welke volgorde.'],
-    prijs: ['prijscheck', '/hyaluronzuur-serum#prijs', 'Wat kost jouw serum per ml als je de bezorgkosten meetelt? Vul prijs, inhoud en bezorgkosten in en vergelijk het met een flacon of het duo.'],
+    prijs: ['prijscheck', '/hyaluronzuur-serum#prijs', 'Wat kost jouw serum per ml als je de bezorgkosten meetelt? Vul prijs, inhoud en bezorgkosten in en vergelijk één, twee of drie flacons.'],
   }
   const example = panel.querySelector('.ma-example')
   panel.querySelectorAll('[data-route]').forEach((el) => {

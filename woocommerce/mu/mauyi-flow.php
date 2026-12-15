@@ -13,7 +13,8 @@ function mauyi_flow_channels() {
 function mauyi_flow_stages() {
     return [
         'visit'=>'Bezoek', 'quiz'=>'Test afgerond', 'routine'=>'Routinekaart opgevraagd',
-        'product'=>'Product bekeken', 'duo'=>'Duo bekeken', 'share'=>'Deellink gebruikt',
+        'product'=>'Product bekeken', 'duo'=>'Duo bekeken', 'trio'=>'Trio bekeken',
+        'milk'=>'Met melk', 'cream'=>'Met crème', 'both'=>'Beide erbij', 'share'=>'Deellink gebruikt',
         'form'=>'Aanmelding bevestigd', 'checkout'=>'Door naar kassa',
     ];
 }
@@ -87,7 +88,7 @@ function mauyi_flow_report($range) {
         <?php if ($wpdb->last_error) : ?>
             <p>De tellingen konden niet worden geladen.</p>
         <?php elseif (!$totals) : ?>
-            <p>Zodra bezoekers statistieken toestaan, zie je hier per kanaal hoeveel mensen de test afronden, het duo bekijken en de deellink gebruiken.</p>
+            <p>Zodra bezoekers statistieken toestaan, zie je hier per kanaal hoeveel mensen de test afronden, een set bekijken en de deellink gebruiken.</p>
         <?php else : ?>
             <div class="ma-report-scroll" tabindex="0" role="region" aria-label="Acties per kanaal">
                 <table class="widefat striped">
@@ -110,17 +111,27 @@ function mauyi_flow_report($range) {
 // Use WooCommerce's order API, including stores with HPOS. Neither a test
 // payment nor a waitlist entry contributes to the order figures.
 function mauyi_pack_results($orders) {
-    $result = ['single'=>0, 'duo'=>0, 'upgrade'=>0, 'downgrade'=>0, 'value'=>0, 'paid'=>0];
+    $result = ['single'=>0, 'duo'=>0, 'trio'=>0, 'upgrade'=>0, 'downgrade'=>0,
+        'milk'=>0, 'cream'=>0, 'both'=>0, 'added'=>0, 'dropped'=>0, 'delta'=>0, 'value'=>0, 'paid'=>0];
     foreach ($orders as $order) {
         if ($order->get_parent_id() || $order->get_meta('_mauyi_testorder') === 'yes' || !mauyi_fulfilment_paid($order)) continue;
         $pack = $order->get_meta('_mauyi_pack');
         $first = $order->get_meta('_mauyi_first_pack');
-        if (!in_array($pack, ['single','duo'], true) || !mauyi_fulfilment_order($order->get_id())) continue;
+        $extras = $order->get_meta('_mauyi_extras') ?: 'none';
+        $before = $order->get_meta('_mauyi_first_extras') ?: 'none';
+        if (!mauyi_basket($pack,$extras) || !mauyi_fulfilment_order($order->get_id())) continue;
         $paid = mauyi_collected_cents($order);
         if ($paid < 1) continue;
         $result[$pack]++;
-        if ($first === 'single' && $pack === 'duo') $result['upgrade']++;
-        if ($first === 'duo' && $pack === 'single') $result['downgrade']++;
+        if ($extras !== 'none') $result[$extras]++;
+        if (mauyi_basket($first,$before)) {
+            $change = MAUYI_JELLY_PACKS[$pack]['quantity'] - MAUYI_JELLY_PACKS[$first]['quantity'];
+            if ($change > 0) $result['upgrade']++;
+            if ($change < 0) $result['downgrade']++;
+            if (array_diff_key(MAUYI_ADDONS[$extras],MAUYI_ADDONS[$before])) $result['added']++;
+            if (array_diff_key(MAUYI_ADDONS[$before],MAUYI_ADDONS[$extras])) $result['dropped']++;
+            $result['delta'] += 100 * (mauyi_basket_total($pack,$extras) - mauyi_basket_total($first,$before));
+        }
         $result['value'] += (int)round(100*(float)$order->get_total());
         $result['paid'] += $paid;
     }
@@ -138,7 +149,8 @@ function mauyi_pack_dashboard($range) {
         $args['date_created'] = '>=' . $from->modify('-'.($range-1).' days')->getTimestamp();
     }
     $numbers = mauyi_pack_results(wc_get_orders($args));
-    $count = $numbers['single'] + $numbers['duo'];
+    $count = $numbers['single'] + $numbers['duo'] + $numbers['trio'];
+    $mixed = $numbers['milk'] + $numbers['cream'] + $numbers['both'];
     ?>
     <section class="ma-flow" aria-labelledby="ma-orders-title">
         <h2 id="ma-orders-title">Wat kiezen klanten in de kassa?</h2>
@@ -148,14 +160,23 @@ function mauyi_pack_dashboard($range) {
             <div class="ma-preferences">
                 <span><b><?php echo (int)$numbers['single']; ?></b> één flacon</span>
                 <span><b><?php echo (int)$numbers['duo']; ?></b> duo</span>
-                <span><b><?php echo (int)$numbers['upgrade']; ?></b> van één naar twee</span>
-                <span><b><?php echo (int)$numbers['downgrade']; ?></b> van twee naar één</span>
+                <span><b><?php echo (int)$numbers['trio']; ?></b> trio</span>
+                <span><b><?php echo (int)$numbers['milk']; ?></b> met melk</span>
+                <span><b><?php echo (int)$numbers['cream']; ?></b> met crème</span>
+                <span><b><?php echo (int)$numbers['both']; ?></b> met allebei</span>
+            </div>
+            <p><b><?php echo esc_html(number_format_i18n(100*$mixed/$count,1)); ?>%</b> koos een of beide extra producten. De totale orderwaarde veranderde in de kassa met <b><?php echo esc_html(mauyi_order_money($numbers['delta'])); ?></b> ten opzichte van de eerste keuze.</p>
+            <div class="ma-preferences">
+                <span><b><?php echo (int)$numbers['upgrade']; ?></b> meer serums</span>
+                <span><b><?php echo (int)$numbers['downgrade']; ?></b> minder serums</span>
+                <span><b><?php echo (int)$numbers['added']; ?></b> extra toegevoegd</span>
+                <span><b><?php echo (int)$numbers['dropped']; ?></b> extra verwijderd</span>
             </div>
             <p>Gemiddelde orderwaarde <b><?php echo esc_html(mauyi_order_money((int)round($numbers['value']/$count))); ?></b>.
               Over alle orders samen is <b><?php echo esc_html(mauyi_order_money($numbers['paid'])); ?></b> via WooCommerce betaald
               van <b><?php echo esc_html(mauyi_order_money($numbers['value'])); ?></b> aan bestellingen.</p>
         <?php endif; ?>
-        <p>We vergelijken het aantal bij binnenkomst in de winkelmand met het aantal in de order. De telling kijkt naar de 100 recentste betaalde of deels betaalde hoofdorders uit deze periode. Testorders en terugbetaalde hoofdorders vallen af. Controleer de nettobijschrijving per order apart.</p>
+        <p>We vergelijken de eerste keuze bij de kassa met de uiteindelijke bestelling. Bij omwisselen kan één order zowel een toevoeging als een verwijdering hebben. Het verschil is geen bewijs van extra omzet door de aanbeveling. De telling kijkt naar de 100 recentste betaalde of deels betaalde hoofdorders uit deze periode. Testorders en terugbetaalde hoofdorders vallen af. Controleer de nettobijschrijving per order apart.</p>
     </section>
     <?php
 }

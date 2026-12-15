@@ -25,13 +25,14 @@ export default function PrivacyPage() {
             <h2>Aanmelden en bestellen</h2>
             <p>
               Voor het eenmalige lanceringsbericht bewaren we in WooCommerce je e-mailadres, het
-              aanmeldmoment, de pagina of campagne waar je binnenkwam en het gebruikte formulier. Als je een
-              aantal zag bij je aanmelding, bewaren we ook de selectie van één of twee flacons. De antwoorden
-              op de serumtest en je persoonlijke routinekaart blijven op je eigen apparaat. Je kunt je
-              afmelden via je afmeldlink of via hallo@mauyi.nl. De aanmeldingen staan apart van de eerdere
-              Reset-wachtlijst. Bij bestelling verwerkt onze WooCommerce-winkel je bestel- en adresgegevens.
-              Voor betaling gaan de benodigde betaalgegevens naar Mollie en voor bezorging delen we je
-              aflevergegevens met onze leverancier en vervoerder.
+              aanmeldmoment, de pagina of campagne waar je binnenkwam en het gebruikte formulier. Als je bij
+              de aanmelding een aantal flacons of extra producten koos, bewaren we die selectie om je in die
+              ene e-mail naar je gekozen combinatie te verwijzen. De antwoorden op de serumtest en je
+              persoonlijke routinekaart blijven op je eigen apparaat. Je kunt je afmelden via je afmeldlink of
+              via hallo@mauyi.nl. De aanmeldingen staan apart van de eerdere Reset-wachtlijst. Bij bestelling
+              verwerkt onze WooCommerce-winkel je bestel- en adresgegevens. Voor betaling gaan de benodigde
+              betaalgegevens naar Mollie en voor bezorging delen we je aflevergegevens met onze leverancier en
+              vervoerder.
             </p>
           </section>
           <section>
@@ -178,7 +179,7 @@ export default function PrivacyPage() {
             <p>
               Voor betalingen gebruiken wij Mollie. Voor e-mailcommunicatie kunnen wij Resend gebruiken. Voor
               hosting en bezoekstatistieken gebruiken we Vercel. Met je toestemming tellen we in WooCommerce
-              per dag en kanaal hoe vaak bezoekers bijvoorbeeld het duo bekijken, de test afronden of een
+              per dag en kanaal hoe vaak bezoekers bijvoorbeeld een set bekijken, de test afronden of een
               deellink gebruiken. Deze telling bevat geen klantnummer of e-mailadres. Om dubbel tellen te
               beperken, onthoudt het tabblad lokaal welke stappen al zijn geteld. Als Google Analytics 4 is
               ingeschakeld, meten we daarmee bezoeken en aanmeldingen na je toestemming. Daarbij staan

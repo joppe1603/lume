@@ -8,7 +8,7 @@ add_action('after_setup_theme', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('mauyi-store', get_stylesheet_uri(), [], '2.3.0');
+    wp_enqueue_style('mauyi-store', get_stylesheet_uri(), [], '2.3.1');
 }, 50);
 
 add_filter('woocommerce_return_to_shop_text', function () { return 'Bekijk het Jelly Serum'; });

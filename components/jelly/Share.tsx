@@ -1,16 +1,31 @@
 'use client'
 
 import { useState } from 'react'
-import { JELLY_URL, JELLY_DUO } from '@/lib/jelly'
+import { jellyOffer, selectionPath, type JellyPack, type JellyExtras } from '@/lib/jelly'
 import { SITE_URL } from '@/lib/site-metadata'
 import { countStep } from '@/lib/jelly-flow'
 
-export function ShareDuo({ label = 'Deel het duo' }: { label?: string }) {
+export function ShareDuo({
+  label = 'Deel het duo',
+  pack = 'duo',
+  extras = 'none',
+}: {
+  label?: string
+  pack?: JellyPack
+  extras?: JellyExtras
+}) {
+  const { contents, unit, total } = jellyOffer(pack, extras)
   const [manual, setManual] = useState(false)
   const [result, setResult] = useState('')
   // Construct the public link from scratch. Never forward the current URL,
   // attribution tags, email, quiz state, or private cancellation token.
-  const link = SITE_URL + JELLY_URL + '?set=duo&via=gedeeld-duo'
+  const link =
+    SITE_URL +
+    selectionPath(
+      pack,
+      extras,
+      extras !== 'none' ? 'gedeeld-routine' : pack === 'single' ? 'gedeeld' : 'gedeeld-' + pack,
+    )
   async function share() {
     setManual(false)
     setResult('')
@@ -18,11 +33,13 @@ export function ShareDuo({ label = 'Deel het duo' }: { label?: string }) {
       try {
         countStep('share')
         await navigator.share({
-          title: 'MAUYI Jelly Serum voor twee',
+          title: 'MAUYI · ' + contents,
           text:
-            'Samen bestellen? We hebben dan ieder een flacon van 30 ml voor €' +
-            JELLY_DUO / 2 +
-            '. Eén pakket op één adres.',
+            extras !== 'none' || pack === 'single'
+              ? 'Deze combinatie kost €' + total + ' inclusief bezorging in Nederland.'
+              : 'Samen bestellen? We hebben dan ieder een flacon van 30 ml voor €' +
+                unit +
+                '. Eén pakket op één adres.',
           url: link,
         })
         return

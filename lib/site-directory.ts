@@ -8,7 +8,9 @@ type DirectoryPage = { path: string; label: string; index?: false }
 export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
   { title: 'Serum en routine', pages: [
     { path: JELLY_URL, label: 'Jelly Serum · 30 ml' },
-    { path: '/routine', label: 'Het serum gebruiken' },
+    { path: '/products/reinigingsmelk', label: 'Reinigingsmelk · 190 ml' },
+    { path: '/products/dagcreme', label: 'Dagcrème · 50 ml' },
+    { path: '/routine', label: 'De volgorde van je huidverzorging' },
     { path: '/ingredients', label: 'De ingrediëntenlijst' },
     { path: '/science', label: 'De formule en geltextuur' },
     { path: '/alternatives', label: 'Een serum kiezen' },

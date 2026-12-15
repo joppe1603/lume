@@ -40,9 +40,31 @@ const pairedViews = [
   ...singleViews.slice(2),
 ]
 
-export default function ProductGallery() {
-  const { duo } = useOffer()
-  const views = duo ? pairedViews : singleViews
+const trioView = { src: '/jelly/trio.webp', label: 'Trio', alt: 'Drie flacons Jelly Serum van elk 30 ml' }
+const routineView = {
+  src: '/jelly/routine-set.webp',
+  label: 'De routine',
+  alt: 'Reinigingsmelk, één flacon Jelly Serum en dagcrème',
+}
+const milkView = {
+  src: '/jelly/reinigingsmelk.webp',
+  label: 'Reinigingsmelk',
+  alt: 'De witte pompflacon met 190 ml reinigingsmelk',
+}
+const creamView = { src: '/jelly/dagcreme.webp', label: 'Dagcrème', alt: 'De dagcrème van 50 ml met doosje' }
+
+type View = (typeof singleViews)[number]
+export default function ProductGallery({ photos }: { photos?: View[] } = {}) {
+  const { duo, trio, extras, pack } = useOffer()
+  const main = trio ? trioView : duo ? pairedViews[0] : singleViews[0]
+  const standard = trio ? [trioView, ...pairedViews.slice(1)] : duo ? pairedViews : singleViews
+  const views =
+    photos ??
+    (extras === 'none'
+      ? standard
+      : extras === 'both'
+        ? [pack === 'single' ? routineView : main, milkView, creamView, singleViews[0], singleViews[4]]
+        : [main, extras === 'milk' ? milkView : creamView, singleViews[2], singleViews[3], singleViews[4]])
   const [active, setActive] = useState(0)
   const [zoomed, setZoomed] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -52,7 +74,7 @@ export default function ProductGallery() {
   useEffect(() => {
     setActive(0)
     setZoomed(false)
-  }, [duo])
+  }, [pack, extras])
 
   function toggleZoom(event: MouseEvent<HTMLButtonElement>) {
     const button = event.currentTarget
@@ -186,7 +208,7 @@ export function ProductTargets() {
   useEffect(() => {
     function reveal() {
       const hash = window.location.hash
-      if (!['#formule', '#levering', '#bezorging', '#proefbestelling'].includes(hash)) return
+      if (!['#formule', '#ingredienten', '#levering', '#bezorging', '#proefbestelling'].includes(hash)) return
       const panel = document.getElementById(hash.slice(1))?.closest('details')
       if (!panel) return
       panel.open = true

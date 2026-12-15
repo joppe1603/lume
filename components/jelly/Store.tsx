@@ -3,12 +3,20 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { JELLY_URL, JELLY_INCI, JELLY_PRICE, type JellyPack, jellyGuides } from '@/lib/jelly'
+import {
+  JELLY_URL,
+  JELLY_INCI,
+  JELLY_PRICE,
+  type JellyPack,
+  type JellyExtras,
+  jellyGuides,
+} from '@/lib/jelly'
 import { Faq } from '@/components/mauyi/Sections'
 import { Plus } from '@/components/mauyi/icons'
 import StickyBuy from '@/components/mauyi/StickyBuy'
 import { OfferPaymentText, OfferProvider, ProductOffer, ProductReturn } from './Offer'
 import ProductGallery, { ProductTargets } from './ProductGallery'
+import { ProductSteps } from '@/components/mauyi/Collection'
 import { SerumRoutine } from './ProductDecision'
 import './store.css'
 
@@ -25,14 +33,16 @@ export function Frame({ children }: { children: ReactNode }) {
 export function JellyStore({
   sales,
   initial,
+  extras,
   shared,
 }: {
   sales: boolean
   initial: JellyPack
+  extras: JellyExtras
   shared: boolean
 }) {
   return (
-    <OfferProvider initial={initial}>
+    <OfferProvider initial={initial} extras={extras}>
       <Frame>
         <main>
           <section
@@ -72,7 +82,7 @@ export function JellyStore({
                   </p>
                   <p>
                     Het serum wordt in Letland gemaakt. Voor- en achterkant tonen het verpakkingsontwerp van
-                    de producent. De sfeerbeelden van het duo, de gel en het aanbrengen zijn met AI gemaakt.
+                    de producent. De sfeerbeelden van de sets, de gel en het aanbrengen zijn met AI gemaakt.
                   </p>
                   <a href="#zo-gebruik-je-het">Bekijk de routine</a>
                 </details>
@@ -116,6 +126,7 @@ export function JellyStore({
             </div>
           </section>
           <SerumRoutine />
+          <ProductSteps active="serum" />
           <Faq sales={sales} id="productvragen" />
           <JournalShelf />
           <ProductReturn sales={sales} />

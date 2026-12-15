@@ -1,6 +1,6 @@
 /*
 Theme Name: MAUYI Winkel
-Version: 2.3.0
+Version: 2.3.1
 */
 @font-face {
   font-family: "DM Sans";
@@ -108,7 +108,12 @@ h1 { font-size: clamp(55px,5.6vw,92px); letter-spacing: -.025em; margin: 0 0 36p
 .mauyi-main .woocommerce table.shop_table .cart_item dl.variation dt { font-weight: 450; }
 .mauyi-main .woocommerce table.shop_table .cart_item dl.variation dd { margin: 0; }
 .mauyi-choice { margin: 3px 0 14px; }
-.mauyi-choice summary { display: list-item; width: fit-content; padding: 11px 0; cursor: pointer; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: .26em; }
+.mauyi-choice summary { display: flex; width:100%; align-items:center; justify-content:space-between; gap:10px; min-height:46px; padding: 11px 0; cursor: pointer; font-size: 15px; font-weight: 550; list-style:none; }
+.mauyi-choice summary::-webkit-details-marker {display:none;}
+.mauyi-choice summary::after {content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;transition:transform .2s ease;}
+.mauyi-choice[open] summary::after {transform:rotate(45deg);}
+@media (prefers-reduced-motion: reduce) {.mauyi-choice summary::after {transition:none;}}
+.mauyi-choice summary:hover {text-decoration:underline;text-underline-offset:.25em;}
 .mauyi-choice summary:focus-visible { outline: 2px solid #166188; outline-offset: 3px; }
 .mauyi-main form .mauyi-choice .mauyi-options { margin-top: 9px; }
 .mauyi-main form .mauyi-choice .mauyi-options label { grid-template-columns: auto minmax(0,1fr); }

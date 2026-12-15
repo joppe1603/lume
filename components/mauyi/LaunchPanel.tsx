@@ -4,7 +4,16 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { JELLY_URL, jellyOffer, type JellyPack } from '@/lib/jelly'
+import {
+  JELLY_URL,
+  jellyOffer,
+  pairedWith,
+  selectionPath,
+  PRODUCTS,
+  readSelection,
+  type JellyPack,
+  type JellyExtras,
+} from '@/lib/jelly'
 import { InterestForm } from '@/components/jelly/Forms'
 import { Close } from './icons'
 
@@ -40,7 +49,8 @@ export function LaunchButton({
 export function LaunchPanel({ children }: { children: ReactNode }) {
   const [source, setSource] = useState('')
   const [pack, setPack] = useState<JellyPack | undefined>()
-  const { duo, volume, total } = jellyOffer(pack || 'single')
+  const [extras, setExtras] = useState<JellyExtras>('none')
+  const { contents, image, volume, total } = jellyOffer(pack || 'single', extras)
   const panel = useRef<HTMLDialogElement>(null)
   const pathname = usePathname()
 
@@ -55,8 +65,20 @@ export function LaunchPanel({ children }: { children: ReactNode }) {
   return (
     <OpenPanel.Provider
       value={(via) => {
-        const current = new URLSearchParams(location.search).get('set')
-        setPack(pathname === JELLY_URL ? (current === 'duo' ? 'duo' : 'single') : undefined)
+        const query = new URLSearchParams(location.search)
+        const current = readSelection(query.get('set'), query.get('extra'))
+        const companion =
+          pathname === PRODUCTS.milk.path ? 'milk' : pathname === PRODUCTS.cream.path ? 'cream' : null
+        setPack(pathname === JELLY_URL || companion ? current.pack : via === 'routine' ? 'single' : undefined)
+        setExtras(
+          pathname === JELLY_URL
+            ? current.extras
+            : companion
+              ? pairedWith(companion, current.extras)
+              : via === 'routine'
+                ? 'both'
+                : 'none',
+        )
         setSource(via)
       }}
     >
@@ -84,31 +106,24 @@ export function LaunchPanel({ children }: { children: ReactNode }) {
               </button>
             </div>
             <div className="launch-product">
-              <Image
-                src={duo ? '/jelly/duo.webp' : '/jelly/in-de-hand.webp'}
-                width={104}
-                height={104}
-                alt={duo ? 'Twee flacons Jelly Serum' : 'MAUYI Jelly Serum in een hand'}
-                sizes="110px"
-                loading="eager"
-              />
+              <Image src={image} width={104} height={104} alt="" sizes="110px" loading="eager" />
               <div>
                 <h2 id="launch-title">Jelly Serum</h2>
                 <p>
-                  {volume} &nbsp; / &nbsp; €{total}
+                  {extras === 'none' ? volume : contents} &nbsp; / &nbsp; €{total}
                 </p>
                 <small>Inclusief bezorging in Nederland</small>
               </div>
             </div>
             <h3>Op de hoogte blijven</h3>
-            <InterestForm id="launch-email" source={source} pack={pack} />
+            <InterestForm id="launch-email" source={source} pack={pack} extras={extras} />
             {!pathname.startsWith(JELLY_URL) && (
               <Link
                 className="text-link"
-                href={JELLY_URL + '?via=' + source}
+                href={selectionPath(pack || 'single', extras, source)}
                 onClick={() => panel.current?.close()}
               >
-                Bekijk het serum
+                {extras === 'none' ? 'Bekijk het serum' : 'Bekijk de set'}
               </Link>
             )}
           </div>

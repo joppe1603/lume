@@ -49,6 +49,18 @@ const topics = [
         label: 'Bekijk het duo',
       },
       {
+        q: 'Wat betaal ik voor drie serums?',
+        a: 'Drie flacons van 30 ml kosten samen €132. Dat komt neer op €44 per stuk. Het hele pakket gaat naar één Nederlands adres.',
+        href: '/products/jelly-serum?set=trio&via=faq',
+        label: 'Bekijk het trio',
+      },
+      {
+        q: 'Hoe werkt de set met reinigingsmelk en dagcrème?',
+        a: 'Je begint met één, twee of drie serums. Je kunt één reinigingsmelk van 190 ml voor €26 en één dagcrème van 50 ml voor €36 toevoegen. Neem je beide, dan kosten ze samen €58. Met één serum kom je dan op €110.',
+        href: '/products/jelly-serum?extra=both&via=faq',
+        label: 'Bekijk de drie stappen',
+      },
+      {
         q: 'Wanneer kan ik bestellen?',
         a: 'Bij het serum zie je de actuele beschikbaarheid. Tijdens de voorbereiding kun je je inschrijven voor één e-mail zodra de verkoop begint.',
         href: '/products/jelly-serum#verkrijgbaar',

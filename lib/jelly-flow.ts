@@ -3,11 +3,23 @@
 import { entryVia } from './analytics'
 import { getConsent, privatePage } from './tracking'
 
-type Stage = 'visit' | 'quiz' | 'routine' | 'product' | 'duo' | 'share' | 'form' | 'checkout'
+type Stage =
+  | 'visit'
+  | 'quiz'
+  | 'routine'
+  | 'product'
+  | 'duo'
+  | 'trio'
+  | 'milk'
+  | 'cream'
+  | 'both'
+  | 'share'
+  | 'form'
+  | 'checkout'
 
 function channel() {
   const tag = entryVia() || ''
-  if (tag === 'gedeeld' || tag === 'gedeeld-duo') return 'shared'
+  if (tag === 'gedeeld' || tag.startsWith('gedeeld-')) return 'shared'
   if (tag.startsWith('lancering')) return 'launch'
   const first = tag.split('-')[0]
   if (first === 'ig') return 'instagram'

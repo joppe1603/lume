@@ -99,11 +99,13 @@ $parts = [new MauyiExampleOrder('completed',47,0,100), new MauyiExampleOrder('pe
 $check(mauyi_fulfilment_order(100) === $sample && mauyi_collected_cents($sample) === 4700, 'Duo and paid part');
 $check(!mauyi_verified_coverage((object)['received_cents'=>4668,'cost_cents'=>4669,'evidence'=>'PROEF'],4700), 'Duo shortfall');
 $check(mauyi_verified_coverage((object)['received_cents'=>4668,'cost_cents'=>4075,'evidence'=>'PROEF'],4700), 'Duo funds');
-$check(mauyi_pack_results([$sample]) === ['single'=>0,'duo'=>0,'upgrade'=>0,'downgrade'=>0,'value'=>0,'paid'=>0], 'Test excluded from purchases');
+$check(!array_filter(mauyi_pack_results([$sample])), 'Test excluded from purchases');
 $duoOrder = new class('partially-paid',94,0,0,2,'duo') extends MauyiExampleOrder {
     public function get_meta($key) {return ['_mauyi_pack'=>'duo', '_mauyi_first_pack'=>'single'][$key] ?? '';}
 };
-$check(mauyi_pack_results([$duoOrder]) === ['single'=>0,'duo'=>1,'upgrade'=>1,'downgrade'=>0,'value'=>9400,'paid'=>4700], 'Duo chosen at checkout and partially paid');
+$change = mauyi_pack_results([$duoOrder]);
+$check($change['duo'] === 1 && $change['upgrade'] === 1 && $change['value'] === 9400
+    && $change['paid'] === 4700 && $change['delta'] === 4200, 'Duo chosen at checkout and partially paid');
 $duoOrder->refunded = 1.0;
 $check(mauyi_pack_results([$duoOrder])['paid'] === 0, 'Refunds excluded');
 $sample->total = 52;

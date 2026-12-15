@@ -5,6 +5,8 @@ import './footer.css'
 const groups = {
   Verzorging: [
     ['Jelly Serum', '/products/jelly-serum'],
+    ['Reinigingsmelk', '/products/reinigingsmelk'],
+    ['Dagcrème', '/products/dagcreme'],
     ['Serumtest', '/serumtest'],
     ['Hyaluronzuurserums', '/hyaluronzuur-serum'],
     ['De routine', '/routine'],

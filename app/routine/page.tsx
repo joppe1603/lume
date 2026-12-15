@@ -21,6 +21,7 @@ export default function Page() {
         <nav className="story-nav" aria-label="Kies je moment">
           <a href="#ochtend">In de ochtend</a>
           <a href="#avond">In de avond</a>
+          <a href="#producten">Je producten kiezen</a>
           <a href="#etiket">Op het etiket</a>
         </nav>
       }
@@ -34,15 +35,19 @@ export default function Page() {
         </h2>
         <ol>
           <li>
-            <strong>Reinig je gezicht.</strong> Dep het droog met een schone handdoek.
+            <strong>Reinig je gezicht.</strong> Gebruik je{' '}
+            <Link href="/products/reinigingsmelk">reinigingsmelk</Link>, masseer die dan zachtjes in en spoel
+            af. Dep je gezicht droog met een schone handdoek.
           </li>
           <li>
             <strong>Breng de gel aan.</strong> Druppel een beetje op je vingertoppen en verdeel een dun laagje
             over je voorhoofd, wangen en kin.
           </li>
           <li>
-            <strong>Gebruik je dagcrème.</strong> Wacht even tot de gel zich heeft gezet als je crème
-            eroverheen rolt.
+            <strong>
+              Gebruik je <Link href="/products/dagcreme">dagcrème</Link>.
+            </strong>{' '}
+            Wacht even tot de gel zich heeft gezet als je crème eroverheen rolt.
           </li>
           <li>
             <strong>Sluit af met zonbescherming.</strong> Gebruik daarna eventueel je make-up.
@@ -82,11 +87,38 @@ export default function Page() {
           Doe de serumtest
         </Link>
       </section>
+      <section id="producten">
+        <h2>Kies wat je mist</h2>
+        <p>
+          Met een eigen reiniger en crème is het serum van €52 genoeg. Zoek je ook een reiniger of dagcrème?
+          Dan kun je je set zelf samenstellen.
+        </p>
+        <ul className="story-list">
+          <li>
+            <Link href="/products/jelly-serum?extra=milk&via=routine">
+              Reinigingsmelk en Jelly Serum · €78<small>190 ml + 30 ml</small>
+            </Link>
+          </li>
+          <li>
+            <Link href="/products/jelly-serum?extra=cream&via=routine">
+              Jelly Serum en dagcrème · €88<small>30 ml + 50 ml</small>
+            </Link>
+          </li>
+          <li>
+            <Link href="/products/jelly-serum?extra=both&via=routine">
+              De complete routine · €110
+              <small>Van elke stap één product. Je bespaart €4 op de twee aanvullingen.</small>
+            </Link>
+          </li>
+        </ul>
+        <p>Alle prijzen zijn inclusief bezorging in Nederland. De set bevat geen zonbescherming.</p>
+      </section>
       <section id="etiket">
         <h2>Op het etiket</h2>
         <p>
-          Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden. In de formule
-          zitten ook alcohol, parfum en patchoeli-olie. Houd daar rekening mee als je geurstoffen vermijdt.
+          Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden. In het serum
+          zitten ook alcohol, parfum en patchoeli-olie. De reinigingsmelk en de dagcrème bevatten eveneens
+          parfum. Houd daar rekening mee als je geurstoffen vermijdt.
         </p>
         <Link className="text-link" href="/ingredients#inci">
           Bekijk de volledige ingrediëntenlijst

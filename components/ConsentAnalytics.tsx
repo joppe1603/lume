@@ -7,6 +7,7 @@ import GoogleAnalytics from './GoogleAnalytics'
 import { getConsent, privatePage } from '@/lib/tracking'
 import { usePathname } from 'next/navigation'
 import { countStep } from '@/lib/jelly-flow'
+import { readSelection } from '@/lib/jelly'
 import { entryVia, GA_ID } from '@/lib/analytics'
 
 // A script may remain in the page after the visitor changes their preference.
@@ -31,8 +32,11 @@ export default function ConsentAnalytics() {
       setEnabled(permitted)
       if (permitted) {
         if (window.location.pathname === '/products/jelly-serum') {
-          if (new URLSearchParams(location.search).get('set') === 'duo') countStep('visit', 'product', 'duo')
+          const query = new URLSearchParams(location.search)
+          const { pack, extras } = readSelection(query.get('set'), query.get('extra'))
+          if (pack !== 'single') countStep('visit', 'product', pack)
           else countStep('visit', 'product')
+          if (extras !== 'none') countStep(extras)
         } else countStep('visit')
       }
     }

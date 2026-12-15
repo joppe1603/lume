@@ -13,6 +13,8 @@ export default async function Navbar() {
       pages={[
         ...pages,
         { label: 'Jelly Serum voor twee · €94', path: '/products/jelly-serum?set=duo' },
+        { label: 'Jelly Serum voor drie · €132', path: '/products/jelly-serum?set=trio' },
+        { label: 'De complete routine · €110', path: '/products/jelly-serum?extra=both' },
         { label: 'MAUYI Journal', path: '/journal' },
         ...articles,
       ]}

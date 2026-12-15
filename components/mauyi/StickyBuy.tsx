@@ -5,8 +5,18 @@ import { useOffer } from '@/components/jelly/Offer'
 import { JELLY_URL } from '@/lib/jelly'
 import { LaunchButton } from './LaunchPanel'
 
-export default function StickyBuy({ sales, via, href }: { sales: boolean; via: string; href?: string }) {
-  const { volume, total } = useOffer()
+export default function StickyBuy({
+  sales,
+  via,
+  href,
+  bundle,
+}: {
+  sales: boolean
+  via: string
+  href?: string
+  bundle?: { href: string; total: number; count: number }
+}) {
+  const { volume, total, extras, quantity } = useOffer()
   const [show, setShow] = useState(false)
 
   useEffect(() => {
@@ -34,12 +44,27 @@ export default function StickyBuy({ sales, via, href }: { sales: boolean; via: s
   }, [href])
 
   if (!show) return null
+  if (bundle)
+    return (
+      <aside className="quick-shop" aria-label="Prijs van de combinatie">
+        <span>
+          <strong>Met serum</strong>
+          <small>
+            {bundle.count} producten · €{bundle.total}
+          </small>
+        </span>
+        <a className="action" href={bundle.href}>
+          Bekijk de set
+        </a>
+      </aside>
+    )
   return (
     <aside className="quick-shop" aria-label="Prijs en beschikbaarheid">
       <span>
-        <strong>Jelly Serum</strong>
+        <strong>{extras === 'none' ? 'Jelly Serum' : 'Jouw set'}</strong>
         <small>
-          {volume} &nbsp; / &nbsp; €{total}
+          {extras === 'none' ? volume : quantity + (extras === 'both' ? 2 : 1) + ' producten'} &nbsp; / &nbsp;
+          €{total}
         </small>
       </span>
       {sales || href ? (
@@ -60,9 +85,12 @@ export default function StickyBuy({ sales, via, href }: { sales: boolean; via: s
             event.preventDefault()
             const checked = choice.querySelector<HTMLInputElement>('input:checked')
             const start = choice.getBoundingClientRect().top - inset
-            const limit = (checked || choice).getBoundingClientRect().top - inset
-            window.scrollBy({ top: Math.min(Math.max(start, bottom), limit) })
-            checked?.focus({ preventScroll: true })
+            const summary = panel?.querySelector<HTMLElement>('.routine-tally')
+            const target = summary || checked || choice
+            const limit = target.getBoundingClientRect().top - inset
+            const anchor = summary ? limit : Math.max(start, bottom)
+            window.scrollBy({ top: Math.max(bottom, Math.min(anchor, limit)) })
+            target.focus({ preventScroll: true })
           }}
         >
           {sales ? 'Bestellen' : 'Geef me een seintje'}

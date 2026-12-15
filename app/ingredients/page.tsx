@@ -83,6 +83,19 @@ export default function Page() {
           Bekijk de verpakking en de formule
         </Link>
       </section>
+      <section id="routine-ingredienten">
+        <h2>De andere twee formules</h2>
+        <p>
+          De reinigingsmelk bevat onder meer zonnebloemolie en sheaboter. De dagcrème bevat onder andere aloë
+          vera en bisabolol. Ook deze twee producten bevatten parfum.
+        </p>
+        <Link className="text-link" href="/products/reinigingsmelk#ingredienten">
+          Ingrediënten van de reinigingsmelk
+        </Link>
+        <Link className="text-link" href="/products/dagcreme#ingredienten">
+          Ingrediënten van de dagcrème
+        </Link>
+      </section>
       <section id="geur">
         <h2>Gebruik je liever parfumvrij?</h2>
         <p>

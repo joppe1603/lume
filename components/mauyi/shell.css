@@ -119,3 +119,13 @@ dialog[open]::backdrop { animation: backdrop-in .25s ease; }
   :root { --header: 52px; }
   .store-note > a { min-height: 30px; }
 }
+
+.shop-trigger {padding-block:12px;font-weight:550;letter-spacing:inherit;}
+.shop-trigger:hover {text-decoration:underline;text-underline-offset:.32em;}
+.shop-collection nav {margin:16px 0;}
+.shop-collection-link {display:flex;align-items:center;gap:21px;border-bottom:1px solid var(--line);padding-block:13px;font:400 clamp(27px,2.1vw,36px)/1.07 var(--display);}
+.shop-collection-link small {display:block;margin-top:8px;font:400 15px/1.35 var(--sans);color:var(--muted);}
+.shop-collection-link img {width:81px;height:91px;object-fit:cover;}
+.shop-collection-link:hover span {color:#31596f;}
+.shop-collection-link:hover img {filter:brightness(.968);}
+@media (min-width:981px) and (max-width:1180px) {.main-links {gap:16px;}}

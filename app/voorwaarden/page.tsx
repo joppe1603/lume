@@ -49,10 +49,15 @@ export default function VoorwaardenPage() {
           <section>
             <h2>4. Prijzen en betaling</h2>
             <p>
-              Alle prijzen zijn in euro’s en inclusief btw. Eén flacon kost €52 en het duo kost €94. Je kunt
-              de helft bij bestelling en de helft na levering betalen. Dat is twee keer €26 voor één flacon of
-              twee keer €47 voor het duo. Je mag ook direct alles betalen. Bij het afrekenen zie je de
-              beschikbare betaalmethoden.
+              Alle prijzen zijn in euro’s, inclusief btw en standaardbezorging op één Nederlands adres. Eén
+              Jelly Serum kost €52, twee kosten €94 en drie €132. Bij het serum kun je één reinigingsmelk voor
+              €26 of één dagcrème voor €36 toevoegen. Bij beide samen betaal je €24 voor de melk en €34 voor
+              de crème. Je ziet de prijs per artikel in je besteloverzicht.
+            </p>
+            <p>
+              Je kunt de helft bij bestelling en de helft na levering betalen. Voor één serum is dat twee keer
+              €26. Voor de set met één serum, de reinigingsmelk en de dagcrème is dat twee keer €55. Je mag
+              ook direct alles betalen. Bij het afrekenen zie je de beschikbare betaalmethoden.
             </p>
           </section>
 

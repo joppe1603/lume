@@ -14,7 +14,20 @@ const channels = new Set([
   'quiz',
   'store',
 ])
-const steps = new Set(['visit', 'product', 'duo', 'quiz', 'routine', 'share', 'form', 'checkout'])
+const steps = new Set([
+  'visit',
+  'product',
+  'duo',
+  'trio',
+  'milk',
+  'cream',
+  'both',
+  'quiz',
+  'routine',
+  'share',
+  'form',
+  'checkout',
+])
 const actions = new Set(['interest', 'unsubscribe', 'flow'])
 export async function POST(request: NextRequest, { params }: { params: { action: string } }) {
   if (!actions.has(params.action)) return new Response(null, { status: 404 })

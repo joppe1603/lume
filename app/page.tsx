@@ -2,8 +2,8 @@ import { pageMetadata } from '@/lib/site-metadata'
 import { jellySalesOpen } from '@/lib/jelly-service'
 import Hero from '@/components/Hero'
 import { Frame, JournalShelf } from '@/components/jelly/Store'
-import { DuoBand, Faq, FinalCta, Formula, QuizBand } from '@/components/mauyi/Sections'
-import { SerumRoutine } from '@/components/jelly/ProductDecision'
+import { Faq, FinalCta, Formula, QuizBand } from '@/components/mauyi/Sections'
+import { RoutineShelf, ShareBand } from '@/components/mauyi/Collection'
 import StickyBuy from '@/components/mauyi/StickyBuy'
 
 export const metadata = pageMetadata(
@@ -19,9 +19,9 @@ export default async function Home() {
       <main>
         <Hero sales={sales} />
         <Formula />
-        <SerumRoutine />
+        <RoutineShelf />
         <QuizBand />
-        <DuoBand />
+        <ShareBand />
         <JournalShelf />
         <Faq sales={sales} />
         <FinalCta sales={sales} via="home-final" />

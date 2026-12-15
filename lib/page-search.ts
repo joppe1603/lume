@@ -7,6 +7,14 @@ const topics: Record<string, string> = {
     'mauyi gezichtsserum kopen bestellen prijs 52 euro kosten beschikbaarheid voorraad verkrijgbaar lancering mail wachtlijst verpakking flacon etiket pipet doosje inhoud',
   [JELLY_URL + '?set=duo']:
     'duo samen pakket cadeau kado cadeaugeven delen 2 flacons voordeel bundel set prijs 94 euro 47',
+  [JELLY_URL + '?set=trio']:
+    'trio delen voordeliger voordeel 3 drie flacons samen pakket prijs per stuk 132 44',
+  [JELLY_URL + '?extra=both']:
+    'routine set bundel alles reiniger melk reinigingsmelk jelly serum dagcreme 110 cadeau',
+  '/products/reinigingsmelk':
+    'reinigings melk cleanser cleansing milk gezichtsreiniger gezicht make up reinigen verwijderen ingredienten pompflacon 26',
+  '/products/dagcreme':
+    'gezichtscreme dag creme day cream hyaluronzuur bisabolol moisturizer normale droge huid pompflacon 36',
   '/routine': 'aanbrengen volgorde gebruik gebruiken ochtend avond gezicht reinigen creme onder spf',
   '/ingredients':
     'ingredienten inci parfum geur geurstoffen patchoeli alcohol glycerine sodium pca samenstelling allergenen',

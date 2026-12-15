@@ -15,6 +15,10 @@ const productLinks = [
   ['/ingredients', 'Ingrediënten'],
   ['/routine', 'Routine'],
 ]
+const extrasLinks = [
+  ['/products/reinigingsmelk', 'Reinigingsmelk'],
+  ['/products/dagcreme', 'Dagcrème'],
+]
 const brandLinks = [
   ['/serumtest', 'Serumtest'],
   ['/journal', 'Journal'],
@@ -22,6 +26,8 @@ const brandLinks = [
 ]
 const serviceLinks = [
   [JELLY_URL + '?set=duo&via=menu', 'Jelly Serum voor twee'],
+  [JELLY_URL + '?set=trio&via=menu', 'Jelly Serum voor drie'],
+  [JELLY_URL + '?extra=both&via=menu', 'De complete routine'],
   ['/faq', 'Veelgestelde vragen'],
   ['/community', 'Contact'],
   ['/retourbeleid', 'Verzending en retour'],
@@ -32,10 +38,11 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
   const path = usePathname()
   const menu = useRef<HTMLDialogElement>(null)
   const search = useRef<HTMLDialogElement>(null)
+  const shop = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const words = searchTerms(query)
   const matches = pages.filter((page) => matchesPage(page, words))
-  const suggestions = [...productLinks, ...brandLinks.slice(0, 2), ...serviceLinks]
+  const suggestions = [...productLinks, ...extrasLinks, ...brandLinks.slice(0, 2), ...serviceLinks]
 
   function links(items: string[][]) {
     return items.map(([href, label]) => (
@@ -79,6 +86,17 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
             <Menu size={24} />
           </button>
           <nav className="main-links" aria-label="Verzorging">
+            <button
+              type="button"
+              className="shop-trigger"
+              aria-haspopup="dialog"
+              onClick={(event) => {
+                event.currentTarget.focus({ preventScroll: true })
+                shop.current?.showModal()
+              }}
+            >
+              Shop
+            </button>
             {links(productLinks)}
           </nav>
           <Link href="/" className="wordmark" aria-label="MAUYI, home">
@@ -111,6 +129,54 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
         </div>
       </header>
       <dialog
+        ref={shop}
+        className="shop-sheet menu-sheet shop-collection"
+        aria-labelledby="shop-heading"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) shop.current?.close()
+        }}
+      >
+        <div className="sheet-content">
+          <div className="sheet-head">
+            <span id="shop-heading">De collectie</span>
+            <button
+              type="button"
+              className="icon-control"
+              aria-label="Collectie sluiten"
+              onClick={() => shop.current?.close()}
+            >
+              <Close />
+            </button>
+          </div>
+          <nav aria-label="Producten en sets">
+            {[
+              [JELLY_URL, 'Jelly Serum', '30 ml · €52', 'flacon-en-doos'],
+              ['/products/reinigingsmelk', 'Reinigingsmelk', '190 ml · €26 bij je serum', 'reinigingsmelk'],
+              ['/products/dagcreme', 'Dagcrème', '50 ml · €36 bij je serum', 'dagcreme-pomp'],
+              [JELLY_URL + '?extra=both&via=menu', 'De complete routine', 'Alle drie · €110', 'routine-set'],
+              [JELLY_URL + '?set=duo&via=menu', 'Jelly Serum voor twee', '2 × 30 ml · €94', 'duo'],
+              [JELLY_URL + '?set=trio&via=menu', 'Jelly Serum voor drie', '3 × 30 ml · €132', 'trio'],
+            ].map(([href, name, price, image]) => (
+              <Link
+                className="shop-collection-link"
+                key={href}
+                href={href}
+                onClick={() => shop.current?.close()}
+              >
+                <Image src={'/jelly/' + image + '.webp'} width={86} height={95} alt="" sizes="86px" />
+                <span>
+                  {name}
+                  <small>{price}</small>
+                </span>
+              </Link>
+            ))}
+          </nav>
+          <Link className="text-link" href="/#jouw-routine" onClick={() => shop.current?.close()}>
+            Welke producten passen bij mijn routine?
+          </Link>
+        </div>
+      </dialog>
+      <dialog
         ref={menu}
         className="shop-sheet menu-sheet"
         aria-label="Menu"
@@ -131,7 +197,7 @@ export default function Navigation({ sales, pages }: { sales: boolean; pages: Se
             </button>
           </div>
           <nav className="menu-main" aria-label="Mobiele navigatie">
-            {links([...productLinks, ...brandLinks])}
+            {links([productLinks[0], ...extrasLinks, ...productLinks.slice(1), ...brandLinks])}
           </nav>
           <nav className="menu-secondary" aria-label="Klantenservice">
             {links(serviceLinks)}

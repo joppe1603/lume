@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { entryVia, gaEvent } from '@/lib/analytics'
-import type { JellyPack } from '@/lib/jelly'
+import { jellyOffer, type JellyPack, type JellyExtras } from '@/lib/jelly'
 import { countStep } from '@/lib/jelly-flow'
 import { ShareDuo } from './Share'
 import { Check } from '@/components/mauyi/icons'
@@ -25,6 +25,7 @@ async function request(action: 'interest' | 'unsubscribe', values: object) {
 
 type SignupProps = {
   pack?: JellyPack
+  extras?: JellyExtras
   source?: string
   intro?: string
   id?: string
@@ -33,12 +34,14 @@ type SignupProps = {
 export function InterestForm({
   source,
   pack,
+  extras = 'none',
   intro = 'Je krijgt één e-mail zodra je het Jelly Serum kunt bestellen.',
   id = 'j-email',
 }: SignupProps) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [cancel, setCancel] = useState('')
+  const [confirmed, setConfirmed] = useState(jellyOffer(pack || 'single', extras))
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
   const confirmation = useRef<HTMLDivElement>(null)
@@ -71,6 +74,9 @@ export function InterestForm({
         'aankondiging',
         'hub-balk',
         'samen',
+        'routine',
+        'melk',
+        'dagcreme',
       ]
       const form = known.includes(placement)
         ? placement
@@ -83,6 +89,7 @@ export function InterestForm({
         source: via,
         placement: form,
         pack,
+        ...(extras !== 'none' ? { extras } : {}),
       })
       let token = result.token
       if (typeof token !== 'string' || !/^[a-f0-9]{52}$/.test(token)) {
@@ -98,6 +105,7 @@ export function InterestForm({
       } catch {
         /* The confirmation still works without browser storage. */
       }
+      setConfirmed(jellyOffer(pack || 'single', extras))
       setCancel('/jelly/afmelden#' + token)
       countStep('form')
       gaEvent('generate_lead', {
@@ -128,8 +136,19 @@ export function InterestForm({
         </strong>
         <p>We mailen je zodra het Jelly Serum verkrijgbaar is.</p>
         <div className="signup-invite">
-          <p>Wil je samen bestellen? Met het duo betaal je €47 per flacon, samen €94 op één adres.</p>
-          <ShareDuo label="Stuur het duo door" />
+          {confirmed.extras !== 'none' || confirmed.trio ? (
+            <>
+              <p>
+                {confirmed.contents} · €{confirmed.total} inclusief bezorging op één Nederlands adres.
+              </p>
+              <ShareDuo pack={confirmed.pack} extras={confirmed.extras} label="Deel je keuze" />
+            </>
+          ) : (
+            <>
+              <p>Wil je samen bestellen? Met het duo betaal je €47 per flacon, samen €94 op één adres.</p>
+              <ShareDuo label="Stuur het duo door" />
+            </>
+          )}
         </div>
         <p>
           Bewaar je{' '}

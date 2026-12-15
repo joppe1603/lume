@@ -3,6 +3,8 @@ import { JELLY_URL } from '@/lib/jelly'
 
 const labels: Record<string, string> = {
   [JELLY_URL]: 'Jelly Serum',
+  '/products/reinigingsmelk': 'Reinigingsmelk',
+  '/products/dagcreme': 'Dagcrème',
   '/routine': 'Routine',
   '/serumtest': 'Serumtest',
   '/ingredients': 'Ingrediënten',
@@ -23,6 +25,8 @@ const labels: Record<string, string> = {
 
 const parents: Record<string, string> = {
   '/science': '/ingredients',
+  '/products/reinigingsmelk': '/routine',
+  '/products/dagcreme': '/routine',
   '/philosophy': '/waarom-mauyi',
   '/press': '/waarom-mauyi',
 }

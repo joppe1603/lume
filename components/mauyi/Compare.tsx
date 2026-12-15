@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { JELLY_URL, JELLY_PRICE, JELLY_DUO, jellyOffer, type JellyPack } from '@/lib/jelly'
+import { JELLY_URL, JELLY_PRICE, JELLY_DUO, JELLY_TRIO, jellyOffer, type JellyPack } from '@/lib/jelly'
 import type { Competitor } from '@/lib/seo-pages'
 
 type Choice = Pick<Competitor, 'slug' | 'brand' | 'product' | 'type' | 'fragrance'>
@@ -93,7 +93,7 @@ export function PriceCompare({
   const perMl = ml > 0 ? total / ml : NaN
   const ready = Number.isFinite(perMl) && amount(price) > 0
   const diff =
-    Math.round((perMl + Number.EPSILON) * 100) - Math.round((offer.total / (offer.duo ? 60 : 30)) * 100)
+    Math.round((perMl + Number.EPSILON) * 100) - Math.round((offer.total / (offer.quantity * 30)) * 100)
 
   return (
     <section className="price-compare" id="prijs">
@@ -136,17 +136,24 @@ export function PriceCompare({
         </label>
       </fieldset>
       <div className="price-packs" role="group" aria-label="Vergelijk met MAUYI">
-        <button type="button" aria-pressed={!offer.duo} onClick={() => setPack('single')}>
+        <button type="button" aria-pressed={pack === 'single'} onClick={() => setPack('single')}>
           1 flacon · €{JELLY_PRICE}
         </button>
         <button type="button" aria-pressed={offer.duo} onClick={() => setPack('duo')}>
           Duo · €{JELLY_DUO}
         </button>
+        <button type="button" aria-pressed={offer.trio} onClick={() => setPack('trio')}>
+          Trio · €{JELLY_TRIO}
+        </button>
       </div>
       <div className="price-result" role="status" aria-atomic="true">
         <p>
-          {offer.duo ? 'Het duo van 2 × 30 ml' : 'Eén flacon MAUYI Jelly Serum van 30 ml'} kost{' '}
-          <strong>€{offer.perMl} per ml</strong> inclusief bezorging op één Nederlands adres.
+          {offer.trio
+            ? 'Het trio van 3 × 30 ml'
+            : offer.duo
+              ? 'Het duo van 2 × 30 ml'
+              : 'Eén flacon MAUYI Jelly Serum van 30 ml'}{' '}
+          kost <strong>€{offer.perMl} per ml</strong> inclusief bezorging op één Nederlands adres.
         </p>
         {ready && (
           <p>
@@ -166,9 +173,16 @@ export function PriceCompare({
           </p>
         )}
       </div>
-      {(ready || offer.duo) && (
-        <Link className="text-link" href={JELLY_URL + '?via=' + via + (offer.duo ? '&set=duo' : '')}>
-          {offer.duo ? 'Bekijk het duo van €94' : 'Bekijk de flacon van €52'}
+      {(ready || pack !== 'single') && (
+        <Link
+          className="text-link"
+          href={JELLY_URL + '?via=' + via + (pack !== 'single' ? '&set=' + pack : '')}
+        >
+          {offer.trio
+            ? 'Bekijk het trio van €132'
+            : offer.duo
+              ? 'Bekijk het duo van €94'
+              : 'Bekijk de flacon van €52'}
         </Link>
       )}
     </section>

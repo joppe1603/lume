@@ -1,12 +1,28 @@
 import { JellyStore } from '@/components/jelly/Store'
-import { JELLY_URL, JELLY_PRICE, JELLY_DUO } from '@/lib/jelly'
+import { JELLY_URL, jellyOffer, readSelection, selectionPath, PRODUCTS } from '@/lib/jelly'
 import { jellySalesOpen } from '@/lib/jelly-service'
 import { pageMetadata, PRODUCT_IMAGE, SITE_URL } from '@/lib/site-metadata'
 
-type Props = { searchParams: { set?: string | string[]; via?: string | string[] } }
+type Props = { searchParams: { set?: string | string[]; extra?: string | string[]; via?: string | string[] } }
 
 export function generateMetadata({ searchParams }: Props) {
-  if (searchParams.set === 'duo') {
+  const { pack, extras } = readSelection(searchParams.set, searchParams.extra)
+  const offer = jellyOffer(pack, extras)
+  if (extras !== 'none' || pack === 'trio') {
+    const title =
+      extras === 'none' ? 'Jelly Serum voor drie · 3 × 30 ml · €132' : offer.contents + ' · €' + offer.total
+    const text =
+      extras === 'none'
+        ? 'Ieder een flacon voor €44. Samen drie serums voor €132 met bezorging op één Nederlands adres.'
+        : 'Bekijk de inhoud en volgorde van je set. ' +
+          offer.contents +
+          ' voor €' +
+          offer.total +
+          ' inclusief bezorging in Nederland.'
+    const meta = pageMetadata(JELLY_URL, title, text, offer.image)
+    return { ...meta, openGraph: { ...meta.openGraph, url: SITE_URL + selectionPath(pack, extras) } }
+  }
+  if (pack === 'duo') {
     const meta = pageMetadata(
       JELLY_URL,
       'Jelly Serum voor twee · 2 × 30 ml · €94',
@@ -22,33 +38,42 @@ export function generateMetadata({ searchParams }: Props) {
   )
 }
 export default async function Product({ searchParams }: Props) {
-  const duo = searchParams.set === 'duo'
+  const { pack, extras } = readSelection(searchParams.set, searchParams.extra)
+  const offer = jellyOffer(pack, extras)
   const sales = await jellySalesOpen()
-  const url = SITE_URL + JELLY_URL + (duo ? '?set=duo' : '')
+  const url = SITE_URL + selectionPath(pack, extras)
+  const mixed = extras !== 'none'
   const product = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     '@id': url + '#product',
-    name: duo ? 'MAUYI Jelly Serum · 2 × 30 ml' : 'MAUYI Jelly Serum',
-    description: duo
-      ? 'Twee glazen flacons van 30 ml met hyaluronzuur, glycerine en Sodium PCA op één adres.'
-      : 'Licht gelserum met hyaluronzuur, glycerine en Sodium PCA in een glazen flacon van 30 ml.',
-    ...(duo ? {} : { sku: 'MAU-JELLY-30' }),
-    size: duo ? '2 × 30 ml' : '30 ml',
-    image: [
-      ...(duo ? [SITE_URL + '/jelly/duo.webp'] : []),
-      SITE_URL + '/jelly/flacon-en-doos.webp',
-      SITE_URL + '/jelly/achterzijde.webp',
-      SITE_URL + PRODUCT_IMAGE,
-    ],
-    category: 'Gezichtsserum',
+    name: mixed
+      ? 'MAUYI · ' + offer.contents
+      : 'MAUYI Jelly Serum' + (pack === 'single' ? '' : ' · ' + offer.volume),
+    description: mixed
+      ? 'Set met ' + offer.contents + ' op één Nederlands adres.'
+      : 'Licht gelserum met hyaluronzuur, glycerine en Sodium PCA in een glazen flacon. ' +
+        offer.volume +
+        '.',
+    ...(!mixed && pack === 'single' ? { sku: 'MAU-JELLY-30' } : {}),
+    size: [offer.volume, ...offer.selected.map((id) => PRODUCTS[id].ml + ' ml')].join(' + '),
+    image: Array.from(
+      new Set([
+        SITE_URL + offer.image,
+        ...offer.selected.map((id) => SITE_URL + PRODUCTS[id].image),
+        SITE_URL + '/jelly/flacon-en-doos.webp',
+        SITE_URL + '/jelly/achterzijde.webp',
+        SITE_URL + PRODUCT_IMAGE,
+      ]),
+    ),
+    category: mixed ? 'Gezichtsverzorging' : 'Gezichtsserum',
     countryOfOrigin: 'LV',
     brand: { '@type': 'Brand', name: 'MAUYI' },
     url,
     offers: {
       '@type': 'Offer',
       url,
-      price: duo ? JELLY_DUO : JELLY_PRICE,
+      price: offer.total,
       priceCurrency: 'EUR',
       availability: sales ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
@@ -78,8 +103,9 @@ export default async function Product({ searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product) }} />
       <JellyStore
         sales={sales}
-        initial={duo ? 'duo' : 'single'}
-        shared={searchParams.via === 'gedeeld-duo'}
+        initial={pack}
+        extras={extras}
+        shared={typeof searchParams.via === 'string' && searchParams.via.startsWith('gedeeld-')}
       />
     </>
   )
