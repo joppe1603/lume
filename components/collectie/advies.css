@@ -1,0 +1,57 @@
+.mc-link-advice{display:inline-flex;align-items:center;min-height:42px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.mc-link-advice+.mc-variants{margin-top:7px}
+.mc-scene{display:block;width:100%;aspect-ratio:1;background:url('/collectie/ritueel.webp') no-repeat center/304% 304%}
+.mc-advice{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0,1.14fr);gap:clamp(28px,6.6vw,120px);align-items:center;margin-block:clamp(44px,7vw,100px);padding-block:clamp(24px,3vw,44px);border-block:1px solid var(--mc-rule);scroll-margin-top:106px}
+.mc-scene-frame{position:relative;display:grid;align-content:center;aspect-ratio:1.04;overflow:hidden}
+.mc-response{max-width:620px}
+.mc-response h2{font-size:clamp(34px,3.8vw,60px);text-wrap:balance;margin:0 0 20px}
+.mc-response p{font-size:clamp(16px,1.27vw,20px);line-height:1.52}
+.mc-response .mc-tip{margin-top:12px;color:#425962;font-size:clamp(15px,1.15vw,18px)}
+.mc-instead{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:15px;align-items:center;margin-top:27px;padding-top:20px;border-top:1px solid var(--mc-rule);color:inherit}
+.mc-instead strong,.mc-instead>span>span,.mc-instead small{display:block}
+.mc-instead strong{font-size:17px;font-weight:550;line-height:1.23;overflow-wrap:anywhere}
+.mc-instead span:nth-child(2)>span{font-size:15px;margin-top:6px;line-height:1.4}
+.mc-instead small{margin-top:6px;color:#4b6067;font-size:13px}
+.mc-instead:hover strong,.mc-link-advice:hover{text-decoration:underline;text-underline-offset:4px}
+.mc-advice+.mc-block{margin-top:0}
+.mc-match>.mc-image{width:53px;align-self:center;flex:none;aspect-ratio:1}
+.mc-match>.mc-image+span{flex:1}
+.mc-tone-note{display:block;margin:8px 0 0;line-height:1.5}
+.mc-match .mc-look,.mc-instead .text-link{white-space:nowrap;line-height:1.35;font-size:14px}
+.mc-detail>.mc-image{align-self:start;position:sticky;top:104px}
+.mc-variants details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.mc-variants details summary::-webkit-details-marker{display:none}
+.mc-variants details summary::after{content:'';display:block;width:14px;height:14px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.mc-variants details[open] summary::after{background-size:100% 1.5px,0 0}
+.mc-variants label,.mc-match,.mc-instead,.mc-link-advice,.mc-variants summary{touch-action:manipulation}
+@media(min-width:1050px){
+.mc-advice{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+.mc-scene-frame{max-width:505px;justify-self:end;width:100%}
+}
+@media(max-width:930px){
+.mc-instead{grid-template-columns:66px minmax(0,1fr);gap:6px 12px}
+.mc-instead>.mc-image{grid-row:span 2}
+.mc-instead>.text-link{grid-column:2;justify-self:start}
+}
+@media(max-width:730px){
+.mc-detail>.mc-image{position:relative;top:auto}
+.mc-advice{grid-template-columns:minmax(0,1fr);gap:22px;border-top:none;padding-top:0;scroll-margin-top:72px}
+.mc-scene-frame{aspect-ratio:1.88}
+.mc-response h2{margin-bottom:14px}
+.mc-instead{margin-top:21px;padding-top:19px;grid-template-columns:83px minmax(0,1fr);gap:5px 14px}
+.mc-match{font-size:14px;gap:10px}
+.mc-match>.mc-image{width:46px}
+.mc-match .mc-look{font-size:13px}
+.mc-match.mc-match-part{padding-block:10px}
+.mc-match.mc-match-part>.mc-image{width:44px}
+.mc-instead strong{font-size:16px}
+}
+@media(max-width:360px){.mc-instead{grid-template-columns:64px minmax(0,1fr)}.mc-match>.mc-image{width:39px}.mc-match .mc-match-detail{display:block}}
+.mc-finder-link{display:flex;align-items:center;gap:14px 30px;margin:26px 0 34px;padding:20px 26px;background:#edf3f4;line-height:1.35;transition:background .16s ease}
+.mc-finder-link span:first-child{font:400 clamp(27px,2.1vw,38px)/1.12 var(--display)}
+.mc-finder-link .text-link{margin-left:auto;font-weight:500;flex-shrink:0}
+.mc-finder-link:hover{background:#e2edef}
+.mc-finder-link:focus-visible{outline:2px solid #134356;outline-offset:3px}
+.mc-quick .mc-guide-first{font-weight:600}
+@media(max-width:730px){.mc-finder-link{display:grid;grid-template-columns:1fr auto;gap:4px 13px;padding:17px;margin-top:22px}.mc-finder-link span:first-child{grid-row:1}.mc-finder-link span:nth-child(2){font-size:14px;grid-row:2}.mc-finder-link span.text-link{grid-column:2;grid-row:1/3;font-size:14px;max-width:90px;white-space:normal}}
+@media(max-width:365px){.mc-finder-link{display:flex;flex-direction:column;align-items:flex-start}.mc-finder-link span.text-link{margin:8px 0 0;max-width:none}}

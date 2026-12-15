@@ -28,7 +28,7 @@ export default function Hero({ sales }: { sales: boolean }) {
       </picture>
       <div className="cover-copy">
         <h1 id="home-title">Jelly Serum</h1>
-        <p>Een lichte gel met hyaluronzuur voor onder je crème.</p>
+        <p>Een lichte gel met hyaluronzuur. Draag hem onder je eigen crème.</p>
         <div className="cover-price">
           30 ml <span>Incl. bezorging in Nederland</span>
           {!sales && <span>€52</span>}
@@ -37,12 +37,12 @@ export default function Hero({ sales }: { sales: boolean }) {
           {sales ? (
             <OrderButton sales={sales} source="home-hero" compact />
           ) : (
-            <Link className="action" href="/shop">
-              Bekijk de collectie
+            <Link className="action" href={JELLY_URL + '?via=homepage'}>
+              Bekijk Jelly Serum
             </Link>
           )}
-          <Link className="text-link" href={JELLY_URL + '?via=homepage'}>
-            {sales ? 'Productdetails' : 'Bekijk het serum'}
+          <Link className="text-link" href={sales ? JELLY_URL + '?via=homepage' : '/shop'}>
+            {sales ? 'Productdetails' : 'Alle producten'}
           </Link>
         </div>
       </div>

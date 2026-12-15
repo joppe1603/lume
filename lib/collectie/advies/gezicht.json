@@ -1,0 +1,436 @@
+{
+  "jelly-serum": {
+    "question": "Hoelang wacht je na Jelly Serum met je dagcrème?",
+    "answer": "Voel even aan je wang. Zodra het dunne laagje Jelly Serum niet meer nat aanvoelt, kun je er dagcrème over verdelen.",
+    "alternative": "gezichtscreme-hyaluronzuur",
+    "difference": "Kies de gezichtscrème met hyaluronzuur als je ’s ochtends liever één laag aanbrengt.",
+    "tip": "Begin met weinig gel en verdeel die ook langs je kaak."
+  },
+  "reinigingsmelk": {
+    "question": "Heb je een wattenschijfje nodig voor reinigingsmelk?",
+    "answer": "Masseer de reinigingsmelk met je vingertoppen over je gezicht en spoel de melk af met water. Dat kan prima zonder wattenschijfje.",
+    "alternative": "micellair-water",
+    "difference": "Met micellair water op een schijfje kun je juist één uitgelopen lijntje make-up weghalen.",
+    "tip": "Neem bij het afspoelen ook je haarlijn mee."
+  },
+  "dagcreme": {
+    "question": "Waar past dagcrème in je routine met SPF en make-up?",
+    "answer": "Breng eerst je dagcrème aan, dan je zonbescherming en als laatste je make-up. Gebruik je ook een serum, dan komt dat vóór de dagcrème.",
+    "alternative": "lichte-dagcreme",
+    "difference": "De lichte dagcrème past als je onder je foundation liever een dunne crème draagt.",
+    "tip": "Zet de producten in volgorde van gebruik naast je spiegel."
+  },
+  "reinigingsschuim": {
+    "question": "Hoe gebruik je reinigingsschuim met water?",
+    "answer": "Maak eerst je gezicht vochtig. Verdeel het luchtige schuim met je handen en spoel het daarna weg met water.",
+    "alternative": "reinigingsmousse",
+    "difference": "De reinigingsmousse heeft een vollere textuur als je graag wat meer schuim voelt.",
+    "tip": "Spoel ook langs je wenkbrauwen, waar vaak nog wat schuim zit."
+  },
+  "olie-naar-melk": {
+    "question": "Hoe verandert een reinigingsolie in melk?",
+    "answer": "Masseer met natte vingers over de reinigingsolie. De olie mengt zich dan met het water en krijgt de melkachtige textuur die je afspoelt.",
+    "alternative": "reinigingsmelk",
+    "difference": "Reinigingsmelk heeft al een melkachtige textuur als je op het pompje drukt.",
+    "tip": "Masseer eerst de olie in en maak pas daarna je handen nat."
+  },
+  "tweefasen-makeup-remover": {
+    "question": "Waarom moet je een tweefasen make-upremover schudden?",
+    "answer": "De olie en het water vormen twee lagen in de flacon. Door te schudden krijg je beide lagen tegelijk op je wattenschijfje.",
+    "alternative": "micellair-water",
+    "difference": "Micellair water past als je liever een waterige reiniger op je schijfje gebruikt.",
+    "tip": "Laat het vochtige schijfje even op je gesloten ooglid rusten voor je de make-up wegveegt."
+  },
+  "micellair-water": {
+    "question": "Hoe werk je uitgelopen make-up bij met micellair water?",
+    "answer": "Maak een hoekje van een wattenschijfje vochtig met micellair water. Zo kun je precies langs de rand van je make-up werken.",
+    "alternative": "tweefasen-makeup-remover",
+    "difference": "Kies de tweefasen make-upremover als je voor je oogmake-up water en olie wilt combineren.",
+    "tip": "Vouw het schijfje dubbel voor een smalle rand."
+  },
+  "reinigingsgel-onzuivere-huid": {
+    "question": "Spoel je een reinigingsgel voor de onzuivere huid af?",
+    "answer": "Deze gel met kaolien is een gezichtsreiniger. Spoel hem na het wassen af voordat je je andere gezichtsproducten aanbrengt.",
+    "alternative": "lichte-gezichtscreme",
+    "difference": "De lichte gezichtscrème bevat ook kaolien en is bedoeld als verzorging na het wassen.",
+    "tip": "Houd je reinigingsgel bij de kraan en je verzorgende gel of crème bij de spiegel."
+  },
+  "glow-face-wash": {
+    "question": "Gebruik je Glow Face Wash voor of na je make-upremover?",
+    "answer": "Begin met de make-up die je apart wilt verwijderen, zoals mascara. Was daarna de rest van je gezicht met Glow Face Wash.",
+    "alternative": "olie-naar-melk",
+    "difference": "De olie-naar-melk reiniger past als je je make-up liever met olie losmasseert.",
+    "tip": "Spoel de face wash af vóór je aan je avondcrème begint."
+  },
+  "gezicht-lichaam-reiniger": {
+    "question": "Welke reiniger kun je voor je gezicht én je lichaam gebruiken?",
+    "answer": "De gezichts- en lichaamsreiniger van 390 ml is voor beide bedoeld. Dat scheelt een aparte fles in je sporttas of op de rand van je douche.",
+    "alternative": "reinigingsschuim",
+    "difference": "Wie alleen een gezichtsreiniger meeneemt, kan met het reinigingsschuim van 150 ml kleiner inpakken.",
+    "tip": "Ga je na het sporten meteen douchen, pak dan alleen deze fles en je haarverzorging in."
+  },
+  "reinigingsmousse": {
+    "question": "Wat is het verschil tussen reinigingsmousse en reinigingsschuim?",
+    "answer": "De mousse voelt voller aan en komt in een flacon van 190 ml. Het reinigingsschuim heeft een luchtigere textuur en een kleinere flacon van 150 ml.",
+    "alternative": "reinigingsschuim",
+    "difference": "Met het reinigingsschuim neem je 40 ml minder mee in je toilettas.",
+    "tip": "Maak je gezicht alvast vochtig voordat je de mousse in je hand neemt."
+  },
+  "clarifying-gel": {
+    "question": "Is Clarifying Gel een reiniger of een gel voor na het wassen?",
+    "answer": "Clarifying Gel is een reinigingsgel van 200 ml die je met water afspoelt. Je gebruikt hem aan het begin van je routine.",
+    "alternative": "olievrije-gezichtsgel",
+    "difference": "De olievrije gezichtsgel is juist een lichte verzorging voor na het reinigen.",
+    "tip": "Kijk op het etiket van je gel of je hem moet afspoelen."
+  },
+  "hydraterende-toner": {
+    "question": "Komt een hydraterende toner voor of na je serum?",
+    "answer": "De waterige toner komt meteen na het reinigen, vóór je serum. De formule bevat onder meer rozenwater en glycerine.",
+    "alternative": "gezichtsmist-prebiotica",
+    "difference": "Met de gezichtsmist met prebiotica kun je die waterige laag verstuiven.",
+    "tip": "Heb je maar een paar minuten, dan kun je van je reiniger ook direct naar je serum gaan."
+  },
+  "zuiverende-toner": {
+    "question": "Welke toner van MAUYI bevat salicylzuur?",
+    "answer": "In de zuiverende toner vind je salicylzuur, naast lavendelwater en komkommerextract. Op de ingrediëntenlijst heet salicylzuur Salicylic Acid.",
+    "alternative": "hydraterende-toner",
+    "difference": "Zoek je een toner met rozenwater en hyaluronzuur, bekijk dan de hydraterende toner.",
+    "tip": "Haal eerst je make-up weg en gebruik de toner pas na het reinigen."
+  },
+  "gezichtsmist-prebiotica": {
+    "question": "Kun je een gezichtsmist als toner gebruiken?",
+    "answer": "De gezichtsmist met prebiotica past tussen je reiniger en je serum. Je verdeelt de vloeistof met de verstuiver, zonder wattenschijfje.",
+    "alternative": "hydraterende-toner",
+    "difference": "De hydraterende toner van 200 ml past als je zelf de hoeveelheid in je hand wilt afmeten.",
+    "tip": "Houd bij het verstuiven de afstand aan die op de flacon staat."
+  },
+  "glycolzuur-toner": {
+    "question": "Wat is het verschil tussen een toner met glycolzuur en een AHA-peeling?",
+    "answer": "De vloeibare toner van 250 ml bevat glycolzuur. In het concentraat van 30 ml zit melkzuur, een ander fruitzuur.",
+    "alternative": "aha-peeling",
+    "difference": "Kies de AHA-peeling als je een apart concentraat met melkzuur zoekt.",
+    "tip": "Kies één van de twee en volg de gebruiksaanwijzing van dat product."
+  },
+  "cafeine-stick": {
+    "question": "Hoe verschilt een gezichtsstick met cafeïne van een gel?",
+    "answer": "De cafeïnestick heeft een vaste vorm en weegt 11,5 gram. Je kunt hem direct over je gezicht laten glijden zonder eerst gel in je hand te nemen.",
+    "alternative": "cafeine-gel",
+    "difference": "Met de cafeïnegel kun je de hoeveelheid eerst op je vingertoppen verdelen.",
+    "tip": "Kijk bij het vergelijken naar het gewicht in grammen van de stick en de inhoud in milliliters van de gel."
+  },
+  "centella-pdrn-serum": {
+    "question": "Hoe herken je de spicules in het Centella PDRN Serum?",
+    "answer": "De kleine sponsnaaldjes in het Centella PDRN Serum staan op de ingrediëntenlijst als Hydrolyzed Sponge. De formule bevat ook glycerine.",
+    "alternative": "jelly-serum",
+    "difference": "Jelly Serum past als je een lichte gel met hyaluronzuur zonder spicules zoekt.",
+    "tip": "Lees vóór het aanbrengen de instructies voor de spicules op de verpakking."
+  },
+  "peptidenserum": {
+    "question": "Heb je bij een peptidenserum ook een peptidencrème nodig?",
+    "answer": "Je kunt het peptidenserum onder je eigen crème dragen. Zo voeg je het peptide Hexapeptide-11 toe aan je routine zonder je dagcrème te vervangen.",
+    "alternative": "peptidencreme",
+    "difference": "Houd je het liever bij één laag, kies dan de peptidencrème voor dag en nacht.",
+    "tip": "Wil je eerst voelen hoe het serum onder je crème zit, bekijk dan de mini van 2 ml."
+  },
+  "niacinamide-exosomen-serum": {
+    "question": "Wanneer kies je een serum met niacinamide in plaats van een gelcrème?",
+    "answer": "Een los serum past als je je huidige crème wilt houden. In dit serum vind je naast niacinamide ook jojobaolie en een extract van het blad van centella.",
+    "alternative": "gelcreme-niacinamide",
+    "difference": "De gelcrème met niacinamide past als je na het reinigen meteen naar je laatste verzorgingsstap wilt.",
+    "tip": "Geef het serum even de tijd voordat je je crème erover verdeelt."
+  },
+  "retinol-alternatief-serum": {
+    "question": "Wat is het verschil tussen het serum en het olieserum met retinolalternatief?",
+    "answer": "Het serum bevat onder meer aloë vera en een extract van de plant Bidens pilosa. In het olieserum zit bakuchiol in een mengsel van oliën.",
+    "alternative": "olieserum-retinol-alternatief",
+    "difference": "Kies het olieserum met retinolalternatief als je specifiek bakuchiol zoekt.",
+    "tip": "Vergelijk bij het kiezen de ingrediënten op de achterkant van beide flacons."
+  },
+  "kojinezuur-plaatselijk": {
+    "question": "Wat is het verschil tussen plaatselijke verzorging en gezichtscrème met kojinezuur?",
+    "answer": "De flacon van 15 ml is bedoeld voor kleine delen van je gezicht. De variant van 50 ml is een gezichtscrème met hetzelfde ingrediënt.",
+    "alternative": "kojinezuur-gezichtscreme",
+    "difference": "Wil je kojinezuur in je crèmestap, bekijk dan de gezichtscrème met kojinezuur.",
+    "tip": "Kijk op het etiket voor welke plekken de plaatselijke variant bedoeld is."
+  },
+  "cafeine-gel": {
+    "question": "In welke formaten is de cafeïnegel er?",
+    "answer": "De cafeïnegel heeft twee formaten, 20 en 30 ml. De grootste bevat de helft meer gel dan de kleinste.",
+    "alternative": "cafeine-stick",
+    "difference": "De gezichtsstick met cafeïne is een vaste variant voor wie liever geen vloeibare gel meeneemt.",
+    "tip": "Je herkent de kleinere fles aan het amberkleurige glas en de grotere aan de transparante uitvoering."
+  },
+  "ginkgo-gel": {
+    "question": "Welke plantenextracten zitten er in de ginkgogel?",
+    "answer": "De ginkgogel bevat extracten van ginkgoblad, groene thee, eikenschors en druivenpitten. Je vindt ze in zowel de fles van 20 ml als die van 30 ml.",
+    "alternative": "gelcreme-niacinamide",
+    "difference": "De gelcrème met niacinamide bevat ook ginkgo en past als laatste verzorgingslaag.",
+    "tip": "Gebruik je een aparte crème, verdeel de ginkgogel dan eerst."
+  },
+  "teintserum": {
+    "question": "Is een teintserum hetzelfde als een getinte foundation?",
+    "answer": "Het teintserum is gezichtsverzorging met alfa-arbutine. Je draagt het onder je crème en hoeft er geen kleur voor te kiezen.",
+    "alternative": "foundation-peptiden",
+    "difference": "Wil je een tint kiezen die bij je ondertoon past, bekijk dan de foundation met peptiden.",
+    "tip": "Houd het serum bij je verzorging en breng eventuele make-up pas daarna aan."
+  },
+  "glow-serum": {
+    "question": "Kan Glow Serum onder mijn eigen dagcrème?",
+    "answer": "Je kunt het vloeibare Glow Serum als aparte laag onder je vertrouwde dagcrème dragen. Het bevat onder meer zonnebloemolie en hyaluronzuur.",
+    "alternative": "mini-glow-serum",
+    "difference": "Met het Mini Glow Serum van 2 ml kun je eerst proberen hoe die combinatie aanvoelt.",
+    "tip": "Breng de lagen apart aan zodat je de hoeveelheid serum en crème los kunt bepalen."
+  },
+  "hyaluron-gel": {
+    "question": "Wat is het verschil tussen Hyalurongel en Jelly Serum?",
+    "answer": "Beide gels bevatten hyaluronzuur. In Hyalurongel zitten ook aloë vera en witte thee, in Jelly Serum onder meer glycerine en patchoeli-olie.",
+    "alternative": "jelly-serum",
+    "difference": "Jelly Serum past als je onder je dagcrème een lichte gel met patchoeli-olie wilt.",
+    "tip": "Kies één gel voor de plek tussen je toner en je crème."
+  },
+  "vitamine-c-serum": {
+    "question": "Welke vorm van vitamine C zit in dit serum?",
+    "answer": "Dit vitamine C-serum bevat ascorbylglucoside. Op de ingrediëntenlijst staat het als Ascorbyl Glucoside, naast onder meer jojobaolie en ferulinezuur.",
+    "alternative": "mini-vitamine-c",
+    "difference": "Kies het mini vitamine C-serum van 2 ml om de textuur eerst onder je eigen crème te proberen.",
+    "tip": "Zet het serum tussen je reiniger en je crème als geheugensteuntje voor de volgorde."
+  },
+  "hydraterend-serum": {
+    "question": "Zit er meer hydraterend serum in de zwarte of de witte flacon?",
+    "answer": "Zowel de witte als de zwarte verpakking bevat 30 ml hydraterend serum. Beide varianten bevatten jojobaolie, rozenwater en glycerine.",
+    "alternative": "hyaluron-gel",
+    "difference": "De hyalurongel is een optie als je liever een gel met aloë vera gebruikt.",
+    "tip": "Kijk bij het vergelijken van verpakkingen naar de milliliters onderaan het etiket."
+  },
+  "peptidencreme": {
+    "question": "Kun je dezelfde peptidencrème als dagcrème en nachtcrème gebruiken?",
+    "answer": "Deze peptidencrème is bedoeld voor beide momenten. De formule combineert het peptide Hexapeptide-11 met onder meer mangoboter en jojobaolie.",
+    "alternative": "peptidenserum",
+    "difference": "Het peptidenserum past als je al een aparte dagcrème en nachtcrème hebt die je wilt houden.",
+    "tip": "Gebruik je overdag ook zonbescherming, breng die dan na de crème aan."
+  },
+  "lichte-gezichtscreme": {
+    "question": "Zit er zink in deze lichte gezichtscrème?",
+    "answer": "De lichte gezichtscrème bevat zink in de vorm van Zinc PCA. Je vindt ook arganolie en kaolien op de ingrediëntenlijst.",
+    "alternative": "gezichtsgel-zink",
+    "difference": "De gezichtsgel met zink bevat eveneens Zinc PCA en heeft een olievrije geltextuur.",
+    "tip": "De reinigingsgel met kaolien spoel je af voordat je de crème aanbrengt."
+  },
+  "nachtcreme-zonder-parfum": {
+    "question": "Welke nachtcrème zonder parfum kan ik na mijn serum gebruiken?",
+    "answer": "De nachtcrème zonder parfum is een afsluitende laag voor de avond. De formule bevat onder meer aloë vera, jojobaolie en mangoboter.",
+    "alternative": "gezichtscreme-zonder-parfum",
+    "difference": "De gezichtscrème zonder parfum is de dagvariant voor je ochtendroutine.",
+    "tip": "Heb je beide flacons, geef de nachtcrème dan een vaste plek naast je make-upremover."
+  },
+  "retinol-alternatief-creme": {
+    "question": "Is er een gezichtscrème met een retinolalternatief zonder apart serum?",
+    "answer": "In deze crème zit het plantenextract van Bidens pilosa al verwerkt. Je kunt dus voor één crème kiezen en de aparte serumstap overslaan.",
+    "alternative": "retinol-alternatief-serum",
+    "difference": "Gebruik je liever je eigen crème, dan past het serum met retinolalternatief daar als losse stap bij.",
+    "tip": "Zoek naar Bidens Pilosa Extract als je de ingrediënten van de crème met die van het serum vergelijkt."
+  },
+  "kojinezuur-gezichtscreme": {
+    "question": "Hoe herken ik de gezichtscrème met kojinezuur op het etiket?",
+    "answer": "De gezichtscrème heeft een inhoud van 50 ml en vermeldt Kojic Acid op de ingrediëntenlijst. Er zitten ook jojobaolie en glycerine in.",
+    "alternative": "kojinezuur-plaatselijk",
+    "difference": "De plaatselijke verzorging met kojinezuur van 15 ml past als je alleen een klein gebied wilt verzorgen.",
+    "tip": "Controleer naast de inhoud ook de gebruiksaanwijzing voor de gekozen variant."
+  },
+  "gezichtscreme-zonder-parfum": {
+    "question": "Welke dagcrème van MAUYI heeft geen toegevoegd parfum?",
+    "answer": "De gezichtscrème zonder parfum is de dagvariant van 50 ml. De ingrediëntenlijst vermeldt onder meer aloë vera, jojobaolie en hyaluronzuur.",
+    "alternative": "rijke-creme-zonder-parfum",
+    "difference": "Wil je een vollere textuur met cacaoboter, bekijk dan de rijke crème zonder parfum.",
+    "tip": "Gebruik je een serum onder deze crème, kijk dan ook op dat etiket of er parfum in zit."
+  },
+  "rijke-dagverzorging": {
+    "question": "Is er een klein formaat dagcrème voor de rijpere huid?",
+    "answer": "De dagverzorging voor de rijpere huid heeft een witte uitvoering van 15 ml. Het grotere formaat van 50 ml heeft een witte of zwarte verpakking.",
+    "alternative": "peptidencreme",
+    "difference": "Met de peptidencrème voor dag en nacht hoef je maar één crème in te pakken voor beide momenten.",
+    "tip": "Controleer bij de witte verpakking de inhoud voordat je je toilettas inpakt."
+  },
+  "gezichtsgel-zink": {
+    "question": "Is de gezichtsgel met zink olievrij?",
+    "answer": "De gezichtsgel met zink is een olievrije gel van 50 ml. Het zink staat op de ingrediëntenlijst als Zinc PCA, naast onder meer aloë vera en glycerine.",
+    "alternative": "lichte-gezichtscreme",
+    "difference": "Kies de lichte gezichtscrème als je zink liever combineert met arganolie in een crème.",
+    "tip": "Spoel na het wassen je reinigingsgel af voordat je de gezichtsgel verdeelt."
+  },
+  "gezichtscreme-hyaluronzuur": {
+    "question": "Heb ik naast een gezichtscrème met hyaluronzuur nog een serum nodig?",
+    "answer": "Met deze crème heb je hyaluronzuur al in je verzorging. Een serum is een aparte keuze als je graag in laagjes werkt.",
+    "alternative": "hyaluron-gel",
+    "difference": "Met de hyalurongel kun je hyaluronzuur als losse laag onder je eigen crème dragen.",
+    "tip": "Voor een korte routine ga je van reinigen direct naar de crème."
+  },
+  "nachtverzorging": {
+    "question": "Wat zit er in de nachtcrème voor de rijpere huid?",
+    "answer": "De nachtverzorging voor de rijpere huid combineert onder meer cacaoboter en sheaboter met zonnebloemolie. Je gebruikt de crème aan het einde van je avondroutine.",
+    "alternative": "peptidencreme",
+    "difference": "Wil je dezelfde crème in de ochtend gebruiken, kies dan de peptidencrème voor dag en nacht.",
+    "tip": "Zet je nachtcrème bij de reiniger waarmee je ’s avonds je make-up verwijdert."
+  },
+  "ceramiden-nachtcreme": {
+    "question": "Komt een nachtcrème met ceramiden voor of na je serum?",
+    "answer": "Eerst komt het serum en daarna de nachtcrème met ceramiden. Deze crème bevat ook cacaoboter en jojobaolie.",
+    "alternative": "nachtcreme-zonder-parfum",
+    "difference": "Wie toegevoegd parfum wil vermijden, kan de nachtcrème zonder parfum bekijken.",
+    "tip": "Voor een nachtje weg is er ook een plat zakje van 2 ml."
+  },
+  "gelcreme-niacinamide": {
+    "question": "Kan een gelcrème met niacinamide mijn gewone crème vervangen?",
+    "answer": "Je kunt de gelcrème met niacinamide als laatste verzorgende laag gebruiken. Zo blijft de textuur van een gel behouden zonder extra crème erover.",
+    "alternative": "niacinamide-exosomen-serum",
+    "difference": "Het serum met niacinamide en exosomen past als je juist van je huidige crème houdt.",
+    "tip": "Ga je daarna door met make-up, laat de gelcrème dan even intrekken."
+  },
+  "olievrije-gezichtsgel": {
+    "question": "Welke olievrije gezichtsgel bevat zowel zink als hyaluronzuur?",
+    "answer": "De witte en zwarte uitvoering van de olievrije gezichtsgel bevatten beide Zinc PCA en Sodium Hyaluronate. In elke verpakking zit 50 ml.",
+    "alternative": "gelcreme-niacinamide",
+    "difference": "De gelcrème met niacinamide is een alternatief als je een gel met niacinamide en ginkgo zoekt.",
+    "tip": "Gebruik de gel als verzorgingslaag nadat je je gezicht hebt gereinigd."
+  },
+  "rijke-creme-zonder-parfum": {
+    "question": "Welke parfumvrije gezichtscrème heeft een volle textuur?",
+    "answer": "De rijke crème zonder parfum bevat cacaoboter, sheaboter en arganolie. Kies deze crème als je na het aanbrengen graag nog een laagje op je huid voelt.",
+    "alternative": "gezichtscreme-zonder-parfum",
+    "difference": "De gezichtscrème zonder parfum is een lichtere keuze voor overdag.",
+    "tip": "Begin met een kleine hoeveelheid en voeg alleen wat toe waar je de crème nog wilt voelen."
+  },
+  "lichte-dagcreme": {
+    "question": "Welke dagcrème past onder foundation?",
+    "answer": "De lichte dagcrème is bedoeld voor wie onder make-up een dunne laag prettig vindt. De formule bevat onder meer squalaan en arganolie.",
+    "alternative": "gelcreme-niacinamide",
+    "difference": "Ga voor de gelcrème met niacinamide als je onder je make-up liever een geltextuur draagt.",
+    "tip": "Laat de crème intrekken en breng je zonbescherming aan vóór je foundation."
+  },
+  "voedende-gezichtsolie": {
+    "question": "Wanneer breng je gezichtsolie aan voor wat extra glans?",
+    "answer": "Dep na je crème een beetje gezichtsolie op de plekken die je wilt laten glanzen. Beide formaten bevatten jojobaolie en zoete amandelolie.",
+    "alternative": "zachte-gezichtsolie",
+    "difference": "De zachte gezichtsolie van 20 ml past als je een olie op basis van hennepzaad zoekt.",
+    "tip": "Wil je de glans beperken tot je jukbeenderen, breng daar dan met je vingertop een klein beetje aan."
+  },
+  "olieserum-retinol-alternatief": {
+    "question": "Welk olieserum van MAUYI bevat bakuchiol?",
+    "answer": "Het olieserum met retinolalternatief bevat bakuchiol, jojobaolie, teunisbloemolie en rozenbottelolie.",
+    "alternative": "retinol-alternatief-creme",
+    "difference": "Kies de crème met retinolalternatief als je het plantenextract Bidens pilosa in een crème zoekt.",
+    "tip": "Volg voor de volgorde met je andere verzorging de aanwijzingen op de flacon."
+  },
+  "gezichtsolie": {
+    "question": "Welke oliën zitten in de multifunctionele gezichtsolie?",
+    "answer": "Deze gezichtsolie van 30 ml combineert onder meer jojobaolie, zoete amandelolie, avocado-olie en abrikozenpitolie.",
+    "alternative": "voedende-gezichtsolie",
+    "difference": "De voedende gezichtsolie bevat ook jojoba en amandel en heeft een reisformaat van 15 ml.",
+    "tip": "Verdeel eerst een beetje olie over je vingertoppen voordat je je gezicht aanraakt."
+  },
+  "zachte-gezichtsolie": {
+    "question": "Welke gezichtsolie bevat hennepzaadolie?",
+    "answer": "Hennepzaadolie staat vooraan op de ingrediëntenlijst van de zachte gezichtsolie. De flacon van 20 ml bevat ook parfum en bergamotolie.",
+    "alternative": "gezichtsolie",
+    "difference": "Voor een olie met jojoba en zoete amandel kun je de multifunctionele gezichtsolie bekijken.",
+    "tip": "Wil je je avond afsluiten met olie, verdeel die dan als laatste laag over je crème."
+  },
+  "oogpatches-cafeine-vitamine-c": {
+    "question": "Hoe zie je of oogpatches cafeïne én vitamine C bevatten?",
+    "answer": "Op deze hydrogelpatches staat cafeïne als Caffeine vermeld. De vorm van vitamine C vind je onder de naam Sodium Ascorbyl Phosphate.",
+    "alternative": "hydrogel-oogpatches",
+    "difference": "De hydrogel oogpatches met niacinamide passen als je juist dat ingrediënt onder je ogen wilt gebruiken.",
+    "tip": "Lees de inwerktijd op het zakje voordat je de patches aanbrengt."
+  },
+  "oogcreme-peptiden": {
+    "question": "Zit er hetzelfde peptide in de oogcrème en het peptidenserum?",
+    "answer": "De oogcrème en het gezichtsserum bevatten allebei Hexapeptide-11. De oogcrème van 15 ml is bedoeld voor de huid rond je ogen.",
+    "alternative": "oogserum-retinol-alternatief",
+    "difference": "Het oogserum met retinolalternatief is een optie als je rond je ogen een serumtextuur verkiest.",
+    "tip": "De oogcrème herken je aan het formaat van 15 ml en het gezichtsserum aan de 30 ml op het etiket."
+  },
+  "lipmasker-hyaluronzuur": {
+    "question": "Wanneer gebruik je een lipmasker als je ook lippenstift draagt?",
+    "answer": "Gebruik het hydrogelmasker met hyaluronzuur op schone lippen, vóór je lipkleur. Haal het masker weg na de tijd die op het zakje staat.",
+    "alternative": "matte-lippenstift",
+    "difference": "Wil je vooral kleur, dan kun je bij de matte lippenstift kiezen tussen Dusty Rose en Terracotta Nude.",
+    "tip": "Wacht met je lippenstift tot je lippen niet meer nat aanvoelen."
+  },
+  "hydrogel-oogpatches": {
+    "question": "Welke oogpatches bevatten niacinamide en hyaluronzuur?",
+    "answer": "Deze hydrogel oogpatches combineren niacinamide met natriumhyaluronaat, een vorm van hyaluronzuur. Het zakje bevat een paar voor onder je ogen.",
+    "alternative": "oogpatches-cafeine-vitamine-c",
+    "difference": "Kies de oogpatches met cafeïne en vitamine C als je juist die twee ingrediënten zoekt.",
+    "tip": "Stel een timer in op de inwerktijd die je op het zakje leest."
+  },
+  "frisse-oogpatches": {
+    "question": "Hoe gebruik je verfrissende oogpatches onder je ogen?",
+    "answer": "Leg onder elk oog één van de twee verfrissende hydrogelpatches en laat de patches zitten zolang het zakje aangeeft.",
+    "alternative": "zachte-oogcreme",
+    "difference": "Met de zachte oogcrème bepaal je zelf hoeveel je per oog aanbrengt.",
+    "tip": "Gebruik de patches vóór je oogmake-up, zodat je ze kunt weghalen zonder je make-up te raken."
+  },
+  "oogserum-retinol-alternatief": {
+    "question": "Waarin verschilt het oogserum met retinolalternatief van het gezichtsserum?",
+    "answer": "Beide bevatten een extract van Bidens pilosa. De oogvariant van 15 ml is bedoeld voor de oogcontour en de gezichtsvariant van 30 ml voor je gezicht.",
+    "alternative": "oogcreme-peptiden",
+    "difference": "De oogcrème met peptiden past als je voor de oogcontour liever een crème gebruikt.",
+    "tip": "Controleer op de flacon waar rond het oog je het serum mag verdelen."
+  },
+  "oogcreme-mannen": {
+    "question": "Welke oogcrème voor mannen past in een kleine toilettas?",
+    "answer": "De 3-in-1 oogcrème uit de mannenlijn bevat 15 ml. De formule combineert onder meer aloë vera, hennepzaadolie en een extract van ginkgoblad.",
+    "alternative": "frisse-oogpatches",
+    "difference": "Voor één los verzorgingsmoment kun je ook een paar verfrissende oogpatches meenemen.",
+    "tip": "Neem voor een korte ochtendroutine je reiniger, oogcrème en gezichtsverzorging bij elkaar mee."
+  },
+  "zachte-oogcreme": {
+    "question": "Is de zachte oogcrème parfumvrij?",
+    "answer": "De zachte oogcrème bevat parfum. Je vindt het op het etiket als Parfum/Fragrance, naast onder meer hennepzaadolie en mangoboter.",
+    "alternative": "frisse-oogpatches",
+    "difference": "De verfrissende oogpatches passen als je liever een paar kant-en-klare patches gebruikt.",
+    "tip": "Lees bij het vergelijken van oogproducten ook de geuringrediënten onderaan de lijst."
+  },
+  "glow-oogcreme": {
+    "question": "Breng je Glow oogcrème aan voor of na concealer?",
+    "answer": "Begin met de Glow oogcrème op de oogcontour. Laat de crème intrekken en breng daarna de concealer aan op de plekken waar je dekking wilt.",
+    "alternative": "concealer",
+    "difference": "Zoek je een tint voor plaatselijke dekking, bekijk dan de concealer in zeven kleuren.",
+    "tip": "Dep je concealer op zijn plek zodat je de laagjes zo min mogelijk verschuift."
+  },
+  "gladmakende-oogcreme": {
+    "question": "Wat is het verschil tussen oogcrème en oogpatches?",
+    "answer": "De oogcrème verdeel je zelf rond je ogen. Patches leg je onder je ogen en haal je na de aangegeven tijd weer weg.",
+    "alternative": "hydrogel-oogpatches",
+    "difference": "Kies de hydrogel oogpatches als je graag een afgemeten paar gebruikt.",
+    "tip": "Deze oogcrème herken je aan de combinatie van jojobaolie en zwarte thee op de ingrediëntenlijst."
+  },
+  "kleimasker": {
+    "question": "Kun je een kleimasker ook alleen op je T-zone aanbrengen?",
+    "answer": "Je T-zone bestaat uit je voorhoofd, neus en kin. Als het etiket plaatselijk gebruik toestaat, kun je het kleimasker tot die delen beperken.",
+    "alternative": "vulkanische-scrub",
+    "difference": "De vulkanische scrub bevat ook kaolien en heeft een korrelige textuur met vulkanisch zand.",
+    "tip": "Controleer de inwerktijd vóór je begint, zodat je meteen een timer kunt zetten."
+  },
+  "gezicht-hand-scrub": {
+    "question": "Welke scrub kun je voor je gezicht en je handen gebruiken?",
+    "answer": "De scrub voor gezicht en handen bevat kojinezuur en perliet. Met één verpakking van 150 ml heb je een scrub voor beide plekken.",
+    "alternative": "vulkanische-scrub",
+    "difference": "De vulkanische scrub is bedoeld voor wie ook de rest van het lichaam wil scrubben.",
+    "tip": "Kijk op het etiket of de aanwijzingen voor je handen en je gezicht verschillen."
+  },
+  "vulkanische-scrub": {
+    "question": "Waar komen de korrels in de vulkanische scrub vandaan?",
+    "answer": "Deze scrub voor gezicht en lichaam bevat vulkanisch zand. Op de ingrediëntenlijst staat het als Volcanic Sand, bij de kleisoort kaolien.",
+    "alternative": "aha-peeling",
+    "difference": "Wie liever zonder scrubkorrels werkt, kan de AHA-peeling met melkzuur bekijken.",
+    "tip": "Kies voor je gezicht één exfoliërende stap en laat een aparte peeling dan achterwege."
+  },
+  "aha-peeling": {
+    "question": "Welk zuur zit er in de AHA-peeling van MAUYI?",
+    "answer": "Dit concentraat van 30 ml bevat melkzuur. Op de ingrediëntenlijst herken je het aan de naam Lactic Acid.",
+    "alternative": "glycolzuur-toner",
+    "difference": "Kies de toner met glycolzuur als je liever een vloeibare toner gebruikt dan een concentraat.",
+    "tip": "Lees de gebruiksduur op de verpakking en sla bij deze peeling de scrub over."
+  }
+}

@@ -77,7 +77,7 @@ export default async function Product({ searchParams }: Props) {
       priceCurrency: 'EUR',
       availability: sales ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@type': 'Organization', name: 'MAUYI' },
+      seller: { '@type': 'Organization', name: 'Clamz', url: SITE_URL + '/voorwaarden' },
       shippingDetails: {
         '@type': 'OfferShippingDetails',
         shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'EUR' },

@@ -26,7 +26,8 @@ export type MatchingLink = {
   href: string
   name: string
   detail: string
-  style: 'mini' | 'large' | 'box' | 'scent' | 'part'
+  photo: string | number
+  style: 'mini' | 'large' | 'box' | 'scent' | 'part' | 'tone'
 }
 export type MatchedChoice = Choice & { inside: MatchingLink[]; also: MatchingLink[] }
 
@@ -161,7 +162,7 @@ function optionLink(id: string, style: MatchingLink['style']): MatchingLink | un
       ? base + '#uitvoeringen'
       : base + (multi ? '?variant=' + encodeURIComponent(id) : '')
   const detail = multi ? option.label : option.size
-  return { href, name: product.name, detail, style }
+  return { href, name: product.name, detail, style, photo: installed[product.slug]?.image ?? product.photo }
 }
 export function readyChoices(p: Product): MatchedChoice[] {
   const mini = minis.get(p.slug)
@@ -177,6 +178,13 @@ export function readyChoices(p: Product): MatchedChoice[] {
       if (larger && larger.options.length === 1) add(optionLink(larger.options[0].id, 'large'))
       if (mini) add(optionLink(mini.options[0].id, 'mini'))
       if (o.pair) add(optionLink(o.pair, 'scent'))
+      // Shade numbers are different across formulas. Only a full shade name can lead to another swatch.
+      if (p.slug === 'foundation-peptiden' || p.slug === 'concealer') {
+        const partner = bySlug.get(p.slug === 'concealer' ? 'foundation-peptiden' : 'concealer')
+        const text = (option: Choice) => option.label.replace(/^\d+\s+/, '').toLowerCase()
+        const same = partner?.options.find(x => !x.incomplete && text(x) === text(o))
+        if (same) add(optionLink(same.id,'tone'))
+      }
       const best = boxes.get(o.id)?.[0]
       if (best) add(optionLink(best, 'box'))
       return { ...o, inside, also }

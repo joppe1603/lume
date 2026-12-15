@@ -1,0 +1,275 @@
+{
+  "krullenshampoo": {
+    "question": "Waar breng je krullenshampoo aan op een wasdag?",
+    "answer": "Maak je krullen goed nat. Masseer de shampoo bij de haarwortels en spoel ook de onderste lagen in je nek goed uit.",
+    "alternative": "krullen-set",
+    "difference": "Wil je er ook verzorging en een spray bij, dan vind je alle drie de stappen in de krullenset.",
+    "tip": "Houd je lokken bij het uitspoelen even omhoog om ook achter je oren te komen."
+  },
+  "krullenverzorging-3-in-1": {
+    "question": "Moet je de 3-in-1 krullenverzorging uitspoelen?",
+    "answer": "Als conditioner of masker spoel je de verzorging uit. Kies je voor styling, dan laat je het product in je krullen zitten.",
+    "alternative": "krullenmist",
+    "difference": "Met de krullenmist kun je ook tussen twee wasbeurten droge lokken stylen.",
+    "tip": "Verdeel de verzorging vanaf halverwege je vochtige haar tot in de punten."
+  },
+  "krullenmist": {
+    "question": "Kun je krullenmist op droog haar gebruiken?",
+    "answer": "Ja, je kunt de mist tussen wasbeurten op droge lokken sprayen. Op een wasdag gebruik je de spray op vochtig haar.",
+    "alternative": "flexibele-haargel",
+    "difference": "Met de haargel met plantaardig eiwit vorm je één krul tegelijk met je vingers.",
+    "tip": "Schud de flacon, spray over de lengtes en knijp je krullen van onder naar boven."
+  },
+  "keratine-shampoo": {
+    "question": "Wat gebruik je na een shampoo met keratine?",
+    "answer": "Na het uitspoelen van de keratineshampoo kun je conditioner over de lengtes verdelen. Heb je meer tijd, dan kun je ook voor een haarmasker kiezen.",
+    "alternative": "mini-keratine-shampoo",
+    "difference": "De mini keratineshampoo past met 5 ml in het zijvak van je toilettas.",
+    "tip": "Zet de twee flessen van 390 ml in de volgorde waarin je ze gebruikt."
+  },
+  "keratine-conditioner": {
+    "question": "Waar breng je keratineconditioner aan?",
+    "answer": "Verdeel de conditioner na het wassen vanaf het midden van je vochtige haar tot in de punten. Spoel daarna goed uit.",
+    "alternative": "keratine-leave-in",
+    "difference": "De keratine leave-in mist blijft na het aanbrengen in je haar zitten.",
+    "tip": "Leg lang haar over beide schouders om de achterste plukken mee te nemen."
+  },
+  "keratine-haarmasker": {
+    "question": "Hoe gebruik je een haarmasker met keratine na het wassen?",
+    "answer": "Breng het masker aan op schoon, vochtig haar en geef de lengtes en punten extra aandacht. Spoel het na de inwerktijd uit.",
+    "alternative": "keratine-conditioner",
+    "difference": "Kies de keratineconditioner als je onder de douche een kortere verzorgingsstap wilt.",
+    "tip": "Knijp overtollig water uit je haar voordat je het masker verdeelt."
+  },
+  "keratine-leave-in": {
+    "question": "Moet je een leave-in spray met keratine uitspoelen?",
+    "answer": "De keratinemist blijft in je haar zitten. Spray hem na het wassen op schoon haar dat nog vochtig is.",
+    "alternative": "keratine-haarmasker",
+    "difference": "Het haarmasker met keratine past bij een langere wasbeurt waarbij je het product weer uitspoelt.",
+    "tip": "Begin bij je punten en kijk na het drogen hoeveel mist je prettig vindt."
+  },
+  "glansshampoo-vetiver": {
+    "question": "Hoe ruikt de glansshampoo met vetiver?",
+    "answer": "De geur van vetiver is groen en rokerig. Je vindt diezelfde geur terug in de glansconditioner uit deze lijn.",
+    "alternative": "hydraterende-shampoo",
+    "difference": "De hydraterende shampoo zit in een kleinere fles van 290 ml.",
+    "tip": "Was eerst je hoofdhuid en laat het schuim bij het uitspoelen door de lengtes lopen."
+  },
+  "glansconditioner-vetiver": {
+    "question": "Welke conditioner past bij shampoo met vetiver?",
+    "answer": "De glansconditioner met vetiver heeft dezelfde groene, rokerige geur als de bijpassende shampoo. Je gebruikt hem na het wassen op de haarpunten.",
+    "alternative": "citrus-conditioner",
+    "difference": "De citrusconditioner heeft een frissere geur en zit ook in een fles van 370 ml.",
+    "tip": "Je herkent de conditioner aan de fles van 370 ml en de shampoo aan die van 400 ml."
+  },
+  "citrus-conditioner": {
+    "question": "Hoe gebruik je de citrusconditioner met je eigen shampoo?",
+    "answer": "Spoel je shampoo uit en verdeel de citrusconditioner over de punten. Laat de conditioner even inwerken en spoel hem vervolgens uit.",
+    "alternative": "glansconditioner-vetiver",
+    "difference": "De glansconditioner met vetiver past bij je als je van een groene, rokerige geur houdt.",
+    "tip": "Kijk bij het kiezen ook naar de geur van je shampoo en je stylingproducten."
+  },
+  "hydraterende-shampoo": {
+    "question": "Welke ingrediënten zitten er in de hydraterende shampoo?",
+    "answer": "Op de ingrediëntenlijst staan onder meer aloëverasap, glycerine en extract van ginkgoblad. De fles bevat 290 ml.",
+    "alternative": "keratine-shampoo",
+    "difference": "De keratineshampoo is de optie met gehydrolyseerde keratine in een fles van 390 ml.",
+    "tip": "Houd je favoriete conditioner aan als je wilt ontdekken hoe deze shampoo je bevalt."
+  },
+  "shampoo-gevoelige-hoofdhuid": {
+    "question": "Zit er parfum in de shampoo voor de gevoelige hoofdhuid?",
+    "answer": "Ja, op de ingrediëntenlijst van deze shampoo staat Parfum/Fragrance.",
+    "alternative": "leave-in-conditioner",
+    "difference": "Voor de lengtes kun je na het wassen een aparte leave-in conditioner gebruiken.",
+    "tip": "Kijk bij het vergelijken van shampoos ook naar de ingrediënten van de conditioner die je erbij gebruikt."
+  },
+  "rozemarijn-haarolie": {
+    "question": "Gebruik je haarolie met rozemarijn voor of na het wassen?",
+    "answer": "Deze rozemarijnolie gebruik je vóór het wassen. Verdeel de olie over je hoofdhuid en haar en volg de inwerktijd op de verpakking.",
+    "alternative": "keratine-leave-in",
+    "difference": "De leave-in mist met keratine spray je na het wassen op vochtig haar.",
+    "tip": "Maak een paar scheidingen in je haar om de olie gericht op je hoofdhuid te verdelen."
+  },
+  "hoofdhuid-scrub": {
+    "question": "Gebruik je een hoofdhuidscrub op nat of droog haar?",
+    "answer": "Breng de scrub met rozemarijn en munt aan op nat haar en masseer de korrels zachtjes over je hoofdhuid. Spoel daarna grondig uit.",
+    "alternative": "hoofdhuid-serum",
+    "difference": "Het exfoliërende hoofdhuidserum is vloeibaar en breng je aan op een droge hoofdhuid.",
+    "tip": "Werk in kleine delen zodat de scrub tussen de haren terechtkomt."
+  },
+  "hoofdhuid-serum": {
+    "question": "Moet je dit exfoliërende hoofdhuidserum uitspoelen?",
+    "answer": "Ja, dit serum met melkzuur spoel je na de inwerktijd goed uit. Je begint op een droge hoofdhuid.",
+    "alternative": "hoofdhuid-scrub",
+    "difference": "Kies de hoofdhuidscrub met rozemarijn en munt voor een korrelige textuur op nat haar.",
+    "tip": "Maak met een kam een scheiding op de plek waar je het serum wilt aanbrengen."
+  },
+  "leave-in-conditioner": {
+    "question": "Wanneer spray je leave-in conditioner in je haar?",
+    "answer": "Spray de leave-in conditioner na het wassen op schoon, vochtig haar. Je kunt je haar daarna direct in model brengen zonder opnieuw te spoelen.",
+    "alternative": "keratine-conditioner",
+    "difference": "Gebruik de keratineconditioner als je de verzorging onder de douche wilt uitspoelen.",
+    "tip": "Til de bovenste laag haar op om ook de onderste lokken te bereiken."
+  },
+  "flexibele-haargel": {
+    "question": "Hoe breng je haargel aan op losse plukken?",
+    "answer": "Wrijf een beetje gel met plantaardig eiwit over je vingertoppen. Pak de pluk die je wilt vormen en verdeel de gel alleen daar.",
+    "alternative": "haarspray",
+    "difference": "De haarspray met plantaardig eiwit is handig als je je hele kapsel wilt afwerken.",
+    "tip": "Begin met de plukken rond je gezicht en bekijk het resultaat voordat je meer gel pakt."
+  },
+  "haarspray": {
+    "question": "Hoe werkt haarspray zonder drijfgas?",
+    "answer": "Deze haarspray heeft een pompje dat de vloeistof vernevelt als je het indrukt. Je gebruikt de spray als laatste stap wanneer je haar in model zit.",
+    "alternative": "flexibele-haargel",
+    "difference": "Wil je een paar losse plukken in model brengen, gebruik dan de haargel met plantaardig eiwit.",
+    "tip": "Kijk op het etiket welke afstand je tussen de pomp en je haar aanhoudt."
+  },
+  "droogshampoo": {
+    "question": "Hoe gebruik je droogshampoo tussen twee wasbeurten?",
+    "answer": "Schud de flacon en spray op droog haar bij de haarwortels. Masseer de droogshampoo met je vingertoppen in en laat hem in je haar zitten.",
+    "alternative": "hydraterende-shampoo",
+    "difference": "De hydraterende shampoo is bedoeld voor een volledige wasbeurt met water.",
+    "tip": "Til je haar bij de kruin op om de spray bij de aanzet te krijgen."
+  },
+  "haar-en-bodywash": {
+    "question": "Welke douchegel kun je ook als shampoo gebruiken?",
+    "answer": "Met de 2-in-1 haar- en douchegel was je zowel je haar als je lichaam. Verdeel de gel op nat haar en een vochtige huid, laat schuimen en spoel af.",
+    "alternative": "hand-en-bodywash",
+    "difference": "De hand- en douchegel is bedoeld voor je handen en lichaam en komt in vier geuren.",
+    "tip": "Houd bij het inpakken van je sporttas rekening met de fles van 490 ml."
+  },
+  "baardolie": {
+    "question": "Wat breng je eerst aan, baardolie of gezichtsverzorging?",
+    "answer": "Gebruik eerst je gezichtsverzorging. Verdeel daarna een paar druppels baardolie tussen je handpalmen en strijk de olie door je baard.",
+    "alternative": "gezichtsgel-zink",
+    "difference": "De gezichtsgel met zink is een lichte, olievrije basis voor je gezicht vóór de baardolie.",
+    "tip": "Ga met je vingertoppen ook door de kortere haren langs je kaaklijn."
+  },
+  "babyshampoo": {
+    "question": "Wat is het verschil tussen babyshampoo en babywasgel?",
+    "answer": "De shampoo is voor het haar en de wasgel voor het lichaam. Verdeel een beetje shampoo over nat haar en spoel goed uit.",
+    "alternative": "baby-wasgel",
+    "difference": "Kies de babywasgel als je ook een paar druppels aan het badwater wilt toevoegen.",
+    "tip": "Houd de shampoo bij het inzepen en uitspoelen weg van de ogen."
+  },
+  "hand-en-bodywash": {
+    "question": "Welke geuren zijn er van de hand- en douchegel?",
+    "answer": "Kies uit grapefruit, gember en kardemom, munt en ceder of patchoeli en vanille. Elke geur is er in een groene en een amberkleurige fles van 490 ml.",
+    "alternative": "haar-en-bodywash",
+    "difference": "Wil je ook je haar met dezelfde gel wassen, kies dan de 2-in-1 haar- en douchegel.",
+    "tip": "Voor een kruidige combinatie kun je gember en kardemom naast de handcrème met sandelhout zetten."
+  },
+  "lichaamsserum": {
+    "question": "Wat is het verschil tussen een lichaamsserum en een bodycrème?",
+    "answer": "Het Silk Skin lichaamsserum heeft een lichtere textuur dan een bodycrème. Je verdeelt het makkelijk over je armen en benen.",
+    "alternative": "bodycreme-gevoelige-huid",
+    "difference": "Kies de bodycrème voor de gevoelige huid als je een vollere textuur zoekt voor bijvoorbeeld je ellebogen.",
+    "tip": "Probeer de geur van het serum eerst op je arm als je er ook parfum bij wilt dragen."
+  },
+  "handcreme": {
+    "question": "Welke handcrème past bij de geur van mijn Silk Skin lichaamsserum?",
+    "answer": "De Silk Skin handcrème komt in dezelfde twee geuren als het serum. Kies Amber en leer voor een houtachtige geur of Kruiden en sandelhout voor een kruidig accent.",
+    "alternative": "lichaamsserum",
+    "difference": "Kies het Silk Skin lichaamsserum als je diezelfde geur na het douchen op je lichaam wilt dragen.",
+    "tip": "Verdeel na het afdrogen een beetje handcrème over de rug van je handen."
+  },
+  "omega-lichaamsolie": {
+    "question": "Welke oliën zitten er in de Omega 6–9 lichaamsolie?",
+    "answer": "In de mix zitten onder meer zonnebloemolie, zoete amandelolie, jojobaolie en arganolie. Je kunt de olie na het douchen over je armen en benen verdelen.",
+    "alternative": "lichaamsserum",
+    "difference": "Kies het Silk Skin lichaamsserum als je jojobaolie in een luchtig serum wilt.",
+    "tip": "Verdeel een paar druppels tussen je handpalmen en laat de olie intrekken voordat je je aankleedt."
+  },
+  "bodycreme-gevoelige-huid": {
+    "question": "Is de bodycrème voor de gevoelige huid parfumvrij?",
+    "answer": "Deze bodycrème bevat parfum. Op de ingrediëntenlijst vind je naast Parfum/Fragrance ook aloëverasap, zonnebloemolie en glycerine.",
+    "alternative": "gezichtscreme-zonder-parfum",
+    "difference": "Zoek je voor je gezicht een parfumvrije dagverzorging, bekijk dan de gezichtscrème zonder parfum.",
+    "tip": "Controleer de ingrediënten van je bodycrème en douchegel apart als je een geur wilt vermijden."
+  },
+  "bodycreme-ureum-panthenol": {
+    "question": "Welke vorm van ureum zit er in deze bodycrème met panthenol?",
+    "answer": "Op de ingrediëntenlijst staat Hydroxyethyl Urea. De groene en amberkleurige fles bevatten elk 280 ml crème met hydroxyethylureum en panthenol.",
+    "alternative": "bodycreme-gevoelige-huid",
+    "difference": "De bodycrème voor de gevoelige huid is met 190 ml de kleinere van de twee.",
+    "tip": "Kies je ook een hand- en douchegel, dan kun je de twee flessen in dezelfde kleur nemen."
+  },
+  "deodorant-roller": {
+    "question": "Wat is het verschil tussen de witte en de zwarte deodorantroller?",
+    "answer": "Je kiest de kleur van de verpakking. Beide rollers bevatten 50 ml deodorant met panthenol en glycerine.",
+    "alternative": "haar-en-bodywash",
+    "difference": "Voor gebruik onder de douche na het sporten is er de 2-in-1 haar- en douchegel.",
+    "tip": "Droog je oksels na het douchen goed af voordat je de roller gebruikt."
+  },
+  "badzout": {
+    "question": "Welke geur badzout past bij een warm bad?",
+    "answer": "Ga voor sinaasappel en vanille als je van zoet houdt, of lavendel voor een bloemige geur. De andere twee varianten combineren sandelhout met patchoeli en kokos met amber.",
+    "alternative": "bruisbal",
+    "difference": "Een bruisbal is al afgemeten voor één bad.",
+    "tip": "Kijk op het etiket hoeveel van de 500 g badzout je per bad nodig hebt."
+  },
+  "bruisbal": {
+    "question": "Welke bruisbal ruikt fris en welke juist warm?",
+    "answer": "Kies eucalyptus en munt voor een frisse geur of vanille en kaneel voor een warme geur. Voor citrus zijn er neroli en sinaasappel of bergamot en den.",
+    "alternative": "bruisballen-trio",
+    "difference": "Wil je meerdere geuren cadeau geven, kies dan de set van drie bruisballen.",
+    "tip": "Laat de bruisbal onder de lopende kraan in het bad vallen."
+  },
+  "baby-bodylotion": {
+    "question": "Wanneer gebruik je babybodylotion na het badje?",
+    "answer": "Gebruik de babybodylotion op de droge huid. Dep je baby na het badje eerst droog en verdeel de lotion daarna met je handen.",
+    "alternative": "baby-wasschuim",
+    "difference": "Voor het wassen zelf is er het babywasschuim dat je na gebruik afspoelt.",
+    "tip": "Leg de flacon van 190 ml samen met de schone kleertjes klaar."
+  },
+  "baby-wasschuim": {
+    "question": "Wat is het verschil tussen babywasschuim en babywasgel?",
+    "answer": "Het wasschuim heeft een luchtige textuur en zit in een flacon van 150 ml. Je verdeelt het over de vochtige huid en spoelt het daarna af.",
+    "alternative": "baby-wasgel",
+    "difference": "De vloeibare babywasgel zit in een ruim twee keer zo grote fles van 390 ml.",
+    "tip": "Pak voor een logeerpartij de kleinere schuimflacon als je weinig ruimte in de tas hebt."
+  },
+  "baby-wasgel": {
+    "question": "Kun je babywasgel ook aan het badwater toevoegen?",
+    "answer": "Ja, je kunt een paar druppels van deze wasgel aan het badwater toevoegen. Gebruik je de gel direct op de vochtige huid, spoel hem dan goed af.",
+    "alternative": "babyshampoo",
+    "difference": "Voor het wassen van de haren is er de babyshampoo in een fles van 400 ml.",
+    "tip": "Houd de wasgel tijdens het wassen uit de buurt van de ogen."
+  },
+  "foundation-peptiden": {
+    "question": "Hoe kies ik de juiste ondertoon van mijn foundation?",
+    "answer": "Kies eerst hoe licht of donker je de foundation wilt. Vergelijk bij een lichte tint de warme ondertoon van 10 Light Warm met de koele van 15 Light Cool.",
+    "alternative": "cc-stick-ceramiden",
+    "difference": "De CC-stick met ceramiden is een compacte basis in vier tinten die je direct op je huid aanbrengt.",
+    "tip": "Vergelijk twee tinten op je kaaklijn en kijk bij daglicht hoe ze aansluiten op je hals."
+  },
+  "concealer": {
+    "question": "Heeft mijn concealer hetzelfde kleurnummer als mijn foundation?",
+    "answer": "De nummers kunnen verschillen per product. Medium Neutral is bijvoorbeeld nummer 20 bij de foundation en nummer 25 bij de concealer.",
+    "alternative": "foundation-peptiden",
+    "difference": "Kies de foundation met peptiden als je een basis voor je hele gezicht wilt.",
+    "tip": "Vergelijk de volledige kleurnaam en test de concealer op de plek waar je extra dekking wilt."
+  },
+  "cc-stick-ceramiden": {
+    "question": "Hoe kies je een tint voor de CC-stick met ceramiden?",
+    "answer": "Vergelijk de vier kleurdieptes van de stick. Van licht naar donker zijn dat 20 Light, 25 Medium, 30 Tan en 35 Deep.",
+    "alternative": "foundation-peptiden",
+    "difference": "Bij de foundation met peptiden kun je uit tien tinten kiezen op basis van kleurdiepte en ondertoon.",
+    "tip": "Strijk de stick langs je kaaklijn en vervaag de rand om de overgang naar je hals te zien."
+  },
+  "mascara": {
+    "question": "Hoe breng je zwarte mascara aan op de buitenste wimpers?",
+    "answer": "Plaats het borsteltje bij de aanzet van je wimpers en beweeg het naar de punten. Ga nog eens langs de buitenste wimpers als je daar meer nadruk wilt.",
+    "alternative": "tweefasen-makeup-remover",
+    "difference": "Voor het verwijderen van je mascara aan het einde van de dag is er de tweefasen make-upremover.",
+    "tip": "Kijk bij daglicht hoe de eerste laag eruitziet voordat je een tweede aanbrengt."
+  },
+  "matte-lippenstift": {
+    "question": "Wat is het verschil tussen Dusty Rose en Terracotta Nude?",
+    "answer": "Kies Dusty Rose voor een gedempte rozetint. Terracotta Nude is de warmere van de twee matte lipkleuren.",
+    "alternative": "lipmasker-hyaluronzuur",
+    "difference": "Het lipmasker met hyaluronzuur past bij een apart verzorgingsmoment vóór je lippenstift.",
+    "tip": "Probeer de kleur op je lippen en bekijk de eerste laag bij een raam."
+  }
+}

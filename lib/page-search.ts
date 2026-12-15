@@ -1,15 +1,17 @@
 import { JELLY_URL } from './jelly'
+import type { Product } from './collectie'
 
 type Page = { path: string; label: string }
 export type SearchPage = Page & {
   keywords?: string
   photo?: number | string
-  options?: { label: string; id: string }[]
+  options?: { label: string; id: string; keywords?: string }[]
 }
 export type SearchResult = SearchPage & { variant?: string }
 
 const topics: Record<string, string> = {
   '/shop': 'producten assortiment winkel',
+  '/keuzehulp': 'product kiezen keuze advies zoek hulp routine vinden',
   '/shop/gezicht': 'gezicht skincare huidverzorging gezichtsverzorging',
   '/shop/lichaam': 'lichaam body bad douche lichaamsverzorging',
   '/shop/haar': 'haar haarproducten hair haarverzorging',
@@ -17,10 +19,14 @@ const topics: Record<string, string> = {
   '/shop/sets': 'cadeau kado geschenk cadeaus sets cadeausets cadeaupakket giftbox geschenkset',
   '/shop/minis': 'mini minis reisformaat klein reisverpakking sachet reisproducten',
   '/shop/huis': 'kaarsen geurkaarsen huis thuis interieurgeur',
-  '/products/krullenshampoo': 'krulshampoo shampoo krullen curly hair',
+  '/products/krullenshampoo': 'krulshampoo shampoo krullen curly hair haar wassen',
   '/products/krullenmist': 'krulspray krullenspray spray krullen',
   '/products/krullenverzorging-3-in-1': 'krulmasker krullenmasker conditioner krullen',
-  '/products/krullen-set': 'krullenset krulset krullen cadeauset',
+  '/products/krullen-set': 'krullenset krulset krullen cadeauset krullenshampoo krullenmist',
+  '/products/keratine-set': 'keratineshampoo conditioner leavein',
+  '/products/fresh-escape-set': 'geurkaars bruisbal douchegel',
+  '/products/forest-badset': 'geurkaars badzout douchegel',
+  '/products/mini-keratine-masker': 'haarmasker',
   '/products/droogshampoo': 'dry shampoo',
   '/products/keratine-leave-in': 'leavein leave in spray',
   '/products/hand-en-bodywash': 'handzeep douchegel douchezeep body wash',
@@ -29,14 +35,17 @@ const topics: Record<string, string> = {
   '/products/foundation-peptiden': 'makeup make up foundation teint',
   '/products/cc-stick-ceramiden': 'ccstick make up kleur',
   '/products/matte-lippenstift': 'lipstick lippenstift lipkleur',
-  '/products/tweefasen-makeup-remover': 'oogmakeup remover make up verwijderen',
+  '/products/tweefasen-makeup-remover': 'oogmakeup remover make up verwijderen afhalen',
   '/products/geurkaars-sojawas': 'geurkaars kaars geurkaarsen sojakaars',
   '/products/olie-naar-melk': 'reinigingsolie cleanser cleansing oil',
   '/products/bruisbal': 'badbruisbal bath bomb badbom',
-  '/routine/ochtend': 'ochtendroutine ochtendset volgorde combineren',
+  '/routine/ochtend': 'ochtendroutine ochtendset volgorde combineren jelly serum dagcreme reinigingsmelk',
+  '/routine/krullen': 'krullen haar wassen shampoo volgorde verzorgen',
+  '/routine/toilettas': 'mini reis vakantie meenemen',
+  '/routine/avond': 'makeup verwijderen afhalen',
   '/routine/tint-kiezen': 'kleuradvies ondertoon tint vinden',
   [JELLY_URL]:
-    'mauyi gezichtsserum kopen bestellen prijs 52 euro kosten beschikbaarheid voorraad verkrijgbaar verpakking flacon etiket pipet doosje inhoud',
+    'mauyi gezichtsserum hyaluronzuur kopen bestellen prijs 52 euro kosten beschikbaarheid voorraad verkrijgbaar verpakking flacon etiket pipet doosje inhoud',
   [JELLY_URL + '?set=duo']:
     'duo samen pakket cadeau kado cadeaugeven delen 2 flacons voordeel bundel set prijs 94 euro 47',
   [JELLY_URL + '?set=trio']:
@@ -64,78 +73,127 @@ const topics: Record<string, string> = {
 function normalize(value: string) {
   return value
     .toLocaleLowerCase('nl')
-    .normalize('NFD')
+    .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/(\d)[.,](\d)/g, '$1d$2')
+    .replace(/(\d)\s*(?:milliliters?|ml)\b/g, '$1ml')
+    .replace(/(\d)\s*(?:gram|gr|g)\b/g, '$1g')
     .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\b0(\d)\b/g, '$1')
+    .replace(/make up/g, 'makeup')
+    .replace(/\bleave in\b/g, 'leavein')
     .trim()
 }
 
 export function searchTerms(value: string) {
   const clean = normalize(value)
-  return clean ? clean.split(' ') : []
+    .replace(/\b(?:kado|kadootje|cadeautje|geschenk|cadeaupakket|cadeauset|giftbox)\b/g, 'cadeau')
+    .replace(/\b(?:reizen|reisformaat|reisverpakking|vakantie|onderweg)\b/g, 'reis')
+    .replace(/\b(?:krulhaar|krullende?|krul)\b/g, 'krullen')
+    .replace(/\b(?:eraf|er af|weghalen|afhalen|weg halen|verwijder)\b/g, 'verwijderen')
+    .replace(/\bmakeup weg\b/g, 'makeup verwijderen')
+    .replace(/\b(?:parfumvrije?|ongeparfumeerde?)\b/g, 'zonder parfum')
+    .replace(
+      /\b(?:hoe|haal|ik|zoek|wil|kan|graag|iemand|mijn|mij|je|jouw|een|de|het|met|voor|en|op|van|bij|om|te|welk|welke)\b/g,
+      ' ',
+    )
+    .trim()
+  return clean ? Array.from(new Set(clean.split(/\s+/))) : []
 }
 
-export function matchesPage(page: Page, terms: string[], group = '') {
-  if (!terms.length) return true
-  const text = pageText(page, group)
-  return terms.every((term) => text.includes(term))
+const applications: Record<string, string> = {
+  sets: 'cadeau geschenk set pakket',
+  minis: 'mini reis klein sachet toilettas',
+  'make-up': 'makeup',
 }
 
-function pageText(page: Page, group = '') {
-  return normalize([page.label, page.path, topics[page.path], group].join(' '))
+// The same lightweight index powers site search and the category filters.
+// Keep the full ingredient list and the supplier catalogue out of the client bundle.
+export function productSearchPage(p: Product, showOptions = true): SearchPage {
+  const options = p.options.filter((o) => !o.incomplete)
+  const keywords = [p.section, applications[p.group]]
+  if (p.group === 'haar' && p.section !== 'Baard') keywords.push('haar')
+  const details = options.map((o) => [o.size, ...o.ingredients].join(' '))
+  const shared = details.every((text) => text === details[0])
+  if (shared && details.length) keywords.push(details[0])
+  if (options.length === 1) keywords.push(options[0].label)
+  return {
+    path: '/products/' + p.slug,
+    label: p.name,
+    photo: p.photo,
+    keywords: keywords.join(' '),
+    ...(showOptions && options.length > 1
+      ? {
+          options: options.map(({ label, id }, i) => ({
+            label,
+            id,
+            ...(!shared ? { keywords: details[i] } : {}),
+          })),
+        }
+      : {}),
+  }
 }
 
-// Search within a single variant, so words from two different shades never create a false match.
+function contains(text: string, word: string) {
+  // Match haarolie and olieserum, but not kaolien or exfoliërend.
+  if (word === 'olie') return /(?:\bolie|olie\b)/.test(text)
+  // 10 is a shade, 10 ml is a size. Neither is a substring search.
+  return /^\d/.test(word) || word.length === 1
+    ? (' ' + text + ' ').includes(' ' + word + ' ')
+    : text.includes(word)
+}
+
+function findPage(page: SearchPage, terms: string[], group = ''): SearchResult | undefined {
+  const label = page.options ? page.label.split(' · ')[0] : page.label
+  const text = normalize([label, page.path, topics[page.path], page.keywords, group].join(' '))
+  const extra = terms.filter((word) => !contains(text, word))
+  if (!extra.length) return page
+  const choices = page.options?.filter((option) => {
+    const details = normalize([option.label, option.keywords].join(' '))
+    return extra.every((word) => contains(details, word))
+  })
+  if (!choices?.length) return
+  if (page.path === '/products/dagcreme') {
+    return { ...page, label: label + ' · Uitvoeringen', path: page.path + '#uitvoeringen' }
+  }
+  if (choices.length > 1) return page
+  const [choice] = choices
+  return { ...page, variant: choice.label, path: page.path + '?variant=' + encodeURIComponent(choice.id) }
+}
+
+export function matchesPage(page: SearchPage, terms: string[], group = '') {
+  return !terms.length || !!findPage(page, terms, group)
+}
+
+function score(page: SearchResult, terms: string[], query: string) {
+  const title = searchTerms(page.label.split(' · ')[0]).join(' ')
+  const slug = normalize(page.path.split('/').pop() || '')
+  if (title === query || slug === query) return 100
+  if (page.variant) return 95
+  // Lead to the builder before a pre-filled bundle when someone wants a pairing.
+  if (
+    page.path === '/routine/ochtend' &&
+    terms.includes('serum') &&
+    (terms.includes('creme') || terms.includes('dagcreme'))
+  )
+    return 90
+  if (page.path === '/products/tweefasen-makeup-remover' && terms.includes('verwijderen')) return 90
+  const product = page.path.startsWith('/products/')
+  const category = page.path.startsWith('/shop/')
+  const nameMatch = terms.every((word) => contains(title, word) || contains(slug, word))
+  if (product && nameMatch) return title.startsWith(query) ? 86 : 80
+  if (category && topics[page.path]?.split(' ').includes(query)) return 75
+  if (nameMatch) return 65
+  return product ? 55 : category ? 45 : 35
+}
+
 export function searchPages(pages: SearchPage[], terms: string[]): SearchResult[] {
   if (!terms.length) return []
   const query = terms.join(' ')
   const hits: { result: SearchResult; rank: number }[] = []
   for (const page of pages) {
-    const title = normalize(page.label.split(' · ')[0])
-    const slug = normalize(page.path.split('/').pop() || '')
-    const text = pageText(page, page.keywords)
-    const extra = terms.filter((word) => !text.includes(word))
-    let result: SearchResult = page
-    let hasVariant = false
-    if (extra.length) {
-      if (!page.options) continue
-      const choices = page.options.filter((option) => {
-        const label = normalize(option.label)
-        return extra.every((word) => label.includes(word))
-      })
-      if (!choices.length) continue
-      if (choices.length === 1) {
-        const choice = choices[0]
-        result = {
-          ...page,
-          variant: choice.label,
-          path: page.path + '?variant=' + encodeURIComponent(choice.id),
-        }
-        hasVariant = true
-      }
-    }
-    const product = page.path.startsWith('/products/')
-    const category = page.path.startsWith('/shop/')
-    const exact = title === query || slug === query
-    const nameMatch = terms.every((word) => title.includes(word) || slug.includes(word))
-    const rank = exact
-      ? 100
-      : hasVariant
-        ? 95
-        : product && nameMatch
-          ? title.startsWith(query)
-            ? 86
-            : 80
-          : category && topics[page.path]?.split(' ').includes(query)
-            ? 75
-            : nameMatch
-              ? 65
-              : product
-                ? 55
-                : category
-                  ? 45
-                  : 35
-    hits.push({ result, rank })
+    const result = findPage(page, terms)
+    if (result) hits.push({ result, rank: score(result, terms, query) })
   }
   return hits.sort((a, b) => b.rank - a.rank).map(({ result }) => result)
 }

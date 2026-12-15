@@ -1,0 +1,233 @@
+{
+  "krullen-set": {
+    "question": "In welke volgorde gebruik je de producten uit de Krullenset?",
+    "answer": "Begin met de krullenshampoo en verdeel daarna de 3-in-1 krullenverzorging over je lokken. De krullenmist is de laatste stap voor het stylen.",
+    "alternative": "krullenmist",
+    "difference": "Als je al een fijne shampoo en verzorging hebt, kun je ook alleen de krullenmist proberen.",
+    "tip": "Verdeel je haar in secties zodat de mist ook bij de onderste krullen komt."
+  },
+  "keratine-set": {
+    "question": "Welke producten uit de Keratineset spoel je uit?",
+    "answer": "Spoel eerst de keratineshampoo uit en daarna de conditioner. De leave-in mist blijft in je haar zitten.",
+    "alternative": "keratine-haarmasker",
+    "difference": "Kies het haarmasker met keratine als je liever wat meer tijd neemt voor één verzorgende stap.",
+    "tip": "Breng de conditioner vooral aan op je lengtes en punten."
+  },
+  "hoofdhuid-haar-set": {
+    "question": "In welke haarset zitten een hoofdhuidscrub en rozemarijnolie?",
+    "answer": "Van hoofdhuid tot punt bevat een scrub met rozemarijn en munt en een aparte rozemarijnolie. Ook keratineshampoo en een leave-in mist zitten in de doos.",
+    "alternative": "keratine-set",
+    "difference": "De Keratineset past als je bij de shampoo en mist vooral een uitspoelbare conditioner zoekt.",
+    "tip": "Maak met je vingers een scheiding om de scrub op je hoofdhuid te verdelen."
+  },
+  "warm-spices-set": {
+    "question": "Welke doucheset met lichaamsolie ruikt kruidig?",
+    "answer": "De douchegel in Warm Spices ruikt naar gember en kardemom. De set bevat ook een vulkanische scrub en een lichaamsolie voor na het douchen.",
+    "alternative": "amber-gourmand-set",
+    "difference": "Kies Amber Gourmand voor een tweedelige doucheset met patchoeli en vanille.",
+    "tip": "Wrijf een paar druppels olie tussen je handpalmen en strijk ermee over je armen of benen."
+  },
+  "amber-gourmand-set": {
+    "question": "Welke cadeauset met vanille kun je onder de douche gebruiken?",
+    "answer": "In Amber Gourmand zit een hand- en douchegel met patchoeli, amber en vanille. Je krijgt er een vulkanische scrub voor gezicht en lichaam bij.",
+    "alternative": "hand-en-bodywash",
+    "difference": "Wil je vooral de geur van patchoeli en vanille, kies dan de losse hand- en douchegel in die geur.",
+    "tip": "Zet de gel bij de wastafel als je de geur ook bij het handenwassen wilt ruiken."
+  },
+  "fresh-escape-set": {
+    "question": "Welke badset combineert een geurkaars met een bruisbal?",
+    "answer": "Fresh Escape bevat een kaars met veldbloemengeur en een bruisbal met eucalyptus en munt. De andere twee producten zijn een douchegel met grapefruit en een vulkanische scrub.",
+    "alternative": "bruisballen-trio",
+    "difference": "Kies Drie bruisballen als je de ontvanger meerdere geuren voor in bad wilt geven.",
+    "tip": "Geef je de set cadeau, kijk dan eerst of de ontvanger een bad heeft voor de bruisbal."
+  },
+  "forest-badset": {
+    "question": "Wat is het verschil tussen Forest Air en Green Forest?",
+    "answer": "De fles van de douchegel met munt en ceder is amberkleurig bij Forest Air en groen bij Green Forest. Beide badsets bevatten ook een geurkaars met mosgeur, lavendelbadzout en een vulkanische scrub.",
+    "alternative": "fresh-escape-set",
+    "difference": "Fresh Escape past bij wie liever een bruisbal met eucalyptus en munt in het bad laat oplossen.",
+    "tip": "Wil je de fles op je wastafel zetten, gebruik de gel dan ook als handzeep."
+  },
+  "bruisballen-trio": {
+    "question": "Welke set van drie bruisballen past bij iemand die van houtgeuren houdt?",
+    "answer": "Warm & Woody is de houtachtige uitvoering van Drie bruisballen. Voor iemand die van frisse geuren houdt is er ook Cozy & Fresh.",
+    "alternative": "bruisbal",
+    "difference": "Met een losse bruisbal kies je één specifieke geur, zoals eucalyptus en munt.",
+    "tip": "Kijk voor een cadeau eens naar de geuren die de ontvanger al in de badkamer heeft staan."
+  },
+  "peptiden-cadeauset": {
+    "question": "Welke peptidenset bevat ook een oogcrème?",
+    "answer": "In de Peptidenset zitten een peptidenserum, een oogcrème met peptiden en één gezichtscrème voor zowel de ochtend als de avond.",
+    "alternative": "oogcreme-peptiden",
+    "difference": "Heb je het serum en de gezichtscrème al, kies dan de losse oogcrème met peptiden.",
+    "tip": "Houd de oogcrème van 15 ml apart van de gezichtscrème van 50 ml."
+  },
+  "peptiden-duo": {
+    "question": "Wat breng je eerst aan uit het Peptidenduo?",
+    "answer": "Verdeel het peptidenserum over je gereinigde gezicht. Breng daarna de dagverzorging aan.",
+    "alternative": "peptiden-cadeauset",
+    "difference": "De Peptidenset bevat ook oogcrème en een gezichtscrème die je ’s avonds kunt gebruiken.",
+    "tip": "Gebruik je zonbescherming, breng die dan na je dagverzorging aan."
+  },
+  "teint-duo": {
+    "question": "Welke twee serums zitten er in het Teintduo?",
+    "answer": "Het Teintduo bevat een vitamine C-serum en een teintserum. Je kunt beide afzonderlijk gebruiken onder je eigen crème.",
+    "alternative": "mini-teintserum",
+    "difference": "Probeer het mini teintserum als je eerst wilt voelen hoe het teintserum op je huid ligt.",
+    "tip": "Vergelijk de texturen op verschillende dagen onder dezelfde dagcrème."
+  },
+  "hydratatie-duo": {
+    "question": "Waarin verschillen de twee producten uit het Hydratatieduo?",
+    "answer": "De hyalurongel heeft een geltextuur en het hydraterende serum is vloeibaarder. Het duo past bij je als je je eigen reiniger en crème wilt blijven gebruiken.",
+    "alternative": "hydratatie-set",
+    "difference": "De Hydratatieset combineert de hyalurongel met een reiniger en dagcrème.",
+    "tip": "Kies per keer één textuur om te voelen hoe die onder je crème zit."
+  },
+  "clear-complexion-set": {
+    "question": "Welke gel uit Clear Complexion moet je afspoelen?",
+    "answer": "De Clarifying Gel is de gezichtsreiniger van Clear Complexion. Spoel hem af met water voordat je verdergaat met je verzorging.",
+    "alternative": "timeless-radiance-set",
+    "difference": "In Timeless Radiance vind je een tweefasenremover voor make-up en een gel die onder je crème gaat.",
+    "tip": "Kijk op het flesje van het olieserum waar het in je routine past."
+  },
+  "timeless-radiance-set": {
+    "question": "In welke gezichtsset zit een tweefasenremover voor make-up?",
+    "answer": "Timeless Radiance bevat een make-upremover met een olie- en een waterlaag. De hyalurongel en dagcrème zijn voor je verzorging na het reinigen.",
+    "alternative": "hydratatie-set",
+    "difference": "Kies de Hydratatieset als je je gezicht liever met je vingers en een reinigingsolie wast.",
+    "tip": "Schud de remover tot de twee lagen gemengd zijn en maak dan een wattenschijfje vochtig."
+  },
+  "evening-glow-set": {
+    "question": "Hoe begin je de avondroutine met Evening Glow?",
+    "answer": "Verdeel de reinigingsmousse over je vochtige gezicht en spoel het schuim af. De set bevat daarnaast een olieserum voor je gezicht en een aparte Glow oogcrème.",
+    "alternative": "deep-moisture-set",
+    "difference": "Deep Moisture combineert dezelfde oogcrème met een gel en een rijke gezichtscrème.",
+    "tip": "Verwijder oogmake-up eerst met een remover die daarvoor bedoeld is."
+  },
+  "verzorging-trio": {
+    "question": "Bij welke gezichtsset krijg je de 3-in-1 oogcrème uit de mannenlijn?",
+    "answer": "In het Verzorgingstrio vind je de 3-in-1 oogcrème uit de mannenlijn naast een peptidenserum en dagverzorging.",
+    "alternative": "oog-en-gezicht-set",
+    "difference": "In Ogen en gezicht krijg je dezelfde dagverzorging en hetzelfde serum met een andere oogcrème.",
+    "tip": "Vergelijk bij deze twee sets de ingrediënten van de oogcrèmes om je keuze te maken."
+  },
+  "glow-trio": {
+    "question": "Welke gezichtsset heeft zowel reinigingsmelk als gezichtsolie?",
+    "answer": "In het Glow Trio zit reinigingsmelk voor de eerste stap en een voedende gezichtsolie voor wat extra glans. Daartussen gebruik je de dagcrème uit de set.",
+    "alternative": "hydratatie-set",
+    "difference": "De Hydratatieset past als je olie liever als reiniger gebruikt en met dagcrème wilt eindigen.",
+    "tip": "Breng de olie alleen aan waar je glans wilt, bijvoorbeeld op je jukbeenderen."
+  },
+  "deep-moisture-set": {
+    "question": "Welke crème uit Deep Moisture is zonder parfum?",
+    "answer": "De rijke gezichtscrème in Deep Moisture bevat geen toegevoegd parfum. De hyalurongel en Glow oogcrème hebben elk een eigen ingrediëntenlijst.",
+    "alternative": "rijke-creme-zonder-parfum",
+    "difference": "De losse rijke crème zonder parfum past als je al een gel of serum hebt.",
+    "tip": "Wil je parfum vermijden, controleer dan per product of je Parfum of Fragrance op het etiket ziet."
+  },
+  "renewal-set": {
+    "question": "Wat zit er naast de AHA-peeling in de Renewal-set?",
+    "answer": "In de doos van Renewal vind je ook een hyalurongel en een peptidenserum. De peeling is een aparte stap met een eigen gebruiksaanwijzing.",
+    "alternative": "aha-peeling",
+    "difference": "Heb je al een serum en gel, dan kun je ook alleen de AHA-peeling kiezen.",
+    "tip": "Lees de inwerktijd op de verpakking voordat je met de peeling begint."
+  },
+  "daily-radiance-set": {
+    "question": "Hoe gebruik je de gezichtsolie uit Daily Radiance?",
+    "answer": "Begin met het reinigingsschuim en spoel je gezicht af. Na de dagcrème kun je een beetje multifunctionele gezichtsolie aanbrengen voor extra glans.",
+    "alternative": "glow-trio",
+    "difference": "Het Glow Trio is er voor wie de voorkeur geeft aan een romige reinigingsmelk en een voedende gezichtsolie.",
+    "tip": "Doseer de olie eerst op je vingertoppen, zodat je de hoeveelheid per plek kunt kiezen."
+  },
+  "hydratatie-set": {
+    "question": "In welke volgorde gebruik je de drie producten uit de Hydratatieset?",
+    "answer": "Begin met de olie-naar-melk reiniger en spoel die af met water. Verdeel daarna de hyalurongel over je gezicht en sluit af met de dagcrème.",
+    "alternative": "deep-moisture-set",
+    "difference": "Deep Moisture past als je bij de hyalurongel liever een oogcrème en een rijke gezichtscrème hebt.",
+    "tip": "Maak je handen tijdens het reinigen nat en masseer het water door de olie tot die melkachtig wordt."
+  },
+  "oog-en-gezicht-set": {
+    "question": "Wat is het verschil tussen Ogen en gezicht en het Peptidenduo?",
+    "answer": "Beide sets bevatten hetzelfde peptidenserum en dezelfde dagverzorging. In Ogen en gezicht zit daarnaast een aparte crème voor de huid rond de ogen.",
+    "alternative": "peptiden-duo",
+    "difference": "Het Peptidenduo is handig als je al een favoriete oogcrème hebt.",
+    "tip": "Gebruik de oogcrème voor de oogcontour en verdeel de dagverzorging over de rest van je gezicht."
+  },
+  "geurkaars-sojawas": {
+    "question": "Welke geurkaars van sojawas heeft een groene geur?",
+    "answer": "Kies Mos voor een groene geur. Veldbloemen en Heide zijn bloemiger en de vierde kaars ruikt naar lavendel.",
+    "alternative": "forest-badset",
+    "difference": "In de Forest badset krijg je de kaars in Mos samen met badzout, douchegel en een scrub.",
+    "tip": "Combineer de lavendelkaars met badzout in dezelfde geur."
+  },
+  "mini-peptidencreme": {
+    "question": "Kun je de mini peptidencrème ook als nachtcrème gebruiken?",
+    "answer": "Ja, het zakje van 2 ml bevat de peptidencrème voor de ochtend en de avond. Dat scheelt ruimte als je voor beide momenten dezelfde crème wilt meenemen.",
+    "alternative": "peptidencreme",
+    "difference": "Voor thuis kun je de peptidencrème voor dag en nacht ook in het formaat van 50 ml kiezen.",
+    "tip": "Draag je er overdag make-up over, laat de crème dan eerst even intrekken."
+  },
+  "mini-peptidenserum": {
+    "question": "Past het mini peptidenserum onder mijn eigen dagcrème?",
+    "answer": "Je kunt het mini peptidenserum als losse stap tussen je reiniger en je dagcrème proberen. Het zakje bevat 2 ml.",
+    "alternative": "mini-peptidencreme",
+    "difference": "Kies de mini peptidencrème als je liever één crème met peptiden gebruikt voor ochtend en avond.",
+    "tip": "Laat het serum even intrekken voordat je je vertrouwde crème aanbrengt."
+  },
+  "mini-teintserum": {
+    "question": "Hoe kan ik het teintserum proberen voordat ik een hele flacon kies?",
+    "answer": "Het mini teintserum zit in een zakje van 2 ml. Daarmee kun je de textuur op je gezicht voelen en kijken hoe het serum onder je crème zit.",
+    "alternative": "teintserum",
+    "difference": "Het teintserum van 30 ml past als je de textuur al kent en het serum thuis wilt gebruiken.",
+    "tip": "Gebruik je vertrouwde reiniger en crème, zodat je het verschil in textuur goed kunt beoordelen."
+  },
+  "mini-olie-naar-melk": {
+    "question": "Hoe verandert de mini reinigingsolie in melk?",
+    "answer": "Door water met de olie te mengen wordt de textuur melkachtig. Het zakje van 2 ml laat je die overgang proberen voordat je een grote fles kiest.",
+    "alternative": "olie-naar-melk",
+    "difference": "Voor een vaste plek bij de wastafel is er de olie-naar-melk reiniger van 150 ml.",
+    "tip": "Masseer eerst de olie over je gezicht, voeg met natte vingers water toe en spoel af."
+  },
+  "mini-glow-serum": {
+    "question": "Hoe neem ik Glow Serum mee zonder de hele flacon in te pakken?",
+    "answer": "Mini Glow Serum bevat 2 ml van het vloeibare gezichtsserum in een plat zakje. Je draagt het onder je eigen crème.",
+    "alternative": "glow-serum",
+    "difference": "Het Glow Serum van 30 ml is handiger als je voor een langere reis meer wilt meenemen.",
+    "tip": "Stop het ongeopende zakje bij je dagcrème zodat je beide stappen bij de hand hebt."
+  },
+  "mini-nachtcreme": {
+    "question": "Wanneer gebruik ik de mini nachtcrème met ceramiden?",
+    "answer": "De mini nachtcrème met ceramiden is de laatste stap van je avondverzorging. Gebruik je ook een serum, dan komt dat eerst.",
+    "alternative": "mini-peptidencreme",
+    "difference": "De mini peptidencrème past als je één crème voor de avond én de ochtend zoekt.",
+    "tip": "Neem voor een korte overnachting het zakje van 2 ml mee in plaats van de verpakking van 50 ml."
+  },
+  "mini-vitamine-c": {
+    "question": "Welke vorm van vitamine C zit in het mini vitamine C-serum?",
+    "answer": "Het mini vitamine C-serum bevat ascorbylglucoside. Op de ingrediëntenlijst herken je het aan de naam Ascorbyl Glucoside.",
+    "alternative": "vitamine-c-serum",
+    "difference": "Bevalt de textuur van de mini van 2 ml, dan is er ook vitamine C-serum in een flacon van 30 ml.",
+    "tip": "Probeer het serum op je gereinigde gezicht voordat je je dagcrème aanbrengt."
+  },
+  "mini-keratine-masker": {
+    "question": "Is het mini keratinemasker handig voor een wasdag op reis?",
+    "answer": "Het haarmasker zit in een zakje van 5 ml. Houd bij het inpakken rekening met je haarlengte en hoeveel masker je normaal gebruikt.",
+    "alternative": "keratine-haarmasker",
+    "difference": "Gebruik je meer dan één zakje per wasbeurt, bekijk dan het haarmasker met keratine van 170 ml.",
+    "tip": "Bekijk de inwerktijd op het zakje voordat je onder de douche stapt."
+  },
+  "mini-keratine-conditioner": {
+    "question": "Moet je de mini keratineconditioner uitspoelen?",
+    "answer": "Ja, verdeel de conditioner na de shampoo door je lengtes en punten en spoel hem weer uit. Het zakje bevat 5 ml.",
+    "alternative": "keratine-leave-in",
+    "difference": "Kies de keratine leave-in mist als je na het wassen een spray wilt die in je haar blijft.",
+    "tip": "Controleer voor het openen de naam op het zakje, want de mini shampoo bevat ook 5 ml."
+  },
+  "mini-keratine-shampoo": {
+    "question": "Hoeveel shampoo zit er in een zakje mini keratineshampoo?",
+    "answer": "Eén zakje bevat 5 ml keratineshampoo en past ook in een kleine sporttas.",
+    "alternative": "keratine-shampoo",
+    "difference": "Voor meerdere wasbeurten thuis is er keratineshampoo in een fles van 390 ml.",
+    "tip": "Neem de mini keratineconditioner mee voor je punten als je na het sporten ook je haar wast."
+  }
+}

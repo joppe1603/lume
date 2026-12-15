@@ -13,14 +13,14 @@ const singleViews = [
     alt: 'Voorkant van de witte MAUYI-verpakking en glazen pipetflacon',
   },
   {
-    src: '/jelly/in-de-hand.webp',
-    label: 'In de hand',
-    alt: 'De flacon van 30 ml tussen duim en wijsvinger',
-  },
-  {
     src: '/jelly/druppel.webp',
     label: 'Textuur',
     alt: 'Een transparante druppel aan het uiteinde van een pipet',
+  },
+  {
+    src: '/jelly/in-de-hand.webp',
+    label: 'In de hand',
+    alt: 'De flacon van 30 ml tussen duim en wijsvinger',
   },
   { src: '/jelly/aanbrengen.webp', label: 'Aanbrengen', alt: 'Een dun laagje gel op de wang' },
   {
@@ -37,7 +37,9 @@ const pairedViews = [
     alt: 'Twee glazen flacons Jelly Serum van elk 30 ml op een glazen plank',
   },
   singleViews[0],
-  ...singleViews.slice(2),
+  singleViews[1],
+  singleViews[3],
+  singleViews[4],
 ]
 
 const trioView = { src: '/jelly/trio.webp', label: 'Trio', alt: 'Drie flacons Jelly Serum van elk 30 ml' }
@@ -64,7 +66,7 @@ export default function ProductGallery({ photos }: { photos?: View[] } = {}) {
       ? standard
       : extras === 'both'
         ? [pack === 'single' ? routineView : main, milkView, creamView, singleViews[0], singleViews[4]]
-        : [main, extras === 'milk' ? milkView : creamView, singleViews[2], singleViews[3], singleViews[4]])
+        : [main, extras === 'milk' ? milkView : creamView, singleViews[1], singleViews[3], singleViews[4]])
   const [active, setActive] = useState(0)
   const [zoomed, setZoomed] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)

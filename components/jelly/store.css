@@ -277,3 +277,29 @@
 .shop-collection .ma-collection-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:10px 0 16px}
 .shop-collection .ma-collection-menu a{min-height:44px;display:flex;align-items:center;font-size:16px;border-bottom:1px solid #d5dcde}
 .shop-collection .ma-collection-menu a:hover{text-decoration:underline;text-underline-offset:3px}
+.ma-sequence{display:inline-block;font-size:14px;line-height:1.45;color:#385761;margin:0 0 11px;text-underline-offset:4px}
+.ma-sequence:hover{text-decoration:underline}
+.ma-sets{display:grid;min-width:0;gap:7px;margin-bottom:12px}
+.ma-sets label{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 15px;cursor:pointer;border:1px solid #aebec4;border-radius:4px;line-height:1.4;text-align:left;transition:background .16s ease,border-color .16s ease}
+.ma-sets label:hover{border-color:var(--ink)}
+.ma-sets label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink);background:#e8f1f5}
+.ma-sets input{margin:0;width:17px;height:17px;cursor:pointer;accent-color:var(--ink)}
+.ma-sets strong,.ma-set-price{font-size:16px;font-weight:550;display:block}
+.ma-set-price{font-variant-numeric:tabular-nums}
+.ma-sets small{font-size:14px;color:#425962;display:block;line-height:1.4}
+.product-view .ma-with-extras{margin:0 0 10px;font-size:14px}
+.ma-sets label:has(input:focus-visible){outline:2px solid #145d77;outline-offset:3px}
+@media(max-width:800px){
+ .product-view:has(#product-name) .gallery-stage{height:min(75vw,30svh)}
+ .product-view:has(#product-name) .product-gallery{grid-template-columns:min(10vw,4.5svh) minmax(0,1fr);gap:10px}
+ .product-view:has(#product-name) .product-thumbs button{min-height:0}
+ .product-view .ma-sequence{font-size:13px;margin:0 0 7px}
+ .product-view .ma-sets{gap:6px;margin-bottom:10px}
+ .ma-sets label{padding:9px 11px;gap:8px;grid-template-columns:17px minmax(0,1fr) auto}
+ .ma-sets strong,.ma-set-price{font-size:15px}
+ .ma-sets small{font-size:13px}
+}
+@media(max-width:365px){
+ .ma-sets label{padding:8px;gap:6px}
+ .ma-sets label small{font-size:12px}
+}

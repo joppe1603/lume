@@ -1,6 +1,6 @@
 import { FamilyPage } from '@/components/collectie/Collection'
-import { previews, productUrl } from '@/lib/collectie'
-import { pageMetadata } from '@/lib/site-metadata'
+import { previews } from '@/lib/collectie'
+import { productGuideMeta } from '@/lib/collectie/advies'
 import ResetArchive from '@/components/jelly/ResetArchive'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -34,11 +34,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const family = previews.find((p) => p.slug === slug)
-  if (family)
-    return {
-      ...pageMetadata(productUrl(family), family.name, family.intro, '/collectie/sfeer.webp'),
-      robots: { index: false, follow: true },
-    }
+  if (family) return productGuideMeta(family)
   if (slug === 'reset-serum')
     return {
       title: 'Reset Serum · Productarchief',

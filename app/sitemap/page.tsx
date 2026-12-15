@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
 import { directorySections, publishedArticleLinks } from '@/lib/site-directory'
+import { catalogueSections } from '@/lib/collectie/advies'
 import { JELLY_URL } from '@/lib/jelly'
 import { pageMetadata } from '@/lib/site-metadata'
 import Directory from './Directory'
@@ -10,7 +11,7 @@ import './directory.css'
 export const metadata = pageMetadata(
   '/sitemap',
   'Sitemap',
-  'Zoek een pagina over het Jelly Serum, vind een gids of ga naar de klantenservice van MAUYI.',
+  'Vind een product, vergelijk routines per categorie of ga naar de klantenservice van MAUYI.',
 )
 export const revalidate = 900
 
@@ -18,6 +19,7 @@ export default async function SitemapPage() {
   const articles = await publishedArticleLinks()
   const groups = [
     ...directorySections,
+    ...catalogueSections,
     {
       title: 'MAUYI Journal',
       pages: [

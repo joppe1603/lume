@@ -64,7 +64,7 @@ export default function Directory({ groups }: { groups: Group[] }) {
               <ul>
                 {group.pages.map((page) => (
                   <li key={page.path}>
-                    <Link href={page.path}>{page.label}</Link>
+                    <Link href={page.path} prefetch={false}>{page.label}</Link>
                   </li>
                 ))}
               </ul>

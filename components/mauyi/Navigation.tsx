@@ -84,6 +84,7 @@ export default function Navigation({
   const suggestions = catalog
     ? [
         ['/shop', 'Alle producten'],
+        ['/keuzehulp', 'Help me kiezen'],
         ...departments,
         [JELLY_URL, 'Jelly Serum'],
         ['/routine/ochtend', 'Stel je ochtendset samen'],
@@ -150,7 +151,7 @@ export default function Navigation({
           </Link>
           <div className="site-tools">
             <nav className="main-links" aria-label="Ontdekken">
-              {links(catalog ? [...departments.slice(3, 5), brandLinks[1]] : brandLinks)}
+              {links(catalog ? [...departments.slice(3, 5), ['/keuzehulp', 'Keuzehulp']] : brandLinks)}
             </nav>
             <button
               type="button"
@@ -217,6 +218,11 @@ export default function Navigation({
               <span>
                 Stel je ochtendset samen<small>Jelly Serum, reinigingsmelk en dagcrème</small>
               </span>
+            </Link>
+          )}
+          {catalog && (
+            <Link href="/keuzehulp" className="cn-find" onClick={() => shop.current?.close()}>
+              Start de keuzehulp
             </Link>
           )}
           <nav aria-label="Producten en sets">
@@ -319,7 +325,7 @@ export default function Navigation({
           )}
           <nav className="menu-main" aria-label={catalog ? 'Ontdek MAUYI' : 'Mobiele navigatie'}>
             {links([
-              ...(catalog ? [] : [['/shop', 'De collectie'], ...departments]),
+              ...(catalog ? [['/keuzehulp', 'Keuzehulp']] : [['/shop', 'De collectie'], ...departments]),
               ...productLinks,
               ...brandLinks,
             ])}

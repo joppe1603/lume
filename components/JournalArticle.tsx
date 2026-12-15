@@ -144,8 +144,8 @@ export default function JournalArticle({
               {morning && (
                 <div className="action-row reading-quick">
                   <Link
-                    href="/products/jelly-serum?via=huidverzorging-routine-ochtend-avond#verkrijgbaar"
                     className="action"
+                    href="/products/jelly-serum?via=huidverzorging-routine-ochtend-avond#verkrijgbaar"
                   >
                     Bekijk Jelly Serum · 30 ml voor €52
                   </Link>
@@ -208,7 +208,7 @@ export default function JournalArticle({
                     </Link>
                   </div>
                 </aside>
-              ) : jellyGuides.some((g) => g.slug === slug) ? (
+              ) : morning ? null : jellyGuides.some((g) => g.slug === slug) ? (
                 <GuideCard slug={slug} />
               ) : (
                 <GuideBridge slug={slug} />

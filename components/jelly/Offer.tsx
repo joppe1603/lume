@@ -92,6 +92,44 @@ function PackSelector() {
   )
 }
 
+function SetSelector() {
+  const { pack, extras, select } = useContext(Pack)
+  const solo = jellyOffer(pack)
+  const complete = jellyOffer(pack, 'both')
+  const rows: { id: JellyExtras; title: string; detail: string; price: number }[] = [
+    { id: 'none', title: 'Alleen serum', detail: 'Met je eigen reiniger en crème', price: solo.total },
+    { id: 'both', title: 'Ochtendset', detail: 'Met reinigingsmelk en dagcrème', price: complete.total },
+  ]
+  if (extras === 'milk' || extras === 'cream')
+    rows.splice(1, 0, {
+      id: extras,
+      title: 'Met ' + PRODUCTS[extras].name.toLowerCase(),
+      detail: extras === 'milk' ? 'Je gebruikt je eigen crème' : 'Je gebruikt je eigen reiniger',
+      price: jellyOffer(pack, extras).total,
+    })
+  return (
+    <fieldset className="ma-sets">
+      <legend className="sr-only">Welke combinatie wil je?</legend>
+      {rows.map((row) => (
+        <label key={row.id}>
+          <input
+            type="radio"
+            name="jelly-combination"
+            checked={row.id === extras}
+            value={row.id}
+            onChange={() => select(pack, row.id)}
+          />
+          <span>
+            <strong>{row.title}</strong>
+            <small>{row.detail}</small>
+          </span>
+          <span className="ma-set-price">€{row.price}</span>
+        </label>
+      ))}
+    </fieldset>
+  )
+}
+
 function RoutineSelector() {
   const { pack, extras, select } = useContext(Pack)
   const { selected, total, extraCost } = jellyOffer(pack, extras)
@@ -115,9 +153,13 @@ function RoutineSelector() {
           <strong>
             {selected.length
               ? selected.map((id) => PRODUCTS[id].name).join(' + ')
-              : 'Voeg reiniging of dagcrème toe'}
+              : 'Liever één product erbij?'}
           </strong>
-          <small>{selected.length ? '+ €' + extraCost + ' · Keuze aanpassen' : 'Vanaf €26'}</small>
+          <small>
+            {selected.length
+              ? '+ €' + extraCost + ' · Keuze aanpassen'
+              : 'Reinigingsmelk €26 of dagcrème €36'}
+          </small>
         </span>
         <Plus size={19} />
       </button>
@@ -181,9 +223,12 @@ function RoutineSelector() {
 }
 
 export function ProductOffer({ sales, reminders }: { sales: boolean; shared: boolean; reminders: boolean }) {
-  const { pack, extras, total, contents, perMl, volume, selected } = useOffer()
+  const { pack, extras, total, contents, perMl, volume } = useOffer()
   return (
     <>
+      <a className="ma-sequence" href="#zo-gebruik-je-het">
+        Stap 2 van 3 · Tussen reiniging en crème
+      </a>
       <div className="product-heading">
         <h1 id="product-name">Jelly Serum</h1>
         <strong aria-live="polite" aria-atomic="true">
@@ -193,15 +238,12 @@ export function ProductOffer({ sales, reminders }: { sales: boolean; shared: boo
       <p className="product-unit">
         {volume} · €{perMl} per ml{extras !== 'none' ? ' serum' : ''}
       </p>
-      <p className="product-summary">Een lichte gel met hyaluronzuur voor onder je crème.</p>
+      <p className="product-summary">Een lichte gel met hyaluronzuur en glycerine. Bevat parfum.</p>
       <div className="product-purchase">
         <PackSelector />
+        <SetSelector />
         <div data-buy-panel id="jouw-keuze">
-          {extras !== 'none' && (
-            <p className="ma-with-extras">
-              Met {selected.map((k) => PRODUCTS[k].name.toLowerCase()).join(' en ')}.
-            </p>
-          )}
+          {extras === 'both' && <p className="ma-with-extras">€4 voordeel op de twee extra’s samen.</p>}
           <OrderButton sales={sales} pack={pack} extras={extras} closedProduct />
           <p className="ma-ship">
             <a href="#levering">Bezorging inbegrepen</a> · 14 dagen bedenktijd

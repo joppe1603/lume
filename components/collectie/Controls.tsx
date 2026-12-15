@@ -5,7 +5,8 @@ import { Children, useEffect, useState, type ReactNode } from 'react'
 import type { MatchedChoice, MatchingLink } from '@/lib/collectie'
 import { jellyOffer, type JellyExtras } from '@/lib/jelly'
 import OrderButton from '@/components/jelly/OrderButton'
-import { matchesPage, searchTerms } from '@/lib/page-search'
+import { PackShot } from './Pack'
+import { matchesPage, searchTerms, type SearchPage } from '@/lib/page-search'
 
 function useSelection(field: string, ids: string[]) {
   const [selected, setSelected] = useState('')
@@ -34,11 +35,13 @@ const labelFor: Record<MatchingLink['style'], string> = {
   box: 'Ook in deze set',
   scent: 'In dezelfde geurrichting',
   part: 'In de set',
+  tone: 'Vergelijk dezelfde kleurnaam',
 }
 function MatchLine({ item: x }: { item: MatchingLink }) {
   const isPart = x.style === 'part'
   return (
     <Link href={x.href} className={'mc-match mc-match-' + x.style} prefetch={false}>
+      <PackShot photo={x.photo} />
       <span>
         {!isPart && <small>{labelFor[x.style]}</small>}
         <strong>{x.name}</strong>
@@ -110,6 +113,11 @@ export function VariantSelection({ items, makeup = false }: { items: MatchedChoi
             {v.also.map((x) => (
               <MatchLine key={x.href} item={x} />
             ))}
+            {v.also.some((x) => x.style === 'tone') && (
+              <small className="mc-tone-note">
+                Bij een andere formule kan dezelfde kleurnaam anders uitvallen.
+              </small>
+            )}
           </div>
         )}
       </div>
@@ -117,7 +125,7 @@ export function VariantSelection({ items, makeup = false }: { items: MatchedChoi
   )
 }
 
-type Row = { path: string; label: string; section: string }
+type Row = SearchPage & { section: string }
 export function Filter({ rows, children }: { rows: Row[]; children: ReactNode }) {
   const choices = Array.from(new Set(rows.map((i) => i.section)))
   const [type, select] = useSelection('soort', choices)

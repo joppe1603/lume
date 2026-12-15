@@ -19,14 +19,18 @@ import {
   productLinks,
   primaryGuide,
   related,
-  viaLabel,
   collectionPreview,
   groupItems,
 } from '@/lib/collectie'
+import { productSearchPage } from '@/lib/page-search'
+import { guidance, productGuideMeta } from '@/lib/collectie/advies'
+import { PackShot } from './Pack'
+import { Advice } from './Advice'
 import { Frame } from '@/components/jelly/Frame'
 import { BuildRoutine, Filter, VariantSelection } from './Controls'
 import { jellySalesOpen } from '@/lib/jelly-service'
 import './collectie.css'
+import './advies.css'
 
 const root = 'https://mauyi.nl'
 const title = (x: string) => x.replace(/</g, '\\u003c')
@@ -107,24 +111,21 @@ export function Categories({ home = false }: { home?: boolean }) {
           </Link>
         )}
       </nav>
+      <Link href="/keuzehulp" className="mc-finder-link" prefetch={false}>
+        <span>Wat past bij je?</span>
+        <span>Vind je product in drie stappen</span>
+        <span className="text-link">Start de keuzehulp</span>
+      </Link>
     </section>
   )
 }
-function Pack({ item }: { item: Product }) {
-  const live = installed[item.slug]
-  const i = item.photo % 16
+function Pack({ item, hero = false }: { item: Product; hero?: boolean }) {
   return (
-    <span className="mc-image">
-      {live ? (
-        <img src={'/jelly/' + live.image + '.webp'} alt="" loading="lazy" width="480" height="540" />
-      ) : (
-        <span
-          className={item.photo >= 16 ? 'mc-model mc-model-b' : 'mc-model'}
-          style={{ backgroundPosition: ((i % 4) * 100) / 3 + '% ' + (Math.floor(i / 4) * 100) / 3 + '%' }}
-          aria-hidden="true"
-        />
-      )}
-    </span>
+    <PackShot
+      photo={installed[item.slug]?.image ?? item.photo}
+      name={hero ? item.name : undefined}
+      eager={hero}
+    />
   )
 }
 function ProductCard({ item: p }: { item: Product }) {
@@ -189,6 +190,7 @@ export function MoreCare({ item }: { item: string }) {
           </ul>
         </section>
       )}
+      <Advice item={p} />
       <Guides guides={r ? [r] : []} title="In je routine" />
       <Cards title="Ook voor je gezicht" items={related(p).slice(0, 3)} />
       <Link className="text-link" href="/shop/gezicht">
@@ -250,6 +252,11 @@ export function Category({ group: g }: { group: Group }) {
       </div>
       {editorial.length > 0 && (
         <nav aria-label="Kies met hulp" className="mc-quick">
+          {collectionPreview && (
+            <Link className="text-link mc-guide-first" href={'/keuzehulp#' + g.slug}>
+              Help me kiezen
+            </Link>
+          )}
           {editorial.slice(0, 2).map((x) => (
             <Link className="text-link" key={x.slug} href={guideUrl(x)}>
               {x.title}
@@ -279,8 +286,7 @@ export function Category({ group: g }: { group: Group }) {
       )}
       <Filter
         rows={list.map((p) => ({
-          path: productUrl(p),
-          label: p.name + ' ' + viaLabel(p),
+          ...productSearchPage(p),
           section: p.section,
         }))}
       >
@@ -298,6 +304,8 @@ export function Category({ group: g }: { group: Group }) {
 export function FamilyPage({ product: p }: { product: Product }) {
   const g = departments.find((z) => z.slug === p.group)!
   const guide = primaryGuide(p)
+  const advice = guidance(p)
+  const meta = productGuideMeta(p)
   return (
     <Page>
       <Crumbs
@@ -306,14 +314,36 @@ export function FamilyPage({ product: p }: { product: Product }) {
           [productUrl(p), p.name],
         ]}
       />
+      <Schema
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': root + productUrl(p) + '#pagina',
+          url: root + productUrl(p),
+          name: p.name,
+          description: meta.description,
+          inLanguage: 'nl-NL',
+          about: { '@type': 'Thing', name: p.name },
+          isPartOf: { '@type': 'CollectionPage', name: g.title, url: root + groupUrl(g) },
+          relatedLink: [
+            ...(guide ? [root + guideUrl(guide)] : []),
+            ...(advice?.other ? [root + productUrl(advice.other)] : []),
+          ],
+        }}
+      />
       <section className="mc-detail">
-        <Pack item={p} />
+        <Pack item={p} hero />
         <div>
           <Link href={groupUrl(g) + '?soort=' + encodeURIComponent(p.section)} className="mc-kicker">
             {p.section}
           </Link>
           <h1>{p.name}</h1>
           <p>{p.intro}</p>
+          {advice && (
+            <a className="mc-link-advice" href="#keuzeadvies">
+              Gebruik en keuzeadvies
+            </a>
+          )}
           <VariantSelection items={readyChoices(p)} makeup={p.group === 'make-up'} />
           <p className="mc-note">Ontwerpvoorbeeld · Nog niet te bestellen</p>
           {guide ? (
@@ -327,8 +357,9 @@ export function FamilyPage({ product: p }: { product: Product }) {
           )}
         </div>
       </section>
+      <Advice item={p} />
       <Cards
-        items={related(p)}
+        items={related(p).filter((x) => x !== advice?.other)}
         title={
           p.group === 'minis'
             ? 'Meer uit dezelfde lijn'
@@ -341,6 +372,11 @@ export function FamilyPage({ product: p }: { product: Product }) {
                   : 'Past erbij'
         }
       />
+      <Link href={'/keuzehulp#' + g.slug} prefetch={false} className="mc-finder-link">
+        <span>Verder kijken?</span>
+        <span>{g.title}</span>
+        <span className="text-link">Help me kiezen</span>
+      </Link>
       <GroupLinks except={g.slug} />
     </Page>
   )

@@ -4,6 +4,7 @@ import { unified } from 'unified'
 import parse from 'rehype-parse'
 import sanitize, { defaultSchema } from 'rehype-sanitize'
 import stringify from 'rehype-stringify'
+import { Fragment } from 'react'
 import { Plus } from '@/components/mauyi/icons'
 import JournalArticle from '@/components/JournalArticle'
 import { notFound } from 'next/navigation'
@@ -130,6 +131,32 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
+}
+
+function MorningChoice() {
+  return (
+    <aside className="reading-serum" aria-label="Een serum voor stap twee">
+      <img
+        src="/jelly/flacon-en-doos.webp"
+        width="144"
+        height="164"
+        loading="lazy"
+        alt="Jelly Serum in een pipetflacon van 30 ml"
+      />
+      <div>
+        <span>Stap 2 · Na het reinigen</span>
+        <strong>Jelly Serum</strong>
+        <p>Een dunne laag onder je crème. Met hyaluronzuur en glycerine. Bevat parfum.</p>
+        <p>30 ml · €52 inclusief bezorging in Nederland</p>
+        <Link
+          className="action"
+          href="/products/jelly-serum?via=huidverzorging-routine-ochtend-avond#verkrijgbaar"
+        >
+          Bekijk Jelly Serum
+        </Link>
+      </div>
+    </aside>
+  )
 }
 
 function renderSection(section: Section, i: number) {
@@ -402,7 +429,19 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
             : [],
         )}
       >
-        <div className="reading-prose">{post.body.map(renderSection)}</div>
+        <div
+          className="reading-prose"
+          id={slug === 'huidverzorging-routine-ochtend-avond' ? 'ochtendstappen' : undefined}
+        >
+          {post.body.map((section, i) => (
+            <Fragment key={i}>
+              {renderSection(section, i)}
+              {slug === 'huidverzorging-routine-ochtend-avond' &&
+                section.type === 'ul' &&
+                post.body.findIndex((s) => s.type === 'ul') === i && <MorningChoice />}
+            </Fragment>
+          ))}
+        </div>
         {post.sources?.length ? (
           <aside className="reading-source" aria-label="Bronnen">
             <h2>Bronnen</h2>

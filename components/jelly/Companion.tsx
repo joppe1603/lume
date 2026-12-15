@@ -140,6 +140,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
     url: SITE_URL + product.path,
     offers: {
       '@type': 'Offer',
+      seller: { '@type': 'Organization', name: 'Clamz', url: SITE_URL + '/voorwaarden' },
       price: offer.total,
       priceCurrency: 'EUR',
       url: SITE_URL + selectionPath(pack, selected),

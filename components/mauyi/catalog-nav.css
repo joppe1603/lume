@@ -39,3 +39,4 @@
  .cn-menu .cn-build {font-size:15px}
  .cn-build .cn-thumb {width:69px;height:86px}
 }
+.cn-menu a.cn-find{display:flex;align-items:center;justify-content:center;min-height:48px;margin:12px 0;background:#112c37;color:white;font-size:15px;border-radius:3px;font-weight:500}

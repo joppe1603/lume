@@ -1,4 +1,4 @@
-import { departments, groupUrl, guideList, guideUrl } from '@/lib/collectie'
+import { departments, groupUrl, guideList, guideUrl, collectionPreview } from '@/lib/collectie'
 import { createClient } from '@supabase/supabase-js'
 import { getAllPosts } from '@/lib/journal'
 import { JELLY_URL } from '@/lib/jelly'
@@ -11,6 +11,7 @@ export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
     title: 'Collectie',
     pages: [
       { label: 'Alle categorieën', path: '/shop' },
+      ...(collectionPreview ? [{ label: 'Keuzehulp voor de hele collectie', path: '/keuzehulp' }] : []),
       ...departments.map((g) => ({
         label: g.title,
         path: groupUrl(g),
