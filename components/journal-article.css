@@ -67,3 +67,10 @@
 
 .reading-body .reading-source h2 { font: 550 16px/1.5 var(--sans); letter-spacing: 0; color: var(--ink); margin-bottom: 10px; }
 .reading-source li + li { margin-top: 8px; }
+
+
+.reading-title .reading-quick { margin-block:24px 4px;gap:10px 24px; }
+.reading-title .reading-quick .text-link {display:inline-flex;align-items:center;min-height:44px;}
+.reading-body>.label-check{margin-top:46px;}
+.reading-body>.label-check .label-panel{margin-top:23px;}
+@media (max-width:620px){.reading-title .reading-quick{margin-block:17px 0;gap:6px 16px;}.reading-title .reading-quick .action{padding-inline:19px;min-height:49px;}.reading-title .reading-quick+.reading-meta{margin-top:13px}}

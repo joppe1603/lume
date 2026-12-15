@@ -17,7 +17,7 @@ function mauyi_flow_stages() {
         'visit'=>'Bezoek', 'quiz'=>'Test afgerond', 'routine'=>'Routinekaart opgevraagd',
         'product'=>'Product bekeken', 'duo'=>'Duo bekeken', 'trio'=>'Trio bekeken',
         'milk'=>'Met melk', 'cream'=>'Met crème', 'both'=>'Beide erbij', 'share'=>'Deellink gebruikt',
-        'save'=>'Keuze lokaal bewaard','form'=>'Aanmelding bevestigd', 'checkout'=>'Door naar kassa',
+        'label'=>'Etiket gecheckt','save'=>'Keuze lokaal bewaard','form'=>'Aanmelding bevestigd', 'checkout'=>'Door naar kassa',
     ];
 }
 

@@ -39,6 +39,8 @@
   const status = panel.querySelector('#ma-copy-state')
 
   const routes = {
+    etiket: ['etiket','/ingredients#etiketcheck','Zit er al hyaluronzuur in je dagcrème? Plak de ingrediëntenlijst in onze etiketcheck. De tekst blijft op je eigen apparaat.'],
+    jelly: ['eerste-flacon','/products/jelly-serum','Zo ziet de gel eruit. Bekijk het Jelly Serum, de ingrediënten en de prijs van een flacon van 30 ml.'],
     samen: ['samen', '/products/jelly-serum?set=duo', 'Met wie deel jij je badkamerplank? Twee flacons Jelly Serum voor €94, ieder €47. Eén pakket op één adres. Bekijk het duo.'],
     trio: ['trio', '/products/jelly-serum?set=trio', 'Wie zijn de twee mensen met wie je dit serum zou delen? Drie flacons voor €132, één pakket. Ieder €44 per stuk.'],
     set: ['ochtend', '/products/jelly-serum?extra=both', 'Eerst reinigingsmelk, dan serum en daarna dagcrème. Alle drie voor €110 op één adres. Bekijk de volgorde en wat erin zit.'],

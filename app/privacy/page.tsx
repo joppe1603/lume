@@ -27,12 +27,12 @@ export default function PrivacyPage() {
               Voor het eenmalige lanceringsbericht bewaren we in WooCommerce je e-mailadres, het
               aanmeldmoment, de pagina of campagne waar je binnenkwam en het gebruikte formulier. Als je bij
               de aanmelding een aantal flacons of extra producten koos, bewaren we die selectie om je in die
-              ene e-mail naar je gekozen combinatie te verwijzen. De antwoorden op de serumtest en je
-              persoonlijke routinekaart blijven op je eigen apparaat. Je kunt je afmelden via je afmeldlink of
-              via hallo@mauyi.nl. De aanmeldingen staan apart van de eerdere Reset-wachtlijst. Bij bestelling
-              verwerkt onze WooCommerce-winkel je bestel- en adresgegevens. Voor betaling gaan de benodigde
-              betaalgegevens naar Mollie en voor bezorging delen we je aflevergegevens met onze leverancier en
-              vervoerder.
+              ene e-mail naar je gekozen combinatie te verwijzen. De tekst van je etiketcheck, de antwoorden
+              op de serumtest en je persoonlijke routinekaart blijven op je eigen apparaat. Je kunt je
+              afmelden via je afmeldlink of via hallo@mauyi.nl. De aanmeldingen staan apart van de eerdere
+              Reset-wachtlijst. Bij bestelling verwerkt onze WooCommerce-winkel je bestel- en adresgegevens.
+              Voor betaling gaan de benodigde betaalgegevens naar Mollie en voor bezorging delen we je
+              aflevergegevens met onze leverancier en vervoerder.
             </p>
           </section>
           <section>

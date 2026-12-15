@@ -278,13 +278,13 @@ const POSTS: JournalPost[] = [
   },
   {
     slug: 'huidbarriere-herstellen',
-    title: 'Je huidbarrière en een droge huid',
+    title: 'Hoe verzorg je de huidbarrière bij een droge huid?',
     date: 'Mei 2026',
     dateISO: '2026-05-20',
     category: 'Huidverzorging',
     image: '/journal-barriere.jpg',
     excerpt:
-      'Je handen voelen na het wassen strak aan, of je wangen schilferen zodra de verwarming aangaat. Wat heeft dat met de buitenste laag van je huid te maken?',
+      'Trekt je huid na het wassen? Lees wat je huidbarrière doet, hoe je mild reinigt, waar je op let bij een crème en wanneer je de huisarts belt.',
     updatedISO: '2026-12-15',
     readTime: '2 min',
     sources: [
@@ -351,9 +351,9 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Je huidbarrière en een droge huid',
+      title: 'Hoe verzorg je de huidbarrière bij een droge huid?',
       description:
-        'Je handen voelen na het wassen strak aan, of je wangen schilferen zodra de verwarming aangaat. Wat heeft dat met de buitenste laag van je huid te maken?',
+        'Trekt je huid na het wassen? Lees wat je huidbarrière doet, hoe je mild reinigt, waar je op let bij een crème en wanneer je de huisarts belt.',
     },
   },
   {
@@ -520,13 +520,13 @@ const POSTS: JournalPost[] = [
   },
   {
     slug: 'hyaluronzuur-serum-gids',
-    title: 'Wat doet een serum met hyaluronzuur?',
+    title: 'Hyaluronzuur in een serum of in je crème?',
     date: 'Juni 2026',
     dateISO: '2026-06-08',
     category: 'Ingrediënten',
     image: '/jelly/gel.webp',
     excerpt:
-      'Een druppel gel op je hand vertelt je hoe een serum aanvoelt. Het etiket vertelt je welke stoffen helpen om vocht vast te houden.',
+      'Hyaluronzuur helpt vocht vast te houden. Zit het al in je crème? Check je ingrediëntenlijst en lees wanneer je een serum onder je crème gebruikt.',
     updatedISO: '2026-12-15',
     readTime: '2 min',
     sources: [
@@ -542,7 +542,7 @@ const POSTS: JournalPost[] = [
     body: [
       {
         type: 'h2',
-        content: 'Een vochtbinder in je serum',
+        content: 'Wat doet een serum met hyaluronzuur?',
       },
       {
         type: 'p',
@@ -562,6 +562,23 @@ const POSTS: JournalPost[] = [
         type: 'p',
         content:
           'Ook Sodium PCA en Glycerin staan op het doosje. Als je een flacon vergelijkt met een andere, loont het dus om de hele lijst te lezen.',
+      },
+      {
+        type: 'h2',
+        content: 'Heb je ook een serum nodig als je crème al hyaluronzuur bevat?',
+      },
+      {
+        type: 'p',
+        content:
+          'Bevalt je crème en voelt je huid prettig aan? Dan kun je het daarbij laten. Wil je een dunne gel die je apart kunt doseren, bijvoorbeeld alleen op je wangen? Breng die vóór je crème aan. Het etiket laat zien welke ingrediënten erin zitten. De precieze hoeveelheid kun je er meestal niet uit aflezen.',
+      },
+      {
+        type: 'comparison',
+        content: {
+          text: 'Vergelijk je twee flacons met een andere inhoud? Vul de prijs, het aantal milliliters en de bezorgkosten in.',
+          href: '/hyaluronzuur-serum#prijs',
+          label: 'Bereken de prijs per ml',
+        },
       },
       {
         type: 'h2',
@@ -601,21 +618,21 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Wat doet een serum met hyaluronzuur?',
+      title: 'Hyaluronzuur in serum of crème? Check je etiket',
       description:
-        'Een druppel gel op je hand vertelt je hoe een serum aanvoelt. Het etiket vertelt je welke stoffen helpen om vocht vast te houden.',
+        'Hyaluronzuur helpt vocht vast te houden. Zit het al in je crème? Check je ingrediëntenlijst en lees wanneer je een serum onder je crème gebruikt.',
     },
     featured: true,
   },
   {
     slug: 'huidverzorging-routine-ochtend-avond',
-    title: 'Je ochtend en avond aan de wastafel',
+    title: 'Dagelijkse gezichtsverzorging voor ochtend en avond',
     date: 'Juni 2026',
     dateISO: '2026-06-10',
     category: 'Routine',
     image: '/jelly/aanbrengen.webp',
     excerpt:
-      'Je hebt een reiniger, serum en crème voor je staan. In welke volgorde pak je ze, en wat doe je in de ochtend anders dan ’s avonds?',
+      'Na het reinigen komt je serum, dan je crème en overdag je zonbescherming. Bekijk de volgorde voor ochtend en avond en bewaar je eigen routinekaart.',
     updatedISO: '2026-12-15',
     readTime: '2 min',
     sources: [
@@ -646,6 +663,18 @@ const POSTS: JournalPost[] = [
         type: 'p',
         content:
           'Soms gaan producten onder foundation rollen. Probeer dan eerst wat minder serum of neem wat meer tijd tussen de lagen. Houd de aanbevolen hoeveelheid zonnebrand aan.',
+      },
+      {
+        type: 'h2',
+        content: 'Welke stap komt vóór je make-up?',
+      },
+      {
+        type: 'comparison',
+        content: {
+          text: 'Zonnebrand is de laatste stap van je ochtendverzorging. Daarna kun je make-up aanbrengen. Komen er kleine rolletjes mee met je foundation?',
+          href: '/hyaluronzuur-serum/onder-make-up',
+          label: 'Bekijk wat je per laag kunt aanpassen',
+        },
       },
       {
         type: 'h2',
@@ -694,9 +723,9 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Je ochtend en avond aan de wastafel',
+      title: 'Dagelijkse gezichtsverzorging voor ochtend en avond',
       description:
-        'Je hebt een reiniger, serum en crème voor je staan. In welke volgorde pak je ze, en wat doe je in de ochtend anders dan ’s avonds?',
+        'Na het reinigen komt je serum, dan je crème en overdag je zonbescherming. Bekijk de volgorde voor ochtend en avond en bewaar je eigen routinekaart.',
     },
   },
   {
@@ -1443,13 +1472,13 @@ const POSTS: JournalPost[] = [
   },
   {
     slug: 'acne-littekens-verminderen',
-    title: 'Een vlekje of een litteken na acne?',
+    title: 'Is het een acnelitteken of een vlekje?',
     date: 'Juni 2026',
     dateISO: '2026-06-02',
     category: 'Huidverzorging',
     image: '/journal-acne-littekens.jpg',
     excerpt:
-      'Als een puistje verdwenen is, kan er een andere kleur of een klein putje achterblijven. Dat verschil maakt uit voor wat je van een verzorgingsproduct mag verwachten.',
+      'Na acne kan een vlakke verkleuring of een putje achterblijven. Lees wat dat verschil betekent, wat een serum kan doen en wanneer je advies vraagt.',
     updatedISO: '2026-12-15',
     readTime: '2 min',
     sources: [
@@ -1523,9 +1552,9 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Een vlekje of een litteken na acne?',
+      title: 'Acnelittekens of vlekjes na acne? Zo zie je het verschil',
       description:
-        'Als een puistje verdwenen is, kan er een andere kleur of een klein putje achterblijven. Dat verschil maakt uit voor wat je van een verzorgingsproduct mag verwachten.',
+        'Na acne kan een vlakke verkleuring of een putje achterblijven. Lees wat dat verschil betekent, wat een serum kan doen en wanneer je advies vraagt.',
     },
   },
   {

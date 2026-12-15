@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Frame, GuideCard } from './jelly/Store'
+import LabelCheck from './mauyi/LabelCheck'
 import GuideBridge from './mauyi/GuideBridge'
 import { jellyGuides } from '@/lib/jelly'
 import type { getAllPosts } from '@/lib/journal'
@@ -34,6 +35,9 @@ export default function JournalArticle({
   related,
   children,
 }: ArticleProps) {
+  const hyaluron = slug === 'hyaluronzuur-serum-gids'
+  const morning = slug === 'huidverzorging-routine-ochtend-avond'
+  const barrier = slug === 'huidbarriere-herstellen'
   return (
     <Frame>
       <main className="reading">
@@ -58,6 +62,33 @@ export default function JournalArticle({
               <p className="reading-label">{category}</p>
               <h1>{title}</h1>
               <p className="lead">{excerpt}</p>
+              {hyaluron && (
+                <div className="action-row reading-quick">
+                  <a href="#etiketcheck" className="action">
+                    Check mijn etiket
+                  </a>
+                  <Link className="text-link" href="/hyaluronzuur-serum#vergelijken">
+                    Vergelijk acht formules
+                  </Link>
+                </div>
+              )}
+              {morning && (
+                <div className="action-row reading-quick">
+                  <Link href="/serumtest" className="action">
+                    Maak mijn routinekaart
+                  </Link>
+                  <a className="text-link" href="#sectie-0">
+                    Bekijk de volgorde
+                  </a>
+                </div>
+              )}
+              {barrier && (
+                <div className="action-row reading-quick">
+                  <Link className="text-link" href="/ingredients#etiketcheck">
+                    Herken parfum op je etiket
+                  </Link>
+                </div>
+              )}
               <p className="reading-meta">
                 {date} <span aria-hidden="true">·</span> {readTime} lezen
               </p>
@@ -94,7 +125,21 @@ export default function JournalArticle({
             </aside>
             <div className="reading-body">
               {children}
-              {jellyGuides.some((g) => g.slug === slug) ? (
+              {hyaluron && <LabelCheck />}
+              {barrier ? (
+                <aside className="reading-bridge">
+                  <h2>Liever zonder parfum?</h2>
+                  <p>
+                    Het Jelly Serum bevat parfum. In de vergelijking kun je de producten laten zien die hun
+                    fabrikant als parfumvrij beschrijft.
+                  </p>
+                  <div className="action-row">
+                    <Link className="action action-outline" href="/hyaluronzuur-serum#vergelijken">
+                      Vergelijk op geur
+                    </Link>
+                  </div>
+                </aside>
+              ) : jellyGuides.some((g) => g.slug === slug) ? (
                 <GuideCard slug={slug} />
               ) : (
                 <GuideBridge slug={slug} />

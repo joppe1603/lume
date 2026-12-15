@@ -31,6 +31,7 @@ const steps = new Set([
   'quiz',
   'routine',
   'share',
+  'label',
   'save',
   'form',
   'checkout',

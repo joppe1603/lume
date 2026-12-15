@@ -1,0 +1,26 @@
+.label-check {min-width:0;scroll-margin-top:12px}
+.reading-prose .label-check {margin:36px 0 42px;}
+.reading-prose .label-check h2 {margin:0 0 18px;font-size:clamp(34px,3vw,49px)}
+.label-panel{background:#edf4f7;padding:clamp(20px,3vw,34px);font:400 16px/1.53 var(--sans);min-width:0;}
+.label-panel label,.label-examples span{display:block;width:100%;margin-bottom:5px;font-weight:550;font-size:15px}
+.label-examples{display:flex;flex-wrap:wrap;gap:4px 15px;margin-block:21px;}
+.label-examples span{margin-bottom:0}
+.label-examples button{font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.label-examples button[aria-pressed=true]{font-weight:600;text-decoration-thickness:2px}
+.label-panel textarea{width:100%;display:block;padding:14px;font:400 16px/1.48 var(--sans);resize:vertical;min-height:115px;color:var(--ink);background:white;border:1px solid #6f8790;border-radius:3px}
+.label-help{font-size:14px;line-height:1.55;color:#425963;margin-top:8px}
+.label-tools,.label-links{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.label-tools .action{min-height:50px;padding:12px 19px;}
+.label-tools button:disabled{background:#46616f;color:white;opacity:1;cursor:default}
+.label-tools .text-link,.label-links .text-link{min-height:44px;display:inline-flex;align-items:center}
+.label-panel details{font-size:15px;line-height:1.55;border-top:1px solid #bdcdd2;margin:25px 0 -7px}
+.label-panel details summary{min-height:46px;font-weight:550;display:flex;align-items:center;gap:12px;padding:13px 0;}
+.label-panel details summary::after{content:'+';font-size:21px}
+.label-panel details[open] summary::after{content:'−'}
+.label-panel details p{margin:0 0 13px}
+.label-result {background:var(--paper);margin:23px 0 0;padding:20px}
+.label-result dl{margin:18px 0 13px}
+.label-result dl div{display:grid;grid-template-columns:1fr 1.4fr;gap:4px 18px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.label-result dt{font-weight:550}
+@media(max-width:600px){.label-result dl div{grid-template-columns:1fr;gap:2px}.label-panel{padding:18px}.label-links{gap:4px;margin-top:8px}.label-tools{gap:5px 15px}.label-examples{gap:2px 14px}.label-panel .text-link{font-size:14px}.label-check .label-result{padding:16px 13px}.label-examples button{font-size:14px}}
+@media(max-width:370px){.label-panel{padding:15px}.label-tools .action{padding-inline:13px;}.label-tools{gap:4px 12px}.label-tools button{font-size:15px}.label-examples{gap:1px 12px}}

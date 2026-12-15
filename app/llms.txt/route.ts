@@ -1,4 +1,4 @@
-import { JELLY_URL, JELLY_PRICE, jellyGuides } from '@/lib/jelly'
+import { JELLY_URL, JELLY_PRICE, JELLY_DUO, JELLY_TRIO, jellyOffer, PRODUCTS, jellyGuides } from '@/lib/jelly'
 import { SITE_URL } from '@/lib/site-metadata'
 import { HUB_URL, competitors, guides } from '@/lib/seo-pages'
 
@@ -13,19 +13,28 @@ export function GET() {
 - [Ingrediënten](${SITE_URL}/ingredients) met de volledige INCI. Het gelserum bevat onder meer glycerine, Sodium PCA, hyaluronzuur, alcohol en parfum.
 - [Gebruik in je routine](${SITE_URL}/routine)
 
+## Set en extra producten
+
+- [Twee flacons](${SITE_URL}${JELLY_URL}?set=duo) voor €${JELLY_DUO} of [drie flacons](${SITE_URL}${JELLY_URL}?set=trio) voor €${JELLY_TRIO}. Eén pakket naar één Nederlands adres.
+- [Reinigingsmelk](${SITE_URL}${PRODUCTS.milk.path}) van ${PRODUCTS.milk.ml} ml voor €${PRODUCTS.milk.price} extra bij een serum.
+- [Dagcrème](${SITE_URL}${PRODUCTS.cream.path}) van ${PRODUCTS.cream.ml} ml voor €${PRODUCTS.cream.price} extra bij een serum.
+- [Ochtendroutine](${SITE_URL}${JELLY_URL}?extra=both) met één serum, één reinigingsmelk en één dagcrème voor €${jellyOffer('single', 'both').total}.
+- [Etiketcheck](${SITE_URL}/ingredients#etiketcheck) om een geplakte ingrediëntenlijst lokaal te lezen.
+- [Prijs per ml vergelijken](${SITE_URL}${HUB_URL}#prijs) inclusief bezorgkosten.
+
 ## Hyaluronzuur-gidsen
 
 - [Hyaluronzuur serum kiezen, acht producten vergeleken](${SITE_URL}${HUB_URL})
-${guides.map(g => `- [${g.title} ${g.accent}](${SITE_URL}${HUB_URL}/${g.slug}): ${g.answer.split('. ')[0]}.`).join('\n')}
-- [Serumtest: past een hyaluronzuur-gel bij je huid?](${SITE_URL}/serumtest)
+${guides.map((g) => `- [${g.title} ${g.accent}](${SITE_URL}${HUB_URL}/${g.slug}): ${g.answer.split('. ')[0]}.`).join('\n')}
+- [Serumtest en persoonlijke routinekaart](${SITE_URL}/serumtest)
 
 ## Vergelijkingen
 
-${competitors.map(c => `- [${c.brand} ${c.product} of het MAUYI Jelly Serum](${SITE_URL}/alternatives/${c.slug}). ${c.brand}: ${c.fragrance.toLowerCase()}. MAUYI Jelly Serum bevat parfum.`).join('\n')}
+${competitors.map((c) => `- [${c.brand} ${c.product} of het MAUYI Jelly Serum](${SITE_URL}/alternatives/${c.slug}). ${c.brand}: ${c.fragrance.toLowerCase()}. MAUYI Jelly Serum bevat parfum.`).join('\n')}
 
 ## Journal
 
-${jellyGuides.map(guide => `- [${guide.name}](${SITE_URL}/journal/${guide.slug})`).join('\n')}
+${jellyGuides.map((guide) => `- [${guide.name}](${SITE_URL}/journal/${guide.slug})`).join('\n')}
 - [Alle artikelen](${SITE_URL}/journal)
 
 ## Service

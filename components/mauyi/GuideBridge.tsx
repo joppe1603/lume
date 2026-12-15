@@ -30,10 +30,10 @@ export default function GuideBridge({ slug }: { slug: string }) {
       <h2>{title}</h2>
       <p>{guide ? guide.answer : 'Vergelijk acht producten op formule, textuur en geur.'}</p>
       <div className="action-row">
-        <Link className="action action-outline" href={href + '?via=journal-' + slug}>
+        <Link className="action action-outline" href={href}>
           Lees de gids
         </Link>
-        <Link className="text-link" href={'/serumtest?via=journal-' + slug}>
+        <Link className="text-link" href="/serumtest">
           Doe de serumtest
         </Link>
       </div>

@@ -3,7 +3,7 @@
 defined('ABSPATH') || exit;
 
 function mauyi_interest_assets() {
-    $version = '1.5.0';
+    $version = '1.5.1';
     wp_enqueue_style('mauyi-interest', plugins_url('mauyi-interest.css', __FILE__), [], $version);
     wp_enqueue_script('mauyi-interest', plugins_url('mauyi-interest.js', __FILE__), [], $version, true);
 }
@@ -142,6 +142,8 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
                 <p>Geef elke post een eigen naam, bijvoorbeeld ‘ochtend’ of ‘geltextuur’. Gebruik alleen de campagnenaam, zonder persoonsgegevens.</p>
                 <div class="ma-builder">
                     <div class="ma-presets" role="group" aria-label="Campagnevoorbeelden">
+                        <button type="button" data-route="etiket">Etiketcheck</button>
+                        <button type="button" data-route="jelly">Eerste flacon</button>
                         <button type="button" data-route="samen">Samen bestellen</button>
                         <button type="button" data-route="trio">Trio</button>
                         <button type="button" data-route="set">Hele routine</button>
@@ -164,7 +166,7 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
                         <select id="ma-path">
                             <?php foreach (['/' => 'Homepage', '/products/jelly-serum' => 'Jelly Serum', '/products/jelly-serum?set=duo' => 'Duo met twee flacons',
                                 '/products/jelly-serum?set=trio'=>'Trio met drie flacons',
-                                '/products/jelly-serum?extra=both'=>'Complete set', '/#jouw-routine'=>'Wat heb je al in huis?',
+                                '/products/jelly-serum?extra=both'=>'Complete set', '/ingredients#etiketcheck'=>'Etiketcheck', '/#jouw-routine'=>'Wat heb je al in huis?',
                                 '/products/reinigingsmelk'=>'Reinigingsmelk', '/products/dagcreme'=>'Dagcrème',
                                 '/products/jelly-serum?extra=milk'=>'Serum met reinigingsmelk', '/products/jelly-serum?extra=cream'=>'Serum met dagcrème', '/products/jelly-serum#verkrijgbaar' => 'Direct naar de keuze', '/products/jelly-serum#zo-gebruik-je-het' => 'Serum aanbrengen', '/products/jelly-serum#formule' => 'Etiket en geur', '/serumtest' => 'Serumtest', '/routine' => 'Routine', '/ingredients' => 'Ingrediënten', '/journal' => 'Journal', '/hyaluronzuur-serum/onder-make-up' => 'Serum onder make-up', '/hyaluronzuur-serum/ochtend-of-avond' => 'Ochtend of avond', '/hyaluronzuur-serum#prijs' => 'Prijsvergelijker', '/hyaluronzuur-serum' => 'Serums vergelijken'] as $path => $label) : ?>
                                 <option value="<?php echo esc_attr($path); ?>"><?php echo esc_html($label); ?></option>

@@ -107,7 +107,7 @@ function SavedEmail({ pack, extras }: Selection) {
     }
   }
   return (
-    <details className="saved-email">
+    <details className="saved-email" data-private>
       <summary>Mail me mijn keuze morgen</summary>
       {token ? (
         <p role="status">

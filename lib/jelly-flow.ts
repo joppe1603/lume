@@ -14,6 +14,7 @@ type Stage =
   | 'cream'
   | 'both'
   | 'share'
+  | 'label'
   | 'save'
   | 'form'
   | 'checkout'

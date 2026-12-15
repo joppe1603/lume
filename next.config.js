@@ -33,6 +33,14 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Keep public pages on one host. Payment, API and admin requests must
+      // retain their original host, body and first-party session cookies.
+      {
+        source: '/:page((?!api(?:/|$)|kassa(?:/|$)|admin(?:/|$)|_next(?:/|$)|\\.well-known(?:/|$)).*)',
+        has: [{ type: 'host', value: 'www\\.mauyi\\.nl' }],
+        destination: 'https://mauyi.nl/:page',
+        permanent: true,
+      },
       ...Object.entries({
         'hoe-te-gebruiken': 'retinol-beginners-gids',
         'voor-beginners': 'retinol-beginners-gids',

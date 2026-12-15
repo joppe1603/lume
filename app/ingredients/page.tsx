@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
+import LabelCheck from '@/components/mauyi/LabelCheck'
 import Editorial from '@/components/jelly/Editorial'
 import { JELLY_INCI } from '@/lib/jelly'
 import { Plus } from '@/components/mauyi/icons'
 
 export const metadata = pageMetadata(
   '/ingredients',
-  'Ingrediënten van het Jelly Serum en de volledige INCI-lijst',
-  'Lees welke ingrediënten vocht helpen vasthouden, waar de geltextuur vandaan komt en welke geurstoffen er in het MAUYI Jelly Serum zitten.',
+  'Ingrediënten Jelly Serum en INCI-check voor je etiket',
+  'Plak de INCI-lijst van je crème of serum en herken hyaluronzuur, parfum en glycerine. Bekijk ook de ingrediënten van MAUYI Jelly Serum.',
   '/jelly/druppel.webp',
 )
 
@@ -51,6 +52,7 @@ export default function Page() {
       alt="Een druppel gel aan het uiteinde van een pipet"
       actions={
         <nav className="story-nav" aria-label="Op deze pagina">
+          <a href="#etiketcheck">Check je eigen etiket</a>
           <a href="#uitleg">Uitleg per ingrediënt</a>
           <a href="#inci">Volledige INCI-lijst</a>
         </nav>
@@ -58,6 +60,7 @@ export default function Page() {
       product="ingredients"
       next={{ href: '/science', label: 'Hoe ontstaat de gel?' }}
     >
+      <LabelCheck />
       <section id="uitleg">
         <h2>Van glycerine tot patchoeli</h2>
         <div className="accordions">
