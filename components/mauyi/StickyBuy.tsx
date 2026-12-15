@@ -43,7 +43,28 @@ export default function StickyBuy({ sales, via, href }: { sales: boolean; via: s
         </small>
       </span>
       {sales || href ? (
-        <a className="action" href={href || JELLY_URL + '?via=' + via + '-balk#verkrijgbaar'}>
+        <a
+          className="action"
+          href={href || JELLY_URL + '?via=' + via + '-balk#verkrijgbaar'}
+          onClick={(event) => {
+            if (!href || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+            const choice = document.querySelector<HTMLElement>(href + ' .pack-selector')
+            const title = document.querySelector(href + ' .product-heading')
+            const panel = document.querySelector(href + ' [data-buy-panel]')
+            const action = panel?.querySelector('.signup-success, button[type="submit"]')
+            if (!title || !choice || !action) return
+            // Keep the selected quantity and the action in view on a short screen.
+            const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 82
+            const bottom = action.getBoundingClientRect().bottom + 14 - window.innerHeight
+            if (bottom <= title.getBoundingClientRect().top - inset) return
+            event.preventDefault()
+            const checked = choice.querySelector<HTMLInputElement>('input:checked')
+            const start = choice.getBoundingClientRect().top - inset
+            const limit = (checked || choice).getBoundingClientRect().top - inset
+            window.scrollBy({ top: Math.min(Math.max(start, bottom), limit) })
+            checked?.focus({ preventScroll: true })
+          }}
+        >
           {sales ? 'Bestellen' : 'Geef me een seintje'}
         </a>
       ) : (

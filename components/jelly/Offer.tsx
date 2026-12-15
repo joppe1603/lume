@@ -133,27 +133,29 @@ export function ProductOffer({ sales, shared }: { sales: boolean; shared: boolea
           : 'Een lichte gel voor onder je crème. Hyaluronzuur, glycerine en Sodium PCA helpen je huid vocht vast te houden.'}
       </p>
       <p className="product-delivery">Inclusief btw en bezorging in Nederland</p>
-      <div className="product-purchase" data-buy-panel>
+      <div className="product-purchase">
         <PackSelector />
-        {sales ? (
-          <PaymentChoice sales />
-        ) : (
-          <>
-            <h2>Binnenkort verkrijgbaar</h2>
-            <InterestForm
-              intro="Je krijgt één e-mail zodra je kunt bestellen. Je zit nergens aan vast."
-              pack={pack}
-            />
-            <details className="ma-preview-buy" id="proefbestelling">
-              <summary>
-                Probeer de checkout met testgegevens
-                <Plus />
-              </summary>
-              <p>Deze proef gebruikt testgegevens. Er wordt niets afgeschreven of verzonden.</p>
-              <PaymentChoice sales={false} />
-            </details>
-          </>
-        )}
+        <div data-buy-panel>
+          {sales ? (
+            <PaymentChoice sales />
+          ) : (
+            <>
+              <h2>Binnenkort verkrijgbaar</h2>
+              <InterestForm
+                intro="Je krijgt één e-mail zodra je kunt bestellen. Je zit nergens aan vast."
+                pack={pack}
+              />
+              <details className="ma-preview-buy" id="proefbestelling">
+                <summary>
+                  Probeer de checkout met testgegevens
+                  <Plus />
+                </summary>
+                <p>Deze proef gebruikt testgegevens. Er wordt niets afgeschreven of verzonden.</p>
+                <PaymentChoice sales={false} />
+              </details>
+            </>
+          )}
+        </div>
         {duo && <ShareDuo label={shared ? 'Deel het duo' : 'Vraag iemand om samen te bestellen'} />}
       </div>
     </>
