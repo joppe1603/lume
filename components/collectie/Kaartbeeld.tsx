@@ -1,6 +1,6 @@
 'use client'
 
-import { designViews } from '@/lib/collectie/atelier'
+import { designViews, studioViews } from '@/lib/collectie/atelier'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { pictureSrc } from '@/lib/collectie/beeld'
@@ -16,6 +16,7 @@ type Props = { href: string; photo: string; label: string; children: ReactNode }
 
 export function Kaartbeeld({ href, photo, label, children }: Props) {
   const design = photo.startsWith('/ontwerpen/')
+  const front = studioViews(photo, label)[0]
   const title = design ? 'Verpakkingsontwerp van MAUYI ' + label : 'MAUYI ' + label
   const alternate = design
     ? designViews(photo, label).find((view) => view.title === 'In het licht')
@@ -59,10 +60,17 @@ export function Kaartbeeld({ href, photo, label, children }: Props) {
     >
       <span
         className={'mc-image ' + (design ? 'mc-printed' : 'mc-original')}
-        data-photo={design ? 'ontwerp' : photo}
+        data-photo={front ? 'studio' : design ? 'ontwerp' : photo}
         aria-hidden="true"
       >
-        <img src={pictureSrc(photo)} alt={title} loading="lazy" decoding="async" width={696} height={870} />
+        <img
+          src={front?.src ?? pictureSrc(photo)}
+          alt={front?.alt ?? title}
+          loading="lazy"
+          decoding="async"
+          width={front ? 1500 : 696}
+          height={front ? 1990 : 870}
+        />
         {alternate && (image === 'loading' || image === 'ready') && (
           <span className="mc-second-view" data-visible={active && image === 'ready'}>
             <img

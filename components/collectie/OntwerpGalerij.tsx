@@ -1,6 +1,6 @@
 'use client'
 
-import { designViews } from '@/lib/collectie/atelier'
+import { designViews, studioViews } from '@/lib/collectie/atelier'
 import {
   useRef,
   useState,
@@ -14,7 +14,7 @@ import type { MatchingLink } from '@/lib/collectie'
 import { PackShot } from './Pack'
 import './ontwerp-galerij.css'
 
-type Photo = { src: string; title: string; alt: string }
+type Photo = { src: string; title: string; alt: string; studio?: true }
 type View = Photo | { title: string; inside: MatchingLink[] }
 type Props = {
   photo: string
@@ -39,12 +39,12 @@ function Picture({ view, thumb = false }: { view: View; thumb?: boolean }) {
     )
   }
   return (
-    <span className="mc-image mc-printed" data-photo="ontwerp">
+    <span className="mc-image mc-printed" data-photo={view.studio ? 'studio' : 'ontwerp'}>
       <img
         src={view.src}
         alt={thumb ? '' : view.alt}
-        width={696}
-        height={870}
+        width={view.studio ? 1500 : 696}
+        height={view.studio ? 1990 : 870}
         draggable={false}
         loading={thumb ? 'lazy' : 'eager'}
         fetchPriority={thumb ? 'low' : 'high'}
@@ -58,8 +58,10 @@ type Gesture = { id: number; x: number; y: number; sx: number; sy: number }
 
 export default function OntwerpGalerij({ photo, name, label, inside, extra }: Props) {
   const product = [name, label].filter(Boolean).join(' · ')
+  const studio = studioViews(photo, product)
   const views: View[] = [
-    { src: photo, title: 'Verpakking', alt: 'MAUYI-verpakkingsontwerp voor ' + product },
+    ...studio,
+    { src: photo, title: studio.length ? 'Ontwerp' : 'Verpakking', alt: 'MAUYI-verpakkingsontwerp voor ' + product },
     ...designViews(photo, product, inside.length > 0),
   ]
   if (extra) views.splice(views[views.length - 1].title === 'Etiket' ? views.length - 1 : views.length, 0, extra)
@@ -72,6 +74,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
   const drag = useRef<Gesture | null>(null)
   const suppressClick = useRef(false)
   const view = views[active] || views[0]
+  const original = 'studio' in view && view.studio
   const number = active + 1 + ' / ' + views.length
   const labelNow = view.title + ', ' + (active + 1) + ' van ' + views.length
   const src = 'src' in view ? view.src : photo
@@ -162,6 +165,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
   return (
     <div
       className="mc-photos mg-gallery"
+      data-studio={studio.length ? 'true' : undefined}
       role="region"
       aria-label={'Productbeelden van ' + product}
       onKeyDown={onKey}
@@ -171,7 +175,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
         type="button"
         ref={stage}
         aria-haspopup="dialog"
-        aria-label={'Vergroot het ontwerp van ' + product + ' · ' + view.title}
+        aria-label={'Vergroot ' + (original ? 'de foto' : 'het ontwerp') + ' van ' + product + ' · ' + view.title}
         style={{ '--mc-blur': 'url("' + src + '")' } as CSSProperties}
         {...gestures}
         onClick={open}
@@ -181,7 +185,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
           <Zoom size={20} />
         </span>
         <span className="mg-count" aria-hidden="true">
-          {number}
+          {studio.length ? view.title + ' · ' + number : number}
         </span>
         <span className="sr-only" aria-live="polite" aria-atomic="true">
           {labelNow}
@@ -204,7 +208,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
       <dialog
         className="mc-viewer mg-view"
         ref={viewer}
-        aria-label={'Ontwerp van ' + product}
+        aria-label={'Productbeelden van ' + product}
         onClick={dismiss}
         onClose={() => {
           setZoom(false)
@@ -214,7 +218,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
         <div className="mg-top">
           <span>
             {product}
-            <small>Ontwerp</small>
+            <small>{original ? 'Verpakking' : 'Ontwerp'}</small>
           </span>
           <button type="button" aria-label="Vergroting sluiten" onClick={() => viewer.current?.close()}>
             <Close />

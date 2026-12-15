@@ -1,4 +1,5 @@
 import { designFile } from '@/lib/collectie/beeld'
+import { studioViews } from '@/lib/collectie/atelier'
 import Link from 'next/link'
 import { type ReactNode } from 'react'
 import {
@@ -339,6 +340,7 @@ export function FamilyPage({ product: p }: { product: Product }) {
   const guide = primaryGuide(p)
   const advice = guidance(p)
   const meta = productGuideMeta(p)
+  const mainPhoto = designFile(p)
   return (
     <Page>
       <Crumbs
@@ -353,7 +355,7 @@ export function FamilyPage({ product: p }: { product: Product }) {
           '@type': 'WebPage',
           '@id': root + productUrl(p) + '#pagina',
           url: root + productUrl(p),
-          image: root + designFile(p),
+          image: root + (studioViews(mainPhoto, p.name)[0]?.src ?? mainPhoto),
           name: p.name,
           description: meta.description,
           inLanguage: 'nl-NL',
