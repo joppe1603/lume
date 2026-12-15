@@ -20,6 +20,8 @@ type Stage =
 function channel() {
   const tag = entryVia() || ''
   if (tag === 'gedeeld' || tag.startsWith('gedeeld-')) return 'shared'
+  const creative = /^lancering-([ab])-(single|duo|trio)-(none|milk|cream|both)$/.exec(tag)
+  if (creative) return 'launch-' + creative[1]
   if (tag.startsWith('lancering')) return 'launch'
   const first = tag.split('-')[0]
   if (first === 'ig') return 'instagram'

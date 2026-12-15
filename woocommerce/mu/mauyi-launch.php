@@ -18,57 +18,116 @@ function mauyi_launch_segment($pack, $extras) {
     $key = ($pack ?: 'single').'-'.($extras ?: 'none');
     return isset(mauyi_launch_options()[$key]) ? $key : '';
 }
-function mauyi_launch_message($key) {
+// Two distinct creatives, the same offer, subject and preview line per selection.
+// URLs contain a campaign and product code only. Never include a subscriber ID.
+function mauyi_launch_message($key, $variant = 'a') {
     $choice = mauyi_launch_options()[$key] ?? null;
-    if (!$choice) return null;
+    if (!$choice || !in_array($variant, ['a','b'], true)) return null;
     $pack = $choice['pack'];
     $extra = $choice['extras'];
     $qty = MAUYI_JELLY_PACKS[$pack]['quantity'];
-    $total = mauyi_basket_total($pack,$extra);
+    $total = mauyi_basket_total($pack, $extra);
+    $price = MAUYI_JELLY_PACKS[$pack]['unit'];
+    $saved = MAUYI_PRODUCTS[MAUYI_JELLY_SKU]['base'] * $qty - $total;
+    foreach (MAUYI_ADDONS[$extra] as $sku=>$_) $saved += MAUYI_PRODUCTS[$sku]['base'];
     $split = $total/2;
     $which = $extra === 'none' ? $pack : $extra;
-    $action = $which === 'single' ? 'lancering' : 'lancering-'.$which;
     $args = [];
     if ($qty > 1) $args['set'] = $pack;
     if ($extra !== 'none') $args['extra'] = $extra;
-    $args['via'] = $action;
+    $args['via'] = 'lancering-'.$variant.'-'.$key;
     $link = 'https://mauyi.nl/products/jelly-serum?'.http_build_query($args);
-    $serum = ($qty === 1 ? 'één flacon' : ($qty === 2 ? 'twee flacons' : 'drie flacons')).' Jelly Serum van 30 ml';
-    $addition = ['none'=>'','milk'=>' en één reinigingsmelk van 190 ml','cream'=>' en één dagcrème van 50 ml',
-        'both'=>', één reinigingsmelk van 190 ml en één dagcrème van 50 ml'][$extra];
     $subject = [
-        'single'=>'Het MAUYI Jelly Serum is er',
-        'duo'=>'Het Jelly Serum voor twee is er',
-        'trio'=>'Het Jelly Serum voor drie is er',
-        'milk'=>'Je Jelly Serum met reinigingsmelk is er',
-        'cream'=>'Je Jelly Serum met dagcrème is er',
+        'single'=>'Je kunt het Jelly Serum nu bestellen',
+        'duo'=>'Jelly voor twee, met wie deel jij?',
+        'trio'=>'Drie keer Jelly, €'.$price.' per flacon',
+        'milk'=>'Je Jelly Serum en reinigingsmelk zijn er',
+        'cream'=>'Je Jelly Serum en dagcrème zijn er',
         'both'=>'Je ochtendroutine van MAUYI is er',
     ][$which];
-    $headline = [
-        'single'=>'Een lichte gel onder je crème',
-        'duo'=>'Ieder een eigen flacon',
-        'trio'=>'Drie flacons, één pakket',
-        'milk'=>'Eerst de melk, dan de gel',
-        'cream'=>'Serum eerst, crème erover',
-        'both'=>'Van reiniging tot dagcrème',
+    $preheader = $choice['label'].' voor €'.$total.'. Bezorging in Nederland is inbegrepen.';
+    $title = [
+        'single'=>['Hallo,','Jelly.'],
+        'duo'=>['Jelly voor','twee.'],
+        'trio'=>['Drie keer','Jelly.'],
+        'milk'=>['Melk &','Jelly.'],
+        'cream'=>['Jelly &','crème.'],
+        'both'=>['Goedemorgen,','Jelly.'],
     ][$which];
-    $use = [
-        'single'=>'Je kunt het Jelly Serum nu bestellen. Reinig je gezicht en verdeel een dun laagje gel met je vingertoppen. Gebruik daarna je eigen crème.',
-        'duo'=>'Het duo is verkrijgbaar. Samen bestellen? Eén van jullie betaalt en ontvangt beide flacons. Dat komt neer op €47 per persoon.',
-        'trio'=>'Het trio is verkrijgbaar. Bestel je met z’n drieën, dan betaalt ieder €44 per flacon. Eén van jullie rekent af en ontvangt het pakket.',
-        'milk'=>'Je combinatie is verkrijgbaar. Masseer de reinigingsmelk zacht in, spoel af met water en dep je gezicht droog. Verdeel daarna een dun laagje Jelly Serum over je huid.',
-        'cream'=>'Je combinatie is verkrijgbaar. Verdeel de gel dun over je gezicht. Zodra de gel niet meer nat aanvoelt, breng je de dagcrème aan.',
-        'both'=>'Je complete set is verkrijgbaar. Spoel de reinigingsmelk af met water, dep je gezicht droog en breng het serum aan. Eindig met de dagcrème en je eigen zonbescherming.',
+    $pitch = [
+        'single'=>'Een lichte gel met hyaluronzuur voor onder je crème.',
+        'duo'=>'Eén voor jou, één voor wie jij wilt. Ieder een eigen flacon voor €'.$price.'.',
+        'trio'=>'Bestel samen voor €'.$price.' per flacon. Alle drie in één pakket.',
+        'milk'=>'De melk spoel je af. De lichte gel mag blijven.',
+        'cream'=>'Een dun laagje gel met hyaluronzuur, met daarover een zachte dagcrème.',
+        'both'=>'Reinig je huid, verdeel de gel en sluit af met dagcrème. Drie stappen in één set.',
     ][$which];
-    $order = 'Je krijgt '.$serum.$addition.' voor €'.$total.', inclusief bezorging op één Nederlands adres.';
-    if ($extra === 'both') $order .= ' Het voordeel van €4 op de melk en de crème is al verrekend.';
+    $caption = [
+        'single'=>'Jelly Serum · 30 ml', 'duo'=>'Jelly Serum · 2 × 30 ml',
+        'trio'=>'Jelly Serum · 3 × 30 ml', 'milk'=>'Jelly Serum + reinigingsmelk',
+        'cream'=>'Jelly Serum + dagcrème', 'both'=>'Reinigingsmelk, serum en crème',
+    ][$which];
+    if ($qty > 1 && $extra !== 'none') {
+        $pitch = $qty.' serums met '.['milk'=>'één reinigingsmelk','cream'=>'één dagcrème','both'=>'één reinigingsmelk en één dagcrème'][$extra].'.';
+        $caption = $qty.' × Jelly Serum · 30 ml per flacon';
+    }
+    $headline = implode(' ', $title);
+    $short = [
+        'single'=>'Shop Jelly Serum','duo'=>'Shop het duo','trio'=>'Shop het trio',
+        'milk'=>'Shop de set','cream'=>'Shop de set','both'=>'Shop de routine',
+    ][$which];
+    $cta = $short.' · €'.$total;
+    $lines = [];
+    foreach (mauyi_basket($pack,$extra) as $sku=>$line) {
+        $label = [MAUYI_JELLY_SKU=>'Jelly Serum', 'MAU-MILK-190'=>'Reinigingsmelk', 'MAU-DAY-50'=>'Dagcrème'][$sku];
+        $volume = MAUYI_PRODUCTS[$sku]['volume'];
+        $amount = $line['quantity'] * $line['unit'];
+        $quantity = $line['quantity'];
+        $lines[] = compact('label','volume','amount','quantity');
+    }
+    $items = array_map(static fn($v)=>$v['quantity'].' × '.$v['label'].' ('.$v['volume'].')  €'.$v['amount'],$lines);
+    $order = implode("\n",$items)."\nTotaal €".$total.', inclusief bezorging op één Nederlands adres.';
+    if ($saved) $order .= ' Je bespaart €'.$saved.' ten opzichte van de losse producten.';
     $payment = 'Betaal in één keer of kies voor €'.$split.' bij je bestelling en €'.$split.' na levering.';
-    $cta = ($extra !== 'none' ? 'Bekijk je combinatie' : ($qty === 1 ? 'Bekijk het serum' : 'Bekijk het '.$pack)).' · €'.$total;
-    $consent = 'Je vroeg MAUYI om één e-mail bij de lancering. Hiermee is je aanmelding afgerond. Vragen? Mail hallo@mauyi.nl.';
-    $image = $which === 'both' && $qty === 1 ? 'routine-set' : ($qty > 1 ? $pack : ['single'=>'in-de-hand','milk'=>'reinigingsmelk-gebruik','cream'=>'dagcreme-textuur'][$which]);
-    $preheader = $choice['label'].' voor €'.$total.' inclusief bezorging in Nederland.';
-    $text = implode("\n\n",[$headline,$use,$order,$payment,$cta."\n".$link,$consent]);
-    return compact('subject','headline','preheader','use','order','payment','cta','link','consent','image','text','total');
+    $tip = [
+        'single'=>['Een dun laagje','is genoeg.','Verdeel de gel met je vingertoppen over je schone gezicht. Wacht tot de gel niet meer nat aanvoelt en breng dan je crème aan.'],
+        'duo'=>['Wie krijgt','de tweede?','Je kunt het duo samen bestellen. Eén van jullie rekent af en krijgt beide flacons thuis. Of houd de tweede dicht tot de eerste op is.'],
+        'trio'=>['Jij en','nog twee.','Spreek af wie het pakket ontvangt. Diegene rekent alle drie de flacons af. Hoe jullie de kosten delen, bepalen jullie zelf.'],
+        'milk'=>['Afspoelen','of laten zitten?','Masseer de melk in en spoel af met water. Dep je gezicht droog en verdeel een dun laagje Jelly Serum over je huid. De gel laat je zitten.'],
+        'cream'=>['Wanneer kan de','crème erover?','Breng het serum dun aan op je schone gezicht. Voelt de gel niet meer nat aan? Dan kan de dagcrème erover. Gebruik overdag ook je eigen zonbescherming.'],
+        'both'=>['Zo begin je','de ochtend.','Masseer de melk in en spoel af. Dep je gezicht droog. Verdeel het Jelly Serum dun en volg met de dagcrème. Eindig met je eigen zonbescherming.'],
+    ][$which];
+    $use = $tip[2];
+    if ($variant === 'b') $headline = $tip[0].' '.$tip[1];
+    $consent = 'Je vroeg ons je te mailen zodra het Jelly Serum er was. Dit is je enige lanceringsmail.';
+    $contact = 'MAUYI van Clamz · Alphen aan den Rijn · KvK 42225744';
+    $optout = 'mailto:hallo@mauyi.nl?subject=Afmelden%20Jelly%20Serum';
+    $inci = 'Het Jelly Serum bevat onder meer alcohol, parfum en patchoeli-olie.';
+    $image = $qty > 1 ? $pack : ['none'=>'jelly','milk'=>'milk','cream'=>'cream','both'=>'routine-set'][$extra];
+    $imageAlt = [
+        'jelly'=>'Het Jelly Serum in een laagje heldere gel', 'duo'=>'Twee flacons Jelly Serum',
+        'trio'=>'Drie flacons Jelly Serum','routine-set'=>'Reinigingsmelk, Jelly Serum en dagcrème',
+        'milk'=>'De reinigingsmelk en het Jelly Serum','cream'=>'De dagcrème en het Jelly Serum',
+    ][$image];
+    $detail = ['none'=>'druppel','milk'=>'reinigingsmelk-gebruik','cream'=>'dagcreme-textuur','both'=>'reinigingsmelk-gebruik'][$extra];
+    $detailAlt = ['druppel'=>'Een druppel gel op een vingertop','reinigingsmelk-gebruik'=>'Een pompje reinigingsmelk','dagcreme-textuur'=>'De textuur van de dagcrème'][$detail];
+    $text = implode("\n\n",[
+        $headline, $pitch, $order, $cta."\n".$link, $payment,
+        ($variant === 'a' ? $tip[0].' '.$tip[1] : implode(' ',$title))."\n".$use, $inci."\nhttps://mauyi.nl/ingredients#inci",
+        $consent, "Vragen of afmelden? Mail hallo@mauyi.nl.\n".$contact."\nhttps://mauyi.nl/privacy",
+    ]);
+    $mail = compact('subject','headline','preheader','title','pitch','tip','use','order','lines','caption','payment','cta',
+        'link','consent','contact','optout','inci','image','imageAlt','detail','detailAlt','text','total','saved','variant','key');
+    $mail['html'] = mauyi_launch_html($mail);
+    $mail['txt'] = $subject."\n\n".$text."\n";
+    return $mail;
+}
+
+// Stable random assignment based only on the local registration ID. Never
+// expose an identifier, hash or address in the campaign's storefront links.
+function mauyi_draft_variant($id) {
+    $bin = hash_hmac('sha256','jelly-serum-01:'.(int)$id,wp_salt('auth'),true);
+    return ord($bin[0]) < 128 ? 'a' : 'b';
 }
 
 function mauyi_launch_panel($groups,$filter,$range,$source) {
@@ -79,9 +138,9 @@ function mauyi_launch_panel($groups,$filter,$range,$source) {
     }
     ?>
     <section class="ma-flow ma-launch" aria-labelledby="ma-launch-title" id="ma-launch">
-        <h2 id="ma-launch-title">Eén lanceringsmail per aanmelding</h2>
-        <p>Elke combinatie heeft een concept. De eerste aanmelding bepaalt de keuze. Bij geen selectie zie je het standaardbericht over één serum. De telling volgt de gekozen bron en periode.</p>
-        <p class="ma-launch-state"><b>Alleen voorbeelden.</b> Er staat geen verzending gepland. Controleer vóór verzending de actuele inschrijvingen, prijzen en beschikbaarheid.</p>
+        <h2 id="ma-launch-title">Mailstudio · Jelly Serum</h2>
+        <p>Elke combinatie heeft twee ontwerpen met hetzelfde onderwerp en dezelfde prijs. Open een keuze om ze te vergelijken. Zonder keuze geldt één serum. De telling volgt de gekozen bron en periode.</p>
+        <p class="ma-launch-state"><b>Concepten.</b> Er staat geen verzending gepland. Wacht tot de kassa en levering werken. Gebruik per inschrijving één mail en controleer vlak voor verzending de actieve aanmeldingen en prijzen.</p>
         <form method="get" action="<?php echo esc_url(admin_url('admin.php').'#ma-launch'); ?>">
             <input type="hidden" name="page" value="mauyi-interest">
             <input type="hidden" name="periode" value="<?php echo (int)$range; ?>">
@@ -102,17 +161,30 @@ function mauyi_launch_panel($groups,$filter,$range,$source) {
             $mail = mauyi_launch_message($key); ?>
             <details class="ma-draft" <?php echo $key === $filter ? 'open' : ''; ?>>
                 <summary><span><?php echo esc_html($option['label']); ?></span> · €<?php echo $mail['total']; ?> · <?php echo (int)($counts[$key] ?? 0); ?> actief</summary>
-                <div>
-                    <p class="ma-subject">Onderwerp</p><h3><?php echo esc_html($mail['subject']); ?></h3>
+                <div class="ma-creative">
+                    <p class="ma-subject">Onderwerp voor beide ontwerpen</p>
+                    <h3><?php echo esc_html($mail['subject']); ?></h3>
                     <p><?php echo esc_html($mail['preheader']); ?></p>
-                    <h4><?php echo esc_html($mail['headline']); ?></h4>
-                    <?php foreach (['use','order','payment'] as $part) echo '<p>'.esc_html($mail[$part]).'</p>'; ?>
-                    <p><a target="_blank" rel="noopener noreferrer" href="<?php echo esc_url($mail['link']); ?>"><?php echo esc_html($mail['cta']); ?></a></p>
-                    <p><small><?php echo esc_html($mail['consent']); ?></small></p>
-                    <label class="screen-reader-text" for="ma-plain-<?php echo esc_attr($key); ?>">Platte tekst met onderwerp</label>
-                    <textarea hidden id="ma-plain-<?php echo esc_attr($key); ?>" readonly><?php echo esc_textarea($mail['subject']."\n\n".$mail['text']); ?></textarea>
-                    <button class="button ma-draft-copy" type="button">Kopieer dit concept</button>
-                    <span role="status"></span>
+                    <div class="ma-preview-grid">
+                    <?php foreach (['a'=>'A · Product','b'=>'B · Gebruik'] as $variant=>$name) :
+                        $preview = $variant === 'a' ? $mail : mauyi_launch_message($key,'b');
+                        $slug = $key.'-'.$variant;
+                        ?>
+                        <div class="ma-design">
+                            <h4><?= esc_html($name) ?></h4>
+                            <iframe loading="lazy" referrerpolicy="no-referrer" sandbox="" title="<?= esc_attr('Voorbeeld '.$name.' · '.$option['label']) ?>"></iframe>
+                            <div class="ma-copy-actions">
+                                <textarea aria-label="HTML van het concept" hidden readonly id="ma-html-<?= esc_attr($slug) ?>"><?= esc_textarea($preview['html']) ?></textarea>
+                                <textarea aria-label="Platte tekst met onderwerp" hidden readonly id="ma-plain-<?= esc_attr($slug) ?>"><?= esc_textarea($preview['txt']) ?></textarea>
+                                <button class="button button-primary ma-draft-copy" type="button" aria-controls="ma-html-<?= esc_attr($slug) ?>">Kopieer HTML</button>
+                                <button class="button ma-draft-copy" type="button" aria-controls="ma-plain-<?= esc_attr($slug) ?>">Kopieer tekst</button>
+                                <a target="_blank" rel="noopener noreferrer" href="<?= esc_url($preview['link']) ?>">Open productkeuze</a>
+                                <span role="status"></span>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                    </div>
+                    <noscript><p>Schakel JavaScript in voor de visuele voorbeelden. Je kunt beide productlinks al openen.</p></noscript>
                 </div>
             </details>
         <?php endforeach; ?>

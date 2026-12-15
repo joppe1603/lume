@@ -10,6 +10,8 @@ const channels = new Set([
   'ads',
   'shared',
   'launch',
+  'launch-a',
+  'launch-b',
   'guide',
   'quiz',
   'store',

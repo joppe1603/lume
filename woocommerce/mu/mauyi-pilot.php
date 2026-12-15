@@ -105,6 +105,7 @@ function mauyi_entry_source($source) {
     ];
     if (!is_string($source) || strlen($source) > 60) return 'product';
     if (in_array($source, $allowed, true)) return $source;
+    if (preg_match('/^lancering-[ab]-(single|duo|trio)-(none|milk|cream|both)$/D', $source)) return $source;
     // Accept known guide and campaign names only, never raw URLs or free-form answer text.
     if (preg_match('/^(?:gids|vs|journal|meta|instagram|ig|tiktok|google|ads)-[a-z0-9]+(?:-[a-z0-9]+)*$/D', $source)) {
         return $source;

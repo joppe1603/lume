@@ -3,7 +3,7 @@
 defined('ABSPATH') || exit;
 
 function mauyi_interest_assets() {
-    $version = '1.3.0';
+    $version = '1.4.0';
     wp_enqueue_style('mauyi-interest', plugins_url('mauyi-interest.css', __FILE__), [], $version);
     wp_enqueue_script('mauyi-interest', plugins_url('mauyi-interest.js', __FILE__), [], $version, true);
 }
@@ -65,7 +65,7 @@ function mauyi_interest_report() {
     $pages = max(1, (int) ceil($total / $size));
     $page = min($pages, $page);
     $limit = $wpdb->prepare(' LIMIT %d OFFSET %d', $size, ($page - 1) * $size);
-    $rows = $wpdb->get_results("SELECT email, source, pack, extras, placement, created_at FROM $table$where ORDER BY id DESC$limit");
+    $rows = $wpdb->get_results("SELECT id, email, source, pack, extras, placement, created_at FROM $table$where ORDER BY id DESC$limit");
     if (!is_array($rows) || $wpdb->last_error) {
         echo '<div class="notice notice-error"><p>De lijst kon niet worden geladen. Probeer het later opnieuw.</p></div>';
         return;
@@ -195,10 +195,11 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
                     <span><b><?php echo (int)$mixed; ?></b> met extra’s</span>
                 </div><?php endif; ?>
                 <p>Dit is de selectie bij de eerste aanmelding. Een aanmelding is vrijblijvend. Alleen adressen op deze lijst krijgen het eenmalige lanceringsbericht.</p>
+                <p>Iedere actieve aanmelding krijgt één willekeurig testvoorstel, A of B. De toewijzing blijft gelijk bij filteren. Bij een kleine lijst kun je ook één ontwerp voor iedereen gebruiken. Er is nog geen mail verstuurd vanuit dit overzicht.</p>
                 <p>De tijden hieronder zijn Nederlandse tijden. Periodes zijn inclusief vandaag.</p>
                 <div class="ma-report-scroll" tabindex="0" role="region" aria-label="Aanmeldingen per e-mailadres">
                     <table class="widefat striped">
-                        <thead><tr><th scope="col">E-mailadres</th><th scope="col">Bron</th><th scope="col">Formulier</th><th scope="col">Interesse</th><th scope="col">Aangemeld</th></tr></thead>
+                        <thead><tr><th scope="col">E-mailadres</th><th scope="col">Bron</th><th scope="col">Formulier</th><th scope="col">Interesse</th><th scope="col">Ontwerp</th><th scope="col">Aangemeld</th></tr></thead>
                         <tbody>
                         <?php foreach ($rows as $item) : ?>
                             <tr>
@@ -206,6 +207,7 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
                                 <td><?php echo esc_html($item->source); ?></td>
                                 <td><?php echo esc_html($labels[$item->placement ?? ''] ?? '—'); ?></td>
                                 <td><?php echo esc_html(($choices[$item->pack ?? ''] ?? 'Geen keuze') . ($options[$item->extras ?? ''] ?? '')); ?></td>
+                                <td><?= mauyi_draft_variant($item->id) === 'a' ? 'A · Product' : 'B · Gebruik' ?></td>
                                 <td><?php echo esc_html(wp_date('j M Y, H:i', strtotime($item->created_at . ' UTC'), $zone)); ?></td>
                             </tr>
                         <?php endforeach; ?>

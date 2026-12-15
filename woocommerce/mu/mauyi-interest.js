@@ -1,11 +1,26 @@
 (() => {
+  document.querySelectorAll('.ma-draft').forEach((draft) => {
+    const show = () => {
+      if (!draft.open) return
+      draft.querySelectorAll('.ma-design iframe').forEach((frame) => {
+        if (frame.hasAttribute('srcdoc')) return
+        const src = frame.parentElement.querySelector('textarea[id^="ma-html-"]')
+        // Render the catalogue preview without scripts, forms, popups or navigable links.
+        frame.srcdoc = src.value.replace(/<a (.*?)href="[^"]*"/g, '<a $1aria-disabled="true"')
+      })
+    }
+    draft.addEventListener('toggle', show)
+    show()
+  })
   document.querySelectorAll('.ma-draft-copy').forEach((copy) => {
     copy.addEventListener('click', async () => {
-      const area = copy.parentElement.querySelector('textarea')
+      const area = document.getElementById(copy.getAttribute('aria-controls'))
+      if (!area || !copy.parentElement.contains(area)) return
+      copy.parentElement.querySelectorAll('textarea').forEach((field) => { field.hidden = true })
       const status = copy.parentElement.querySelector('[role=status]')
       try {
         await navigator.clipboard.writeText(area.value)
-        status.textContent = 'Concept gekopieerd.'
+        status.textContent = area.id.startsWith('ma-html') ? 'HTML gekopieerd.' : 'Tekst met onderwerp gekopieerd.'
       } catch {
         area.hidden = false
         area.focus()

@@ -101,11 +101,20 @@ $check(!mauyi_verified_coverage((object)['received_cents'=>4668,'cost_cents'=>46
 $check(mauyi_verified_coverage((object)['received_cents'=>4668,'cost_cents'=>4075,'evidence'=>'PROEF'],4700), 'Duo funds');
 $check(!array_filter(mauyi_pack_results([$sample])), 'Test excluded from purchases');
 $duoOrder = new class('partially-paid',94,0,0,2,'duo') extends MauyiExampleOrder {
-    public function get_meta($key) {return ['_mauyi_pack'=>'duo', '_mauyi_first_pack'=>'single'][$key] ?? '';}
+    public $via = 'lancering-a-single-none';
+    public function get_meta($key) {return ['_mauyi_pack'=>'duo', '_mauyi_first_pack'=>'single','_mauyi_herkomst'=>$this->via][$key] ?? '';}
 };
 $change = mauyi_pack_results([$duoOrder]);
 $check($change['duo'] === 1 && $change['upgrade'] === 1 && $change['value'] === 9400
     && $change['paid'] === 4700 && $change['delta'] === 4200, 'Duo chosen at checkout and partially paid');
+$check($change['a_orders']===1 && $change['a_full']===0 && $change['a_paid']===4700 && !$change['b_orders'],'A tracked once at deposit');
+$duoOrder->via='lancering-b-duo-none';
+$parts[1]->status='completed';
+$fromB=mauyi_pack_results([$duoOrder]);
+$check(!$fromB['a_orders'] && $fromB['b_orders']===1 && $fromB['b_full']===1 && $fromB['b_paid']===9400,'B tracked once after final payment');
+$parts[1]->status='pending';
+$duoOrder->via='lancering-b-duo-private';
+$check(!mauyi_pack_results([$duoOrder])['b_orders'],'Unknown campaigns excluded');
 $duoOrder->refunded = 1.0;
 $check(mauyi_pack_results([$duoOrder])['paid'] === 0, 'Refunds excluded');
 $sample->total = 52;

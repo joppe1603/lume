@@ -6,6 +6,7 @@ function mauyi_flow_channels() {
     return [
         'instagram'=>'Instagram', 'tiktok'=>'TikTok', 'meta'=>'Meta Ads', 'google'=>'Google-campagne',
         'ads'=>'Overige advertenties', 'shared'=>'Gedeelde link', 'launch'=>'Lanceringsmail',
+        'launch-a'=>'Mail A · Product', 'launch-b'=>'Mail B · Gebruik',
         'guide'=>'Gids of Journal', 'quiz'=>'Serumtest', 'store'=>'Winkel en overig',
     ];
 }
@@ -112,6 +113,7 @@ function mauyi_flow_report($range) {
 // payment nor a waitlist entry contributes to the order figures.
 function mauyi_pack_results($orders) {
     $result = ['single'=>0, 'duo'=>0, 'trio'=>0, 'upgrade'=>0, 'downgrade'=>0,
+        'a_orders'=>0,'a_paid'=>0,'a_full'=>0,'b_orders'=>0,'b_paid'=>0,'b_full'=>0,
         'milk'=>0, 'cream'=>0, 'both'=>0, 'added'=>0, 'dropped'=>0, 'delta'=>0, 'value'=>0, 'paid'=>0];
     foreach ($orders as $order) {
         if ($order->get_parent_id() || $order->get_meta('_mauyi_testorder') === 'yes' || !mauyi_fulfilment_paid($order)) continue;
@@ -123,6 +125,12 @@ function mauyi_pack_results($orders) {
         $paid = mauyi_collected_cents($order);
         if ($paid < 1) continue;
         $result[$pack]++;
+        $tag = (string) $order->get_meta('_mauyi_herkomst');
+        if (preg_match('/^lancering-([ab])-(single|duo|trio)-(none|milk|cream|both)$/D',$tag,$match)) {
+            $result[$match[1].'_orders']++;
+            $result[$match[1].'_paid'] += $paid;
+            if ($paid >= (int)round(100*(float)$order->get_total())) $result[$match[1].'_full']++;
+        }
         if ($extras !== 'none') $result[$extras]++;
         if (mauyi_basket($first,$before)) {
             $change = MAUYI_JELLY_PACKS[$pack]['quantity'] - MAUYI_JELLY_PACKS[$first]['quantity'];
@@ -176,6 +184,17 @@ function mauyi_pack_dashboard($range) {
               Over alle orders samen is <b><?php echo esc_html(mauyi_order_money($numbers['paid'])); ?></b> via WooCommerce betaald
               van <b><?php echo esc_html(mauyi_order_money($numbers['value'])); ?></b> aan bestellingen.</p>
         <?php endif; ?>
+        <h3>Bestellingen via de lanceringsmail</h3>
+        <div class="ma-ab-results">
+        <?php foreach (['a'=>'A · Product','b'=>'B · Gebruik'] as $v=>$label) : ?>
+            <div>
+                <h4><?= esc_html($label) ?></h4>
+                <p><b><?= (int)$numbers[$v.'_orders'] ?></b> met een betaling, waarvan <?= (int)$numbers[$v.'_full'] ?> volledig betaald</p>
+                <p>Betaald via de kassa <b><?= esc_html(mauyi_order_money($numbers[$v.'_paid'])) ?></b></p>
+            </div>
+        <?php endforeach; ?>
+        </div>
+        <p>Deze vergelijking gebruikt de eerste campagnelink per tabblad. Een gedeelde link kan meetellen. Beoordeel een campagne pas met de aantallen afgeleverde berichten per ontwerp. De winkel meet geen geopende e-mails.</p>
         <p>We vergelijken de eerste keuze bij de kassa met de uiteindelijke bestelling. Bij omwisselen kan één order zowel een toevoeging als een verwijdering hebben. Het verschil is geen bewijs van extra omzet door de aanbeveling. De telling kijkt naar de 100 recentste betaalde of deels betaalde hoofdorders uit deze periode. Testorders en terugbetaalde hoofdorders vallen af. Controleer de nettobijschrijving per order apart.</p>
     </section>
     <?php
