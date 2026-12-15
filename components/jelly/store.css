@@ -87,3 +87,42 @@
 @media (max-height: 690px) and (min-width: 1051px) {
   .product-gallery { position: static; }
 }
+
+.product-purchase { margin-block: 22px 26px; padding-top: 21px; }
+.pack-selector { min-width: 0; margin-bottom: 23px; }
+.pack-selector legend { margin-bottom: 10px; font-size: 15px; font-weight: 550; }
+.pack-selector > div { display: grid; gap: 8px; }
+.pack-selector label {
+  display: grid; align-items: center; grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 12px; padding: 11px 16px; min-height: 60px; border: 1px solid #a4b7c0;
+  border-radius: 3px; cursor: pointer; transition: background-color .18s, border-color .18s;
+}
+.pack-selector label:hover { border-color: var(--ink); }
+.pack-selector label:has(:checked) { border-color: var(--ink); background: var(--wash); box-shadow: inset 0 0 0 .5px var(--ink); }
+.pack-selector input { width: 18px; height: 18px; accent-color: var(--ink); cursor: pointer; }
+.pack-selector label span { font-size: 16px; font-weight: 550; line-height: 1.38; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 14px; }
+.pack-selector small { font-size: 14px; font-weight: 400; color: var(--muted); }
+.pack-selector b { font-size: 18px; font-weight: 550; }
+.pack-selector p,.payment-choice p { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+.product-purchase > .duo-share { text-align: center; margin-top: 9px; }
+.payment-choice p { text-align: center; }
+@media (max-width: 800px) {
+  .product-summary { margin-top: 12px; font-size: 16px; }
+  .product-delivery { margin-top: 9px; }
+  .product-purchase { margin-block: 16px 23px; padding-top: 16px; }
+  .pack-selector { margin-bottom: 17px; }
+  .pack-selector label { padding: 9px 13px; gap: 11px; min-height: 49px; }
+  .pack-selector label span { gap: 0 10px; }
+  .pack-selector p { margin-top: 9px; }
+}
+@media (max-width: 440px) {
+  .product-purchase .j-form > p:first-child { font-size: 14px; margin-bottom: 11px; }
+  .pack-selector label span { font-size: 15px; }
+  .pack-selector b { font-size: 16px; }
+  .pack-selector small { font-size: 13px; }
+}
+@media (max-width: 365px) {
+  .pack-selector label span { display: grid; }
+}
+
+.product-purchase:has(.signup-success) > .duo-share { display: none; }

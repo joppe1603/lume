@@ -5,11 +5,13 @@ type Page = { path: string; label: string }
 const topics: Record<string, string> = {
   [JELLY_URL]:
     'mauyi gezichtsserum kopen bestellen prijs 52 euro kosten beschikbaarheid voorraad verkrijgbaar lancering mail wachtlijst verpakking flacon etiket pipet doosje inhoud',
+  [JELLY_URL + '?set=duo']:
+    'duo samen pakket cadeau kado cadeaugeven delen 2 flacons voordeel bundel set prijs 94 euro 47',
   '/routine': 'aanbrengen volgorde gebruik gebruiken ochtend avond gezicht reinigen creme onder spf',
   '/ingredients':
     'ingredienten inci parfum geur geurstoffen patchoeli alcohol glycerine sodium pca samenstelling allergenen',
   '/science': 'dikte textuur gel jelly viscositeit',
-  '/serumtest': 'huidtest advies huidtype keuzehulp quiz testen vragen',
+  '/serumtest': 'huidtest advies huidtype keuzehulp quiz testen vragen routinekaart bewaren downloaden',
   '/hyaluronzuur-serum': 'hyaluronzuur vergelijken prijs per ml parfumvrij tabel merken goedkoper kosten',
   '/retourbeleid':
     'retourneren terugsturen annuleren terugbetaling garantie levertijd levering bezorgen bezorging bezorgkosten verzendkosten pakket nederland',

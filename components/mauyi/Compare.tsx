@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { JELLY_URL, JELLY_PRICE, JELLY_PRICE_PER_ML } from '@/lib/jelly'
+import { JELLY_URL, JELLY_PRICE, JELLY_DUO, jellyOffer, type JellyPack } from '@/lib/jelly'
 import type { Competitor } from '@/lib/seo-pages'
 
 type Choice = Pick<Competitor, 'slug' | 'brand' | 'product' | 'type' | 'fragrance'>
@@ -75,7 +75,15 @@ function amount(input: string) {
   return /^\d{1,5}([,.]\d{1,2})?$/.test(text) ? Number(text.replace(',', '.')) : NaN
 }
 
-export function PriceCompare({ label = 'het andere product' }: { label?: string }) {
+export function PriceCompare({
+  label = 'het andere product',
+  via = 'hub-prijs',
+}: {
+  label?: string
+  via?: string
+}) {
+  const [pack, setPack] = useState<JellyPack>('single')
+  const offer = jellyOffer(pack)
   const [price, setPrice] = useState('')
   const [shipping, setShipping] = useState('')
   const [volume, setVolume] = useState('')
@@ -83,8 +91,9 @@ export function PriceCompare({ label = 'het andere product' }: { label?: string 
   const total = amount(price) + costs
   const ml = amount(volume)
   const perMl = ml > 0 ? total / ml : NaN
-  const ready = Number.isFinite(perMl) && total > 0
-  const diff = Math.round((perMl + Number.EPSILON) * 100) - Math.round((JELLY_PRICE / 30) * 100)
+  const ready = Number.isFinite(perMl) && amount(price) > 0
+  const diff =
+    Math.round((perMl + Number.EPSILON) * 100) - Math.round((offer.total / (offer.duo ? 60 : 30)) * 100)
 
   return (
     <section className="price-compare" id="prijs">
@@ -126,10 +135,18 @@ export function PriceCompare({ label = 'het andere product' }: { label?: string 
           />
         </label>
       </fieldset>
+      <div className="price-packs" role="group" aria-label="Vergelijk met MAUYI">
+        <button type="button" aria-pressed={!offer.duo} onClick={() => setPack('single')}>
+          1 flacon · €{JELLY_PRICE}
+        </button>
+        <button type="button" aria-pressed={offer.duo} onClick={() => setPack('duo')}>
+          Duo · €{JELLY_DUO}
+        </button>
+      </div>
       <div className="price-result" role="status" aria-atomic="true">
         <p>
-          MAUYI Jelly Serum kost <strong>€{JELLY_PRICE_PER_ML} per ml</strong> inclusief bezorging in
-          Nederland.
+          {offer.duo ? 'Het duo van 2 × 30 ml' : 'Eén flacon MAUYI Jelly Serum van 30 ml'} kost{' '}
+          <strong>€{offer.perMl} per ml</strong> inclusief bezorging op één Nederlands adres.
         </p>
         {ready && (
           <p>
@@ -149,6 +166,11 @@ export function PriceCompare({ label = 'het andere product' }: { label?: string 
           </p>
         )}
       </div>
+      {(ready || offer.duo) && (
+        <Link className="text-link" href={JELLY_URL + '?via=' + via + (offer.duo ? '&set=duo' : '')}>
+          {offer.duo ? 'Bekijk het duo van €94' : 'Bekijk de flacon van €52'}
+        </Link>
+      )}
     </section>
   )
 }

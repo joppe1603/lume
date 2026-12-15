@@ -6,6 +6,7 @@ import TrackingProvider from './TrackingProvider'
 import GoogleAnalytics from './GoogleAnalytics'
 import { getConsent, privatePage } from '@/lib/tracking'
 import { usePathname } from 'next/navigation'
+import { countStep } from '@/lib/jelly-flow'
 import { entryVia, GA_ID } from '@/lib/analytics'
 
 // A script may remain in the page after the visitor changes their preference.
@@ -28,6 +29,12 @@ export default function ConsentAnalytics() {
       const permitted = getConsent().analytics && !privatePage(window.location.pathname)
       if (GA_ID) Object.assign(window, { ['ga-disable-' + GA_ID]: !permitted })
       setEnabled(permitted)
+      if (permitted) {
+        if (window.location.pathname === '/products/jelly-serum') {
+          if (new URLSearchParams(location.search).get('set') === 'duo') countStep('visit', 'product', 'duo')
+          else countStep('visit', 'product')
+        } else countStep('visit')
+      }
     }
 
     sync()

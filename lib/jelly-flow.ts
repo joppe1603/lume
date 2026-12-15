@@ -1,0 +1,54 @@
+'use client'
+
+import { entryVia } from './analytics'
+import { getConsent, privatePage } from './tracking'
+
+type Stage = 'visit' | 'quiz' | 'routine' | 'product' | 'duo' | 'share' | 'form' | 'checkout'
+
+function channel() {
+  const tag = entryVia() || ''
+  if (tag === 'gedeeld' || tag === 'gedeeld-duo') return 'shared'
+  if (tag.startsWith('lancering')) return 'launch'
+  const first = tag.split('-')[0]
+  if (first === 'ig') return 'instagram'
+  if (['instagram', 'tiktok', 'meta', 'google', 'ads'].includes(first)) return first
+  if (location.pathname === '/serumtest') return 'quiz'
+  if (/^\/(journal|gids|vs|hyaluronzuur-serum)(\/|$)/.test(location.pathname)) return 'guide'
+  return 'store'
+}
+
+// The counter has no visitor or session identifier. A local marker prevents a
+// reload, back navigation or a second tap from counting the same step twice.
+export function countStep(...steps: Stage[]) {
+  if (typeof window === 'undefined' || !getConsent().analytics || privatePage(location.pathname)) return
+  try {
+    const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date())
+    const key = 'ma-flow-' + day
+    const pending = Array.from(new Set(steps)).filter((step) => !sessionStorage.getItem(key + '-' + step))
+    if (!pending.length) return
+    const stage = pending.length === 1 ? pending[0] : pending
+    const via = sessionStorage.getItem(key) || channel()
+    sessionStorage.setItem(key, via)
+    pending.forEach((step) => sessionStorage.setItem(key + '-' + step, '1'))
+    void fetch('/api/jelly/flow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      referrerPolicy: 'no-referrer',
+      credentials: 'omit',
+      keepalive: true,
+      body: JSON.stringify({ analytics: true, stage, channel: via }),
+    })
+      .then((response) => {
+        if (!response.ok) pending.forEach((step) => sessionStorage.removeItem(key + '-' + step))
+      })
+      .catch(() => {
+        try {
+          pending.forEach((step) => sessionStorage.removeItem(key + '-' + step))
+        } catch {
+          /* No storage. */
+        }
+      })
+  } catch {
+    // Without local storage, skip the count. The offer still works.
+  }
+}

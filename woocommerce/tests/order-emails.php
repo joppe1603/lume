@@ -16,63 +16,65 @@ $check = static function ($ok, $test) {
     if (!$ok) throw new RuntimeException($test);
 };
 
-$order = new class extends WC_Order {
-    public function get_order_number() { return 'VOORBEELD'; }
-};
-$order->set_address(['first_name' => 'Robin', 'country' => 'NL', 'email' => 'robin@example.invalid'], 'billing');
-$order->set_date_created(strtotime('2026-12-15 09:00:00 UTC'));
-$order->set_currency('EUR');
-$item = new WC_Order_Item_Product();
-$item->set_product(wc_get_product(wc_get_product_id_by_sku('MAU-JELLY-30')));
-$item->set_quantity(1);
-$item->set_subtotal(52);
-$item->set_total(52);
-$order->add_item($item);
-$order->set_total(52);
-$statuses = [
-    'customer_processing_order' => 'processing',
-    'customer_invoice' => 'pending',
-    'customer_completed_order' => 'completed',
-    'customer_failed_order' => 'failed',
-    'customer_on_hold_order' => 'on-hold',
-    'customer_note' => 'processing',
-];
-$pay_url = 'https://mauyi.nl/kassa/afrekenen/order-pay/0?pay_for_order=true&key=voorbeeld';
-$examples = [
-    'generic' => ['Je adres is aangepast.', 'Nieuws over je bestelling'],
-    'shipping' => ['Je MAUYI Jelly Serum is verzonden. Je verzendgegevens: TEST', 'Je serum is onderweg'],
-    'balance' => ['Je Jelly Serum is geleverd. Je openstaande restbetaling bedraagt €24,50. Je kunt deze voldoen via ' . $pay_url, 'Je tweede betaling'],
-];
-$count = 0;
-foreach (WC()->mailer()->get_emails() as $email) {
-    if (!isset($statuses[$email->id])) continue;
-    $order->set_status($statuses[$email->id]);
-    $email->object = $order;
-    $email->placeholders['{order_number}'] = $order->get_order_number();
-    $notes = $email->id === 'customer_note' ? $examples : ['order' => [null, null]];
-    foreach ($notes as $kind => [$note, $title]) {
-        if ($note !== null) $email->customer_note = $note;
-        $html = apply_filters('woocommerce_mail_content', $email->style_inline($email->get_content_html()));
-        $plain = $email->get_content_plain();
-        $check(str_contains($html, '15 december 2026') && str_contains($html, '52,00'), 'Date or total');
-        $check(str_contains($html, 'https://mauyi.nl/logo.png') && str_contains($html, 'mailto:hallo@mauyi.nl'), 'Brand and contact');
-        $check(!str_contains($html, 'sslip.io') && !str_contains($html, '<input'), 'Private host or checkout field');
-        $check(str_contains($email->get_subject(), 'VOORBEELD'), 'Order number in subject');
-        if ($title) $check($email->get_heading() === $title, 'Heading for ' . $kind);
-        if ($kind === 'balance') {
-            $check(str_contains($html, 'Betaal €24,50'), 'Dynamic balance');
-            $check(str_contains(html_entity_decode($html), 'href="' . $pay_url . '"'), 'Original payment URL');
-            $check(str_contains(html_entity_decode($plain), $pay_url), 'Plain text payment URL');
+foreach ([[1,52,'26,00'], [2,94,'47,00']] as [$quantity,$total,$remaining]) {
+    $order = new class extends WC_Order {
+        public function get_order_number() { return 'VOORBEELD'; }
+    };
+    $order->set_address(['first_name' => 'Robin', 'country' => 'NL', 'email' => 'robin@example.invalid'], 'billing');
+    $order->set_date_created(strtotime('2026-12-15 09:00:00 UTC'));
+    $order->set_currency('EUR');
+    $item = new WC_Order_Item_Product();
+    $item->set_product(wc_get_product(wc_get_product_id_by_sku('MAU-JELLY-30')));
+    $item->set_quantity($quantity);
+    $item->set_subtotal($total);
+    $item->set_total($total);
+    $order->add_item($item);
+    $order->set_total($total);
+    $statuses = [
+        'customer_processing_order' => 'processing',
+        'customer_invoice' => 'pending',
+        'customer_completed_order' => 'completed',
+        'customer_failed_order' => 'failed',
+        'customer_on_hold_order' => 'on-hold',
+        'customer_note' => 'processing',
+    ];
+    $pay_url = 'https://mauyi.nl/kassa/afrekenen/order-pay/0?pay_for_order=true&key=voorbeeld';
+    $examples = [
+        'generic' => ['Je adres is aangepast.', 'Nieuws over je bestelling'],
+        'shipping' => ['Je MAUYI Jelly Serum is verzonden. Je verzendgegevens: TEST', 'Je serum is onderweg'],
+        'balance' => ['Je Jelly Serum is geleverd. Je openstaande restbetaling bedraagt €' . $remaining . '. Je kunt deze voldoen via ' . $pay_url, 'Je tweede betaling'],
+    ];
+    $count = 0;
+    foreach (WC()->mailer()->get_emails() as $email) {
+        if (!isset($statuses[$email->id])) continue;
+        $order->set_status($statuses[$email->id]);
+        $email->object = $order;
+        $email->placeholders['{order_number}'] = $order->get_order_number();
+        $notes = $email->id === 'customer_note' ? $examples : ['order' => [null, null]];
+        foreach ($notes as $kind => [$note, $title]) {
+            if ($note !== null) $email->customer_note = $note;
+            $html = apply_filters('woocommerce_mail_content', $email->style_inline($email->get_content_html()));
+            $plain = $email->get_content_plain();
+            $check(str_contains($html, '15 december 2026') && str_contains($html, $total . ',00'), 'Date or total');
+            $check(str_contains($html, 'https://mauyi.nl/logo.png') && str_contains($html, 'mailto:hallo@mauyi.nl'), 'Brand and contact');
+            $check(!str_contains($html, 'sslip.io') && !str_contains($html, '<input'), 'Private host or checkout field');
+            $check(str_contains($email->get_subject(), 'VOORBEELD'), 'Order number in subject');
+            if ($title) $check($email->get_heading() === $title, 'Heading for ' . $kind);
+            if ($kind === 'balance') {
+                $check(str_contains($html, 'Betaal €' . $remaining), 'Dynamic balance');
+                $check(str_contains(html_entity_decode($html), 'href="' . $pay_url . '"'), 'Original payment URL');
+                $check(str_contains(html_entity_decode($plain), $pay_url), 'Plain text payment URL');
+            }
+            if ($email->id === 'customer_invoice') {
+                $check(str_contains($html, 'https://mauyi.nl/kassa/afrekenen/order-pay'), 'Native invoice URL');
+            }
+            $count++;
         }
-        if ($email->id === 'customer_invoice') {
-            $check(str_contains($html, 'https://mauyi.nl/kassa/afrekenen/order-pay'), 'Native invoice URL');
-        }
-        $count++;
     }
+    $check($count === 8, 'Missing template');
+    foreach (['gettext_woocommerce' => 'mauyi_order_mail_copy', 'woocommerce_date_format' => 'mauyi_order_mail_date', 'woocommerce_email_footer_text' => 'mauyi_order_mail_footer'] as $hook => $filter) {
+        $check(has_filter($hook, $filter) === false, 'Filter left active after message');
+    }
+    $check(!$order->get_id() && !$item->get_id(), 'Unexpected persistent IDs');
 }
-$check($count === 8, 'Missing template');
-foreach (['gettext_woocommerce' => 'mauyi_order_mail_copy', 'woocommerce_date_format' => 'mauyi_order_mail_date', 'woocommerce_email_footer_text' => 'mauyi_order_mail_footer'] as $hook => $filter) {
-    $check(has_filter($hook, $filter) === false, 'Filter left active after message');
-}
-$check(!$order->get_id() && !$item->get_id(), 'Unexpected persistent IDs');
-WP_CLI::success('All eight MAUYI mail previews passed. No emails sent or orders saved.');
+WP_CLI::success('All sixteen MAUYI mail previews for single and duo passed. No emails sent or orders saved.');

@@ -17,15 +17,15 @@ class WP_Error {
     public function __construct(public $code, public $message) {}
 }
 class MauyiExampleOrder {
-    public function __construct(public $status='partially-paid', public $total=52, public $refunded=0, public $parent=0) {}
+    public function __construct(public $status='partially-paid', public $total=52, public $refunded=0, public $parent=0, public $qty=1, public $pack='') {}
     public function get_id() {return 100;}
     public function get_type() {return 'shop_order';}
     public function get_currency() {return 'EUR';}
     public function get_items() {return [$this];}
     public function get_product() {return $this;}
-    public function get_quantity() {return 1;}
+    public function get_quantity() {return $this->qty;}
     public function get_sku() {return 'MAU-JELLY-30';}
-    public function get_meta($key) {return $key === '_mauyi_testorder' ? 'yes' : '';}
+    public function get_meta($key) {return $key === '_mauyi_testorder' ? 'yes' : ($key === '_mauyi_pack' ? $this->pack : '');}
     public function get_total() {return $this->total;}
     public function get_parent_id() {return $this->parent;}
     public function get_total_refunded() {return $this->refunded;}
@@ -43,6 +43,8 @@ class MauyiExampleStorage {
         return 1;
     }
 }
+require dirname(__DIR__) . '/mu/mauyi-packs.php';
+require dirname(__DIR__) . '/mu/mauyi-flow.php';
 require dirname(__DIR__) . '/mu/mauyi-fulfilment.php';
 $wpdb = new MauyiExampleStorage();
 $wpdb->record = (object) [
@@ -90,4 +92,27 @@ $check(mauyi_collected_cents($sample) === 5200, 'Single payment');
 $check(mauyi_job_transition(100, 'shipped', ['tracking'=>'Proef']) === 'shipped', 'Simulated shipping');
 $check(mauyi_job_transition(100, 'delivered', []) === 'delivered', 'Simulated delivery');
 $check($queued === 1, 'At most one queued order');
+$single = $sample;
+$sample = new MauyiExampleOrder('partially-paid',94,0,0,2,'duo');
+$parts = [new MauyiExampleOrder('completed',47,0,100), new MauyiExampleOrder('pending',47,0,100)];
+$check(mauyi_fulfilment_order(100) === $sample && mauyi_collected_cents($sample) === 4700, 'Duo and paid part');
+$check(!mauyi_verified_coverage((object)['received_cents'=>4668,'cost_cents'=>4669,'evidence'=>'PROEF'],4700), 'Duo shortfall');
+$check(mauyi_verified_coverage((object)['received_cents'=>4668,'cost_cents'=>4075,'evidence'=>'PROEF'],4700), 'Duo funds');
+$check(mauyi_pack_results([$sample]) === ['single'=>0,'duo'=>0,'upgrade'=>0,'downgrade'=>0,'value'=>0,'paid'=>0], 'Test excluded from purchases');
+$duoOrder = new class('partially-paid',94,0,0,2,'duo') extends MauyiExampleOrder {
+    public function get_meta($key) {return ['_mauyi_pack'=>'duo', '_mauyi_first_pack'=>'single'][$key] ?? '';}
+};
+$check(mauyi_pack_results([$duoOrder]) === ['single'=>0,'duo'=>1,'upgrade'=>1,'downgrade'=>0,'value'=>9400,'paid'=>4700], 'Duo chosen at checkout and partially paid');
+$duoOrder->refunded = 1.0;
+$check(mauyi_pack_results([$duoOrder])['paid'] === 0, 'Refunds excluded');
+$sample->total = 52;
+$check(!mauyi_fulfilment_order(100), 'Reject wrong duo price');
+$sample->total = 94;
+$sample->qty = 3;
+$check(!mauyi_fulfilment_order(100), 'Reject extra bottle');
+$sample->qty = 2;
+$sample->pack = '';
+$check(!mauyi_fulfilment_order(100), 'No implicit duo');
+$sample = $single;
+$parts = [];
 echo "Coverage checks passed with in-memory fixtures. No HTTP, storage or delivery.\n";

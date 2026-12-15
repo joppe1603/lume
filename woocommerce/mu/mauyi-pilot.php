@@ -9,7 +9,7 @@ function mauyi_is_open() {
 }
 
 add_action('init', function () {
-    if (!is_blog_installed() || get_option('mauyi_interest_version') === '1') return;
+    if (!is_blog_installed() || get_option('mauyi_interest_version') === '2') return;
     global $wpdb;
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     $table = $wpdb->prefix . 'mauyi_interest';
@@ -17,13 +17,16 @@ add_action('init', function () {
         id bigint unsigned NOT NULL AUTO_INCREMENT,
         email varchar(254) NOT NULL,
         source varchar(90) NOT NULL,
+        pack varchar(8) NOT NULL DEFAULT '',
+        placement varchar(24) NOT NULL DEFAULT '',
         created_at datetime NOT NULL,
         cancel_hash char(64) NOT NULL,
         PRIMARY KEY  (id),
         UNIQUE KEY email (email),
         UNIQUE KEY cancel_hash (cancel_hash)
     ) " . $wpdb->get_charset_collate() . ';');
-    if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table))) === $table) update_option('mauyi_interest_version', '1');
+    $columns = $wpdb->get_col("SHOW COLUMNS FROM $table");
+    if (in_array('pack',$columns,true) && in_array('placement',$columns,true)) update_option('mauyi_interest_version', '2');
 });
 
 add_action('rest_api_init', function () {
@@ -43,10 +46,14 @@ add_action('rest_api_init', function () {
             $count = (int) get_transient($bucket);
             if ($count >= 150) return new WP_Error('busy', 'Probeer het over een uur opnieuw.', ['status'=>429]);
             $source = $input['source'] ?? 'product';
+            $pack = $input['pack'] ?? '';
+            $placement = $input['placement'] ?? '';
+            if (!in_array($pack, ['', 'single', 'duo'], true)) return new WP_Error('invalid', 'Kies één flacon of het duo.', ['status'=>400]);
+            if (!in_array($placement, ['product','serumtest','menu','home-balk','home-final','aankondiging','hub-balk','samen','gids','overig'], true)) $placement = '';
 
             $token = bin2hex(random_bytes(26));
             $table = $wpdb->prefix . 'mauyi_interest';
-            $ok = $wpdb->query($wpdb->prepare("INSERT INTO $table (email, source, created_at, cancel_hash) VALUES (%s,%s,UTC_TIMESTAMP(),%s) ON DUPLICATE KEY UPDATE id=id", $email, mauyi_entry_source($source), hash('sha256', $token)));
+            $ok = $wpdb->query($wpdb->prepare("INSERT INTO $table (email, source, pack, placement, created_at, cancel_hash) VALUES (%s,%s,%s,%s,UTC_TIMESTAMP(),%s) ON DUPLICATE KEY UPDATE id=id", $email, mauyi_entry_source($source), $pack, $placement, hash('sha256', $token)));
             if ($ok === false) return new WP_Error('storage', 'Opslaan is niet gelukt. Probeer het later opnieuw.', ['status' => 503]);
             if ($ok === 1) set_transient($bucket, $count+1, 2*HOUR_IN_SECONDS);
             return ['ok' => true, 'token' => $token];
@@ -89,7 +96,8 @@ function mauyi_entry_source($source) {
         'philosophy', 'waarom-mauyi', 'alternatives', 'hyaluronzuur-serum-gids',
         'huidverzorging-routine-ochtend-avond', 'huidbarriere-herstellen', 'aankondiging',
         'menu', 'serumtest', 'journal', 'hub', 'hub-tabel', 'hub-balk', 'product-balk',
-        'home-hero', 'home-quiz', 'home-final', 'home-balk',
+        'home-hero', 'home-quiz', 'home-final', 'home-balk', 'home-duo', 'hub-prijs',
+        'samen', 'gedeeld', 'gedeeld-duo', 'routinekaart', 'herhaal', 'lancering', 'lancering-duo',
     ];
     if (!is_string($source) || strlen($source) > 60) return 'product';
     if (in_array($source, $allowed, true)) return $source;
@@ -146,8 +154,9 @@ add_action('template_redirect', function () {
         wp_safe_redirect(wc_get_cart_url());exit;
     }
     if ($path === '/kassa/start') {
-        $choice = sanitize_key(wp_unslash($_POST['plan'] ?? ''));
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($choice,['deposit','full'],true)) {
+        $choice = $_POST['plan'] ?? '';
+        $pack = $_POST['pack'] ?? 'single';
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($choice,['deposit','full'],true) || !in_array($pack,['single','duo'],true)) {
             wp_safe_redirect('https://mauyi.nl/products/jelly-serum');exit;
         }
         $product_id = wc_get_product_id_by_sku('MAU-JELLY-30');
@@ -155,14 +164,11 @@ add_action('template_redirect', function () {
         if (!$product || !$product->is_purchasable() || !$product->is_in_stock()) {
             wp_die('Dit serum is momenteel niet beschikbaar.', '', ['response'=>409]);
         }
-        // The shop sells one bottle per order. A repeated selection updates its payment plan.
-        foreach (WC()->cart->get_cart() as $key=>$item) {
-            if ((int)$item['product_id'] === (int)$product_id) WC()->cart->remove_cart_item($key);
+        if (!mauyi_set_jelly_pack($product_id, $pack, $choice)) wp_die('Dit aantal is nu niet beschikbaar.', '', ['response'=>409]);
+        if (($_POST['from_cart'] ?? '') !== 'yes' || !WC()->session->get('mauyi_first_pack')) {
+            WC()->session->set('mauyi_first_pack', $pack);
+            WC()->session->set('mauyi_source', mauyi_entry_source(wp_unslash($_POST['via'] ?? 'product')));
         }
-        $_POST['awcdp_deposit_option'] = $_REQUEST['awcdp_deposit_option'] = $choice === 'deposit' ? 'yes' : 'no';
-        if (!WC()->cart->add_to_cart($product_id,1)) wp_die('Het toevoegen is niet gelukt.', '', ['response'=>409]);
-        WC()->session->set('mauyi_source', mauyi_entry_source(wp_unslash($_POST['via'] ?? 'product')));
-        WC()->cart->calculate_totals();
         WC()->cart->set_session();
         wp_safe_redirect(wc_get_checkout_url(),303);exit;
     }
@@ -192,5 +198,20 @@ add_action('template_redirect', function () {
 }, 1);
 
 add_filter('woocommerce_return_to_shop_redirect',function(){ return 'https://mauyi.nl/products/jelly-serum'; });
-add_filter('woocommerce_cart_item_permalink',function($link){ return 'https://mauyi.nl/products/jelly-serum'; });
+add_filter('woocommerce_cart_item_permalink',function($link,$line){
+    return 'https://mauyi.nl/products/jelly-serum' . (mauyi_jelly_pack($line) === 'duo' ? '?set=duo' : '');
+}, 10, 2);
 add_filter('woocommerce_breadcrumb_defaults',function($args){$args['home']='MAUYI';return $args;});
+
+// Next.js serves these three public paths without a trailing slash. Avoid an
+// extra 308 round trip, particularly on each checkout review POST.
+add_filter('woocommerce_ajax_get_endpoint', static function ($url) {
+    return defined('MAUYI_MOUNTED') ? str_replace('/kassa/?wc-ajax=', '/kassa?wc-ajax=', $url) : $url;
+});
+foreach (['woocommerce_get_checkout_url', 'woocommerce_get_cart_url'] as $mauyi_url_filter) {
+    add_filter($mauyi_url_filter, static function ($url) {
+        if (!defined('MAUYI_MOUNTED')) return $url;
+        return preg_replace('~/kassa/(afrekenen|winkelmand)/$~', '/kassa/$1', $url);
+    }, 99);
+}
+unset($mauyi_url_filter);

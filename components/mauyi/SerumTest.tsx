@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react'
 import { JELLY_URL, JELLY_PRICE } from '@/lib/jelly'
 import { Check } from './icons'
 import { LaunchButton } from './LaunchPanel'
+import RoutineCard from './RoutineCard'
+import { countStep } from '@/lib/jelly-flow'
 import './quiz.css'
 
 const questions = [
@@ -83,7 +85,7 @@ function advice({ feel, scent, now, texture }: Answers) {
       title: 'Begin met een volle crème',
       intro:
         'Je houdt van een romige textuur. Jelly Serum is een lichte gel. Wil je één verzorgende laag na het reinigen, dan sluit een crème beter aan.',
-      tip: hint,
+      tip: 'Kies een crème die je graag gebruikt. Je kunt later altijd nog een dun serum toevoegen vóór je crème.',
       fits: false,
       link: '/hyaluronzuur-serum/serum-of-creme',
       label: 'Wat is het verschil?',
@@ -135,6 +137,7 @@ export default function SerumTest({ sales }: { sales: boolean }) {
   }, [step])
 
   function go(index: number) {
+    if (index === questions.length) countStep('quiz')
     focusNext.current = true
     setStep(index)
   }
@@ -166,7 +169,7 @@ export default function SerumTest({ sales }: { sales: boolean }) {
         >
           <span style={{ width: (100 * step) / questions.length + '%' }} />
         </div>
-        <div className="quiz-item" key={step}>
+        <div className="quiz-item" key={step} data-private>
           <h1 ref={heading} tabIndex={-1}>
             {question?.title || result?.title}
           </h1>
@@ -190,7 +193,8 @@ export default function SerumTest({ sales }: { sales: boolean }) {
               </div>
               {step === 0 && (
                 <p className="quiz-help">
-                  Kies één antwoord per vraag. Je ziet de uitslag direct, zonder je e-mailadres in te vullen.
+                  Kies één antwoord per vraag. Je krijgt direct advies en een routinekaart, zonder
+                  e-mailadres.
                 </p>
               )}
             </>
@@ -199,6 +203,7 @@ export default function SerumTest({ sales }: { sales: boolean }) {
             <div className="quiz-outcome">
               <p>{result.intro}</p>
               <p>{result.tip}</p>
+              <RoutineCard answers={answers} />
               {result.fits && (
                 <p className="quiz-offer">
                   Jelly Serum &nbsp; / &nbsp; €{JELLY_PRICE} voor 30 ml{' '}

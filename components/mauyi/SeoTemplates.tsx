@@ -82,6 +82,17 @@ function TrailHead({
   )
 }
 
+const guideIntro: Record<string, string> = {
+  'gids-ochtend-of-avond': 'Een lichte laag voor je crème. Bekijk de volgorde voor de ochtend en de avond.',
+  'gids-onder-make-up': 'Probeer een dun laagje onder je dagcrème en SPF. Je make-up komt als laatste.',
+  'gids-serum-of-creme':
+    'Deze lichte gel gebruik je vóór je crème. Wil je één rijkere laag? Dan past een crème beter.',
+  'gids-gel-serum': 'Bekijk hoe de gel aan de pipet blijft hangen en zich over je huid laat verdelen.',
+  'gids-vochtarme-huid': 'Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden.',
+  'gids-winter': 'Breng de gel aan vóór je vertrouwde wintercrème. Zo houd je de volgorde eenvoudig.',
+  'gids-vette-huid': 'Een dun laagje gel voor hydratatie. De formule geeft geen matterend effect.',
+}
+
 function ProductCard({ sales, via }: BuyProps) {
   return (
     <aside className="sx-product" data-hide-sticky aria-label="Het MAUYI Jelly Serum">
@@ -92,7 +103,10 @@ function ProductCard({ sales, via }: BuyProps) {
       </Link>
       <div>
         <h2>Jelly Serum</h2>
-        <p>Een lichte gel met hyaluronzuur en glycerine, voor onder je crème. Bevat parfum.</p>
+        <p>
+          {guideIntro[via] ?? 'Een lichte gel met hyaluronzuur en glycerine, voor onder je crème.'} Bevat
+          parfum.
+        </p>
         <strong>€{JELLY_PRICE} voor 30 ml</strong>
         <small>Inclusief bezorging in Nederland</small>
         <Link className="action" href={JELLY_URL + '?via=' + via}>
@@ -172,7 +186,7 @@ export function GuidePage({ guide, sales }: { guide: SeoGuide; sales: boolean })
             <h1>{title}</h1>
             <p className="lead">{guide.answer}</p>
             <Link className="text-link" href={'/serumtest?via=' + via}>
-              Welk serum past bij je?
+              Doe de serumtest en bewaar je routinekaart
             </Link>
           </div>
           <figure>
@@ -270,7 +284,7 @@ export function CompetitorPage({ c, sales }: { c: Competitor; sales: boolean }) 
               </div>
               <p>{c.tip}</p>
             </section>
-            <PriceCompare label={c.brand} />
+            <PriceCompare label={c.brand} via={via} />
             <GuideFaq items={faq} />
           </article>
           <ProductCard sales={sales} via={via} />

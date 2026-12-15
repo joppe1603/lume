@@ -48,3 +48,13 @@ body:has(.cookie-options, dialog[open]) .quick-shop { display:none; }
 @media (max-width: 575px) and (max-height: 704px) {
   .cookie-options { padding-block: 10px max(10px,env(safe-area-inset-bottom)); gap: 7px; }
 }
+
+.duo-share { min-width: 0; }
+.duo-share .text-link { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; text-decoration: none; }
+.duo-share .text-link span { text-decoration: underline; text-underline-offset: .26em; }
+.duo-share .text-link svg { flex: 0 0 auto; }
+.duo-share [role=status]:not(:empty), .duo-share label { display: block; font-size: 14px; line-height: 1.45; margin-top: 5px; }
+.duo-share input { display: block; width: 100%; background: white; border: 1px solid #879ba4; border-radius: 3px; font-size: 16px; padding: 10px; margin-top: 4px; }
+.signup-invite { margin: 20px 0; padding: 16px 20px 10px; background: var(--wash); border-left: 2px solid #7193a3; }
+.signup-invite p { margin: 0; font-size: 15px; }
+.signup-invite .duo-share { margin-top: 4px; }

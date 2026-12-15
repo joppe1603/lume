@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/site-metadata'
 import { jellySalesOpen } from '@/lib/jelly-service'
 import Hero from '@/components/Hero'
 import { Frame, JournalShelf } from '@/components/jelly/Store'
-import { Faq, FinalCta, Formula, QuizBand } from '@/components/mauyi/Sections'
+import { DuoBand, Faq, FinalCta, Formula, QuizBand } from '@/components/mauyi/Sections'
 import { SerumRoutine } from '@/components/jelly/ProductDecision'
 import StickyBuy from '@/components/mauyi/StickyBuy'
 
@@ -21,6 +21,7 @@ export default async function Home() {
         <Formula />
         <SerumRoutine />
         <QuizBand />
+        <DuoBand />
         <JournalShelf />
         <Faq sales={sales} />
         <FinalCta sales={sales} via="home-final" />

@@ -39,7 +39,13 @@ function mauyi_fulfilment_order($order_id) {
     if (count($items) !== 1) return false;
     $item = reset($items);
     $product = $item->get_product();
-    return ($product && $product->get_sku() === 'MAU-JELLY-30' && (int)$item->get_quantity() === 1) ? $order : false;
+    if (!$product || $product->get_sku() !== MAUYI_JELLY_SKU) return false;
+    $pack = $order->get_meta('_mauyi_pack') ?: 'single';
+    if (!is_string($pack) || !isset(MAUYI_JELLY_PACKS[$pack])) return false;
+    $expected = MAUYI_JELLY_PACKS[$pack];
+    if ((float)$item->get_quantity() !== (float)$expected['quantity']) return false;
+    if ((int)round(100*(float)$order->get_total()) !== $expected['quantity'] * $expected['unit'] * 100) return false;
+    return $order;
 }
 
 function mauyi_fulfilment_paid($order) {

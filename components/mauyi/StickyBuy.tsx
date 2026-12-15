@@ -1,11 +1,12 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { JELLY_PRICE, JELLY_URL } from '@/lib/jelly'
+import { useOffer } from '@/components/jelly/Offer'
+import { JELLY_URL } from '@/lib/jelly'
 import { LaunchButton } from './LaunchPanel'
 
 export default function StickyBuy({ sales, via, href }: { sales: boolean; via: string; href?: string }) {
+  const { volume, total } = useOffer()
   const [show, setShow] = useState(false)
 
   useEffect(() => {
@@ -37,12 +38,14 @@ export default function StickyBuy({ sales, via, href }: { sales: boolean; via: s
     <aside className="quick-shop" aria-label="Prijs en beschikbaarheid">
       <span>
         <strong>Jelly Serum</strong>
-        <small>30 ml &nbsp; / &nbsp; €{JELLY_PRICE}</small>
+        <small>
+          {volume} &nbsp; / &nbsp; €{total}
+        </small>
       </span>
       {sales || href ? (
-        <Link className="action" href={href || JELLY_URL + '?via=' + via + '-balk#verkrijgbaar'}>
+        <a className="action" href={href || JELLY_URL + '?via=' + via + '-balk#verkrijgbaar'}>
           {sales ? 'Bestellen' : 'Geef me een seintje'}
-        </Link>
+        </a>
       ) : (
         <LaunchButton source={via + '-balk'}>Geef me een seintje</LaunchButton>
       )}

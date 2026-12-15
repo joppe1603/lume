@@ -9,6 +9,9 @@ const securityHeaders = [
 
 const nextConfig = {
   experimental: {
+    // Limit simultaneous availability checks against our small WooCommerce host
+    // while Next pre-renders the guides, feed and storefront.
+    cpus: 2,
     // The dynamic share cards read these assets from the server filesystem.
     outputFileTracingIncludes: {
       '/**/opengraph-image': ['./lib/og/instrument-serif.ttf', './lib/og/jelly.jpg'],

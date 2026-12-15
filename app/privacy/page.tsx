@@ -24,12 +24,14 @@ export default function PrivacyPage() {
           <section>
             <h2>Aanmelden en bestellen</h2>
             <p>
-              Voor het eenmalige lanceringsbericht bewaren we in WooCommerce je e-mailadres, aanmeldmoment en
-              de pagina of campagne van waaruit je je aanmeldde. Je kunt je afmelden via je afmeldlink of via
-              hallo@mauyi.nl. De aanmeldingen staan apart van de eerdere Reset-wachtlijst. Bij bestelling
-              verwerkt onze WooCommerce-winkel je bestel- en adresgegevens. Voor betaling gaan de benodigde
-              betaalgegevens naar Mollie en voor bezorging delen we je aflevergegevens met onze leverancier en
-              vervoerder.
+              Voor het eenmalige lanceringsbericht bewaren we in WooCommerce je e-mailadres, het
+              aanmeldmoment, de pagina of campagne waar je binnenkwam en het gebruikte formulier. Als je een
+              aantal zag bij je aanmelding, bewaren we ook de selectie van één of twee flacons. De antwoorden
+              op de serumtest en je persoonlijke routinekaart blijven op je eigen apparaat. Je kunt je
+              afmelden via je afmeldlink of via hallo@mauyi.nl. De aanmeldingen staan apart van de eerdere
+              Reset-wachtlijst. Bij bestelling verwerkt onze WooCommerce-winkel je bestel- en adresgegevens.
+              Voor betaling gaan de benodigde betaalgegevens naar Mollie en voor bezorging delen we je
+              aflevergegevens met onze leverancier en vervoerder.
             </p>
           </section>
           <section>
@@ -175,10 +177,13 @@ export default function PrivacyPage() {
             </p>
             <p>
               Voor betalingen gebruiken wij Mollie. Voor e-mailcommunicatie kunnen wij Resend gebruiken. Voor
-              hosting en bezoekstatistieken gebruiken we Vercel. Als Google Analytics 4 is ingeschakeld,
-              meten we daarmee bezoeken en aanmeldingen na je toestemming. Daarbij staan advertentiecookies
-              uit. Wij delen gegevens niet met derden voor verkoop, en beperken
-              iedere verwerking tot wat nodig is voor de genoemde doeleinden of waarvoor jij toestemming hebt
+              hosting en bezoekstatistieken gebruiken we Vercel. Met je toestemming tellen we in WooCommerce
+              per dag en kanaal hoe vaak bezoekers bijvoorbeeld het duo bekijken, de test afronden of een
+              deellink gebruiken. Deze telling bevat geen klantnummer of e-mailadres. Om dubbel tellen te
+              beperken, onthoudt het tabblad lokaal welke stappen al zijn geteld. Als Google Analytics 4 is
+              ingeschakeld, meten we daarmee bezoeken en aanmeldingen na je toestemming. Daarbij staan
+              advertentiecookies uit. Wij delen gegevens niet met derden voor verkoop, en beperken iedere
+              verwerking tot wat nodig is voor de genoemde doeleinden of waarvoor jij toestemming hebt
               gegeven.
             </p>
           </section>

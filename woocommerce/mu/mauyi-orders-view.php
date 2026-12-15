@@ -3,7 +3,7 @@
 defined('ABSPATH') || exit;
 
 function mauyi_order_desk_assets() {
-    wp_enqueue_style('mauyi-report', plugins_url('mauyi-interest.css', __FILE__), [], '1.0.0');
+    wp_enqueue_style('mauyi-report', plugins_url('mauyi-interest.css', __FILE__), [], '1.2.0');
     wp_enqueue_style('mauyi-orders', plugins_url('mauyi-orders.css', __FILE__), ['mauyi-report'], '1.0.0');
     wp_enqueue_script('mauyi-orders', plugins_url('mauyi-orders.js', __FILE__), [], '1.0.0', true);
 }
@@ -88,7 +88,7 @@ function mauyi_order_desk_page() {
             <div><dt>Selfnamed</dt><dd><?php echo $linked ? 'Gekoppeld' : 'Controle nodig'; ?></dd></div>
             <div><dt>Na vrijgave</dt><dd><?php echo $send_enabled ? 'Automatisch' : 'Handmatig'; ?></dd></div>
         </dl>
-        <p>Controleer wat er voor één flacon op de bankrekening is bijgeschreven. Vergelijk dat met het bedrag dat Selfnamed voor die order rekent, inclusief bezorging, toeslagen en btw.</p>
+        <p>Controleer het aantal flacons en de bijschrijving op de bankrekening. Vergelijk dat met het bedrag dat Selfnamed voor die order rekent, inclusief bezorging, toeslagen en btw.</p>
         <details class="ma-estimate">
             <summary>Dekking berekenen zonder bestelling</summary>
             <p>Probeer hier een scenario. De bedragen blijven in dit venster. Een positief verschil zegt alleen of je nu genoeg hebt voor de leverancier.</p>
@@ -104,7 +104,7 @@ function mauyi_order_desk_page() {
             <section>
                 <h2><?php echo esc_html(['open'=>'Geen open orders', 'geleverd'=>'Nog geen geleverde orders', 'proef'=>'Geen proeforders'][$selection]); ?></h2>
                 <?php if ($selection === 'open') : ?>
-                    <p><?php echo $open ? 'Een betaalde of deels betaalde bestelling van één Jelly Serum verschijnt hier zodra WooCommerce de betaling heeft verwerkt.' : 'De kassa staat in testmodus. Bekijk de proeforders om de stappen te doorlopen.'; ?></p>
+                    <p><?php echo $open ? 'Een betaalde of deels betaalde bestelling van het Jelly Serum verschijnt hier zodra WooCommerce de betaling heeft verwerkt.' : 'De kassa staat in testmodus. Bekijk de proeforders om de stappen te doorlopen.'; ?></p>
                 <?php endif; ?>
             </section>
         <?php endif; ?>
@@ -149,6 +149,7 @@ function mauyi_order_card($row, $send_enabled, $open, $linked) {
         <?php if (!$valid) : ?>
             <p>Controleer het artikel, de winkelmodus, de betaalstatus en eventuele terugbetalingen.</p>
         <?php else : ?>
+            <p><b><?php echo $order->get_meta('_mauyi_pack') === 'duo' ? 'Duo · 2 × 30 ml' : 'Eén flacon · 30 ml'; ?></b> naar één adres. Gebruik de volledige prijs voor dit aantal bij Selfnamed.</p>
             <p>Betaald via de kassa <b><?php echo esc_html(mauyi_order_money($collectable)); ?></b> van <?php echo esc_html(mauyi_order_money((int) round((float) $order->get_total() * 100))); ?>.</p>
             <?php if ($row->supplier_ref) : ?><p>Leveranciersreferentie <b><?php echo esc_html($row->supplier_ref); ?></b></p><?php endif; ?>
             <?php if ($row->tracking) : ?><p>Verzendgegevens <b><?php echo esc_html($row->tracking); ?></b></p><?php endif; ?>

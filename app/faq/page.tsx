@@ -43,6 +43,12 @@ const topics = [
         label: 'Bekijk het Jelly Serum',
       },
       {
+        q: 'Kan ik het duo met iemand delen?',
+        a: 'Ja. Je krijgt twee apart verpakte flacons van 30 ml op één Nederlands adres. Samen kosten ze €94, dus €47 per flacon. Eén persoon bestelt en betaalt voor het hele pakket.',
+        href: '/products/jelly-serum?set=duo&via=faq',
+        label: 'Bekijk het duo',
+      },
+      {
         q: 'Wanneer kan ik bestellen?',
         a: 'Bij het serum zie je de actuele beschikbaarheid. Tijdens de voorbereiding kun je je inschrijven voor één e-mail zodra de verkoop begint.',
         href: '/products/jelly-serum#verkrijgbaar',
@@ -50,7 +56,7 @@ const topics = [
       },
       {
         q: 'Hoe werkt de aanbetaling?',
-        a: 'Bij het bestellen kun je €26 vooraf en €26 na levering betalen, of €52 ineens. In beide gevallen is de totaalprijs hetzelfde.',
+        a: 'Je kunt de helft bij bestelling en de helft na levering betalen. Dat is twee keer €26 voor één flacon of twee keer €47 voor het duo. Je mag ook meteen het hele bedrag betalen.',
         href: '/voorwaarden',
         label: 'Lees de verkoopvoorwaarden',
       },

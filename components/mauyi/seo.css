@@ -112,3 +112,11 @@
   .compare-table strong { font-size: 19px; }
   .price-compare { padding: 25px 20px; }
 }
+
+.price-packs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 20px; }
+.price-packs button { min-height: 46px; border: 1px solid #879ba4; background: white; border-radius: 3px; padding: 10px 18px; font-size: 15px; font-weight: 500; }
+.price-packs button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: white; }
+.price-compare > .text-link { margin-top: 16px; }
+@media (max-width: 440px) {
+  .price-packs button { flex: 1 0 auto; padding: 10px; font-size: 14px; }
+}

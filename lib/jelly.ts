@@ -1,6 +1,16 @@
 export const JELLY_URL = '/products/jelly-serum'
 export const JELLY_PRICE = 52
 export const JELLY_HALF = JELLY_PRICE / 2
+export const JELLY_DUO = 94
+export const JELLY_SAVING = JELLY_PRICE * 2 - JELLY_DUO
+export type JellyPack = 'single' | 'duo'
+export function jellyOffer(pack: JellyPack) {
+  const duo = pack === 'duo'
+  const total = duo ? JELLY_DUO : JELLY_PRICE
+  const volume = duo ? '2 × 30 ml' : '30 ml'
+  const perMl = (total / (duo ? 60 : 30)).toFixed(2).replace('.', ',')
+  return { pack, duo, total, volume, perMl, half: total / 2 }
+}
 export const JELLY_PRICE_PER_ML = (JELLY_PRICE / 30).toFixed(2).replace('.', ',')
 export const JELLY_INCI =
   'Aqua/Water, Alcohol, Glycerin, Sodium PCA, Cellulose Gum, Algin, Lactobacillus Ferment Lysate, Parfum/Fragrance, Sodium Phytate, Potassium Sorbate, Sodium Benzoate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Pogostemon Cablin Oil'
@@ -31,12 +41,16 @@ export function jellyFaq(sales: boolean) {
     sales
       ? {
           q: 'Kan ik in twee delen betalen?',
-          a: 'Ja. Je kunt €26 bij je bestelling betalen en €26 na ontvangst, of meteen de volledige €52. Na levering ontvang je een betaallink voor het eventuele restant.',
+          a: 'Ja. Voor één flacon betaal je twee keer €26 en voor het duo twee keer €47. De eerste helft betaal je bij je bestelling. Na levering ontvang je een betaallink voor de rest. Je kunt ook alles in één keer betalen.',
         }
       : {
           q: 'Wanneer kan ik het serum bestellen?',
           a: 'De verkoopdatum is nog niet bekend. Laat je e-mailadres achter als je één bericht wilt zodra de verkoop begint. Je reserveert daarmee geen flacon.',
         },
+    {
+      q: 'Hoe werkt het duo?',
+      a: 'Je krijgt twee apart verpakte flacons van 30 ml in één pakket voor €94. Dat is €47 per flacon en €10 minder dan twee losse flacons van €52. Eén persoon bestelt en betaalt. We bezorgen beide flacons op hetzelfde adres in Nederland.',
+    },
     {
       q: 'Waar past het serum in mijn routine?',
       a: 'Na het reinigen en vóór je gezichtscrème. Verdeel met je vingertoppen een dunne laag over je gezicht. Gebruik je het ’s ochtends, sluit dan af met zonbescherming.',

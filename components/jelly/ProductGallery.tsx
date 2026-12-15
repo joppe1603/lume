@@ -4,7 +4,9 @@ import Image from 'next/image'
 import { useRef, useState, useEffect, type MouseEvent, type KeyboardEvent, type TouchEvent } from 'react'
 import { Close, Zoom } from '@/components/mauyi/icons'
 
-const views = [
+import { useOffer } from './Offer'
+
+const singleViews = [
   {
     src: '/jelly/flacon-en-doos.webp',
     label: 'Flacon en doos',
@@ -28,12 +30,29 @@ const views = [
   },
 ]
 
+const pairedViews = [
+  {
+    src: '/jelly/duo.webp',
+    label: 'Duo',
+    alt: 'Twee glazen flacons Jelly Serum van elk 30 ml op een glazen plank',
+  },
+  singleViews[0],
+  ...singleViews.slice(2),
+]
+
 export default function ProductGallery() {
+  const { duo } = useOffer()
+  const views = duo ? pairedViews : singleViews
   const [active, setActive] = useState(0)
   const [zoomed, setZoomed] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
   const current = views[active]
+
+  useEffect(() => {
+    setActive(0)
+    setZoomed(false)
+  }, [duo])
 
   function toggleZoom(event: MouseEvent<HTMLButtonElement>) {
     const button = event.currentTarget

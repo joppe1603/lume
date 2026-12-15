@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { entryVia, gaEvent } from '@/lib/analytics'
+import type { JellyPack } from '@/lib/jelly'
+import { countStep } from '@/lib/jelly-flow'
+import { ShareDuo } from './Share'
 import { Check } from '@/components/mauyi/icons'
 
 async function request(action: 'interest' | 'unsubscribe', values: object) {
@@ -21,6 +24,7 @@ async function request(action: 'interest' | 'unsubscribe', values: object) {
 }
 
 type SignupProps = {
+  pack?: JellyPack
   source?: string
   intro?: string
   id?: string
@@ -28,6 +32,7 @@ type SignupProps = {
 
 export function InterestForm({
   source,
+  pack,
   intro = 'Je krijgt één e-mail zodra je het Jelly Serum kunt bestellen.',
   id = 'j-email',
 }: SignupProps) {
@@ -39,7 +44,12 @@ export function InterestForm({
   const confirmation = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (cancel) confirmation.current?.focus({ preventScroll: true })
+    if (cancel && confirmation.current) {
+      confirmation.current.focus({ preventScroll: true })
+      const rect = confirmation.current.getBoundingClientRect()
+      if (rect.top < 70 || rect.bottom > window.innerHeight)
+        confirmation.current.scrollIntoView({ block: 'center' })
+    }
   }, [cancel])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -52,7 +62,28 @@ export function InterestForm({
     setBusy(true)
     setError('')
     try {
-      const result = await request('interest', { email, consent: data.get('consent') === 'on', source: via })
+      const known = [
+        'product',
+        'serumtest',
+        'menu',
+        'home-balk',
+        'home-final',
+        'aankondiging',
+        'hub-balk',
+        'samen',
+      ]
+      const form = known.includes(placement)
+        ? placement
+        : /^(gids-|journal-|vs-)/.test(placement)
+          ? 'gids'
+          : 'overig'
+      const result = await request('interest', {
+        email,
+        consent: data.get('consent') === 'on',
+        source: via,
+        placement: form,
+        pack,
+      })
       let token = result.token
       if (typeof token !== 'string' || !/^[a-f0-9]{52}$/.test(token)) {
         throw new Error('Controleer je aanmelding via hallo@mauyi.nl. We konden de afmeldlink niet maken.')
@@ -68,6 +99,7 @@ export function InterestForm({
         /* The confirmation still works without browser storage. */
       }
       setCancel('/jelly/afmelden#' + token)
+      countStep('form')
       gaEvent('generate_lead', {
         method: 'launch_list',
         form_placement: placement,
@@ -95,6 +127,10 @@ export function InterestForm({
           Je staat op de lijst.
         </strong>
         <p>We mailen je zodra het Jelly Serum verkrijgbaar is.</p>
+        <div className="signup-invite">
+          <p>Wil je samen bestellen? Met het duo betaal je €47 per flacon, samen €94 op één adres.</p>
+          <ShareDuo label="Stuur het duo door" />
+        </div>
         <p>
           Bewaar je{' '}
           <a data-private href={cancel}>

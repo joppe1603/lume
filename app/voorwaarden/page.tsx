@@ -49,9 +49,10 @@ export default function VoorwaardenPage() {
           <section>
             <h2>4. Prijzen en betaling</h2>
             <p>
-              Alle prijzen zijn in euro’s en inclusief btw. Bij het Jelly Serum kun je €26 vooraf betalen en
-              €26 na levering, of vrijwillig €52 ineens. Bij het afrekenen zie je de beschikbare
-              betaalmethoden.
+              Alle prijzen zijn in euro’s en inclusief btw. Eén flacon kost €52 en het duo kost €94. Je kunt
+              de helft bij bestelling en de helft na levering betalen. Dat is twee keer €26 voor één flacon of
+              twee keer €47 voor het duo. Je mag ook direct alles betalen. Bij het afrekenen zie je de
+              beschikbare betaalmethoden.
             </p>
           </section>
 

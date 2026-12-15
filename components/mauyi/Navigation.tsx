@@ -21,6 +21,7 @@ const brandLinks = [
   ['/waarom-mauyi', 'Over MAUYI'],
 ]
 const serviceLinks = [
+  [JELLY_URL + '?set=duo&via=menu', 'Jelly Serum voor twee'],
   ['/faq', 'Veelgestelde vragen'],
   ['/community', 'Contact'],
   ['/retourbeleid', 'Verzending en retour'],

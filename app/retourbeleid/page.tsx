@@ -28,8 +28,9 @@ export default function RetourbeleidPage() {
       <section id="bezorging">
         <h2>Bezorging in Nederland</h2>
         <p>
-          De prijs van €52 voor een flacon van 30 ml is inclusief btw en standaardbezorging in Nederland. Op
-          de <Link href="/products/jelly-serum#verkrijgbaar">productpagina</Link> zie je wanneer je kunt
+          Eén flacon van 30 ml kost €52. Twee flacons van 30 ml kosten samen €94. Beide prijzen zijn inclusief
+          btw en standaardbezorging op één Nederlands adres. Op de{' '}
+          <Link href="/products/jelly-serum#verkrijgbaar">productpagina</Link> zie je wanneer je kunt
           bestellen.
         </p>
         <p>

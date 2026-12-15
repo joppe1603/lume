@@ -1,7 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { JELLY_URL, JELLY_PRICE, jellyFaq } from '@/lib/jelly'
+import { JELLY_URL, JELLY_PRICE, JELLY_DUO, JELLY_SAVING, jellyFaq } from '@/lib/jelly'
 import { InterestForm } from '@/components/jelly/Forms'
+import { ShareDuo } from '@/components/jelly/Share'
 import { LaunchButton } from './LaunchPanel'
 import { Plus } from './icons'
 
@@ -68,12 +69,51 @@ export function Formula() {
   )
 }
 
+export function DuoBand() {
+  const href = JELLY_URL + '?set=duo&via=home-duo'
+  return (
+    <section className="duo-band" id="samen" data-hide-sticky aria-labelledby="duo-title">
+      <figure>
+        <Image
+          src="/jelly/duo.webp"
+          alt="Twee flacons MAUYI Jelly Serum op een glazen plank"
+          fill
+          sizes="(max-width: 760px) 100vw, 48vw"
+        />
+      </figure>
+      <div>
+        <p className="duo-caption">Jelly Serum &nbsp; / &nbsp; 2 × 30 ml</p>
+        <h2 className="heading" id="duo-title">
+          Eentje voor jou.
+          <br />
+          Eentje voor wie?
+        </h2>
+        <p className="lead">
+          Deel het duo met iemand die ook graag een lichte gel gebruikt. Ieder een eigen flacon, samen één
+          pakket.
+        </p>
+        <p className="duo-price">
+          <strong>€{JELLY_DUO} samen</strong> <span>€{JELLY_DUO / 2} per flacon</span>
+        </p>
+        <p>€{JELLY_SAVING} minder dan twee losse flacons. Inclusief bezorging op één adres in Nederland.</p>
+        <div className="action-row">
+          <Link className="action" href={href}>
+            Bekijk het duo
+          </Link>
+          <ShareDuo />
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function QuizBand() {
   return (
     <section className="skin-question">
       <h2 className="heading">Past dit serum bij je?</h2>
       <p>
-        Beantwoord vier vragen over je huid en de producten die je graag gebruikt. Je ziet meteen je advies.
+        Na vier vragen zie je of de gel bij je past. Bewaar je eigen routinekaart op je telefoon, zonder je
+        e-mailadres in te vullen.
       </p>
       <Link href="/serumtest?via=home-quiz" className="action action-outline">
         Doe de serumtest

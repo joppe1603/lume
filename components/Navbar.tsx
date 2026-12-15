@@ -10,7 +10,12 @@ export default async function Navbar() {
   return (
     <Navigation
       sales={await jellySalesOpen()}
-      pages={[...pages, { label: 'MAUYI Journal', path: '/journal' }, ...articles]}
+      pages={[
+        ...pages,
+        { label: 'Jelly Serum voor twee · €94', path: '/products/jelly-serum?set=duo' },
+        { label: 'MAUYI Journal', path: '/journal' },
+        ...articles,
+      ]}
     />
   )
 }
