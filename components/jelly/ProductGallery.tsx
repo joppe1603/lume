@@ -4,6 +4,7 @@ import { campaignThumb, campaignViews } from '@/lib/collectie/campaign'
 import Image from 'next/image'
 import { useRef, useState, useEffect, type MouseEvent, type KeyboardEvent, type TouchEvent } from 'react'
 import { Close, Zoom } from '@/components/mauyi/icons'
+import { UsageToggle } from '@/components/collectie/UsageToggle'
 
 import { useOffer } from './Offer'
 
@@ -76,8 +77,10 @@ export default function ProductGallery({ photos, campaign }: {
   const views = [base[0], ...scenes.map(({ src, title, alt }) => ({ src, label: title, alt })), ...base.slice(1)]
   const [active, setActive] = useState(0)
   const [zoomed, setZoomed] = useState(false)
+  const [opened, setOpened] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
+  const swiped = useRef(false)
   const current = views[active] ?? views[0]
 
   useEffect(() => {
@@ -121,6 +124,7 @@ export default function ProductGallery({ photos, campaign }: {
   }
 
   function touchStart(event: TouchEvent) {
+    swiped.current = false
     const point = event.touches[0]
     start.current = event.touches.length === 1 && !zoomed ? { x: point.clientX, y: point.clientY } : null
   }
@@ -130,7 +134,10 @@ export default function ProductGallery({ photos, campaign }: {
     const dx = event.changedTouches[0].clientX - start.current.x
     const dy = event.changedTouches[0].clientY - start.current.y
     start.current = null
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) select(active + (dx < 0 ? 1 : -1))
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swiped.current = true
+      select(active + (dx < 0 ? 1 : -1))
+    }
   }
 
   function thumbnails() {
@@ -144,7 +151,7 @@ export default function ProductGallery({ photos, campaign }: {
             aria-label={view.label}
             onClick={() => select(index)}
           >
-            <Image unoptimized={view.src.startsWith("/kassa/")} src={campaignThumb(view.src)} alt="" width={84} height={96} sizes="84px" />
+            <Image unoptimized={view.src.startsWith("/kassa/")} src={campaignThumb(view.src)} alt="" width={84} height={96} sizes="84px" fetchPriority="low" />
           </button>
         ))}
       </div>
@@ -162,7 +169,9 @@ export default function ProductGallery({ photos, campaign }: {
         aria-haspopup="dialog"
         aria-label={current.label + ' vergroten'}
         onClick={(event) => {
+          if (event.detail && swiped.current) return
           event.currentTarget.focus({ preventScroll: true })
+          setOpened(true)
           dialog.current?.showModal()
         }}
       >
@@ -182,12 +191,16 @@ export default function ProductGallery({ photos, campaign }: {
           {current.label}, {active + 1} van {views.length}
         </span>
       </button>
+      <UsageToggle model={scenes[1]} views={views} active={active} select={select} />
       {thumbnails()}
       <dialog
         ref={dialog}
         className="gallery-lightbox"
         aria-label="Vergrote productbeelden"
-        onClose={() => setZoomed(false)}
+        onClose={() => {
+          setOpened(false)
+          setZoomed(false)
+        }}
       >
         <div className="lightbox-head">
           <span aria-live="polite">
@@ -206,10 +219,12 @@ export default function ProductGallery({ photos, campaign }: {
           <button
             type="button"
             className={'lightbox-image' + (zoomed ? ' enlarged' : '')}
-            onClick={toggleZoom}
+            onClick={(event) => {
+              if (!event.detail || !swiped.current) toggleZoom(event)
+            }}
             aria-label={zoomed ? 'Uitzoomen' : 'Verder inzoomen'}
           >
-            <Image src={current.src} alt={current.alt} width={1300} height={1450} unoptimized />
+            {opened && <Image src={current.src} alt={current.alt} width={1300} height={1450} unoptimized loading="eager" />}
           </button>
         </div>
         {thumbnails()}

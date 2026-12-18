@@ -18,10 +18,16 @@ export function studioViews(photo: string, product: string) {
   if (!key) return []
   if (!paired.has(key)) {
     const items: Record<string,string[]> = store
+    const views = key.startsWith('cc-stick-ceramiden')
+      ? ['Met doosje', 'Achterkant doosje', 'Losse stick']
+      : /^(concealer|foundation-peptiden|mascara|matte-lippenstift)(-v[0-9]+)?$/.test(key)
+        ? ['Voorzijde', 'Achterkant doosje', 'Doosje']
+        : key === 'dagcreme-v3' ? ['Met doosje', 'Achterzijde', 'Pompflacon']
+        : ['Voorzijde', 'Achterzijde', 'Verpakking']
     return (items[key] ?? []).map((_, index) => ({
       src: '/api/pack/' + key + '/' + index,
-      title: ['Voorzijde','Achterzijde','Verpakking'][index],
-      alt: ['Voorzijde van ','Achterzijde van ','Verpakking van '][index] + product + ' met MAUYI-etiket',
+      title: views[index],
+      alt: product + ' met MAUYI-etiket · ' + views[index].toLowerCase(),
       studio: true as const,
     }))
   }

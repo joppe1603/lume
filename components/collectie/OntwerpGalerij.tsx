@@ -2,10 +2,10 @@
 
 import { campaignThumb, campaignViews } from '@/lib/collectie/campaign'
 import { designViews, studioViews } from '@/lib/collectie/atelier'
+import Image from 'next/image'
 import {
   useRef,
   useState,
-  type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
@@ -13,6 +13,7 @@ import {
 import { Close, Zoom } from '@/components/mauyi/icons'
 import type { MatchingLink } from '@/lib/collectie'
 import { PackShot } from './Pack'
+import { UsageToggle } from './UsageToggle'
 import { studioFraming } from './studio-uitsnede'
 import './ontwerp-galerij.css'
 
@@ -26,7 +27,12 @@ type Props = {
   extra?: Photo
 }
 
-function Picture({ view, thumb = false }: { view: View; thumb?: boolean }) {
+function Picture({ view, thumb = false, full = false, first = false }: {
+  view: View
+  thumb?: boolean
+  full?: boolean
+  first?: boolean
+}) {
   if ('inside' in view) {
     return (
       <span className="mc-inbox">
@@ -35,22 +41,28 @@ function Picture({ view, thumb = false }: { view: View; thumb?: boolean }) {
             key={item.href}
             photo={item.photo}
             name={thumb ? undefined : [item.name, item.detail].filter(Boolean).join(' · ')}
+            sizes={thumb ? '44px' : '(max-width: 730px) 45vw, 330px'}
+            full={full}
           />
         ))}
       </span>
     )
   }
+  const campaign = view.src.startsWith('/kassa/')
   return (
     <span className="mc-image mc-printed" data-photo={view.studio ? 'studio' : 'ontwerp'}>
-      <img
+      <Image
         src={thumb ? campaignThumb(view.src) : view.src}
-        style={view.src.startsWith('/kassa/')
+        unoptimized={campaign || full || !view.studio}
+        style={campaign
           ? { transform: 'none', clipPath: 'none', objectFit: thumb ? 'cover' : 'contain', maskImage: 'none', width: '100%' }
           : view.studio ? studioFraming(view.src) : undefined}
         alt={thumb ? '' : view.alt}
-        width={view.studio ? 1500 : 696}
-        height={view.studio ? 1990 : 870}
+        width={thumb ? 80 : campaign ? 960 : view.studio ? 1500 : 696}
+        height={thumb ? 100 : campaign ? 1200 : view.studio ? 1990 : 870}
+        sizes={thumb ? '80px' : '(max-width: 730px) 100vw, (max-width: 1380px) 48vw, 660px'}
         draggable={false}
+        priority={first}
         loading={thumb ? 'lazy' : 'eager'}
         fetchPriority={thumb ? 'low' : 'high'}
         decoding="async"
@@ -78,6 +90,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
   if (inside.length) views.push({ title: 'In de set', inside })
   const [active, setActive] = useState(0)
   const [zoom, setZoom] = useState(false)
+  const [opened, setOpened] = useState(false)
   const stage = useRef<HTMLButtonElement>(null)
   const viewer = useRef<HTMLDialogElement>(null)
   const film = useRef<HTMLDivElement>(null)
@@ -153,6 +166,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
   function open(e: MouseEvent<HTMLButtonElement>) {
     if (e.detail && suppressClick.current) return
     stage.current?.focus({ preventScroll: true })
+    setOpened(true)
     viewer.current?.showModal()
   }
   function enlarge(e: MouseEvent<HTMLButtonElement>) {
@@ -186,11 +200,10 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
         ref={stage}
         aria-haspopup="dialog"
         aria-label={'Vergroot ' + (original ? 'de foto' : 'het ontwerp') + ' van ' + product + ' · ' + view.title}
-        style={{ '--mc-blur': 'url("' + src + '")' } as CSSProperties}
         {...gestures}
         onClick={open}
       >
-        <Picture key={src + view.title} view={view} />
+        <Picture key={src + view.title} view={view} first={active === 0} />
         <span className="mc-glass" aria-hidden="true">
           <Zoom size={20} />
         </span>
@@ -202,6 +215,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
           {labelNow}
         </span>
       </button>
+      <UsageToggle model={campaign[1]} views={views} active={active} select={select} />
       <div role="group" aria-label="Productbeeld" className="mg-film" ref={film}>
         {views.map((item, i) => (
           <button
@@ -223,6 +237,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
         onClick={dismiss}
         onClose={() => {
           setZoom(false)
+          setOpened(false)
           stage.current?.focus({ preventScroll: true })
         }}
       >
@@ -243,7 +258,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
             {...gestures}
             onClick={enlarge}
           >
-            <Picture key={src + view.title} view={view} />
+            {opened && <Picture key={src + view.title} view={view} full />}
           </button>
         </div>
         <div className="mg-controls">

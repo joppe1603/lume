@@ -1,0 +1,43 @@
+.toggle {
+  grid-area: 1 / 2;
+  justify-self: start;
+  align-self: start;
+  z-index: 1;
+  margin: clamp(8px, 1.15vw, 16px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 5px 14px 5px 5px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 1px 5px rgb(21 41 45 / 9%);
+  color: var(--ink);
+  border-radius: 30px;
+  font: 500 13px/1.1 var(--sans);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.toggle > img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .toggle:hover {
+    background: white;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+/* In the tablet layout the Jelly gallery moves its filmstrip below the photo. */
+@media (min-width: 801px) and (max-width: 1050px) {
+  :global(.product-view) :global(.gallery-stage):has(+ .toggle),
+  :global(.product-view) .toggle {
+    grid-area: 1 / 1;
+  }
+}

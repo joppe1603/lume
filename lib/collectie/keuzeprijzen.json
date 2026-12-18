@@ -688,5 +688,53 @@
   "price": 25,
   "size": "5 × 2 ml",
   "extra": "vitamin-c-serum"
+ },
+ "0-3-spicule-pdrn-centella-asiatica-serum": {
+  "name": "Centella PDRN Serum",
+  "price": 39,
+  "size": "30 ml",
+  "extra": "moisturising-day-cream-2"
+ },
+ "l-bath-salt-e5Kc4-1rAXc": {
+  "name": "Mineraal badzout · Sinaasappel en vanille",
+  "price": 29,
+  "size": "500 g",
+  "extra": "omega-6-9-glowing-skin-body-oil"
+ },
+ "creamy-coconut-and-warm-amber-mineral-bath-salt": {
+  "name": "Mineraal badzout · Kokos en amber",
+  "price": 29,
+  "size": "500 g",
+  "extra": "omega-6-9-glowing-skin-body-oil"
+ },
+ "lengthening-volumising-mascara": {
+  "name": "Mascara",
+  "price": 36,
+  "size": "6 ml",
+  "extra": "biphasic-make-up-remover"
+ },
+ "full-coverage-creamy-concealer-2AomH": {
+  "name": "Concealer · 05 Light Cool",
+  "price": 39,
+  "size": "4 ml",
+  "extra": "biphasic-make-up-remover"
+ },
+ "semi-matte-peptide-foundation-bmP4_": {
+  "name": "Foundation met peptiden · 05 Fair Neutral",
+  "price": 39,
+  "size": "30 ml",
+  "extra": "biphasic-make-up-remover"
+ },
+ "cc-cream-ceramide-spf30-stick-35-deep": {
+  "name": "CC-stick met ceramiden · 35 Deep",
+  "price": 36,
+  "size": "12 g",
+  "extra": "biphasic-make-up-remover"
+ },
+ "matte-lipstick": {
+  "name": "Matte lippenstift · Dusty Rose",
+  "price": 39,
+  "size": "4 g",
+  "extra": "biphasic-make-up-remover"
  }
 }
