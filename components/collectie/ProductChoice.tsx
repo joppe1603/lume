@@ -10,6 +10,7 @@ import css from './ProductChoice.module.css'
 type Choices = Record<string, { name: string; size: string; price: number; extra: string | null }>
 const visuals: Record<string, (string | boolean)[]> = photos
 function link(id: string) {
+  if (id === 'moisturising-day-cream-3') return '/products/dagcreme#uitvoeringen'
   const [slug, , multiple] = visuals[id]
   return '/products/' + slug + (multiple ? '?variant=' + encodeURIComponent(id) : '')
 }

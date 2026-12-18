@@ -1,6 +1,7 @@
 'use client'
 
-import { designViews } from '@/lib/collectie/atelier'
+import { designViews, studioViews } from '@/lib/collectie/atelier'
+import ProductChoice from '../collectie/ProductChoice'
 import { useState } from 'react'
 import ProductGallery from './ProductGallery'
 import './CreamVariants.css'
@@ -8,7 +9,13 @@ import './CreamVariants.css'
 type View = { src: string; label: string; alt: string }
 type Bottle = { id: string; label: string; inSet: boolean; image: string }
 
+const mini = 'moisturising-day-cream-3'
+function caption(v: Bottle) {
+  return v.inSet ? 'In de set' : v.id === mini ? 'Reisformaat' : 'Ontwerp'
+}
 function designPhotos({ image, label }: Bottle): View[] {
+  const views = studioViews(image, 'MAUYI Dagcrème · ' + label)
+  if (views.length) return views.map(({src,title,alt}) => ({src,label:title,alt}))
   const subject = 'Ontwerp van de MAUYI Dagcrème · ' + label
   return [
     { src: image, label: 'Ontwerp', alt: subject },
@@ -21,8 +28,7 @@ function designPhotos({ image, label }: Bottle): View[] {
 }
 
 export default function CreamVariants({ variants, photos }: { variants: Bottle[]; photos: readonly View[] }) {
-  // This state changes the pictures only. The checkout always uses the same 50 ml companion.
-  const [preview, setPreview] = useState<string>()
+  const [preview, setPreview] = useState(mini)
   const standard = variants.find((variant) => variant.inSet)
   if (!standard || variants.length < 2) return null
   const selected = variants.find((variant) => variant.id === preview) || standard
@@ -32,8 +38,7 @@ export default function CreamVariants({ variants, photos }: { variants: Bottle[]
       <div className="ma-cream-info">
         <h2 id="ma-cream-title">Vergelijk de flacons</h2>
         <p>
-          Bij het serum hoort de witte flacon van 50 ml. De andere flacons zijn alleen als ontwerp te
-          bekijken.
+          De ochtendset bevat de witte flacon van 50 ml. Kies voor onderweg de losse flacon van 15 ml.
         </p>
         <ul className="ma-cream-types" aria-label="Uitvoeringen van de dagcrème">
           {variants.map((variant) => (
@@ -44,19 +49,20 @@ export default function CreamVariants({ variants, photos }: { variants: Bottle[]
                 aria-pressed={variant === selected}
                 onClick={() => setPreview(variant.id)}
               >
-                <img src={variant.image} loading="lazy" decoding="async" width={110} height={138} alt="" />
+                <img src={variant.inSet ? photos[0].src : designPhotos(variant)[0].src} loading="lazy" decoding="async" width={110} height={138} alt="" />
                 <strong>
                   {variant.label.replace('witte verpakking', 'wit').replace('zwarte verpakking', 'zwart')}
                 </strong>
-                <span>{variant.inSet ? 'In de set' : 'Ontwerp'}</span>
+                <span>{caption(variant)}</span>
               </button>
             </li>
           ))}
         </ul>
+        {(selected.inSet || selected.id === mini) && <ProductChoice key={selected.id} variant={selected.id} />}
       </div>
       <div id="ma-cream-images">
         <span className="sr-only" aria-live="polite">
-          {selected.label} · {selected.inSet ? 'In de set' : 'Ontwerp'}
+          {selected.label} · {caption(selected)}
         </span>
         <ProductGallery key={selected.id} photos={selected.inSet ? [...photos] : designPhotos(selected)} />
       </div>
