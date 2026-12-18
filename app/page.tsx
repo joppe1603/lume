@@ -1,4 +1,5 @@
 import { storeDepartments } from '@/lib/collectie/store'
+import Image from 'next/image'
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
 import { SavedOnReturn } from '@/components/jelly/KeepChoice'
@@ -77,7 +78,15 @@ export default function Home() {
         </RoutineShelf>
         {collectionPreview && (
           <section className="ma-giving">
-            <img src="/merk/geven.webp" alt="" width="1400" height="950" loading="lazy" />
+            <Image
+              src="/merk/geven.webp"
+              alt=""
+              width={1562}
+              height={1007}
+              sizes="(max-width: 760px) 100vw, 53vw"
+              loading="lazy"
+              fetchPriority="low"
+            />
             <div>
               <h2>Een geur voor thuis</h2>
               <p>

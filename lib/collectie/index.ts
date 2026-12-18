@@ -156,12 +156,7 @@ function optionLink(id: string, style: MatchingLink['style']): MatchingLink | un
   const { product, option } = match
   const multi = product.options.length > 1
   const base = productUrl(product)
-  // Day cream only has an approved 50 ml companion route. Navigation to other concepts
-  // must not change its cart or imply a particular packaging version is for sale.
-  const href =
-    product.slug === 'dagcreme'
-      ? base + '#uitvoeringen'
-      : base + (multi ? '?variant=' + encodeURIComponent(id) : '')
+  const href = base + (multi ? '?variant=' + encodeURIComponent(id) : '')
   const detail =
     product.slug === 'geurkaars-sojawas' && style === 'part'
       ? option.label.split(' · ')[0]

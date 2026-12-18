@@ -736,5 +736,35 @@
   "price": 39,
   "size": "4 g",
   "extra": "biphasic-make-up-remover"
+ },
+ "moisturising-day-cream": {
+  "name": "Dagcrème · zwarte pomp",
+  "price": 39,
+  "size": "50 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "cc-cream-ceramide-spf30-stick-35-deep-EP3IZ": {
+  "name": "CC-stick met ceramiden · 20 Light",
+  "price": 36,
+  "size": "12 g",
+  "extra": "biphasic-make-up-remover"
+ },
+ "cc-cream-ceramide-spf30-stick-35-deep-Fa59u": {
+  "name": "CC-stick met ceramiden · 25 Medium",
+  "price": 36,
+  "size": "12 g",
+  "extra": "biphasic-make-up-remover"
+ },
+ "cc-cream-ceramide-spf30-stick-35-deep-TTCkT": {
+  "name": "CC-stick met ceramiden · 30 Tan",
+  "price": 36,
+  "size": "12 g",
+  "extra": "biphasic-make-up-remover"
+ },
+ "matte-lipstick--IGJL": {
+  "name": "Matte lippenstift · Terracotta Nude",
+  "price": 39,
+  "size": "4 g",
+  "extra": "biphasic-make-up-remover"
  }
 }

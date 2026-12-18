@@ -36,7 +36,8 @@
 @media(max-width:730px){
 .mc-detail>.mc-image{position:relative;top:auto}
 .mc-advice{grid-template-columns:minmax(0,1fr);gap:22px;border-top:none;padding-top:0;scroll-margin-top:72px}
-.mc-scene-frame{aspect-ratio:1.88}
+.mc-scene-frame{width:100%;aspect-ratio:1.88;content-visibility:auto}
+.mc-scene-frame>.mc-scene{background-image:url('/_next/image?url=%2Fcollectie%2Fritueel.webp&w=1200&q=75')}
 .mc-response h2{margin-bottom:14px}
 .mc-instead{margin-top:21px;padding-top:19px;grid-template-columns:83px minmax(0,1fr);gap:5px 14px}
 .mc-match{font-size:14px;gap:10px}

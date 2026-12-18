@@ -1,123 +1,76 @@
-.ma-cream {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(32px, 6vw, 104px);
-  padding: clamp(45px, 5vw, 84px) var(--edge);
-  border-bottom: 1px solid var(--seam);
-  scroll-margin-top: calc(var(--header, 90px) + 10px);
-}
-.ma-cream-info {
-  max-width: 520px;
-  justify-self: center;
-}
-.ma-cream-info h2 {
-  font: 400 clamp(38px, 4vw, 66px) / 1.05 var(--display);
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-.ma-cream-info p {
-  max-width: 44ch;
-  margin-top: 15px;
-  font: 400 16px / 1.5 var(--sans);
-}
-.ma-cream .ma-cream-types {
-  gap: clamp(7px, 1.2vw, 18px);
-  margin: 22px 0 0;
-}
-.ma-cream-types button {
-  display: flex;
-  width: 100%;
+.companion-cream .ma-cream {
   min-width: 0;
-  flex-direction: column;
-  text-align: left;
-  padding: 0 0 10px;
-  border-bottom: 2px solid var(--seam);
+  margin: clamp(16px, 1.5vw, 24px) 0 0;
+  padding: 0;
+  border: 0;
+  scroll-margin-top: calc(var(--header, 90px) + 32px);
+}
+.ma-cream legend {
+  margin-bottom: 9px;
+  padding: 0;
+  font: 550 15px / 1.35 var(--sans);
+}
+.ma-cream-types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, .75vw, 12px);
+}
+.ma-cream-types label {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto auto;
+  place-content: center;
+  align-items: center;
+  gap: 3px 6px;
+  padding: 12px 3px;
+  border: 1px solid #aebeba;
+  border-radius: 2px;
   color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
 }
-.ma-cream-types button:hover {
-  border-color: var(--muted);
+.ma-cream-types label:hover {
+  border-color: var(--ink);
 }
-.ma-cream-types button:focus-visible {
-  outline: 2px solid currentColor;
+.ma-cream-types label.chosen {
+  background: #e8f1ed;
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 .5px var(--ink);
+}
+.ma-cream-types label:has(input:focus-visible) {
+  outline: 2px solid #145d77;
   outline-offset: 3px;
 }
-.ma-cream-types button img {
-  height: auto;
+.ma-cream-types input {
+  justify-self: end;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
 }
-.ma-cream-types button[aria-pressed='true'] {
-  border-color: var(--night);
+.ma-cream-types span {
+  justify-self: start;
+  font: 550 16px / 1.3 var(--sans);
 }
-.ma-cream-types button[aria-pressed='true'] img {
-  outline: 1px solid var(--night);
-  outline-offset: -1px;
+.ma-cream-types small {
+  grid-column: 1 / -1;
+  color: #385058;
+  font: 400 clamp(12px, 1vw, 14px) / 1.35 var(--sans);
 }
-.ma-cream-types button strong {
-  font: 550 clamp(13px, 1.15vw, 16px) / 1.4 var(--sans);
-}
-.ma-cream-types button span {
-  color: var(--muted);
-  margin-top: 2px;
-  font: 400 13px / 1.35 var(--sans);
-}
-#ma-cream-images {
-  width: 100%;
-  max-width: min(540px, 62svh);
-  justify-self: center;
-}
-#ma-cream-images .product-gallery {
-  position: static;
-  grid-template-columns: clamp(48px, 5vw, 72px) minmax(0, 1fr);
-  gap: clamp(10px, 1vw, 16px);
-}
-#ma-cream-images .gallery-stage {
-  grid-area: 1/2;
-  aspect-ratio: 4/5;
-  height: auto;
-  min-height: 0;
-  background: #e8ebee;
-}
-#ma-cream-images .gallery-stage img {
+.companion-cream .gallery-stage:is([data-view="0"], [data-view="1"], [data-view="2"]) img {
+  background-color: white;
+  object-fit: contain;
   object-position: center;
-  transform: none;
-  mask-image: none;
-  object-fit: cover;
-  width: 100% !important;
-}
-#ma-cream-images .product-gallery > .product-thumbs {
-  grid-area: 1/1;
-  flex-direction: column;
-  gap: 8px;
-}
-#ma-cream-images .product-gallery > .product-thumbs button {
-  width: 100%;
-  aspect-ratio: 0.94;
-  min-height: 44px;
 }
 @media (max-width: 800px) {
-  .ma-cream {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-block: 34px;
-  }
-  .ma-cream-info p {
-    margin-top: 10px;
-    font-size: 15px;
-  }
-  .ma-cream .ma-cream-types {
-    margin-top: 14px;
-  }
-  .ma-cream-types button img {
-    object-fit: contain;
-    background: #f0f0ee;
-    aspect-ratio: 1.15;
-    margin-bottom: 6px;
-    max-height: 118px;
-  }
-  #ma-cream-images {
-    max-width: clamp(245px, 44svh, 435px);
-  }
-  #ma-cream-images .product-gallery {
-    grid-template-columns: 44px minmax(0, 1fr);
-  }
+  .companion-cream .ma-cream { margin-top: 14px; }
+  .ma-cream legend { margin-bottom: 7px; font-size: 14px; }
+  .ma-cream-types label { padding-block: 9px; }
+  .ma-cream-types span { font-size: 15px; }
+}
+@media (forced-colors: active) {
+  .ma-cream-types .chosen { outline: 2px solid Highlight; }
 }

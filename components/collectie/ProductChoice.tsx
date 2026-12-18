@@ -1,6 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import Image from 'next/image'
 import initial from '@/lib/collectie/keuzeprijzen.json'
 import photos from '@/lib/collectie/keuzebeeld.json'
 import { studioViews } from '@/lib/collectie/atelier'
@@ -10,12 +12,12 @@ import css from './ProductChoice.module.css'
 type Choices = Record<string, { name: string; size: string; price: number; extra: string | null }>
 const visuals: Record<string, (string | boolean)[]> = photos
 function link(id: string) {
-  if (id === 'moisturising-day-cream-3') return '/products/dagcreme#uitvoeringen'
   const [slug, , multiple] = visuals[id]
   return '/products/' + slug + (multiple ? '?variant=' + encodeURIComponent(id) : '')
 }
 export function useOfferList() {
   const [choices, setChoices] = useState<Choices>(initial)
+  const [settled, setSettled] = useState(false)
   const [prices, setPrices] = useState<Record<string, number>>({})
   useEffect(() => {
     const controller = new AbortController()
@@ -24,18 +26,47 @@ export function useOfferList() {
       .then(({ preview, prices }) => {
         if (preview && Object.keys(preview).length) setChoices(preview)
         if (prices) setPrices(prices)
-      }).catch(() => {})
+      }).catch(() => {}).finally(() => { if (!controller.signal.aborted) setSettled(true) })
     return () => controller.abort()
   }, [])
-  return {choices, prices}
+  return {choices, prices, settled}
 }
 export default function ProductChoice({ variant }: { variant: string }) {
   const offers = useOfferList()
   return <Choice variant={variant} offers={offers} />
 }
 export function Choice({ variant, offers }: {variant:string; offers: ReturnType<typeof useOfferList>}) {
-  const { choices, prices } = offers
+  const { choices, prices, settled } = offers
+  const formId = useId()
+  const mainBuy = useRef<HTMLButtonElement>(null)
+  const [sticky, setSticky] = useState(false)
+  const [leaving, setLeaving] = useState(false)
+  const locked = useRef(false)
   const [added, setAdded] = useState('')
+  useEffect(() => {
+    const reset = () => { locked.current = false; setLeaving(false) }
+    reset()
+    setAdded('')
+    window.addEventListener('pageshow', reset)
+    return () => window.removeEventListener('pageshow', reset)
+  }, [variant])
+  useEffect(() => {
+    const button = mainBuy.current
+    if (!button || !window.IntersectionObserver) return
+    const footer = document.querySelector('footer')
+    let passed = false
+    let atFooter = false
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === button) passed = entry.boundingClientRect.bottom < 0
+        if (entry.target === footer) atFooter = entry.isIntersecting
+      }
+      setSticky(passed && !atFooter)
+    })
+    observer.observe(button)
+    if (footer) observer.observe(footer)
+    return () => observer.disconnect()
+  }, [variant, prices])
   const p = choices[variant]
   if (!p || !visuals[variant]) return null
   const live = prices[variant] === p.price
@@ -51,12 +82,16 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   }
   const photo = show ? originals[id] || '/ontwerpen/' + visuals[id][1] + '.webp' : ''
   return (
-    <form className={css.choice} action="/kassa/start" method="post">
+    <form className={css.choice} action="/kassa/start" method="post" id={formId} onSubmit={event => {
+      if (!live || locked.current) return event.preventDefault()
+      locked.current = true
+      setLeaving(true)
+    }}>
       {p.size.startsWith('5 ×') && <p>Set van 5 zakjes · €5 per zakje. Bezorging inbegrepen.</p>}
       <input type="hidden" name="ma_variant" value={variant} />
       {show && <div className={css.pair} data-added={selected}>
         <a href={link(id)}>
-          <img src={studioViews(photo, extra.name)[0]?.src || photo} alt="" width="68" height="84"/>
+          <Image src={studioViews(photo, extra.name)[0]?.src || photo} alt="" width={68} height={84} sizes="(max-width: 540px) 50px, 64px" />
           <span><small>Past erbij</small><strong>{extra.name}</strong><span>{extra.size} · €{extra.price}</span></span>
         </a>
         <button type="button" aria-pressed={selected} aria-label={extra.name + (selected ? ' verwijderen' : ' toevoegen')} onClick={() => setAdded(selected ? '' : id)}>
@@ -64,7 +99,19 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
         </button>
         {selected && <input type="hidden" name="ma_add" value={id}/>}
       </div>}
-      {live ? <><button type="submit">Naar de kassa <b aria-live="polite">€{total}</b></button><span className={css.delivery}>Gratis bezorging in Nederland</span></> :
+      {live ? <>
+        <button ref={mainBuy} type="submit" aria-busy={leaving}>
+          {leaving ? 'Kassa openen…' : 'Direct afrekenen'} <b aria-live="polite">€{total}</b>
+        </button>
+        <span className={css.delivery}>Gratis bezorging in Nederland</span>
+        {sticky && createPortal(
+          <aside className={css.dock} aria-label="Je productkeuze">
+            <div>
+              <span><strong>{p.name}</strong><small>{selected ? 'Inclusief ' + extra.name : p.size} · €{total}</small></span>
+              <button type="submit" form={formId} aria-busy={leaving}>{leaving ? 'Kassa openen…' : 'Afrekenen'}</button>
+            </div>
+          </aside>, document.body)}
+      </> : !settled ? <span className={css.wait} role="status">Beschikbaarheid controleren…</span> :
         <SaveSelection paths={selected ? [link(variant), link(id)] : [link(variant)]} total={total}/>}
     </form>
   )

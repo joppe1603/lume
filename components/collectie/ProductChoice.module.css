@@ -29,3 +29,15 @@ form.choice .pair[data-added=true]{background:#e8f1ed}
 form.choice .pair img{mix-blend-mode:multiply}
 form.choice>button{min-height:58px;letter-spacing:.02em}
 .delivery{text-align:center;font-size:13px;line-height:1.5;color:#465956}
+.wait{display:grid;place-items:center;min-height:58px;background:#f7f5ef;color:#465956;font-size:14px}
+.dock{position:fixed;z-index:30;inset:auto 0 0;background:#fffefb;border-top:1px solid #163b401c;box-shadow:0 -6px 30px #102f360d;color:#10343c;padding:11px max(16px,4vw) calc(11px + env(safe-area-inset-bottom))}
+.dock>div{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:auto;max-width:1170px}
+.dock span{min-width:0;display:grid;gap:4px;text-align:left}
+.dock strong,.dock small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.28}
+.dock strong{font-size:clamp(14px,2.4vw,18px);font-weight:550}
+.dock small{font-size:13px;font-variant-numeric:tabular-nums;color:#385355}
+.dock button{flex:none;padding:0 clamp(16px,4vw,42px);border:0;border-radius:2px;min-height:48px;color:white;background:#10343c;font:inherit;font-weight:550;font-size:15px;cursor:pointer}
+.dock button:hover{background:#20555c}
+.dock button:focus-visible{outline:2px solid #976c2c;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.dock{animation:appear .24s ease-out both}@keyframes appear{from{transform:translateY(100%);opacity:.2}}}
+@media(max-height:380px){.dock{display:none}}

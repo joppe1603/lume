@@ -20,17 +20,18 @@ import { SITE_URL, pageMetadata } from '@/lib/site-metadata'
 import { bySlug, collectionPreview, productUrl } from '@/lib/collectie'
 import { designFile } from '@/lib/collectie/beeld'
 import { guidance } from '@/lib/collectie/advies'
-import StickyBuy from '@/components/mauyi/StickyBuy'
+import priceMap from '@/lib/collectie/keuzeprijzen.json'
+import { studioViews } from '@/lib/collectie/atelier'
+import { campaignViews } from '@/lib/collectie/campaign'
 import { Plus } from '@/components/mauyi/icons'
 import { Frame } from './Frame'
-import CreamVariants from './CreamVariants'
+import CreamVariants, { type Bottle } from './CreamVariants'
 import ProductGallery, { ProductTargets } from './ProductGallery'
 import './companion.css'
 
 const detail = {
   milk: {
     slug: 'reinigingsmelk',
-    category: 'Reinigen',
     title: 'Reinigingsmelk voor je gezicht',
     intro: 'Masseer make-up los met deze melk met zonnebloemolie.',
     methodTitle: 'Op een droge of vochtige huid?',
@@ -69,7 +70,6 @@ const detail = {
   },
   cream: {
     slug: 'dagcreme',
-    category: 'Verzorgen',
     title: 'Dagcrème met hyaluronzuur',
     intro: 'Met aloë vera en hyaluronzuur voor de normale tot droge huid.',
     methodTitle: 'Van serum tot zonbescherming',
@@ -115,35 +115,68 @@ const detail = {
 } as const
 
 export type CompanionProps = {
-  searchParams: { set?: string | string[]; extra?: string | string[] }
+  searchParams: { set?: string | string[]; extra?: string | string[]; variant?: string | string[] }
+}
+
+const classic = 'moisturising-day-cream-2'
+const prices: Record<string, { price: number }> = priceMap
+
+// Only a priced bottle with its own checked supplier photos belongs in the picker.
+function bottles(): Bottle[] {
+  const cream = bySlug.get('dagcreme')
+  if (!cream) return []
+  return cream.options.flatMap((option) => {
+    const { id, size } = option
+    const price = prices[id]?.price
+    if (option.incomplete || !price) return []
+    const image = designFile(cream, id)
+    const pump = id === 'moisturising-day-cream' ? 'Zwarte pomp' : 'Witte pomp'
+    const photos = studioViews(image, 'MAUYI Dagcrème · ' + size + ' · ' + pump)
+      .map(({ src, title, alt }) => ({ src, label: title, alt }))
+    if (!photos.length) return []
+    return [{ id, size, pump, price, image, photos }]
+  })
 }
 
 function configuration(id: Companion, values: CompanionProps['searchParams']) {
   const { pack, extras } = readSelection(values.set, values.extra)
   const offer = jellyOffer(pack, pairedWith(id, extras))
+  const variants = id === 'cream' ? bottles() : []
+  const selected = variants.find((variant) => variant.id === values.variant)
+    ?? variants.find((variant) => variant.id === classic)
+    ?? variants[0]
+  const product = PRODUCTS[id]
+  const url = new URL(product.path, SITE_URL)
+  if (selected && (selected.id !== classic || selected.id === values.variant)) {
+    url.searchParams.set('variant', selected.id)
+  }
   return {
     pack,
     extras,
     offer,
-    url: SITE_URL + companionPath(id, pack, extras),
+    variants,
+    selected,
+    url: url.href,
+    description: selected ? selected.size + ' · ' + selected.pump : product.ml + ' ml',
+    photo: selected?.photos[0].src ?? detail[id].photos[0].src,
+    price: selected?.price ?? product.price,
   }
 }
 
 export function companionMetadata(id: Companion, { searchParams }: CompanionProps) {
-  const product = PRODUCTS[id]
   const copy = detail[id]
-  const { offer, url } = configuration(id, searchParams)
+  const { url, photo, description, price } = configuration(id, searchParams)
   const meta = pageMetadata(
-    product.path,
-    copy.title + ' · ' + product.ml + ' ml',
-    copy.intro + ' ' + offer.contents + ' voor €' + offer.total + ' incl. bezorging in Nederland.',
-    copy.photos[0].src,
+    PRODUCTS[id].path,
+    copy.title + ' · ' + description,
+    copy.intro + ' ' + description + ' voor €' + price + ' incl. bezorging in Nederland.',
+    photo,
   )
   return { ...meta, openGraph: { ...meta.openGraph, url } }
 }
 
 export default async function CompanionPage({ id, searchParams }: { id: Companion } & CompanionProps) {
-  const { pack, extras, offer, url } = configuration(id, searchParams)
+  const { pack, extras, offer, url, variants, selected, description, price, photo } = configuration(id, searchParams)
   const other = id === 'milk' ? 'cream' : 'milk'
   const copy = detail[id]
   const product = PRODUCTS[id]
@@ -156,29 +189,15 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
   const sales = status.sales && canOrder(status.offers, pack, offer.extras)
   const item = bySlug.get(copy.slug)
   const advice = item && guidance(item)
-  const photos = [
-    ...copy.photos,
-    ...(complete && pack === 'single'
-      ? [
-          {
-            src: '/jelly/routine-set.webp',
-            alt: 'Reinigingsmelk, Jelly Serum en dagcrème',
-            label: 'Samen',
-          },
-        ]
-      : []),
-  ]
+  const model = selected && selected.id !== classic ? campaignViews(selected.image, product.name)[1] : undefined
+  const methodPhoto = model ?? copy.photos[1]
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    '@id': url + '#combinatie',
-    name: 'MAUYI · ' + offer.contents,
-    description: offer.contents + ' op één Nederlands adres. Het serum bevat 30 ml per flacon.',
-    image: [
-      SITE_URL + copy.photos[0].src,
-      SITE_URL + offer.image,
-      ...(complete ? [SITE_URL + alternative.image] : []),
-    ],
+    '@id': url + '#product',
+    name: 'MAUYI ' + product.name + ' · ' + description,
+    description: copy.intro,
+    image: [SITE_URL + photo, ...(model ? [SITE_URL + model.src] : [])],
     brand: { '@type': 'Brand', name: 'MAUYI' },
     url,
     offers: {
@@ -188,108 +207,90 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
         name: 'Clamz',
         url: SITE_URL + '/voorwaarden',
       },
-      price: offer.total,
+      price,
       priceCurrency: 'EUR',
-      url: SITE_URL + selectionPath(pack, offer.extras),
-      availability: sales ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      url,
       itemCondition: 'https://schema.org/NewCondition',
     },
   }
+  const details = (
+    <>
+      <a className="text-link" href="#productvragen">Veelgestelde vragen</a>
+      <div className="accordions product-details">
+        <details id="ingredienten">
+          <summary>
+            Welke ingrediënten zitten erin?
+            <Plus size={19} />
+          </summary>
+          <p>{copy.formula}</p>
+          <p lang="en" className="companion-inci">{companionInci[id]}.</p>
+          <p>{copy.legend} Controleer ook het etiket bij ontvangst.</p>
+        </details>
+        <details>
+          <summary>
+            {copy.question}
+            <Plus size={19} />
+          </summary>
+          <p>{copy.answer}</p>
+          <a href="#gebruik">Bekijk de volgorde</a>
+        </details>
+        <details>
+          <summary>
+            Welke verpakking ontvang ik?
+            <Plus size={19} />
+          </summary>
+          <p>{id === 'cream' && selected
+            ? 'Dagcrème van ' + selected.size + ' met ' + selected.pump.toLocaleLowerCase('nl') + ' en een wit MAUYI-etiket.'
+            : copy.pack}</p>
+          <p>De producent toont onze etiketten op de verpakking. De sfeerbeelden zijn gemaakt met AI.</p>
+          {selected && <a href="#uitvoeringen">Vergelijk de flacons</a>}
+          <Link href="/retourbeleid">Bezorging en retourneren</Link>
+        </details>
+      </div>
+      <a className="text-link" href="#combinatie">Bekijk de combinatie met serum</a>
+    </>
+  )
   return (
     <Frame>
       <main className={'companion-page companion-' + id}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <section className="product-view" aria-labelledby="companion-title">
-          <ProductGallery
-            key={id + pack + offer.extras}
-            photos={photos}
-            campaign={id === 'milk'
-              ? { photo: '/ontwerpen/reinigingsmelk.webp', product: 'MAUYI Reinigingsmelk' }
-              : { photo: '/ontwerpen/dagcreme.webp', product: 'MAUYI Dagcrème 50 ml' }}
-          />
           <ProductTargets />
-          <div className="companion-info" id="set-info">
-            <div className="companion-meta">
-              <a href="#gebruik">
-                {copy.category} · {product.ml} ml
-              </a>
-              {!sales && <span>Nog niet te bestellen</span>}
-            </div>
-            <h1 id="companion-title">{product.name}</h1>
-            <p className="companion-lead">{copy.intro} Bevat parfum.</p>
-            <Pluspunten slug={id === 'milk' ? 'reinigingsmelk' : 'dagcreme'} />
-            <ProductChoice variant={id === 'milk' ? 'gentle-cleansing-milk' : 'moisturising-day-cream-2'} />
-            <section className="companion-choice" data-buy-panel id="combinatie" aria-labelledby="set-title">
-              <div>
-                <h2 id="set-title">Samen met Jelly Serum</h2>
-                <strong>
-                  <span className="sr-only">Setprijs </span>€{offer.total}
-                </strong>
+          {selected ? (
+            <CreamVariants
+              variants={variants}
+              initialId={selected.id}
+              intro={copy.intro}
+              benefits={<Pluspunten slug={copy.slug} />}
+            >
+              {details}
+            </CreamVariants>
+          ) : (
+            <>
+              <ProductGallery
+                photos={[...copy.photos]}
+                campaign={{ photo: '/ontwerpen/' + copy.slug + '.webp', product: 'MAUYI ' + product.name }}
+              />
+              <div className="companion-info" id="set-info">
+                <div className="companion-heading">
+                  <h1 id="companion-title">{product.name}<span>{description}</span></h1>
+                  <strong>€{price}</strong>
+                </div>
+                <p className="companion-lead">{copy.intro} Bevat parfum.</p>
+                <ProductChoice variant={id === 'milk' ? 'gentle-cleansing-milk' : classic} />
+                <Pluspunten slug={copy.slug} />
+                {details}
               </div>
-              <p>
-                {offer.quantity > 1 ? offer.quantity + ' × ' : ''}Jelly Serum
-                {offer.selected.map((part) => ' + ' + PRODUCTS[part].name).join('')}
-              </p>
-              <p className="companion-delivery">Inclusief btw en bezorging in Nederland</p>
-              <Link className="action" href={href}>
-                {sales ? 'Bekijk je set' : 'Bekijk en bewaar de set'}
-              </Link>
-              {offer.extras !== extras && (
-                <Link className="text-link" href={previous}>
-                  {extras === 'none' ? 'Alleen het serum' : 'Terug naar je vorige keuze'}
-                </Link>
-              )}
-            </section>
-            <a className="text-link" href="#productvragen">Veelgestelde vragen</a>
-            <div className="accordions product-details">
-              <details id="ingredienten">
-                <summary>
-                  Welke ingrediënten zitten erin?
-                  <Plus size={19} />
-                </summary>
-                <p>{copy.formula}</p>
-                <p lang="en" className="companion-inci">
-                  {companionInci[id]}.
-                </p>
-                <p>{copy.legend} Controleer ook het etiket bij ontvangst.</p>
-              </details>
-              <details>
-                <summary>
-                  {copy.question}
-                  <Plus size={19} />
-                </summary>
-                <p>{copy.answer}</p>
-                <a href="#gebruik">Bekijk de volgorde</a>
-              </details>
-              <details>
-                <summary>
-                  Wat zit er precies in de set?
-                  <Plus size={19} />
-                </summary>
-                <p>
-                  Deze set bevat {offer.quantity === 1 ? 'één flacon' : offer.bottles} Jelly Serum van 30 ml
-                  {offer.quantity > 1 ? ' per stuk' : ''}. {copy.pack}
-                  {complete && ' ' + detail[other].pack}
-                </p>
-                <p>
-                  De producent toont onze etiketten op de verpakking. De sfeerbeelden zijn gemaakt met AI.
-                </p>
-                {id === 'cream' && collectionPreview && item && (
-                  <p>
-                    <a href="#uitvoeringen">Vergelijk de flacons</a>
-                  </p>
-                )}
-                <Link href="/retourbeleid">Bezorging en retourneren</Link>
-              </details>
-            </div>
-          </div>
+            </>
+          )}
         </section>
 
         <section className="companion-method" id="gebruik" aria-labelledby="method-title">
           <figure>
             <Image
-              src={copy.photos[1].src}
-              alt={copy.photos[1].alt}
+              src={methodPhoto.src}
+              alt={methodPhoto.alt}
+              unoptimized={methodPhoto.src.startsWith('/kassa/')}
               fill
               sizes="(max-width:800px) 100vw, 50vw"
             />
@@ -310,22 +311,24 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
           </div>
         </section>
 
-        {id === 'cream' && collectionPreview && item && (
-          <CreamVariants
-            photos={detail.cream.photos}
-            variants={item.options
-              .filter((option) => !option.incomplete)
-              .map(({ id, label }) => {
-                const inSet = id === 'moisturising-day-cream-2'
-                return {
-                  id,
-                  label,
-                  inSet,
-                  image: inSet ? PRODUCTS.cream.image : designFile(item, id),
-                }
-              })}
-          />
-        )}
+        <section className="companion-choice" id="combinatie" aria-labelledby="set-title">
+          <div className="companion-set-copy">
+            <h2 id="set-title">Samen met Jelly Serum</h2>
+            <p>
+              {offer.quantity > 1 ? offer.quantity + ' × ' : ''}Jelly Serum 30 ml
+              {offer.selected.includes('milk') && ' + Reinigingsmelk 190 ml'}
+              {offer.selected.includes('cream') && ' + Dagcrème 50 ml met witte pomp'}
+            </p>
+            <p className="companion-delivery">Inclusief btw en bezorging in Nederland</p>
+          </div>
+          <div className="companion-set-action">
+            <strong><span className="sr-only">Setprijs </span>€{offer.total}</strong>
+            <Link className="action" href={href}>{sales ? 'Bekijk de set' : 'Bekijk en bewaar de set'}</Link>
+            {extras !== 'none' && offer.extras !== extras && (
+              <Link className="text-link" href={previous}>Terug naar je vorige keuze</Link>
+            )}
+          </div>
+        </section>
 
         <div className="companion-next" data-hide-sticky>
           <section id="de-producten">
@@ -377,11 +380,11 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
             )}
             <details>
               <summary>
-                Kan ik mijn keuze nog aanpassen?
+                Kan ik mijn set nog aanpassen?
                 <Plus size={19} />
               </summary>
               <p>
-                Je kunt het aantal serums wijzigen en zelf de reinigingsmelk en de dagcrème aan- of uitvinken.
+                Je kunt het aantal serums wijzigen en de reinigingsmelk of de dagcrème van 50 ml met witte pomp toevoegen of weglaten.
                 Je ziet meteen de nieuwe setprijs.
               </p>
               <Link href={href}>Pas mijn set aan</Link>
@@ -392,16 +395,6 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
           </div>
         </div>
       </main>
-      <StickyBuy
-        sales={sales}
-        href="#set-info"
-        via={copy.slug}
-        bundle={{
-          href,
-          total: offer.total,
-          count: offer.quantity + offer.selected.length,
-        }}
-      />
     </Frame>
   )
 }

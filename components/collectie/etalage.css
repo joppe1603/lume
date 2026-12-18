@@ -3,6 +3,23 @@
   background-size: 304% 304%;
   background-position: 50% 100% !important;
 }
+/* The five category tiles are at most 25vw wide. Keep each sprite three tiles across. */
+@media (max-width: 480px) {
+  :is(.ma-categories, .mc-depts) .mc-mood:not(.mood-6) {
+    background-image: image-set(
+      url('/_next/image?url=%2Fcollectie%2Fsfeer.webp&w=384&q=75') 1x,
+      url('/_next/image?url=%2Fcollectie%2Fsfeer.webp&w=750&q=75') 2x,
+      url('/_next/image?url=%2Fcollectie%2Fsfeer.webp&w=1080&q=75') 3x
+    );
+  }
+  :is(.ma-categories, .mc-depts) .mc-mood.mood-6 {
+    background-image: image-set(
+      url('/_next/image?url=%2Fcollectie%2Fritueel.webp&w=384&q=75') 1x,
+      url('/_next/image?url=%2Fcollectie%2Fritueel.webp&w=750&q=75') 2x,
+      url('/_next/image?url=%2Fcollectie%2Fritueel.webp&w=1080&q=75') 3x
+    );
+  }
+}
 .mc-depts {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
