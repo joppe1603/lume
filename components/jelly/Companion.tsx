@@ -146,7 +146,7 @@ function configuration(id: Companion, values: CompanionProps['searchParams']) {
     ?? variants.find((variant) => variant.id === classic)
     ?? variants[0]
   const product = PRODUCTS[id]
-  const url = new URL(product.path, SITE_URL)
+  const url = new URL(companionPath(id, pack, extras), SITE_URL)
   if (selected && (selected.id !== classic || selected.id === values.variant)) {
     url.searchParams.set('variant', selected.id)
   }
