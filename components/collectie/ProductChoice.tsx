@@ -51,6 +51,7 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   const photo = show ? originals[id] || '/ontwerpen/' + visuals[id][1] + '.webp' : ''
   return (
     <form className={css.choice} action="/kassa/start" method="post">
+      {p.size.startsWith('5 ×') && <p>Set van 5 zakjes · €5 per zakje. Bezorging inbegrepen.</p>}
       <input type="hidden" name="ma_variant" value={variant} />
       {show && <div className={css.pair} data-added={selected}>
         <a href={link(id)}>

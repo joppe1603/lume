@@ -126,7 +126,7 @@ export function VariantSelection({
       <div className="mc-sheet">
         <div className="mc-meta">
           <Link href={sectionUrl}>{sectionName}</Link>
-          <span>{v.size}</span>
+          <span>{offers.choices[v.id]?.size || v.size}</span>
         </div>
         <div className="ma-title-row"><h1 id="product-heading">{name}</h1>
           {offers.choices[v.id] && <strong>€{offers.choices[v.id].price}</strong>}

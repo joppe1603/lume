@@ -1,3 +1,4 @@
+import store from './studio-store.json'
 import manifest from './atelier.json'
 import studio from './studio.json'
 
@@ -14,7 +15,16 @@ function pictureKey(photo: string) {
 // The key includes any -vN suffix so a different size or shade never inherits a photo.
 export function studioViews(photo: string, product: string) {
   const key = pictureKey(photo)
-  if (!key || !paired.has(key)) return []
+  if (!key) return []
+  if (!paired.has(key)) {
+    const items: Record<string,string[]> = store
+    return (items[key] ?? []).map((_, index) => ({
+      src: '/api/pack/' + key + '/' + index,
+      title: ['Voorzijde','Achterzijde','Verpakking'][index],
+      alt: ['Voorzijde van ','Achterzijde van ','Verpakking van '][index] + product + ' met MAUYI-etiket',
+      studio: true as const,
+    }))
+  }
   return [
     {
       src: '/zelf/' + key + '-voorzijde.jpg',

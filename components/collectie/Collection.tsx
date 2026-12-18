@@ -127,20 +127,20 @@ export function Categories({ home = false }: { home?: boolean }) {
 }
 export function ProductCard({ item: p }: { item: Product }) {
   const live = installed[p.slug]
-  const first = p.options.find((option) => !option.incomplete)
+  const first = p.options.find((option) => !option.incomplete && Object.hasOwn(priceMap, option.id)) ?? p.options.find((option) => !option.incomplete)
   const prices: Record<string, {price:number}> = priceMap
   const amounts = p.options.map(x=>prices[x.id]?.price).filter(Boolean)
   const detail = detailLabel(p)
   return (
     <Kaartbeeld
       href={productUrl(p)}
-      photo={live?.image ?? designFile(p)}
+      photo={live?.image ?? designFile(p, first?.id)}
       label={[p.name, first?.label === 'Standaard' ? first.size : first?.label].filter(Boolean).join(' · ')}
     >
       <div className="mc-line-name">
         <strong>{p.name}</strong>
       </div>
-      <small>{detail}</small>
+      <small>{first && priceMap[first.id as keyof typeof priceMap]?.size?.startsWith('5 ×') ? priceMap[first.id as keyof typeof priceMap].size : detail}</small>
       <span className="mc-card-info">
         {amounts.length > 0 && <span>{new Set(amounts).size > 1 ? 'Vanaf ' : ''}€{Math.min(...amounts)}</span>}
         <span className="mc-look-inside">{p.options.length > 1 ? 'Kies uitvoering' : 'Bekijk product'}</span>
@@ -351,7 +351,7 @@ export function FamilyPage({ product: p }: { product: Product }) {
   const guide = primaryGuide(p)
   const advice = guidance(p)
   const meta = productGuideMeta(p)
-  const mainPhoto = designFile(p)
+  const mainPhoto = designFile(p, p.options.find(o => !o.incomplete && Object.hasOwn(priceMap,o.id))?.id)
   return (
     <Page>
       <Crumbs

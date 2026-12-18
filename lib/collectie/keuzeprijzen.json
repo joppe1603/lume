@@ -19,43 +19,43 @@
  },
  "leave-in-conditioner-spray": {
   "name": "Leave-in conditioner",
-  "price": 36,
+  "price": 34,
   "size": "100 ml",
   "extra": "moisturising-shampoo"
  },
  "non-aerosol-hairspray": {
   "name": "Haarspray met plantaardig eiwit",
-  "price": 28,
+  "price": 27,
   "size": "100 ml",
   "extra": "leave-in-conditioner-spray"
  },
  "quick-refresh-dry-shampoo-spray": {
   "name": "Droogshampoospray",
-  "price": 34,
+  "price": 31,
   "size": "100 ml",
   "extra": "moisturising-shampoo"
  },
  "keratin-shine-leave-in-hair-mist": {
   "name": "Keratine leave-in mist",
-  "price": 36,
+  "price": 33,
   "size": "100 ml",
   "extra": "keratin-volume-boost-shampoo"
  },
  "anti-frizz-curly-hair-texture-mist": {
   "name": "Krullenmist",
-  "price": 28,
+  "price": 27,
   "size": "125 ml",
   "extra": "curly-hair-shampoo"
  },
  "flexible-hold-hair-gel": {
   "name": "Haargel met plantaardig eiwit",
-  "price": 34,
+  "price": 32,
   "size": "100 ml",
   "extra": "leave-in-conditioner-spray"
  },
  "curly-hair-shampoo": {
   "name": "Krullenshampoo",
-  "price": 36,
+  "price": 34,
   "size": "390 ml",
   "extra": "3-in-1-curly-hair-treatment"
  },
@@ -67,13 +67,13 @@
  },
  "keratin-volume-boost-conditioner": {
   "name": "Keratineconditioner",
-  "price": 34,
+  "price": 35,
   "size": "390 ml",
   "extra": "keratin-volume-boost-shampoo"
  },
  "gloss-shampoo-smoky-green-vetiver": {
   "name": "Glansshampoo met vetiver",
-  "price": 34,
+  "price": 35,
   "size": "400 ml",
   "extra": "gloss-conditioner-smoky-green-vetiver"
  },
@@ -91,49 +91,49 @@
  },
  "gloss-conditioner-smoky-green-vetiver": {
   "name": "Glansconditioner met vetiver",
-  "price": 34,
+  "price": 35,
   "size": "370 ml",
   "extra": "gloss-shampoo-smoky-green-vetiver"
  },
  "fresh-conditioner-citrus-cocktail": {
   "name": "Citrusconditioner",
-  "price": 36,
+  "price": 33,
   "size": "370 ml",
   "extra": "moisturising-shampoo"
  },
  "moisturising-shampoo": {
   "name": "Hydraterende shampoo",
-  "price": 34,
+  "price": 31,
   "size": "290 ml",
   "extra": "fresh-conditioner-citrus-cocktail"
  },
  "2-in-1-hair-body-wash-for-men": {
   "name": "2-in-1 haar- en douchegel",
-  "price": 34,
+  "price": 33,
   "size": "490 ml",
   "extra": "roll-on-deodorant-50ml"
  },
  "3-in-1-curly-hair-treatment": {
   "name": "3-in-1 krullenverzorging",
-  "price": 34,
+  "price": 31,
   "size": "200 ml",
   "extra": "curly-hair-shampoo"
  },
  "microbiome-prebiotics-face-mist": {
   "name": "Gezichtsmist met prebiotica",
-  "price": 36,
+  "price": 34,
   "size": "100 ml",
   "extra": "bioactive-prebiotics-jelly-serum"
  },
  "keratin-hair-mask-170ml": {
   "name": "Haarmasker met keratine",
-  "price": 40,
+  "price": 41,
   "size": "170 ml",
   "extra": "keratin-volume-boost-shampoo"
  },
  "deep-cleanse-scalp-scrub-rosemary-mint": {
   "name": "Hoofdhuidscrub met rozemarijn en munt",
-  "price": 40,
+  "price": 39,
   "size": "170 ml",
   "extra": "scalp-care-exfoliating-serum"
  },
@@ -151,7 +151,7 @@
  },
  "hand-body-wash-grapefruit-6": {
   "name": "Hand- en douchegel · Grapefruit · groene fles",
-  "price": 30,
+  "price": 32,
   "size": "490 ml",
   "extra": "silk-skin-hand-cream-spices-sandalwood"
  },
@@ -159,77 +159,77 @@
   "name": "Zuiverende toner",
   "price": 32,
   "size": "200 ml",
-  "extra": "clarifying-gel"
+  "extra": "oil-free-hydrating-gel"
  },
  "silk-skin-hand-cream-spices-sandalwood": {
   "name": "Silk Skin handcrème · Kruiden en sandelhout",
-  "price": 36,
+  "price": 35,
   "size": "270 ml",
   "extra": "silk-skin-body-serum-woody-amber-leather"
  },
  "silk-skin-hand-cream-woody-amber-leather": {
   "name": "Silk Skin handcrème · Amber en leer",
-  "price": 36,
+  "price": 35,
   "size": "270 ml",
   "extra": "silk-skin-body-serum-woody-amber-leather"
  },
  "clarifying-gel": {
   "name": "Clarifying Gel",
-  "price": 34,
+  "price": 32,
   "size": "200 ml",
-  "extra": "purifying-toner"
+  "extra": "oil-free-hydrating-gel"
  },
  "micellar-cleansing-water": {
   "name": "Micellair water",
-  "price": 30,
+  "price": 32,
   "size": "200 ml",
   "extra": "gentle-cleansing-milk"
  },
  "silk-skin-body-serum-woody-amber-leather": {
   "name": "Silk Skin lichaamsserum · Amber en leer",
-  "price": 34,
+  "price": 32,
   "size": "270 ml",
   "extra": "silk-skin-hand-cream-spices-sandalwood"
  },
  "brightening-face-and-body-exfoliator-with-kojic-acid": {
   "name": "Scrub voor gezicht en handen",
-  "price": 34,
+  "price": 35,
   "size": "150 ml",
   "extra": "gentle-cleansing-milk"
  },
  "cleansing-foam": {
   "name": "Reinigingsschuim",
-  "price": 34,
+  "price": 31,
   "size": "150 ml",
   "extra": "hydrating-toner"
  },
  "blemish-purifying-face-wash": {
   "name": "Reinigingsgel voor de onzuivere huid",
-  "price": 36,
+  "price": 37,
   "size": "140 ml",
   "extra": "blemish-care-moisturiser"
  },
  "sensitive-skin-oil-to-milk-cleanser": {
   "name": "Olie-naar-melk reiniger",
-  "price": 42,
+  "price": 39,
   "size": "150 ml",
   "extra": "sensitive-skin-moisturiser"
  },
  "sensitive-skin-face-body-cleanser-4": {
   "name": "Gezichts- en lichaamsreiniger",
-  "price": 34,
+  "price": 32,
   "size": "390 ml",
   "extra": "sensitive-skin-body-cream"
  },
  "radiant-glow-facial-wash": {
   "name": "Glow Face Wash",
-  "price": 36,
+  "price": 37,
   "size": "145 ml",
   "extra": "hydrating-toner"
  },
  "icelandic-volcano-aha-face-body-scrub": {
   "name": "Vulkanische scrub",
-  "price": 40,
+  "price": 36,
   "size": "170 ml",
   "extra": "sensitive-skin-face-body-cleanser-4"
  },
@@ -241,25 +241,25 @@
  },
  "scalp-care-exfoliating-serum": {
   "name": "Exfoliërend hoofdhuidserum",
-  "price": 36,
+  "price": 34,
   "size": "30 ml",
   "extra": "deep-cleanse-scalp-scrub-rosemary-mint"
  },
  "soy-wax-candle-wild-flower": {
   "name": "Geurkaars van sojawas · Veldbloemen",
-  "price": 32,
+  "price": 30,
   "size": "87 g",
   "extra": "mineral-bath-salt-e5Kc4"
  },
  "soy-wax-candle-moss": {
   "name": "Geurkaars van sojawas · Mos",
-  "price": 32,
+  "price": 30,
   "size": "87 g",
   "extra": "mineral-bath-salt-e5Kc4"
  },
  "rosemary-hair-scalp-strengthening-oil": {
   "name": "Haarolie met rozemarijn",
-  "price": 34,
+  "price": 32,
   "size": "30 ml",
   "extra": "moisturising-shampoo"
  },
@@ -271,55 +271,55 @@
  },
  "soy-wax-candle-lavander": {
   "name": "Geurkaars van sojawas · Lavendel",
-  "price": 32,
+  "price": 30,
   "size": "87 g",
   "extra": "mineral-bath-salt-e5Kc4"
  },
  "bath-bomb-eucalyptus-and-wild-mint": {
   "name": "Bruisbal · Eucalyptus en munt",
-  "price": 14,
+  "price": 20,
   "size": "125 g",
   "extra": "sensitive-skin-body-cream"
  },
  "of-collagen-boost-serum-kC8wQ": {
   "name": "Mini Glow Serum",
-  "price": 3,
-  "size": "2 ml",
+  "price": 25,
+  "size": "5 × 2 ml",
   "extra": "collagen-boost-serum"
  },
  "hand-body-wash-ginger-smoky-cardamom-3": {
   "name": "Hand- en douchegel · Gember en kardemom · amberkleurige fles",
-  "price": 30,
+  "price": 32,
   "size": "490 ml",
   "extra": "silk-skin-hand-cream-spices-sandalwood"
  },
  "aha-peeling-concentrate": {
   "name": "AHA-peeling",
-  "price": 38,
+  "price": 37,
   "size": "30 ml",
   "extra": "gentle-cleansing-milk"
  },
  "hand-body-wash-ginger-smoky-cardamom-2": {
   "name": "Hand- en douchegel · Gember en kardemom · groene fles",
-  "price": 30,
+  "price": 32,
   "size": "490 ml",
   "extra": "silk-skin-hand-cream-spices-sandalwood"
  },
  "natural-retinol-alternative-oil-serum": {
   "name": "Olieserum met retinolalternatief",
-  "price": 40,
+  "price": 39,
   "size": "30 ml",
   "extra": "gentle-cleansing-milk"
  },
  "nourishing-facial-oil-3": {
   "name": "Voedende gezichtsolie · 30 ml",
-  "price": 40,
+  "price": 39,
   "size": "30 ml",
   "extra": "gentle-cleansing-milk"
  },
  "caffeine-gel-booster-4": {
   "name": "Cafeïnegel · transparante fles",
-  "price": 34,
+  "price": 36,
   "size": "30 ml",
   "extra": "gentle-cleansing-milk"
  },
@@ -331,19 +331,19 @@
  },
  "collagen-boost-serum": {
   "name": "Glow Serum",
-  "price": 40,
+  "price": 38,
   "size": "30 ml",
   "extra": "cleansing-foam"
  },
  "double-hydration-boost-gel": {
   "name": "Hyalurongel",
-  "price": 36,
+  "price": 35,
   "size": "30 ml",
   "extra": "hydrating-toner"
  },
  "peptide-serum": {
   "name": "Peptidenserum",
-  "price": 40,
+  "price": 37,
   "size": "30 ml",
   "extra": "peptide-age-defying-eye-cream-A4YQs"
  },
@@ -361,7 +361,7 @@
  },
  "targeted-dark-spot-care-with-kojic-acid": {
   "name": "Plaatselijke verzorging met kojinezuur",
-  "price": 34,
+  "price": 35,
   "size": "15 ml",
   "extra": "gentle-cleansing-milk"
  },
@@ -373,51 +373,51 @@
  },
  "vitamin-c-serum": {
   "name": "Vitamine C-serum",
-  "price": 40,
+  "price": 38,
   "size": "30 ml",
   "extra": "gentle-cleansing-milk"
  },
  "ceramide-hydrating-night-cream": {
   "name": "Nachtcrème met ceramiden",
-  "price": 42,
+  "price": 40,
   "size": "50 ml",
   "extra": "gentle-cleansing-milk"
  },
  "soy-wax-candle-heather": {
   "name": "Geurkaars van sojawas · Heide",
-  "price": 32,
+  "price": 30,
   "size": "87 g",
   "extra": "mineral-bath-salt-e5Kc4"
  },
  "niacinamide-gel-moisturiser": {
   "name": "Gelcrème met niacinamide",
-  "price": 36,
+  "price": 37,
   "size": "50 ml",
   "extra": "cleansing-foam"
  },
  "hyaluronic-acid-face-cream-for-men": {
   "name": "Gezichtscrème met hyaluronzuur",
-  "price": 40,
+  "price": 38,
   "size": "50 ml",
   "extra": "2-in-1-hair-body-wash-for-men"
  },
  "sensitive-skin-moisturiser": {
   "name": "Gezichtscrème zonder parfum",
-  "price": 38,
+  "price": 35,
   "size": "50 ml",
   "extra": "sensitive-skin-oil-to-milk-cleanser"
  },
  "oil-free-zinc-face-gel-for-men": {
   "name": "Gezichtsgel met zink",
-  "price": 40,
+  "price": 37,
   "size": "50 ml",
   "extra": "2-in-1-hair-body-wash-for-men"
  },
  "collagen-anti-age-night-cream": {
   "name": "Nachtverzorging voor de rijpere huid",
-  "price": 42,
+  "price": 40,
   "size": "50 ml",
-  "extra": "gentle-cleansing-milk"
+  "extra": "anti-age-day-cream-3"
  },
  "nourishing-rich-cream": {
   "name": "Rijke crème zonder parfum",
@@ -439,25 +439,25 @@
  },
  "sensitive-skin-overnight-cream-fragrance-free": {
   "name": "Nachtcrème zonder parfum",
-  "price": 38,
+  "price": 36,
   "size": "50 ml",
   "extra": "sensitive-skin-oil-to-milk-cleanser"
  },
  "retinol-alternative-moisturiser": {
   "name": "Crème met retinolalternatief",
-  "price": 36,
+  "price": 33,
   "size": "50 ml",
   "extra": "gentle-cleansing-milk"
  },
  "moisturising-day-cream-3": {
   "name": "Dagcrème · witte verpakking",
-  "price": 34,
+  "price": 32,
   "size": "15 ml",
   "extra": "bioactive-prebiotics-jelly-serum"
  },
  "3-in-1-eye-cream-for-men": {
   "name": "3-in-1 oogcrème",
-  "price": 36,
+  "price": 37,
   "size": "15 ml",
   "extra": "hyaluronic-acid-face-cream-for-men"
  },
@@ -469,97 +469,97 @@
  },
  "calming-eye-cream": {
   "name": "Zachte oogcrème",
-  "price": 36,
+  "price": 37,
   "size": "15 ml",
   "extra": "sensitive-skin-moisturiser"
  },
  "baby-foaming-wash": {
   "name": "Baby wasschuim",
-  "price": 34,
+  "price": 32,
   "size": "150 ml",
   "extra": "gentle-baby-shampoo"
  },
  "baby-body-wash": {
   "name": "Baby wasgel",
-  "price": 36,
+  "price": 33,
   "size": "390 ml",
   "extra": "gentle-baby-shampoo"
  },
  "baby-body-lotion": {
   "name": "Baby bodylotion",
-  "price": 34,
+  "price": 33,
   "size": "190 ml",
   "extra": "gentle-baby-shampoo"
  },
  "sensitive-skin-body-cream": {
   "name": "Bodycrème voor de gevoelige huid",
-  "price": 38,
+  "price": 36,
   "size": "190 ml",
   "extra": "sensitive-skin-face-body-cleanser-4"
  },
  "hand-body-wash-peppermint-dark-cedar-3": {
   "name": "Hand- en douchegel · Munt en ceder · amberkleurige fles",
-  "price": 30,
+  "price": 32,
   "size": "490 ml",
   "extra": "silk-skin-hand-cream-spices-sandalwood"
  },
  "hand-body-wash-patchouli-amber-vanilla": {
   "name": "Hand- en douchegel · Patchoeli en vanille · groene fles",
-  "price": 30,
+  "price": 32,
   "size": "490 ml",
   "extra": "silk-skin-hand-cream-spices-sandalwood"
  },
  "hand-body-wash-patchouli-amber-vanilla-4": {
   "name": "Hand- en douchegel · Patchoeli en vanille · amberkleurige fles",
-  "price": 30,
+  "price": 32,
   "size": "490 ml",
   "extra": "silk-skin-hand-cream-spices-sandalwood"
  },
  "silk-skin-body-serum-spices-sandalwood": {
   "name": "Silk Skin lichaamsserum · Kruiden en sandelhout",
-  "price": 34,
+  "price": 32,
   "size": "270 ml",
   "extra": "silk-skin-hand-cream-spices-sandalwood"
  },
  "omega-6-9-glowing-skin-body-oil": {
   "name": "Omega 6–9 lichaamsolie",
-  "price": 44,
+  "price": 41,
   "size": "150 ml",
   "extra": "hand-body-wash-grapefruit-6"
  },
  "urea-body-cream-for-rough-skin-2": {
   "name": "Bodycrème met hydroxyethylureum en panthenol · Groene fles",
-  "price": 42,
+  "price": 38,
   "size": "280 ml",
   "extra": "hand-body-wash-grapefruit-6"
  },
  "urea-body-cream-for-rough-skin": {
   "name": "Bodycrème met hydroxyethylureum en panthenol · Amberkleurige fles",
-  "price": 42,
+  "price": 38,
   "size": "280 ml",
   "extra": "hand-body-wash-grapefruit-6"
  },
  "roll-on-deodorant-50ml": {
   "name": "Deodorantroller · Witte verpakking",
-  "price": 34,
+  "price": 33,
   "size": "50 ml",
   "extra": "2-in-1-hair-body-wash-for-men"
  },
  "roll-on-deodorant-50ml-tp2vM": {
   "name": "Deodorantroller · Zwarte verpakking",
-  "price": 34,
+  "price": 33,
   "size": "50 ml",
   "extra": "2-in-1-hair-body-wash-for-men"
  },
  "mineral-bath-salt-e5Kc4": {
   "name": "Mineraal badzout · Sandelhout en patchoeli",
-  "price": 30,
+  "price": 27,
   "size": "500 g",
   "extra": "omega-6-9-glowing-skin-body-oil"
  },
  "mineral-bath-salt-e5Kc4-tRc04": {
   "name": "Mineraal badzout · Lavendel",
-  "price": 32,
+  "price": 30,
   "size": "500 g",
   "extra": "omega-6-9-glowing-skin-body-oil"
  },
@@ -571,20 +571,122 @@
  },
  "all-in-one-facial-oil": {
   "name": "Multifunctionele gezichtsolie",
-  "price": 40,
+  "price": 39,
   "size": "30 ml",
   "extra": "gentle-cleansing-milk"
  },
  "antioxidant-ginkgo-gel-booster": {
   "name": "Ginkgogel · amberkleurige fles",
-  "price": 32,
+  "price": 34,
   "size": "20 ml",
   "extra": "gentle-cleansing-milk"
  },
  "smoothing-eye-cream-2": {
   "name": "Oogcrème voor de oogcontour",
-  "price": 36,
+  "price": 34,
   "size": "15 ml",
-  "extra": "collagen-anti-age-night-cream"
+  "extra": "anti-age-day-cream-3"
+ },
+ "anti-age-day-cream-3": {
+  "name": "Dagverzorging voor de rijpere huid · zwarte verpakking",
+  "price": 38,
+  "size": "50 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "anti-age-day-cream-2": {
+  "name": "Dagverzorging voor de rijpere huid · witte verpakking",
+  "price": 38,
+  "size": "50 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "brightening-eye-cream": {
+  "name": "Glow oogcrème",
+  "price": 34,
+  "size": "15 ml",
+  "extra": "light-moisturising-day-cream"
+ },
+ "of-ceramide-hydrating-night-cream-X6_MQ": {
+  "name": "Mini nachtcrème met ceramiden",
+  "price": 25,
+  "size": "5 × 2 ml",
+  "extra": "ceramide-hydrating-night-cream"
+ },
+ "hydrating-serum-2": {
+  "name": "Hydraterend serum · Zwarte verpakking",
+  "price": 39,
+  "size": "30 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "hydrating-serum": {
+  "name": "Hydraterend serum · Witte verpakking",
+  "price": 39,
+  "size": "30 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "of-keratin-hair-mask-170ml-y2qbL": {
+  "name": "Mini keratinemasker",
+  "price": 25,
+  "size": "5 × 5 ml",
+  "extra": "keratin-hair-mask-170ml"
+ },
+ "of-keratin-volume-boost-conditioner-rmp8Q": {
+  "name": "Mini keratineconditioner",
+  "price": 25,
+  "size": "5 × 5 ml",
+  "extra": "keratin-volume-boost-conditioner"
+ },
+ "of-keratin-volume-boost-shampoo-BG5y6": {
+  "name": "Mini keratineshampoo",
+  "price": 25,
+  "size": "5 × 5 ml",
+  "extra": "keratin-volume-boost-shampoo"
+ },
+ "light-moisturising-day-cream": {
+  "name": "Lichte dagcrème",
+  "price": 39,
+  "size": "50 ml",
+  "extra": "bioactive-prebiotics-jelly-serum"
+ },
+ "oil-free-hydrating-gel": {
+  "name": "Gezichtsgel met hyaluronaat · Zwarte verpakking",
+  "price": 37,
+  "size": "50 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "oil-free-hydrating-gel-2": {
+  "name": "Gezichtsgel met hyaluronaat · Witte verpakking",
+  "price": 37,
+  "size": "50 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "of-peptide-ageless-am-pm-cream-o7VB3-RHZl3": {
+  "name": "Mini peptidencrème",
+  "price": 25,
+  "size": "5 × 2 ml",
+  "extra": "peptide-serum"
+ },
+ "of-peptide-serum-QIPYx": {
+  "name": "Mini peptidenserum",
+  "price": 25,
+  "size": "5 × 2 ml",
+  "extra": "peptide-serum"
+ },
+ "of-pigment-perfecting-serum-2-P16Tu": {
+  "name": "Mini teintserum",
+  "price": 25,
+  "size": "5 × 2 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "of-sensitive-skin-oil-to-milk-cleanser-Hehqk": {
+  "name": "Mini olie-naar-melk reiniger",
+  "price": 25,
+  "size": "5 × 2 ml",
+  "extra": "sensitive-skin-oil-to-milk-cleanser"
+ },
+ "of-vitamin-c-serum-vg10y": {
+  "name": "Mini vitamine C-serum",
+  "price": 25,
+  "size": "5 × 2 ml",
+  "extra": "vitamin-c-serum"
  }
 }

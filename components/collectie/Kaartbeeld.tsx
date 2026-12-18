@@ -17,11 +17,11 @@ type Props = { href: string; photo: string; label: string; children: ReactNode }
 
 export function Kaartbeeld({ href, photo, label, children }: Props) {
   const design = photo.startsWith('/ontwerpen/')
-  const front = studioViews(photo, label)[0]
+  const [front, back] = studioViews(photo, label)
   const title = design ? 'Verpakkingsontwerp van MAUYI ' + label : 'MAUYI ' + label
-  const alternate = design
+  const alternate = back || (design
     ? designViews(photo, label).find((view) => view.title === 'In het licht')
-    : originals[photo] && { src: pictureSrc(originals[photo][0]), alt: title + ' ' + originals[photo][1] }
+    : originals[photo] && { src: pictureSrc(originals[photo][0]), alt: title + ' ' + originals[photo][1] })
   const [active, setActive] = useState(false)
   const [image, setImage] = useState<'idle' | 'loading' | 'ready' | 'failed'>('idle')
   const intent = useRef({ pointer: false, keyboard: false })
