@@ -1,3 +1,4 @@
+import ProductChoice from '@/components/collectie/ProductChoice'
 import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -112,12 +113,19 @@ const detail = {
   },
 } as const
 
-export type CompanionProps = { searchParams: { set?: string | string[]; extra?: string | string[] } }
+export type CompanionProps = {
+  searchParams: { set?: string | string[]; extra?: string | string[] }
+}
 
 function configuration(id: Companion, values: CompanionProps['searchParams']) {
   const { pack, extras } = readSelection(values.set, values.extra)
   const offer = jellyOffer(pack, pairedWith(id, extras))
-  return { pack, extras, offer, url: SITE_URL + companionPath(id, pack, extras) }
+  return {
+    pack,
+    extras,
+    offer,
+    url: SITE_URL + companionPath(id, pack, extras),
+  }
 }
 
 export function companionMetadata(id: Companion, { searchParams }: CompanionProps) {
@@ -150,7 +158,13 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
   const photos = [
     ...copy.photos,
     ...(complete && pack === 'single'
-      ? [{ src: '/jelly/routine-set.webp', alt: 'Reinigingsmelk, Jelly Serum en dagcrème', label: 'Samen' }]
+      ? [
+          {
+            src: '/jelly/routine-set.webp',
+            alt: 'Reinigingsmelk, Jelly Serum en dagcrème',
+            label: 'Samen',
+          },
+        ]
       : []),
   ]
   const schema = {
@@ -168,7 +182,11 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
     url,
     offers: {
       '@type': 'Offer',
-      seller: { '@type': 'Organization', name: 'Clamz', url: SITE_URL + '/voorwaarden' },
+      seller: {
+        '@type': 'Organization',
+        name: 'Clamz',
+        url: SITE_URL + '/voorwaarden',
+      },
       price: offer.total,
       priceCurrency: 'EUR',
       url: SITE_URL + selectionPath(pack, offer.extras),
@@ -193,9 +211,10 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
             <h1 id="companion-title">{product.name}</h1>
             <p className="companion-lead">{copy.intro} Bevat parfum.</p>
             <Pluspunten slug={id === 'milk' ? 'reinigingsmelk' : 'dagcreme'} />
+            <ProductChoice variant={id === 'milk' ? 'gentle-cleansing-milk' : 'moisturising-day-cream-2'} />
             <section className="companion-choice" data-buy-panel id="combinatie" aria-labelledby="set-title">
               <div>
-                <h2 id="set-title">Alleen in een set met serum</h2>
+                <h2 id="set-title">Samen met Jelly Serum</h2>
                 <strong>
                   <span className="sr-only">Setprijs </span>€{offer.total}
                 </strong>
@@ -368,7 +387,11 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
         sales={sales}
         href="#set-info"
         via={copy.slug}
-        bundle={{ href, total: offer.total, count: offer.quantity + offer.selected.length }}
+        bundle={{
+          href,
+          total: offer.total,
+          count: offer.quantity + offer.selected.length,
+        }}
       />
     </Frame>
   )

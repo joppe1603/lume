@@ -1,5 +1,6 @@
 'use client'
 
+import ProductChoice from './ProductChoice'
 import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
 import { Children, useEffect, useState, type ReactNode } from 'react'
@@ -115,7 +116,7 @@ export function VariantSelection({
       <div className="mc-sheet">
         <div className="mc-meta">
           <Link href={sectionUrl}>{sectionName}</Link>
-          <span>Ontwerp · Nog niet te bestellen</span>
+          <span>Collectie</span>
         </div>
         <h1 id="product-heading">{name}</h1>
         <p className="mc-open">{introduction}</p>
@@ -149,6 +150,7 @@ export function VariantSelection({
             </p>
           )}
           {swatches && <small>De tint op je scherm kan afwijken.</small>}
+          <ProductChoice key={v.id} variant={v.id} />
           <SaveFavourite name={name} path={chosenPath} />
           {v.inside.length > 0 && (
             <div className="mc-parts">
@@ -180,19 +182,6 @@ export function VariantSelection({
                 </small>
               </details>
             )}
-            <details>
-              <summary>
-                Kan ik {group === 'sets' ? 'deze set' : 'dit product'} bestellen?
-                <Plus size={18} />
-              </summary>
-              <p>
-                Dit is een ontwerp voor de collectie. De verpakking kan nog veranderen. Je kunt je keuze
-                bewaren en vergelijken.
-              </p>
-              <Link href="/community" className="text-link">
-                Vraag ons naar {name}
-              </Link>
-            </details>
           </div>
           <div className="mc-help-links">
             <a className="text-link" href="#keuzeadvies">
@@ -239,11 +228,15 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
     if (result.path !== row.path && result.photo && result.photo.startsWith('/ontwerpen/')) {
       const day = result.path.includes('#uitvoeringen')
       // The cream link stays informational even when exactly one design matches.
-      const options = day ? row.options ?? [] : []
+      const options = day ? (row.options ?? []) : []
       const cream = options.filter((option) => findPage({ ...row, options: [option] }, terms))
       const index = cream.length === 1 ? options.indexOf(cream[0]) : -1
       const variant =
-        index >= 0 ? cream[0].label : 'variant' in result && typeof result.variant === 'string' ? result.variant : ''
+        index >= 0
+          ? cream[0].label
+          : 'variant' in result && typeof result.variant === 'string'
+            ? result.variant
+            : ''
       const photo = day
         ? index > 0
           ? result.photo.replace('.webp', '-v' + (index + 1) + '.webp')
