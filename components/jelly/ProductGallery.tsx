@@ -1,6 +1,6 @@
 'use client'
 
-import { campaignViews } from '@/lib/collectie/campaign'
+import { campaignThumb, campaignViews } from '@/lib/collectie/campaign'
 import Image from 'next/image'
 import { useRef, useState, useEffect, type MouseEvent, type KeyboardEvent, type TouchEvent } from 'react'
 import { Close, Zoom } from '@/components/mauyi/icons'
@@ -78,7 +78,7 @@ export default function ProductGallery({ photos, campaign }: {
   const [zoomed, setZoomed] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const start = useRef<{ x: number; y: number } | null>(null)
-  const current = views[active]
+  const current = views[active] ?? views[0]
 
   useEffect(() => {
     setActive(0)
@@ -141,7 +141,7 @@ export default function ProductGallery({ photos, campaign }: {
             aria-label={view.label}
             onClick={() => select(index)}
           >
-            <Image unoptimized={view.src.startsWith("/kassa/")} src={view.src} alt="" width={84} height={96} sizes="84px" />
+            <Image unoptimized={view.src.startsWith("/kassa/")} src={campaignThumb(view.src)} alt="" width={84} height={96} sizes="84px" />
           </button>
         ))}
       </div>

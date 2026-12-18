@@ -1,6 +1,6 @@
 'use client'
 
-import { campaignViews } from '@/lib/collectie/campaign'
+import { campaignThumb, campaignViews } from '@/lib/collectie/campaign'
 import { designViews, studioViews } from '@/lib/collectie/atelier'
 import {
   useRef,
@@ -43,8 +43,10 @@ function Picture({ view, thumb = false }: { view: View; thumb?: boolean }) {
   return (
     <span className="mc-image mc-printed" data-photo={view.studio ? 'studio' : 'ontwerp'}>
       <img
-        src={view.src}
-        style={view.src.startsWith('/kassa/') ? {transform:'none',clipPath:'none',objectFit:'contain'} : view.studio ? studioFraming(view.src) : undefined}
+        src={thumb ? campaignThumb(view.src) : view.src}
+        style={view.src.startsWith('/kassa/')
+          ? { transform: 'none', clipPath: 'none', objectFit: thumb ? 'cover' : 'contain', maskImage: 'none', width: '100%' }
+          : view.studio ? studioFraming(view.src) : undefined}
         alt={thumb ? '' : view.alt}
         width={view.studio ? 1500 : 696}
         height={view.studio ? 1990 : 870}
@@ -225,7 +227,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
         <div className="mg-top">
           <span>
             {product}
-            <small>{original ? 'Verpakking' : 'Ontwerp'}</small>
+            <small>{src.startsWith('/kassa/') ? view.title : original ? 'Verpakking' : 'Ontwerp'}</small>
           </span>
           <button type="button" aria-label="Vergroting sluiten" onClick={() => viewer.current?.close()}>
             <Close />

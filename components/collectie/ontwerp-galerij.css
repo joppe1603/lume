@@ -296,3 +296,30 @@
     }
   }
 }
+
+/* Keep campaign compositions intact, with a stable stage when switching slides. */
+@media (max-width: 730px) {
+  .mc-detail > .mc-photos.mg-gallery[data-studio] {
+    grid-template-columns: var(--mg-thumb) minmax(0, 1fr);
+    max-width: min(100%, calc(43svh + var(--mg-thumb) + var(--mg-gap)));
+  }
+  .mc-photos.mg-gallery[data-studio] > .mc-zoom {
+    grid-column: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .mc-photos.mg-gallery[data-studio] > .mg-film[role='group'] {
+    grid-row: 1;
+    flex-direction: column;
+    align-self: stretch;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  .mc-photos.mg-gallery[data-studio] .mg-film button {
+    flex: none;
+    height: auto;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+}

@@ -1,5 +1,6 @@
 'use client'
 
+import { campaignViews } from '@/lib/collectie/campaign'
 import { designViews, studioViews } from '@/lib/collectie/atelier'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
@@ -19,7 +20,9 @@ export function Kaartbeeld({ href, photo, label, children }: Props) {
   const design = photo.startsWith('/ontwerpen/')
   const [front, back] = studioViews(photo, label)
   const title = design ? 'Verpakkingsontwerp van MAUYI ' + label : 'MAUYI ' + label
-  const alternate = back || (design
+  const source = design ? photo : '/ontwerpen/' + href.split('/').pop() + '.webp'
+  const scene = campaignViews(source, label).find(item => item.title === 'Campagne')
+  const alternate = scene || back || (design
     ? designViews(photo, label).find((view) => view.title === 'In het licht')
     : originals[photo] && { src: pictureSrc(originals[photo][0]), alt: title + ' ' + originals[photo][1] })
   const [active, setActive] = useState(false)
