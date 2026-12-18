@@ -1,4 +1,24 @@
 {
+ "baby-wasgel": [
+  [
+   "d607929742",
+   "MAUYI Baby wasgel op lichtblauw terrazzo naast een spons."
+  ],
+  [
+   "420892ecbd",
+   "Een vrouw verdeelt wasgel over een washandje."
+  ]
+ ],
+ "baby-wasschuim": [
+  [
+   "989f5fd3cd",
+   "MAUYI Baby wasschuim op een bamboebankje bij een wafeldoek."
+  ],
+  [
+   "168d4b471d",
+   "Een man houdt wit wasschuim in zijn hand."
+  ]
+ ],
  "babyshampoo": [
   [
    "88590fa82d",
@@ -27,6 +47,16 @@
   [
    "4fbe29fadc",
    "Een model laat een handvol kristallen in het badwater vallen."
+  ]
+ ],
+ "bruisbal": [
+  [
+   "4821ffce27",
+   "MAUYI Bruisbal Eucalyptus en munt op de badrand."
+  ],
+  [
+   "74aa465c86",
+   "Handen laten een witte bruisbal in het badwater zakken."
   ]
  ],
  "cafeine-gel-v2": [
@@ -67,6 +97,16 @@
   [
    "5bdd602350",
    "Een model verdeelt de dagcrème met twee vingertoppen over haar wang."
+  ]
+ ],
+ "dagcreme-v2": [
+  [
+   "6f4c182878",
+   "MAUYI Dagcrème in reisformaat op een leren koffer naast een zonnebril."
+  ],
+  [
+   "a40383e403",
+   "Een reiziger brengt dagcrème aan in de trein."
   ]
  ],
  "deodorant-roller": [
@@ -139,6 +179,16 @@
    "Een hand steekt de kaars aan met een lange lucifer."
   ]
  ],
+ "geurkaars-sojawas-v3": [
+  [
+   "c1ced4e720",
+   "MAUYI Geurkaars van sojawas Lavendel bij gedroogde lavendel."
+  ],
+  [
+   "c9912312b2",
+   "Een hand houdt een kaarsendover bij een brandende kaars."
+  ]
+ ],
  "geurkaars-sojawas-v4": [
   [
    "2707923fc9",
@@ -199,6 +249,46 @@
    "Een man verdeelt gel over zijn slaap."
   ]
  ],
+ "gezichtsmist-prebiotica": [
+  [
+   "4da0cb4b65",
+   "Gezichtsmist met prebiotica bij lichtgroen glas"
+  ],
+  [
+   "04698b7999",
+   "Vrouw met gesloten ogen in een fijne nevel"
+  ]
+ ],
+ "gezichtsolie": [
+  [
+   "7577025dc2",
+   "Multifunctionele gezichtsolie op amberkleurig glas tussen oliedruppels."
+  ],
+  [
+   "bed8ee40b6",
+   "Een model drukt de olie met beide handpalmen zacht tegen haar gezicht."
+  ]
+ ],
+ "ginkgo-gel-v2": [
+  [
+   "187dacf57a",
+   "Een amberkleurige flacon ginkgogel bij een geel ginkgoblad op natte steen."
+  ],
+  [
+   "74f3d97d8e",
+   "Een model strijkt ginkgogel met twee vingers over haar voorhoofd."
+  ]
+ ],
+ "gladmakende-oogcreme": [
+  [
+   "24b4cfc38c",
+   "Oogcrème met het doosje op een parelmoeren dienblad naast een satijnen lint."
+  ],
+  [
+   "46a0807b82",
+   "Een model dept oogcrème met een vingertop langs de oogcontour."
+  ]
+ ],
  "glansconditioner-vetiver": [
   [
    "01aceb6ca1",
@@ -229,6 +319,36 @@
    "Een vrouw brengt reinigingsgel aan op haar wang."
   ]
  ],
+ "glow-oogcreme": [
+  [
+   "ccbc7cf753",
+   "Glow oogcrème op een ijsblauw oppervlak met een smalle regenboog van licht."
+  ],
+  [
+   "1cd37c5307",
+   "Een vingertop dept een stipje oogcrème op het jukbeen onder het oog."
+  ]
+ ],
+ "glycolzuur-toner": [
+  [
+   "c6730ae708",
+   "Toner met glycolzuur op een donkerblauwe wastafel"
+  ],
+  [
+   "9eb635a061",
+   "Vrouw strijkt met een wattenschijfje over haar wang"
+  ]
+ ],
+ "haar-en-bodywash": [
+  [
+   "2cdf046d38",
+   "2-in-1 haar- en douchegel op donker hout"
+  ],
+  [
+   "bbefb82fa0",
+   "Man wast zijn onderarm met schuim"
+  ]
+ ],
  "haarspray": [
   [
    "049ca30b59",
@@ -239,6 +359,16 @@
    "Haarspray op een hoge knot in de kleedkamer"
   ]
  ],
+ "hoofdhuid-scrub": [
+  [
+   "1931c47f5b",
+   "Hoofdhuidscrub naast rozemarijn en munt"
+  ],
+  [
+   "00ef7db973",
+   "Scrub aanbrengen bij de haaraanzet"
+  ]
+ ],
  "hoofdhuid-serum": [
   [
    "ca08605631",
@@ -247,6 +377,26 @@
   [
    "5a2dca4c9f",
    "Een vrouw masseert serum langs haar haarscheiding."
+  ]
+ ],
+ "hydraterende-shampoo": [
+  [
+   "1c9786e395",
+   "Hydraterende shampoo boven turquoise water"
+  ],
+  [
+   "5d173105de",
+   "Sportster wast haar korte haar onder een buitendouche"
+  ]
+ ],
+ "hydraterende-toner": [
+  [
+   "4a13f9b175",
+   "Hydraterende toner met waterdruppels op perzikkleurig glas"
+  ],
+  [
+   "477cd2a6cf",
+   "Vrouw dept toner op haar wangen"
   ]
  ],
  "jelly-serum": [
@@ -267,6 +417,16 @@
   [
    "b2e17a0cb8",
    "Conditioner op koperkleurig haar in de salon"
+  ]
+ ],
+ "keratine-haarmasker": [
+  [
+   "0cd2c48d11",
+   "Haarmasker met keratine op onyx"
+  ],
+  [
+   "cdbad5a11e",
+   "Vrouw verdeelt een haarmasker door rood haar"
   ]
  ],
  "keratine-leave-in": [
@@ -329,6 +489,16 @@
    "Shampoo in rode krullen"
   ]
  ],
+ "krullenverzorging-3-in-1": [
+  [
+   "d75d0e1bb5",
+   "3-in-1 krullenverzorging met grove kam"
+  ],
+  [
+   "2a2cbcdc6f",
+   "Vrouw kamt haar vochtige krullen voorzichtig uit"
+  ]
+ ],
  "leave-in-conditioner": [
   [
    "3f8c51f96b",
@@ -359,6 +529,26 @@
    "Een vrouw brengt gezichtscrème aan met het water op de achtergrond."
   ]
  ],
+ "mini-nachtcreme": [
+  [
+   "440fd8e53d",
+   "Eén sachet uit de set van vijf mini’s nachtcrème op een donkerblauw slaapmasker."
+  ],
+  [
+   "59803338e6",
+   "Een reiziger brengt voor het slapen nachtcrème op haar gezicht aan."
+  ]
+ ],
+ "nachtcreme-zonder-parfum": [
+  [
+   "134052269e",
+   "MAUYI Nachtcrème zonder parfum op een boek in de schemering."
+  ],
+  [
+   "8e3e07edd4",
+   "Een vrouw in een lichte pyjama brengt nachtcrème aan met beide handen."
+  ]
+ ],
  "nachtverzorging": [
   [
    "0e360ded4b",
@@ -377,6 +567,26 @@
   [
    "58dfb04b4f",
    "Een vrouw masseert een melkachtige reiniger langs haar kaak."
+  ]
+ ],
+ "oogcreme-mannen": [
+  [
+   "4f6ff4cf9d",
+   "MAUYI 3-in-1 oogcrème op een donkere stenen rand."
+  ],
+  [
+   "888527778c",
+   "Een man dept oogcrème onder zijn oog."
+  ]
+ ],
+ "oogcreme-peptiden": [
+  [
+   "522d0af8bd",
+   "MAUYI Oogcrème met peptiden op kristal in zachtblauw licht."
+  ],
+  [
+   "fd83bfd4f6",
+   "Een vrouw in een lichtblauwe blazer dept crème onder het oog."
   ]
  ],
  "oogserum-retinol-alternatief": [
@@ -419,6 +629,16 @@
    "Een man wast zijn gezicht met reinigingsschuim."
   ]
  ],
+ "retinol-alternatief-creme": [
+  [
+   "1852d6c536",
+   "MAUYI Crème met retinolalternatief op een blauwe sokkel bij een koperen schijf."
+  ],
+  [
+   "442fea6ca5",
+   "Een vrouw verdeelt crème over haar voorhoofd."
+  ]
+ ],
  "rijke-creme-zonder-parfum": [
   [
    "ce41ca0ac3",
@@ -429,6 +649,36 @@
    "Een vrouw verdeelt crème over haar jukbeen."
   ]
  ],
+ "rijke-dagverzorging-v2": [
+  [
+   "3f748eab67",
+   "Dagverzorging met zwarte pomp op een granieten blad bij een bronzen sculptuur."
+  ],
+  [
+   "70306b6b9a",
+   "Een model brengt dagverzorging aan en houdt de flacon met zwarte pomp vast."
+  ]
+ ],
+ "rijke-dagverzorging-v3": [
+  [
+   "0235f70468",
+   "Dagverzorging met witte pomp op een rood gelakte tafel met een opalen schaaltje."
+  ],
+  [
+   "1ddd0dbc05",
+   "Een model strijkt een kleine hoeveelheid dagcrème naar buiten over haar wang."
+  ]
+ ],
+ "rozemarijn-haarolie": [
+  [
+   "aa0608072a",
+   "MAUYI Haarolie met rozemarijn op een blauwe tegel."
+  ],
+  [
+   "904dc2b450",
+   "Een vrouw verdeelt olie over haar haarpunten."
+  ]
+ ],
  "shampoo-gevoelige-hoofdhuid": [
   [
    "a99a4c57b3",
@@ -437,6 +687,16 @@
   [
    "bf8e2d14c9",
    "Vrouw masseert shampoo bij haar slapen"
+  ]
+ ],
+ "tweefasen-makeup-remover": [
+  [
+   "36a568fb59",
+   "MAUYI Tweefasen make-upremover op een kaptafel met wattenschijfjes."
+  ],
+  [
+   "5785db6ce7",
+   "Een vrouw neemt lippenstift af met een wattenschijfje."
   ]
  ],
  "vitamine-c-serum": [
@@ -457,6 +717,16 @@
   [
    "bdeed6a3c7",
    "Een vrouw verdeelt scrub over haar bovenarm."
+  ]
+ ],
+ "zachte-oogcreme": [
+  [
+   "8c369da8ad",
+   "MAUYI Zachte oogcrème met een roze fluwelen lint."
+  ],
+  [
+   "08daf02eb8",
+   "Een vrouw op roze kussens brengt oogcrème aan."
   ]
  ]
 }
