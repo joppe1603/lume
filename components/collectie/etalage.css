@@ -621,7 +621,7 @@
   }
 }
 @media (max-width: 730px) {
-  .mc-focus:has(.mc-swatches) .mc-photos .mc-zoom {
+  .mc-focus:has(.mc-swatches) .mc-photos:not([data-studio]) .mc-zoom {
     height: clamp(184px, 29svh, 312px);
   }
   .mc-focus:has(.mc-swatches) .mc-sheet {
