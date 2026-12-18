@@ -71,8 +71,6 @@ type DetailProps = {
   introduction: string
   sectionName: string
   sectionUrl: string
-  question?: { question: string; answer: string }
-  topic?: { href: string; title: string }
 }
 
 const summaries: Record<string, string> = {
@@ -93,8 +91,6 @@ export function VariantSelection({
   group,
   sectionName,
   sectionUrl,
-  question,
-  topic,
 }: DetailProps) {
   const [id, choose] = useSelection(
     'variant',
@@ -168,24 +164,7 @@ export function VariantSelection({
           {swatches && <small>De tint op je scherm kan afwijken.</small>}
           {offers.choices[v.id] ? <ProductChoice key={v.id} variant={v.id} offers={offers} /> :
             <SaveFavourite name={name} path={chosenPath} />}
-          {v.inside.length > 0 && (
-            <div className="mc-parts">
-              <h2>In deze set</h2>
-              {v.inside.map((x) => (
-                <MatchLine item={x} key={x.href} />
-              ))}
-            </div>
-          )}
           <div className="mc-questions">
-            {question && (
-              <details>
-                <summary>
-                  {question.question}
-                  <Plus size={18} />
-                </summary>
-                <p>{question.answer}</p>
-              </details>
-            )}
             {v.ingredients.length > 0 && (
               <details>
                 <summary>
@@ -200,14 +179,9 @@ export function VariantSelection({
             )}
           </div>
           <div className="mc-help-links">
-            <a className="text-link" href="#keuzeadvies">
-              Gebruik en keuzeadvies
-            </a>
-            {topic && (
-              <Link className="text-link" href={topic.href}>
-                {topic.title}
-              </Link>
-            )}
+            <a className="text-link" href="#gebruik">{v.inside.length ? 'In de set' : 'Gebruik'}</a>
+            <a className="text-link" href="#keuzeadvies">Keuzeadvies</a>
+            <a className="text-link" href="#productvragen">Veelgestelde vragen</a>
           </div>
           {v.also.length > 0 && (
             <div className="mc-pair">

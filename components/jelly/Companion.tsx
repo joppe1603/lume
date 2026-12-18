@@ -1,3 +1,4 @@
+import { ProductFaq } from '@/components/collectie/ProductDetails'
 import ProductChoice from '@/components/collectie/ProductChoice'
 import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
@@ -233,6 +234,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
                 </Link>
               )}
             </section>
+            <a className="text-link" href="#productvragen">Veelgestelde vragen</a>
             <div className="accordions product-details">
               <details id="ingredienten">
                 <summary>
@@ -346,6 +348,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
               </Link>
             </div>
           </section>
+          <ProductFaq slug={copy.slug} back="set-info" />
           <div className="accordions" id="keuzeadvies">
             {advice && (
               <details>

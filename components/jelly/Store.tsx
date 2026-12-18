@@ -1,3 +1,4 @@
+import { ProductFaq } from '@/components/collectie/ProductDetails'
 import type { Offers } from '@/lib/offer-state'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -52,6 +53,7 @@ export function JellyStore({
             <ProductTargets />
             <div id="verkrijgbaar" className="product-info">
               <ProductOffer sales={sales} shared={shared} reminders={reminders} />
+              <a className="text-link" href="#productvragen">Veelgestelde vragen</a>
               <div className="accordions product-details">
                 <details id="formule">
                   <summary>
@@ -95,6 +97,7 @@ export function JellyStore({
             </div>
           </section>
           <SerumRoutine />
+          <ProductFaq slug="jelly-serum" back="verkrijgbaar" />
           <MoreCare item="jelly-serum" />
           <ProductReturn sales={sales} />
         </main>

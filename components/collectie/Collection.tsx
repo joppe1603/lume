@@ -32,7 +32,7 @@ import { Frame } from '@/components/jelly/Frame'
 import { BuildRoutine, Filter, VariantSelection } from './Controls'
 import { jellyStatus } from '@/lib/jelly-service'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
-import { buyerQuestion } from '@/lib/collectie/vragen'
+import { ProductFaq, ProductMethod } from './ProductDetails'
 import { detailLabel } from '@/lib/collectie/advies'
 import './collectie.css'
 import './advies.css'
@@ -383,10 +383,10 @@ export function FamilyPage({ product: p }: { product: Product }) {
         introduction={p.intro}
         sectionUrl={groupUrl(g) + '?soort=' + encodeURIComponent(p.section)}
         sectionName={p.section}
-        question={buyerQuestion(p.slug)}
-        topic={guide ? { href: guideUrl(guide), title: guide.cta } : undefined}
       />
+      <ProductMethod item={p} />
       <Advice item={p} />
+      <ProductFaq slug={p.slug} />
       <Cards
         items={related(p).filter((x) => x !== advice?.other)}
         title={
