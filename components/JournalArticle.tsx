@@ -147,7 +147,7 @@ export default function JournalArticle({
                     className="action"
                     href="/products/jelly-serum?via=huidverzorging-routine-ochtend-avond#verkrijgbaar"
                   >
-                    Bekijk Jelly Serum · 30 ml voor €52
+                    Bekijk Jelly Serum · 30 ml voor €39
                   </Link>
                 </div>
               )}

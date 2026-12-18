@@ -219,7 +219,7 @@ export function CompetitorPage({ c, sales }: { c: Competitor; sales: boolean }) 
     { q: 'Waar moet ik op letten bij ' + c.brand + '?', a: c.note },
     {
       q: 'Wat kost een flacon van MAUYI?',
-      a: 'Jelly Serum kost €52 voor 30 ml, inclusief btw en standaardbezorging in Nederland. Dat is afgerond €1,73 per ml.',
+      a: 'Jelly Serum kost €39 voor 30 ml, inclusief btw en standaardbezorging in Nederland. Dat is afgerond €1,30 per ml.',
     },
   ]
   return (

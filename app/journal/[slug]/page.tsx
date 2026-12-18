@@ -147,7 +147,7 @@ function MorningChoice() {
         <span>Stap 2 · Na het reinigen</span>
         <strong>Jelly Serum</strong>
         <p>Een dunne laag onder je crème. Met hyaluronzuur en glycerine. Bevat parfum.</p>
-        <p>30 ml · €52 inclusief bezorging in Nederland</p>
+        <p>30 ml · €39 inclusief bezorging in Nederland</p>
         <Link
           className="action"
           href="/products/jelly-serum?via=huidverzorging-routine-ochtend-avond#verkrijgbaar"

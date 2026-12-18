@@ -47,15 +47,15 @@ const topics: Record<string, string> = {
   '/routine/avond': 'makeup verwijderen afhalen',
   '/routine/tint-kiezen': 'kleuradvies ondertoon tint vinden',
   [JELLY_URL]:
-    'mauyi gezichtsserum hyaluronzuur kopen bestellen prijs 52 euro kosten beschikbaarheid voorraad verkrijgbaar verpakking flacon etiket pipet doosje inhoud',
+    'mauyi gezichtsserum hyaluronzuur kopen bestellen prijs 39 euro kosten beschikbaarheid voorraad verkrijgbaar verpakking flacon etiket pipet doosje inhoud',
   [JELLY_URL + '?set=duo']:
-    'duo samen pakket cadeau kado cadeaugeven delen 2 flacons voordeel bundel set prijs 94 euro 47',
+    'duo samen pakket cadeau kado cadeaugeven delen 2 flacons voordeel bundel set prijs 70 euro 35',
   [JELLY_URL + '?set=trio']:
-    'trio delen voordeliger voordeel 3 drie flacons samen pakket prijs per stuk 132 44',
+    'trio delen voordeliger voordeel 3 drie flacons samen pakket prijs per stuk 99 33',
   [JELLY_URL + '?extra=both']:
-    'routine set bundel alles reiniger melk reinigingsmelk jelly serum dagcreme 110 cadeau',
+    'routine set bundel alles reiniger melk reinigingsmelk jelly serum dagcreme 99 cadeau',
   '/products/reinigingsmelk':
-    'reinigings melk cleanser cleansing milk gezichtsreiniger gezicht make up reinigen verwijderen ingredienten pompflacon 26',
+    'reinigings melk cleanser cleansing milk gezichtsreiniger gezicht make up reinigen verwijderen ingredienten pompflacon 32',
   '/products/dagcreme':
     'gezichtscreme dag creme day cream hyaluronzuur bisabolol moisturizer normale droge huid pompflacon 36',
   '/routine': 'aanbrengen volgorde gebruik gebruiken ochtend avond gezicht reinigen creme onder spf',

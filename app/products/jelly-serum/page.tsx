@@ -11,10 +11,10 @@ export function generateMetadata({ searchParams }: Props) {
   const offer = jellyOffer(pack, extras)
   if (extras !== 'none' || pack === 'trio') {
     const title =
-      extras === 'none' ? 'Jelly Serum voor drie · 3 × 30 ml · €132' : offer.contents + ' · €' + offer.total
+      extras === 'none' ? 'Jelly Serum voor drie · 3 × 30 ml · €99' : offer.contents + ' · €' + offer.total
     const text =
       extras === 'none'
-        ? 'Ieder een flacon voor €44. Samen drie serums voor €132 met bezorging op één Nederlands adres.'
+        ? 'Ieder een flacon voor €33. Samen drie serums voor €99 met bezorging op één Nederlands adres.'
         : 'Bekijk de inhoud en volgorde van je set. ' +
           offer.contents +
           ' voor €' +
@@ -26,16 +26,16 @@ export function generateMetadata({ searchParams }: Props) {
   if (pack === 'duo') {
     const meta = pageMetadata(
       JELLY_URL,
-      'Jelly Serum voor twee · 2 × 30 ml · €94',
-      'Ieder een flacon voor €47. Twee apart verpakte Jelly Serums, samen €94 inclusief bezorging op één Nederlands adres.',
+      'Jelly Serum voor twee · 2 × 30 ml · €70',
+      'Ieder een flacon voor €35. Twee apart verpakte Jelly Serums, samen €70 inclusief bezorging op één Nederlands adres.',
       '/jelly/duo.webp',
     )
     return { ...meta, openGraph: { ...meta.openGraph, url: SITE_URL + JELLY_URL + '?set=duo' } }
   }
   return pageMetadata(
     JELLY_URL,
-    'Jelly Serum met hyaluronzuur · 30 ml · €52 incl. bezorging',
-    'Een lichte gel met hyaluronzuur en glycerine. Bekijk het etiket, lees hoe je het serum gebruikt en check de beschikbaarheid. €52 voor 30 ml inclusief bezorging.',
+    'Jelly Serum met hyaluronzuur · 30 ml · €39 incl. bezorging',
+    'Een lichte gel met hyaluronzuur en glycerine. Bekijk het etiket, lees hoe je het serum gebruikt en check de beschikbaarheid. €39 voor 30 ml inclusief bezorging.',
   )
 }
 export default async function Product({ searchParams }: Props) {

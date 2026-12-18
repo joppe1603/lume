@@ -387,7 +387,7 @@ export function BuildRoutine({ sales, offers }: { sales: boolean; offers: Offers
         )}
         <div className="mc-line">
           <strong>Jelly Serum · 30 ml</strong>
-          <span>€52</span>
+          <span>€39</span>
         </div>
         <label className="mc-line">
           <input type="checkbox" checked={milk} onChange={(e) => setMilk(e.target.checked)} />

@@ -104,9 +104,9 @@ export const groups: Group[] = [
 // affects discovery only. It never grants checkout, stock, price or dispatch.
 export const collectionPreview = process.env.MAUYI_COLLECTION_PREVIEW !== '0'
 export const installed: Record<string, { image: string; detail: string; price: string }> = {
-  'jelly-serum': { image: 'flacon-en-doos', detail: '30 ml', price: '€52' },
+  'jelly-serum': { image: 'flacon-en-doos', detail: '30 ml', price: '€39' },
   dagcreme: { image: 'dagcreme-pomp', detail: '50 ml', price: '+ €36 bij je serum' },
-  reinigingsmelk: { image: 'reinigingsmelk', detail: '190 ml', price: '+ €26 bij je serum' },
+  reinigingsmelk: { image: 'reinigingsmelk', detail: '190 ml', price: '+ €32 bij je serum' },
 }
 export const isInstalled = (p: Product) => Object.hasOwn(installed, p.slug)
 export const products: Product[] = items.filter((p) => isInstalled(p) || collectionPreview)

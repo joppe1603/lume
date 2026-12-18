@@ -183,10 +183,10 @@ export function PriceCompare({
           href={JELLY_URL + '?via=' + via + (pack !== 'single' ? '&set=' + pack : '')}
         >
           {offer.trio
-            ? 'Bekijk het trio van €132'
+            ? 'Bekijk het trio van €99'
             : offer.duo
-              ? 'Bekijk het duo van €94'
-              : 'Bekijk de flacon van €52'}
+              ? 'Bekijk het duo van €70'
+              : 'Bekijk de flacon van €39'}
         </Link>
       )}
     </section>

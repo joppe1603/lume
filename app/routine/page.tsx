@@ -90,24 +90,24 @@ export default function Page() {
       <section id="producten">
         <h2>Kies wat je mist</h2>
         <p>
-          Met een eigen reiniger en crème is het serum van €52 genoeg. Zoek je ook een reiniger of dagcrème?
+          Met een eigen reiniger en crème is het serum van €39 genoeg. Zoek je ook een reiniger of dagcrème?
           Dan kun je je set zelf samenstellen.
         </p>
         <ul className="story-list">
           <li>
             <Link href="/products/jelly-serum?extra=milk&via=routine">
-              Reinigingsmelk en Jelly Serum · €78<small>190 ml + 30 ml</small>
+              Reinigingsmelk en Jelly Serum · €71<small>190 ml + 30 ml</small>
             </Link>
           </li>
           <li>
             <Link href="/products/jelly-serum?extra=cream&via=routine">
-              Jelly Serum en dagcrème · €88<small>30 ml + 50 ml</small>
+              Jelly Serum en dagcrème · €75<small>30 ml + 50 ml</small>
             </Link>
           </li>
           <li>
             <Link href="/products/jelly-serum?extra=both&via=routine">
-              De complete routine · €110
-              <small>Van elke stap één product. Je bespaart €4 op de twee aanvullingen.</small>
+              De complete routine · €99
+              <small>Van elke stap één product. Je bespaart €8 op de twee aanvullingen.</small>
             </Link>
           </li>
         </ul>

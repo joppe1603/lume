@@ -22,11 +22,11 @@ export default async function Navbar() {
       sales={await jellySalesOpen()}
       pages={[
         ...pages,
-        { photo: 'duo', label: 'Jelly Serum voor twee · €94', path: '/products/jelly-serum?set=duo' },
-        { photo: 'trio', label: 'Jelly Serum voor drie · €132', path: '/products/jelly-serum?set=trio' },
+        { photo: 'duo', label: 'Jelly Serum voor twee · €70', path: '/products/jelly-serum?set=duo' },
+        { photo: 'trio', label: 'Jelly Serum voor drie · €99', path: '/products/jelly-serum?set=trio' },
         {
           photo: 'routine-set',
-          label: 'De complete routine · €110',
+          label: 'De complete routine · €99',
           path: '/products/jelly-serum?extra=both',
         },
         { label: 'MAUYI Journal', path: '/journal' },

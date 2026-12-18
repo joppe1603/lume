@@ -1,16 +1,16 @@
 export const JELLY_URL = '/products/jelly-serum'
-export const JELLY_PRICE = 52
-export const JELLY_DUO = 94
-export const JELLY_TRIO = 132
+export const JELLY_PRICE = 39
+export const JELLY_DUO = 70
+export const JELLY_TRIO = 99
 export const JELLY_SAVING = JELLY_PRICE * 2 - JELLY_DUO
 export const PACKS = ['single', 'duo', 'trio'] as const
 export const COMPANIONS = ['milk', 'cream'] as const
-export const ROUTINE_DISCOUNT = 4
+export const ROUTINE_DISCOUNT = 8
 export const PRODUCTS = {
   milk: {
     name: 'Reinigingsmelk',
     step: 'Vóór je serum',
-    price: 26,
+    price: 32,
     ml: 190,
     image: '/jelly/reinigingsmelk.webp',
     path: '/products/reinigingsmelk',

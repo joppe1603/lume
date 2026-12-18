@@ -57,8 +57,8 @@ export default async function Terms() {
             <h2>Prijzen en betalen</h2>
             <p>
               Alle prijzen zijn inclusief btw en standaardbezorging op één Nederlands adres. Eén Jelly Serum
-              van 30 ml kost €52. Twee flacons kosten €94 en drie €132. Eén reinigingsmelk van 190 ml kost €26
-              extra en één dagcrème van 50 ml €36. Bij beide samen zie je €24 voor de melk en €34 voor de
+              van 30 ml kost €39. Twee flacons kosten €70 en drie €99. Eén reinigingsmelk van 190 ml kost €32
+              extra en één dagcrème van 50 ml €36. Bij beide samen zie je €28 voor de melk en €32 voor de
               crème. Het totaal en alle artikelprijzen staan vóór betaling in de kassa.
             </p>
             <p>

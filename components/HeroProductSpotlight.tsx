@@ -38,7 +38,7 @@ export function HomeSerumChoice() {
       <Link href="/alternatives" className="campaign-ink-link">Zo vergelijk je twee serums</Link></div>
     <div className="home-choice-product">
       <Image src="/jelly/flacon-en-doos.webp" alt="Het MAUYI Jelly Serum met doosje" width={140} height={180} sizes="110px"/>
-      <div><h3>Jelly Serum</h3><p>30 ml · €52 inclusief bezorging in Nederland</p>
+      <div><h3>Jelly Serum</h3><p>30 ml · €39 inclusief bezorging in Nederland</p>
         <Link className="campaign-primary" href={JELLY_URL+'?via=homepage#verkrijgbaar'}>Bekijk prijs en beschikbaarheid</Link></div>
     </div>
   </section>

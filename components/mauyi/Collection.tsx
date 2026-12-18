@@ -107,7 +107,7 @@ export function RoutineShelf({ via = 'home-routine' }: { via?: string }) {
             <b>€{offer.total}</b>
           </div>
           <small>
-            {extras === 'both' ? 'Inclusief €4 setvoordeel. ' : ''}Bezorging in Nederland inbegrepen.
+            {extras === 'both' ? 'Inclusief €8 setvoordeel. ' : ''}Bezorging in Nederland inbegrepen.
           </small>
         </div>
         <Link className="action" href={selectionPath('single', extras, via)}>
@@ -130,7 +130,7 @@ export function ProductSteps({ active }: { active?: 'milk' | 'cream' | 'serum' }
       name: PRODUCTS.milk.name,
       amount: '190 ml',
       image: PRODUCTS.milk.image,
-      price: '€26 erbij',
+      price: '€32 erbij',
       step: '01',
       use: 'Masseer zacht in en spoel de melk af met water.',
     },
@@ -140,7 +140,7 @@ export function ProductSteps({ active }: { active?: 'milk' | 'cream' | 'serum' }
       name: 'Jelly Serum',
       amount: '30 ml',
       image: '/jelly/flacon-en-doos.webp',
-      price: '€52',
+      price: '€39',
       step: '02',
       use: 'Verdeel een dun laagje gel met je vingertoppen.',
     },
@@ -163,7 +163,7 @@ export function ProductSteps({ active }: { active?: 'milk' | 'cream' | 'serum' }
         </h2>
         <p>
           Je kiest het serum als basis. De melk en dagcrème kun je erbij nemen. Samen kosten de drie producten
-          €110.
+          €99.
         </p>
       </div>
       <div className="collection-grid">

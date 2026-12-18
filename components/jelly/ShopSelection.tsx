@@ -4,8 +4,8 @@ import { jellyOffer, selectionPath } from '@/lib/jelly'
 
 const cards = [
   ['single', 'none', 'Jelly Serum', '30 ml', 'home-prijs'],
-  ['duo', 'none', 'Duo', '2 × 30 ml · €47 per flacon', 'home-duo'],
-  ['trio', 'none', 'Trio', '3 × 30 ml · €44 per flacon', 'home-trio'],
+  ['duo', 'none', 'Duo', '2 × 30 ml · €35 per flacon', 'home-duo'],
+  ['trio', 'none', 'Trio', '3 × 30 ml · €33 per flacon', 'home-trio'],
   ['single', 'both', 'Ochtendset', 'Reiniging, serum en crème', 'home-routine'],
 ] as const
 

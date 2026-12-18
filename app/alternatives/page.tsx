@@ -63,8 +63,8 @@ export default function Page() {
           Zo vergelijk je ook verschillende formaten.
         </p>
         <p>
-          Voor het Jelly Serum is dat €52 inclusief bezorging in Nederland, gedeeld door 30 ml. Dat komt uit
-          op €1,73 per ml.
+          Voor het Jelly Serum is dat €39 inclusief bezorging in Nederland, gedeeld door 30 ml. Dat komt uit
+          op €1,30 per ml.
         </p>
       </section>
     </Editorial>

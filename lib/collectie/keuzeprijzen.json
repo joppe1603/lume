@@ -1,7 +1,7 @@
 {
  "bioactive-prebiotics-jelly-serum": {
   "name": "Jelly Serum",
-  "price": 52,
+  "price": 39,
   "size": "30 ml",
   "extra": "gentle-cleansing-milk"
  },
@@ -13,7 +13,7 @@
  },
  "gentle-cleansing-milk": {
   "name": "Reinigingsmelk",
-  "price": 26,
+  "price": 32,
   "size": "190 ml",
   "extra": "bioactive-prebiotics-jelly-serum"
  },
