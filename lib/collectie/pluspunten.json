@@ -1,0 +1,806 @@
+{
+  "jelly-serum": [
+    "Hyaluronzuur in gelvorm",
+    "Met glycerine",
+    "Licht onder dagcrème",
+    "Per laagje te doseren"
+  ],
+  "reinigingsmelk": [
+    "Romige melktextuur",
+    "Voor de eerste reiniging",
+    "Met glycerine",
+    "Afspoelbaar met water"
+  ],
+  "dagcreme": [
+    "Met hyaluronzuur",
+    "Bevat vitamine E",
+    "Na je serum",
+    "Onder je zonbescherming"
+  ],
+  "reinigingsschuim": [
+    "Luchtig schuim",
+    "Met melkzuur",
+    "Met glycerine",
+    "Afspoelbare reiniging"
+  ],
+  "olie-naar-melk": [
+    "Begint als olie",
+    "Wordt melk met water",
+    "Met vitamine E",
+    "Ook als mini verkrijgbaar"
+  ],
+  "tweefasen-makeup-remover": [
+    "Olie en water in één flacon",
+    "Mengt door te schudden",
+    "Voor het afnemen van make-up",
+    "Met natriumhyaluronaat"
+  ],
+  "micellair-water": [
+    "Vloeibare reiniging",
+    "Te doseren op een wattenschijfje",
+    "Met glycerine",
+    "Met melkzuur"
+  ],
+  "reinigingsgel-onzuivere-huid": [
+    "Voor de onzuivere huid",
+    "Gel om af te spoelen",
+    "Met kaolienklei",
+    "Bevat melkzuur"
+  ],
+  "glow-face-wash": [
+    "Voor na je make-upremover",
+    "Met melkzuur",
+    "Met glycerine",
+    "Voor je toner"
+  ],
+  "gezicht-lichaam-reiniger": [
+    "Voor gezicht én lichaam",
+    "Minder flessen in je sporttas",
+    "Met glycerine",
+    "Met melkzuur"
+  ],
+  "reinigingsmousse": [
+    "Mousse in plaats van gel",
+    "Afspoelbare formule",
+    "Met glycerine",
+    "Met melkzuur"
+  ],
+  "clarifying-gel": [
+    "Geltextuur",
+    "Met glycerine",
+    "Geparfumeerde formule",
+    "Afspoelbaar met water"
+  ],
+  "hydraterende-toner": [
+    "Met hyaluronzuur",
+    "Bevat melkzuur",
+    "Na het reinigen",
+    "Lichte laag onder serum"
+  ],
+  "zuiverende-toner": [
+    "Met salicylzuur",
+    "Bevat glycerine",
+    "Vloeibare toner",
+    "Voor je verzorgende crème"
+  ],
+  "gezichtsmist-prebiotica": [
+    "Fijne verstuiving",
+    "Met prebiotica",
+    "Met natriumhyaluronaat",
+    "Zonder wattenschijfje"
+  ],
+  "glycolzuur-toner": [
+    "Glycolzuur in tonervorm",
+    "Met glycerine",
+    "Vloeibare exfoliant",
+    "Zelf te doseren"
+  ],
+  "cafeine-stick": [
+    "Vaste stick",
+    "Direct aan te brengen",
+    "Met cafeïne",
+    "Past in je handtas"
+  ],
+  "centella-pdrn-serum": [
+    "Centella en PDRN",
+    "Met spicules",
+    "Serum voor het gezicht",
+    "Met natriumhyaluronaat"
+  ],
+  "peptidenserum": [
+    "Peptiden in serumvorm",
+    "Met hyaluronzuur",
+    "Bevat vitamine E",
+    "Ook als proefzakje"
+  ],
+  "niacinamide-exosomen-serum": [
+    "Met niacinamide",
+    "Met exosomen",
+    "Met natriumhyaluronaat",
+    "Te combineren met je eigen crème"
+  ],
+  "retinol-alternatief-serum": [
+    "Alternatief voor retinol",
+    "Serumtextuur",
+    "Met natriumhyaluronaat",
+    "Los van je crème te doseren"
+  ],
+  "kojinezuur-plaatselijk": [
+    "Voor plaatselijk gebruik",
+    "Met kojinezuur",
+    "Met vitamine E",
+    "Compact formaat van 15 ml"
+  ],
+  "cafeine-gel": [
+    "Cafeïne in gelvorm",
+    "Met glycerine",
+    "Dun te verdelen",
+    "Per keer te doseren"
+  ],
+  "ginkgo-gel": [
+    "Ginkgo in gelvorm",
+    "Met glycerine",
+    "Na je reiniging",
+    "Onder je eigen crème"
+  ],
+  "teintserum": [
+    "Gericht op je teint",
+    "Met natriumhyaluronaat",
+    "Onder je eigen crème",
+    "Ook verkrijgbaar als mini"
+  ],
+  "glow-serum": [
+    "Vloeibaar serum",
+    "Met hyaluronzuur",
+    "Met glycerine",
+    "Ook als proefzakje"
+  ],
+  "hyaluron-gel": [
+    "Gel met hyaluronzuur",
+    "Bevat melkzuur",
+    "Dunne laag onder crème",
+    "Ook in het hydratatieduo"
+  ],
+  "vitamine-c-serum": [
+    "Met ascorbylglucoside",
+    "Vitamine C in serumvorm",
+    "Met natriumhyaluronaat",
+    "Ook verkrijgbaar als mini"
+  ],
+  "hydraterend-serum": [
+    "Vloeibare textuur",
+    "Met hyaluronzuur",
+    "Met vitamine E",
+    "Voor onder je crème"
+  ],
+  "peptidencreme": [
+    "Peptiden in crèmevorm",
+    "Met hyaluronzuur",
+    "Met vitamine E",
+    "Ook als proefzakje"
+  ],
+  "lichte-gezichtscreme": [
+    "Lichte crème",
+    "Voor de onzuivere huid",
+    "Met zink PCA",
+    "Met natriumhyaluronaat"
+  ],
+  "nachtcreme-zonder-parfum": [
+    "Zonder parfum",
+    "Voor de avond",
+    "Met hyaluronzuur",
+    "Met vitamine E"
+  ],
+  "retinol-alternatief-creme": [
+    "Retinolalternatief in crèmevorm",
+    "Met natriumhyaluronaat",
+    "Met vitamine E",
+    "Geen apart serum nodig"
+  ],
+  "kojinezuur-gezichtscreme": [
+    "Met kojinezuur",
+    "Voor het hele gezicht",
+    "Met vitamine E",
+    "Crème in plaats van serum"
+  ],
+  "gezichtscreme-zonder-parfum": [
+    "Zonder parfum",
+    "Voor overdag",
+    "Met hyaluronzuur",
+    "Met vitamine E"
+  ],
+  "rijke-dagverzorging": [
+    "Voor de rijpere huid",
+    "Dagverzorging in crèmevorm",
+    "Met hyaluronzuur",
+    "Meerdere formaten"
+  ],
+  "gezichtsgel-zink": [
+    "Met zink PCA",
+    "Met natriumhyaluronaat",
+    "Gel voor het gezicht",
+    "Lichte textuur"
+  ],
+  "gezichtscreme-hyaluronzuur": [
+    "Hyaluronzuur in crèmevorm",
+    "Met vitamine E",
+    "Eén verzorgende laag",
+    "Ook zonder serum te gebruiken"
+  ],
+  "nachtverzorging": [
+    "Voor de rijpere huid",
+    "Voor de avond",
+    "Met natriumhyaluronaat",
+    "Afsluitende crèmelaag"
+  ],
+  "ceramiden-nachtcreme": [
+    "Met ceramiden",
+    "Voor de nacht",
+    "Met natriumhyaluronaat",
+    "Afsluitende verzorging"
+  ],
+  "gelcreme-niacinamide": [
+    "Gel en crème in één",
+    "Met niacinamide",
+    "Met glycerine",
+    "Voor het gezicht"
+  ],
+  "olievrije-gezichtsgel": [
+    "Olievrije gel",
+    "Met zink PCA",
+    "Met hyaluronzuur",
+    "Pompflacon in twee kleuren"
+  ],
+  "rijke-creme-zonder-parfum": [
+    "Rijke textuur",
+    "Zonder parfum",
+    "Met vitamine E",
+    "Met glycerine"
+  ],
+  "lichte-dagcreme": [
+    "Lichte dagtextuur",
+    "Onder je make-up",
+    "Met natriumhyaluronaat",
+    "Met melkzuur"
+  ],
+  "voedende-gezichtsolie": [
+    "Glanzende finish",
+    "Voor over je crème",
+    "Met vitamine E",
+    "Twee formaten"
+  ],
+  "olieserum-retinol-alternatief": [
+    "Met bakuchiol",
+    "Alternatief voor retinol",
+    "Olie en serum in één",
+    "Met vitamine E"
+  ],
+  "gezichtsolie": [
+    "Druppelsgewijs te doseren",
+    "Voor het gezicht",
+    "Met vitamine E",
+    "Ook in de Daily Radiance-set"
+  ],
+  "zachte-gezichtsolie": [
+    "Voor je avondroutine",
+    "Olie als laatste laag",
+    "Met vitamine E",
+    "Compacte flacon van 20 ml"
+  ],
+  "oogpatches-cafeine-vitamine-c": [
+    "Hydrogel onder de ogen",
+    "Met cafeïne",
+    "Met vitamine C",
+    "Met panthenol"
+  ],
+  "oogcreme-peptiden": [
+    "Peptiden voor de oogcontour",
+    "Met vitamine E",
+    "Met glycerine",
+    "Apart van je gezichtscrème te doseren"
+  ],
+  "lipmasker-hyaluronzuur": [
+    "Masker voor de lippen",
+    "Met hyaluronzuur",
+    "Met panthenol",
+    "Los verpakt"
+  ],
+  "hydrogel-oogpatches": [
+    "Twee patches per paar",
+    "Hydrogel voor onder de ogen",
+    "Met niacinamide",
+    "Met natriumhyaluronaat"
+  ],
+  "frisse-oogpatches": [
+    "Voor onder beide ogen",
+    "Hydrogeltextuur",
+    "Met panthenol",
+    "Met hyaluronzuur"
+  ],
+  "oogserum-retinol-alternatief": [
+    "Retinolalternatief voor de oogcontour",
+    "Serumtextuur",
+    "Met natriumhyaluronaat",
+    "Met vitamine E"
+  ],
+  "oogcreme-mannen": [
+    "Oogverzorging voor mannen",
+    "Met hyaluronzuur",
+    "Met vitamine E",
+    "Ook in het verzorgingstrio"
+  ],
+  "zachte-oogcreme": [
+    "Crème voor de oogcontour",
+    "Met vitamine E",
+    "Met natriumhyaluronaat",
+    "Per oog te doseren"
+  ],
+  "glow-oogcreme": [
+    "Voor onder je concealer",
+    "Met hyaluronzuur",
+    "Met vitamine E",
+    "Ook in de Evening Glow-set"
+  ],
+  "gladmakende-oogcreme": [
+    "Gericht op de oogcontour",
+    "Met natriumhyaluronaat",
+    "Met vitamine E",
+    "Compacte verpakking van 15 ml"
+  ],
+  "kleimasker": [
+    "Masker met kaolien",
+    "Met melkzuur",
+    "Zelf de laagdikte kiezen",
+    "Afspoelbaar met water"
+  ],
+  "gezicht-hand-scrub": [
+    "Voor gezicht én handen",
+    "Met kojinezuur",
+    "Met vitamine E",
+    "Eén scrub voor twee zones"
+  ],
+  "vulkanische-scrub": [
+    "Voor gezicht én lichaam",
+    "Met kaolienklei",
+    "Met melkzuur",
+    "Ook in de Warm Spices-set"
+  ],
+  "aha-peeling": [
+    "AHA-concentraat",
+    "Met melkzuur",
+    "Met natriumhyaluronaat",
+    "Vloeibare exfoliatie"
+  ],
+  "krullenshampoo": [
+    "Voor krullend haar",
+    "Met inuline",
+    "Met melkzuur",
+    "Ook in de krullenset"
+  ],
+  "krullenverzorging-3-in-1": [
+    "Drie toepassingen",
+    "Voor krullend haar",
+    "Met inuline",
+    "Ook tussen wasdagen"
+  ],
+  "krullenmist": [
+    "Mist voor krullen",
+    "Met aloëverasap",
+    "Met glycerine",
+    "Te verstuiven over de lengtes"
+  ],
+  "keratine-shampoo": [
+    "Keratine in je wasroutine",
+    "Met cafeïne",
+    "Met zink PCA",
+    "Ook in proefverpakking"
+  ],
+  "keratine-conditioner": [
+    "Voor lengtes en punten",
+    "Uitspoelbare conditioner",
+    "Met cafeïne",
+    "Ook als mini"
+  ],
+  "keratine-haarmasker": [
+    "Met gehydrolyseerde keratine",
+    "Haarmasker voor de wasdag",
+    "Met melkzuur",
+    "Ook als proefzakje"
+  ],
+  "keratine-leave-in": [
+    "Keratine in mistvorm",
+    "Zonder uitspoelen",
+    "Na het wassen",
+    "Ook in de keratineset"
+  ],
+  "glansshampoo-vetiver": [
+    "Groene vetivergeur",
+    "Met glycerine",
+    "Ruime fles van 400 ml",
+    "Bijpassende conditioner"
+  ],
+  "glansconditioner-vetiver": [
+    "Groene vetivergeur",
+    "Voor de haarlengtes",
+    "Met panthenol",
+    "Na de glansshampoo"
+  ],
+  "citrus-conditioner": [
+    "Frisse citrusgeur",
+    "Met panthenol",
+    "Met melkzuur",
+    "Voor na het wassen"
+  ],
+  "hydraterende-shampoo": [
+    "Met glycerine",
+    "Hydraterende shampoo",
+    "Los te combineren met conditioner",
+    "Fles van 290 ml"
+  ],
+  "shampoo-gevoelige-hoofdhuid": [
+    "Voor de gevoelige hoofdhuid",
+    "Gericht op de haaraanzet",
+    "Kies apart verzorging voor de punten",
+    "Ruime fles van 400 ml"
+  ],
+  "rozemarijn-haarolie": [
+    "Met rozemarijn",
+    "Voor haar én hoofdhuid",
+    "Vloeibare olie",
+    "Ook in de hoofdhuidset"
+  ],
+  "hoofdhuid-scrub": [
+    "Korrelige scrub",
+    "Voor de hoofdhuid",
+    "Met kaolienklei",
+    "Met gehydrolyseerde keratine"
+  ],
+  "hoofdhuid-serum": [
+    "Vloeibare exfoliant",
+    "Voor de hoofdhuid",
+    "Met melkzuur",
+    "Met natriumhyaluronaat"
+  ],
+  "leave-in-conditioner": [
+    "Zonder uitspoelen",
+    "Met inuline",
+    "Met natriumhyaluronaat",
+    "Spray voor de haarlengtes"
+  ],
+  "flexibele-haargel": [
+    "Met plantaardig eiwit",
+    "Met aloëverasap",
+    "Met panthenol",
+    "Gel om gericht te stylen"
+  ],
+  "haarspray": [
+    "Zonder drijfgas",
+    "Met panthenol",
+    "Met glycerine",
+    "Verstuifbare styling"
+  ],
+  "droogshampoo": [
+    "Tussen wasbeurten",
+    "Voor de haaraanzet",
+    "Met panthenol",
+    "Met glycerine"
+  ],
+  "haar-en-bodywash": [
+    "Voor haar én lichaam",
+    "Eén fles voor de douche",
+    "Met glycerine",
+    "Royale inhoud van 490 ml"
+  ],
+  "baardolie": [
+    "Voor je baard",
+    "Met vitamine E",
+    "Geparfumeerde olie",
+    "Kleine flacon van 20 ml"
+  ],
+  "babyshampoo": [
+    "Voor babyhaar",
+    "Shampoo uit de babylijn",
+    "Ruime fles van 400 ml",
+    "Bijpassende wasgel en lotion"
+  ],
+  "hand-en-bodywash": [
+    "Voor handen én lichaam",
+    "Voor wastafel en douche",
+    "Meerdere geuren",
+    "Keuze in fleskleur"
+  ],
+  "lichaamsserum": [
+    "Serum voor het lichaam",
+    "Met hyaluronzuur",
+    "Met vitamine E",
+    "Keuze uit meerdere geuren"
+  ],
+  "handcreme": [
+    "Handverzorging met geur",
+    "Met hyaluronzuur",
+    "Met melkzuur",
+    "Grote flacon voor de wastafel"
+  ],
+  "omega-lichaamsolie": [
+    "Met omega 6 en 9",
+    "Olie voor het lichaam",
+    "Met vitamine E",
+    "Voor na het afdrogen"
+  ],
+  "bodycreme-gevoelige-huid": [
+    "Voor de gevoelige huid",
+    "Crème voor het lichaam",
+    "Met vitamine E",
+    "Met melkzuur"
+  ],
+  "bodycreme-ureum-panthenol": [
+    "Met hydroxyethylureum",
+    "Met panthenol",
+    "Met natriumhyaluronaat",
+    "Keuze in fleskleur"
+  ],
+  "deodorant-roller": [
+    "Roller voor gericht aanbrengen",
+    "Met panthenol",
+    "Met glycerine",
+    "Witte of zwarte verpakking"
+  ],
+  "badzout": [
+    "Zelf de hoeveelheid kiezen",
+    "Vier geuren",
+    "Van lavendel tot kokos",
+    "Verpakking van 500 g"
+  ],
+  "bruisbal": [
+    "Eén bruisbal per bad",
+    "Vier geurrichtingen",
+    "Van eucalyptus tot bergamot",
+    "Ook verkrijgbaar als trio"
+  ],
+  "baby-bodylotion": [
+    "Lotion uit de babylijn",
+    "Voor het lichaam",
+    "Met vitamine E",
+    "Met melkzuur"
+  ],
+  "baby-wasschuim": [
+    "Schuim uit de babylijn",
+    "Luchtige wastextuur",
+    "Met glycerine",
+    "Met melkzuur"
+  ],
+  "baby-wasgel": [
+    "Vloeibare wasgel",
+    "Uit de babylijn",
+    "Ruime inhoud van 390 ml",
+    "Past bij de babyshampoo en lotion"
+  ],
+  "foundation-peptiden": [
+    "Tien tinten",
+    "Keuze op ondertoon",
+    "Met peptiden",
+    "Met natriumhyaluronaat"
+  ],
+  "concealer": [
+    "Zeven tinten",
+    "Plaatselijk aan te brengen",
+    "Keuze op ondertoon",
+    "Met natriumhyaluronaat"
+  ],
+  "cc-stick-ceramiden": [
+    "Vaste CC-stick",
+    "Vier tinten",
+    "Met ceramiden",
+    "Met vitamine E"
+  ],
+  "mascara": [
+    "Borsteltje voor de wimpers",
+    "Van aanzet tot punt",
+    "Met glycerine",
+    "Compact formaat van 6 ml"
+  ],
+  "matte-lippenstift": [
+    "Matte finish",
+    "Twee tinten",
+    "Met vitamine E",
+    "Kleur direct op de lippen"
+  ],
+  "krullen-set": [
+    "Krullenshampoo",
+    "Drie-in-éénverzorging",
+    "Mist voor de styling",
+    "Van wasdag tot opfrissen"
+  ],
+  "keratine-set": [
+    "Keratineshampoo",
+    "Uitspoelbare conditioner",
+    "Leave-in mist",
+    "Drie stappen uit één lijn"
+  ],
+  "hoofdhuid-haar-set": [
+    "Rozemarijnolie",
+    "Scrub voor de hoofdhuid",
+    "Keratineshampoo",
+    "Mist voor de lengtes"
+  ],
+  "warm-spices-set": [
+    "Gember en kardemom",
+    "Hand- en douchegel",
+    "Vulkanische scrub",
+    "Lichaamsolie voor erna"
+  ],
+  "amber-gourmand-set": [
+    "Patchoeli en amber",
+    "Warme vanillenoot",
+    "Hand- en douchegel",
+    "Scrub voor gezicht en lichaam"
+  ],
+  "fresh-escape-set": [
+    "Geurkaars met veldbloemen",
+    "Douchegel met grapefruit",
+    "Vulkanische scrub",
+    "Bruisbal met eucalyptus en munt"
+  ],
+  "forest-badset": [
+    "Keuze uit twee bosgeuren",
+    "Geurkaars voor erbij",
+    "Verzorging voor onder de douche",
+    "Badzout voor in bad"
+  ],
+  "bruisballen-trio": [
+    "Drie aparte badmomenten",
+    "Keuze uit twee combinaties",
+    "Fris of houtachtig",
+    "Geen zout afmeten"
+  ],
+  "peptiden-cadeauset": [
+    "Peptidenserum",
+    "Aparte oogcrème",
+    "Crème voor dag en nacht",
+    "Drie producten uit één lijn"
+  ],
+  "peptiden-duo": [
+    "Serum met peptiden",
+    "Dagcrème voor erover",
+    "Twee losse texturen",
+    "Korte ochtendroutine"
+  ],
+  "teint-duo": [
+    "Vitamine C-serum",
+    "Apart teintserum",
+    "Twee losse flacons",
+    "Per serum te doseren"
+  ],
+  "hydratatie-duo": [
+    "Lichte gel",
+    "Vloeibaar serum",
+    "Twee texturen om te vergelijken",
+    "Onder je eigen crème"
+  ],
+  "clear-complexion-set": [
+    "Afspoelbare gelreiniger",
+    "Dagcrème",
+    "Olieserum met bakuchiol",
+    "Voor reinigen en verzorgen"
+  ],
+  "timeless-radiance-set": [
+    "Tweefasenremover",
+    "Gel met hyaluronzuur",
+    "Dagcrème",
+    "Drie verschillende texturen"
+  ],
+  "evening-glow-set": [
+    "Reinigingsmousse",
+    "Olieserum met bakuchiol",
+    "Aparte oogverzorging",
+    "Drie stappen voor de avond"
+  ],
+  "verzorging-trio": [
+    "Peptidenserum",
+    "Oogcrème voor mannen",
+    "Dagverzorging",
+    "Apart te doseren per zone"
+  ],
+  "glow-trio": [
+    "Romige reinigingsmelk",
+    "Dagcrème",
+    "Voedende gezichtsolie",
+    "Glanzende finish"
+  ],
+  "deep-moisture-set": [
+    "Lichte gel",
+    "Aparte oogcrème",
+    "Rijke gezichtscrème",
+    "Van lichte naar volle textuur"
+  ],
+  "renewal-set": [
+    "AHA-peeling",
+    "Gel met hyaluronzuur",
+    "Peptidenserum",
+    "Losse stappen voor je weekroutine"
+  ],
+  "daily-radiance-set": [
+    "Reinigingsschuim",
+    "Dagcrème",
+    "Multifunctionele gezichtsolie",
+    "Olie apart te doseren"
+  ],
+  "hydratatie-set": [
+    "Reinigingsolie die melk wordt",
+    "Gel met hyaluronzuur",
+    "Dagcrème",
+    "Drie stappen voor de ochtend"
+  ],
+  "oog-en-gezicht-set": [
+    "Peptidenserum",
+    "Crème voor de oogcontour",
+    "Aparte dagcrème",
+    "Afzonderlijk te doseren"
+  ],
+  "geurkaars-sojawas": [
+    "Gemaakt van sojawas",
+    "Vier geuren",
+    "Van groen mos tot lavendel",
+    "Compacte kaars van 87 g"
+  ],
+  "mini-peptidencreme": [
+    "Peptiden in crèmevorm",
+    "Met hyaluronzuur",
+    "Met vitamine E",
+    "Proefzakje van 2 ml"
+  ],
+  "mini-peptidenserum": [
+    "Peptiden in serumvorm",
+    "Met natriumhyaluronaat",
+    "Met vitamine E",
+    "Proefzakje van 2 ml"
+  ],
+  "mini-teintserum": [
+    "Teintserum om te proberen",
+    "Met natriumhyaluronaat",
+    "Met melkzuur",
+    "Plat zakje van 2 ml"
+  ],
+  "mini-olie-naar-melk": [
+    "Olie die melk wordt",
+    "Afspoelbaar met water",
+    "Met vitamine E",
+    "Reisformaat van 2 ml"
+  ],
+  "mini-glow-serum": [
+    "Vloeibaar Glow Serum",
+    "Met hyaluronzuur",
+    "Met glycerine",
+    "Proefzakje van 2 ml"
+  ],
+  "mini-nachtcreme": [
+    "Met ceramiden",
+    "Voor de nacht",
+    "Met natriumhyaluronaat",
+    "2 ml voor je toilettas"
+  ],
+  "mini-vitamine-c": [
+    "Met ascorbylglucoside",
+    "Vitamine C in serumvorm",
+    "Met natriumhyaluronaat",
+    "2 ml om te proberen"
+  ],
+  "mini-keratine-masker": [
+    "Met gehydrolyseerde keratine",
+    "Masker voor de haarlengtes",
+    "Met melkzuur",
+    "5 ml voor onderweg"
+  ],
+  "mini-keratine-conditioner": [
+    "Uitspoelbare conditioner",
+    "Met cafeïne",
+    "Met zink PCA",
+    "Proefzakje van 5 ml"
+  ],
+  "mini-keratine-shampoo": [
+    "Keratineshampoo voor onderweg",
+    "Met cafeïne",
+    "Met zink PCA",
+    "Plat zakje van 5 ml"
+  ]
+}

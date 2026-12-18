@@ -1,0 +1,24 @@
+ul.points {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0;
+  margin: 1rem 0 1.25rem;
+  gap: .65rem 1rem;
+  list-style: none;
+  text-align: left;
+}
+.points > li {
+  display: flex;
+  align-items: flex-start;
+  gap: .42rem;
+  font-size: .9rem;
+  line-height: 1.38;
+  letter-spacing: normal;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.points svg { flex: none; margin-top: .11em; color: #42604c; }
+@container (max-width: 22rem) {
+  .points > li { grid-column: 1 / -1; }
+}

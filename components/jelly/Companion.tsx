@@ -1,3 +1,4 @@
+import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -191,6 +192,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
             </div>
             <h1 id="companion-title">{product.name}</h1>
             <p className="companion-lead">{copy.intro} Bevat parfum.</p>
+            <Pluspunten slug={id === 'milk' ? 'reinigingsmelk' : 'dagcreme'} />
             <section className="companion-choice" data-buy-panel id="combinatie" aria-labelledby="set-title">
               <div>
                 <h2 id="set-title">Alleen in een set met serum</h2>

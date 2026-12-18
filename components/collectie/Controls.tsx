@@ -1,5 +1,6 @@
 'use client'
 
+import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
 import { Children, useEffect, useState, type ReactNode } from 'react'
 import type { MatchedChoice, MatchingLink } from '@/lib/collectie'
@@ -118,6 +119,7 @@ export function VariantSelection({
         </div>
         <h1 id="product-heading">{name}</h1>
         <p className="mc-open">{introduction}</p>
+        <Pluspunten slug={path.split('/').pop() || ''} />
         <div className="mc-variants">
           {multiple && (
             <fieldset>

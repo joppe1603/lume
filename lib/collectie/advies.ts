@@ -1,3 +1,4 @@
+import profiles from './zoekprofielen.json'
 import face from './advies/gezicht.json'
 import care from './advies/verzorging.json'
 import sets from './advies/sets.json'
@@ -69,9 +70,13 @@ const giftType: Record<string, string> = {
 export function productGuideMeta(p: Product) {
   const a = guidance(p)
   const detail = p.group === 'sets' ? 'Cadeauset ' + (giftType[p.section] || 'verzorging') : detailLabel(p)
-  const heading = [p.name, detail].filter(Boolean).join(' · ')
+  const profile = profiles[p.slug as keyof typeof profiles]
+  const title = profile?.title ?? p.name
+  const heading = detail && !title.includes(detail) && title.length + detail.length < 48
+    ? title + ' · ' + detail
+    : title
   const about = a ? [p.intro, a.question].join(' ') : p.intro
-  const description = (about.length <= 135 ? about : p.intro) + ' Ontwerp van MAUYI.'
+  const description = (profile?.description ?? (about.length <= 135 ? about : p.intro)) + ' Ontwerp van MAUYI.'
   return {
     ...pageMetadata(productUrl(p), heading, description, '/collectie/kaart/' + p.slug),
     robots: { index: hasGuide(p), follow: true },

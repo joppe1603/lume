@@ -1,3 +1,4 @@
+import searchProfiles from '@/lib/collectie/zoekprofielen.json'
 import { designFile } from '@/lib/collectie/beeld'
 import { studioViews } from '@/lib/collectie/atelier'
 import Link from 'next/link'
@@ -359,7 +360,17 @@ export function FamilyPage({ product: p }: { product: Product }) {
           name: p.name,
           description: meta.description,
           inLanguage: 'nl-NL',
-          about: { '@type': 'Thing', name: p.name },
+          about: {
+            '@type': 'Thing',
+            name: p.name,
+            alternateName: searchProfiles[p.slug as keyof typeof searchProfiles]?.term,
+          },
+          ...(advice && { hasPart: {
+            '@type': 'WebPageElement',
+            '@id': root + productUrl(p) + '#keuzeadvies',
+            name: advice.question,
+            text: advice.answer,
+          } }),
           isPartOf: { '@type': 'CollectionPage', name: g.title, url: root + groupUrl(g) },
           relatedLink: [
             ...(guide ? [root + guideUrl(guide)] : []),

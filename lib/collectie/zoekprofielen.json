@@ -1,0 +1,657 @@
+{
+  "reinigingsschuim": {
+    "term": "reinigingsschuim gezicht",
+    "description": "Een luchtig schuim voor wie liever met water reinigt dan met een wattenschijfje. Hoe gebruik je reinigingsschuim met water?",
+    "title": "Reinigingsschuim voor je gezicht"
+  },
+  "olie-naar-melk": {
+    "term": "olie naar melk reiniger",
+    "description": "Een olie die met water melkachtig wordt. Voor wie een vloeibare reiniger zonder schuim zoekt. Hoe verandert een reinigingsolie in melk?",
+    "title": "Olie-naar-melk reiniger"
+  },
+  "tweefasen-makeup-remover": {
+    "term": "tweefasen make-upremover",
+    "description": "Een olielaag en een waterlaag in één flacon. Schud ze samen voor je je make-up verwijdert.",
+    "title": "Tweefasen make-upremover"
+  },
+  "micellair-water": {
+    "term": "micellair water",
+    "description": "Een waterige reiniger voor op een wattenschijfje. Handig als je make-up plaatselijk wilt verwijderen.",
+    "title": "Micellair water"
+  },
+  "reinigingsgel-onzuivere-huid": {
+    "term": "reinigingsgel onzuivere huid",
+    "description": "Een afspoelbare reiniger als je een gel prettiger vindt dan een reinigingsmelk. Spoel je een reinigingsgel voor de onzuivere huid af?",
+    "title": "Reinigingsgel voor de onzuivere huid"
+  },
+  "glow-face-wash": {
+    "term": "face wash met melkzuur",
+    "description": "Een face wash voor het moment tussen het afnemen van je make-up en je avondverzorging. Gebruik je Glow Face Wash voor of na je make-upremover?",
+    "title": "Glow Face Wash met melkzuur"
+  },
+  "gezicht-lichaam-reiniger": {
+    "term": "reiniger gezicht en lichaam",
+    "description": "Eén reiniger voor gezicht en lichaam. Handig als je weinig ruimte hebt in je sporttas.",
+    "title": "Gezichts- en lichaamsreiniger"
+  },
+  "reinigingsmousse": {
+    "term": "reinigingsmousse gezicht",
+    "description": "Een volle mousse voor wie graag een schuimende textuur over een vochtig gezicht verdeelt.",
+    "title": "Reinigingsmousse"
+  },
+  "clarifying-gel": {
+    "term": "gelreiniger gezicht",
+    "description": "Een gelreiniger om af te spoelen. Een alternatief voor de luchtigere mousse. Is Clarifying Gel een reiniger of een gel voor na het wassen?",
+    "title": "Clarifying Gel voor gezichtsreiniging"
+  },
+  "hydraterende-toner": {
+    "term": "hydraterende toner hyaluronzuur",
+    "description": "Een dunne, waterige laag tussen het reinigen en je serum. Je kunt deze stap ook overslaan. Komt een hydraterende toner voor of na je serum?",
+    "title": "Hydraterende toner met hyaluronzuur"
+  },
+  "zuiverende-toner": {
+    "term": "toner met salicylzuur",
+    "description": "Een vloeibare toner voor na je reiniging, vóór een gel of lichte crème. Welke toner van MAUYI bevat salicylzuur?",
+    "title": "Zuiverende toner met salicylzuur"
+  },
+  "gezichtsmist-prebiotica": {
+    "term": "gezichtsmist met prebiotica",
+    "description": "Een fijne spray als je je toner liever verstuift dan met je handen aanbrengt. Kun je een gezichtsmist als toner gebruiken?",
+    "title": "Gezichtsmist met prebiotica"
+  },
+  "glycolzuur-toner": {
+    "term": "glycolzuur toner",
+    "description": "Een exfoliërende toner met glycolzuur. Vergelijk met de AHA-peeling en kies één exfoliant.",
+    "title": "Toner met glycolzuur"
+  },
+  "cafeine-stick": {
+    "term": "cafeïne stick gezicht",
+    "description": "Een compacte, vaste vorm van gezichtsverzorging, handig voor onderweg. Hoe verschilt een gezichtsstick met cafeïne van een gel?",
+    "title": "Gezichtsstick met cafeïne"
+  },
+  "centella-pdrn-serum": {
+    "term": "centella PDRN serum",
+    "description": "Een gezichtsserum met centella en spicules. Vergelijk de formule met die van een eenvoudige gel.",
+    "title": "Centella PDRN Serum"
+  },
+  "peptidenserum": {
+    "term": "peptidenserum gezicht",
+    "description": "Peptiden in een apart serum. Zo kun je je vertrouwde dagcrème blijven gebruiken. Heb je bij een peptidenserum ook een peptidencrème nodig?",
+    "title": "Peptidenserum voor je gezicht"
+  },
+  "niacinamide-exosomen-serum": {
+    "term": "niacinamide serum met exosomen",
+    "description": "Een vloeibare stap voor wie niacinamide liever los van een dagcrème gebruikt.",
+    "title": "Serum met niacinamide en exosomen"
+  },
+  "retinol-alternatief-serum": {
+    "term": "retinol alternatief serum",
+    "description": "De serumvariant van onze lijn met een alternatief voor retinol. Kies de textuur die bij je routine past.",
+    "title": "Serum met retinolalternatief"
+  },
+  "kojinezuur-plaatselijk": {
+    "term": "kojinezuur plaatselijk",
+    "description": "Een kleine verpakking voor plaatselijk gebruik. Een andere vorm dan de gezichtscrème uit dezelfde lijn.",
+    "title": "Plaatselijke verzorging met kojinezuur"
+  },
+  "cafeine-gel": {
+    "term": "cafeïnegel gezicht",
+    "description": "Een lichte gel met cafeïne. Vergelijk de formaten en kies hoeveel je mee wilt nemen. In welke formaten is de cafeïnegel er?",
+    "title": "Cafeïnegel voor je gezicht"
+  },
+  "ginkgo-gel": {
+    "term": "ginkgo gezichtsgel",
+    "description": "Ginkgo in een geltextuur. Voor wie een stap tussen reinigen en crème wil zonder olie te kiezen.",
+    "title": "Ginkgogel voor je gezicht"
+  },
+  "teintserum": {
+    "term": "serum voor de teint",
+    "description": "Een apart serum voor je teint. Zo houd je de keuze voor je crème open. Is een teintserum hetzelfde als een getinte foundation?",
+    "title": "Teintserum"
+  },
+  "glow-serum": {
+    "term": "glow serum gezicht",
+    "description": "Een vloeibaar gezichtsserum dat je onder je dagelijkse crème draagt. Kan Glow Serum onder mijn eigen dagcrème?",
+    "title": "Glow Serum voor je gezicht"
+  },
+  "hyaluron-gel": {
+    "term": "hyaluronzuur gel gezicht",
+    "description": "Een gel met hyaluronzuur voor tussen toner en crème. Vergelijk met de textuur van Jelly Serum.",
+    "title": "Hyalurongel voor je gezicht"
+  },
+  "vitamine-c-serum": {
+    "term": "vitamine C serum",
+    "description": "Vitamine C in een serum voor je gezicht. Past als losse stap tussen je reiniger en crème. Welke vorm van vitamine C zit in dit serum?",
+    "title": "Vitamine C-serum"
+  },
+  "hydraterend-serum": {
+    "term": "hydraterend gezichtsserum",
+    "description": "Een serum voor onder een crème. Handig wanneer je liever twee dunne lagen gebruikt dan één rijke crème.",
+    "title": "Hydraterend gezichtsserum"
+  },
+  "peptidencreme": {
+    "term": "peptidencrème dag en nacht",
+    "description": "Gebruik dezelfde peptidencrème na het reinigen, ’s ochtends en ’s avonds. Kun je dezelfde peptidencrème als dagcrème en nachtcrème gebruiken?",
+    "title": "Peptidencrème voor dag en nacht"
+  },
+  "lichte-gezichtscreme": {
+    "term": "lichte gezichtscrème met zink",
+    "description": "Een crème voor de routine van een onzuivere huid. Combineer met een reiniger die je prettig vindt. Zit er zink in deze lichte gezichtscrème?",
+    "title": "Lichte gezichtscrème met zink PCA"
+  },
+  "nachtcreme-zonder-parfum": {
+    "term": "parfumvrije nachtcrème",
+    "description": "Een parfumvrije nachtcrème voor het einde van je avondroutine. Welke nachtcrème zonder parfum kan ik na mijn serum gebruiken?",
+    "title": "Nachtcrème zonder parfum"
+  },
+  "retinol-alternatief-creme": {
+    "term": "crème met retinolalternatief",
+    "description": "Het retinolalternatief verwerkt in een crème. Een optie als je een apart serum wilt overslaan.",
+    "title": "Crème met retinolalternatief"
+  },
+  "kojinezuur-gezichtscreme": {
+    "term": "kojinezuur gezichtscrème",
+    "description": "De crèmevariant met kojinezuur voor het gezicht. Vergelijk met de kleinere, plaatselijke variant.",
+    "title": "Gezichtscrème met kojinezuur"
+  },
+  "gezichtscreme-zonder-parfum": {
+    "term": "parfumvrije dagcrème",
+    "description": "Een parfumvrije crème voor overdag. In dezelfde collectie vind je een aparte nachtcrème.",
+    "title": "Parfumvrije dagcrème"
+  },
+  "rijke-dagverzorging": {
+    "term": "dagcrème rijpere huid",
+    "description": "Een dagcrème in verschillende uitvoeringen. Kies een kleiner formaat voor je toilettas of het grotere voor thuis.",
+    "title": "Dagverzorging voor de rijpere huid"
+  },
+  "gezichtsgel-zink": {
+    "term": "gezichtsgel met zink PCA",
+    "description": "Een lichte gel met Zinc PCA, aloë vera en glycerine, voor na het reinigen. Hoe herken je zink op de ingrediëntenlijst?",
+    "title": "Gezichtsgel met zink"
+  },
+  "gezichtscreme-hyaluronzuur": {
+    "term": "gezichtscrème met hyaluronzuur",
+    "description": "Hyaluronzuur in een crème. Een eenvoudige keuze als je geen los serum wilt gebruiken.",
+    "title": "Gezichtscrème met hyaluronzuur"
+  },
+  "nachtverzorging": {
+    "term": "nachtcrème rijpere huid",
+    "description": "Een nachtcrème als laatste stap in de avond. Bekijk ook de dagvariant van deze lijn. Wat zit er in de nachtcrème voor de rijpere huid?",
+    "title": "Nachtverzorging voor de rijpere huid"
+  },
+  "ceramiden-nachtcreme": {
+    "term": "nachtcrème met ceramiden",
+    "description": "Een crème met ceramiden voor de avond, als laatste laag over je serum. Komt een nachtcrème met ceramiden voor of na je serum?",
+    "title": "Nachtcrème met ceramiden"
+  },
+  "gelcreme-niacinamide": {
+    "term": "niacinamide gelcrème",
+    "description": "Niacinamide in een gelcrème, als je de textuur van een gel zoekt in je laatste verzorgingsstap.",
+    "title": "Gelcrème met niacinamide"
+  },
+  "olievrije-gezichtsgel": {
+    "term": "olievrije gezichtsgel",
+    "description": "Een lichte gel met natriumhyaluronaat. Kies de witte of zwarte pompflacon van 50 ml. Zit er in beide verpakkingen dezelfde gezichtsgel?",
+    "title": "Olievrije gezichtsgel met hyaluronaat"
+  },
+  "rijke-creme-zonder-parfum": {
+    "term": "rijke parfumvrije gezichtscrème",
+    "description": "Een volle gezichtstextuur zonder toegevoegd parfum. Vergelijk met de lichtere dagverzorging.",
+    "title": "Rijke crème zonder parfum"
+  },
+  "lichte-dagcreme": {
+    "term": "lichte dagcrème onder make-up",
+    "description": "Een lichte variant voor onder je make-up. Laat de crème eerst intrekken voordat je foundation aanbrengt. Welke dagcrème past onder foundation?",
+    "title": "Lichte dagcrème voor onder make-up"
+  },
+  "voedende-gezichtsolie": {
+    "term": "voedende gezichtsolie",
+    "description": "Een olie voor wie na de crème nog een glanzende finish wil. Kies het kleinere formaat als je weinig ruimte hebt.",
+    "title": "Voedende gezichtsolie"
+  },
+  "olieserum-retinol-alternatief": {
+    "term": "bakuchiol olieserum",
+    "description": "Een olie als basis van je serum. Vergelijk deze textuur met de crème uit dezelfde lijn. Welk olieserum van MAUYI bevat bakuchiol?",
+    "title": "Olieserum met bakuchiol"
+  },
+  "gezichtsolie": {
+    "term": "multifunctionele gezichtsolie",
+    "description": "Een olie voor het gezicht, handig als je je exacte hoeveelheid per keer wilt doseren. Welke oliën zitten in de multifunctionele gezichtsolie?",
+    "title": "Multifunctionele gezichtsolie"
+  },
+  "zachte-gezichtsolie": {
+    "term": "gezichtsolie 20 ml",
+    "description": "Een kleine flacon gezichtsolie. Voor wie de avond liever met een olie afsluit. Welke gezichtsolie bevat hennepzaadolie?",
+    "title": "Zachte gezichtsolie"
+  },
+  "oogpatches-cafeine-vitamine-c": {
+    "term": "oogpatches cafeïne vitamine C",
+    "description": "Hydrogelpatches voor onder de ogen. Een losse stap voor een ochtend waarop je iets meer tijd hebt.",
+    "title": "Oogpatches met cafeïne en vitamine C"
+  },
+  "oogcreme-peptiden": {
+    "term": "oogcrème met peptiden",
+    "description": "Een crème voor de huid rond je ogen, in dezelfde lijn als het peptidenserum. Zit er hetzelfde peptide in de oogcrème en het peptidenserum?",
+    "title": "Oogcrème met peptiden"
+  },
+  "lipmasker-hyaluronzuur": {
+    "term": "lipmasker hyaluronzuur",
+    "description": "Een hydrogelmasker voor de lippen. Kies het voor een apart verzorgingsmoment vóór je lipkleur.",
+    "title": "Lipmasker met hyaluronzuur"
+  },
+  "hydrogel-oogpatches": {
+    "term": "hydrogel oogpatches niacinamide",
+    "description": "Oogverzorging in de vorm van twee patches, als alternatief voor een crème. Welke oogpatches bevatten niacinamide en hyaluronzuur?",
+    "title": "Hydrogel oogpatches met niacinamide"
+  },
+  "frisse-oogpatches": {
+    "term": "oogpatches met panthenol",
+    "description": "Een paar hydrogelpatches voor onder je ogen. Handig om los van je dagelijkse routine te gebruiken.",
+    "title": "Verfrissende oogpatches met panthenol"
+  },
+  "oogserum-retinol-alternatief": {
+    "term": "oogserum retinolalternatief",
+    "description": "De oogvariant uit de lijn met een retinolalternatief. Een serumtextuur in een klein formaat.",
+    "title": "Oogserum met retinolalternatief"
+  },
+  "oogcreme-mannen": {
+    "term": "oogcrème mannen",
+    "description": "Oogverzorging uit de mannenlijn in een compact formaat voor je toilettas. Welke oogcrème voor mannen past in een kleine toilettas?",
+    "title": "3-in-1 oogcrème voor mannen"
+  },
+  "zachte-oogcreme": {
+    "term": "zachte oogcrème",
+    "description": "Een crème voor de oogcontour als je die stap los van je gezichtscrème wilt houden. Is de zachte oogcrème parfumvrij?",
+    "title": "Zachte oogcrème"
+  },
+  "glow-oogcreme": {
+    "term": "oogcrème onder concealer",
+    "description": "Een aparte crème voor rond de ogen, bijvoorbeeld vóór je concealer. Breng je Glow oogcrème aan voor of na concealer?",
+    "title": "Glow oogcrème voor onder concealer"
+  },
+  "gladmakende-oogcreme": {
+    "term": "oogcontourcrème",
+    "description": "Een kleine oogcrème om je gezichtsverzorging mee aan te vullen. Wat is het verschil tussen oogcrème en oogpatches?",
+    "title": "Oogcrème voor de oogcontour"
+  },
+  "kleimasker": {
+    "term": "kaolien kleimasker",
+    "description": "Een masker op basis van klei. Alleen je T-zone of je hele gezicht, afhankelijk van je routine en het etiket.",
+    "title": "Kleimasker met kaolien"
+  },
+  "gezicht-hand-scrub": {
+    "term": "scrub gezicht en handen",
+    "description": "Een scrub met kojinezuur, bedoeld voor twee plekken die je vaak apart verzorgt. Welke scrub kun je voor je gezicht en je handen gebruiken?",
+    "title": "Scrub voor gezicht en handen"
+  },
+  "vulkanische-scrub": {
+    "term": "vulkanische scrub gezicht en lichaam",
+    "description": "Een scrub met vulkanisch materiaal voor gezicht en lichaam. Waar komen de korrels in de vulkanische scrub vandaan?",
+    "title": "Vulkanische scrub voor gezicht en lichaam"
+  },
+  "aha-peeling": {
+    "term": "AHA peeling gezicht",
+    "description": "Een exfoliërend concentraat. Kies één exfoliërende stap en volg de gebruiksduur op de verpakking.",
+    "title": "AHA-peeling voor het gezicht"
+  },
+  "krullenshampoo": {
+    "term": "shampoo voor krullen",
+    "description": "Voor de eerste stap op je wasdag. Ga verder met een uitspoelbare verzorging of bekijk de complete krullenset.",
+    "title": "Krullenshampoo"
+  },
+  "krullenverzorging-3-in-1": {
+    "term": "3 in 1 krullenverzorging",
+    "description": "Drie toepassingen uit één verpakking. Voor wie de verzorging wil afstemmen op een wasdag of een dag ertussenin.",
+    "title": "3-in-1 krullenverzorging"
+  },
+  "krullenmist": {
+    "term": "krullenmist aloë vera",
+    "description": "Een fijne spray voor het stylen van krullend haar. Vergelijk met de stevigere textuur van haargel. Kun je krullenmist op droog haar gebruiken?",
+    "title": "Krullenmist met aloë vera"
+  },
+  "keratine-shampoo": {
+    "term": "keratine shampoo",
+    "description": "De wasstap in de keratinelijn. Combineer met conditioner voor dagelijks gebruik of kies een masker op een uitgebreide wasdag.",
+    "title": "Keratineshampoo"
+  },
+  "keratine-conditioner": {
+    "term": "keratine conditioner",
+    "description": "Een uitspoelbare conditioner voor de lengtes en punten. In deze lijn vind je ook een spray die in je haar blijft.",
+    "title": "Keratineconditioner"
+  },
+  "keratine-haarmasker": {
+    "term": "keratine haarmasker",
+    "description": "Een apart moment op je wasdag. Kies voor het masker als je meer tijd wilt nemen voor je haar.",
+    "title": "Haarmasker met keratine"
+  },
+  "keratine-leave-in": {
+    "term": "keratine leave-in spray",
+    "description": "Een lichte, vernevelbare stap voor na het wassen. Je hoeft je haar daarna niet opnieuw uit te spoelen.",
+    "title": "Leave-in spray met keratine"
+  },
+  "glansshampoo-vetiver": {
+    "term": "vetiver glansshampoo",
+    "description": "Een groene, rokerige vetivergeur. Er is een bijpassende conditioner met hetzelfde geurprofiel. Hoe ruikt de glansshampoo met vetiver?",
+    "title": "Glansshampoo met vetiver"
+  },
+  "glansconditioner-vetiver": {
+    "term": "vetiver conditioner",
+    "description": "De geur van groene vetiver loopt door van shampoo naar conditioner. Voor je lengtes na het wassen.",
+    "title": "Glansconditioner met vetiver"
+  },
+  "citrus-conditioner": {
+    "term": "conditioner citrus",
+    "description": "Een frisse citrusrichting voor je conditioner. Gebruik na je eigen shampoo of bekijk onze wasstappen.",
+    "title": "Citrusconditioner"
+  },
+  "hydraterende-shampoo": {
+    "term": "hydraterende shampoo",
+    "description": "Een shampoo voor wasdagen waarop je de rest van je routine graag eenvoudig houdt. Welke ingrediënten zitten er in de hydraterende shampoo?",
+    "title": "Hydraterende shampoo"
+  },
+  "shampoo-gevoelige-hoofdhuid": {
+    "term": "shampoo gevoelige hoofdhuid",
+    "description": "Een shampoo gericht op de hoofdhuid. Kies de verzorging van je haarpunten apart. Zit er parfum in de shampoo voor de gevoelige hoofdhuid?",
+    "title": "Shampoo voor de gevoelige hoofdhuid"
+  },
+  "rozemarijn-haarolie": {
+    "term": "rozemarijn haarolie",
+    "description": "Olie voor haar en hoofdhuid. Een vloeibare textuur, anders dan die van de korrelige scrub.",
+    "title": "Haarolie met rozemarijn"
+  },
+  "hoofdhuid-scrub": {
+    "term": "hoofdhuid scrub rozemarijn",
+    "description": "Een scrub met rozemarijn en munt voor de hoofdhuid. Vergelijk met de vloeibare exfoliant uit dezelfde categorie.",
+    "title": "Hoofdhuidscrub met rozemarijn en munt"
+  },
+  "hoofdhuid-serum": {
+    "term": "exfoliërend hoofdhuidserum",
+    "description": "Een vloeibare exfoliant voor je hoofdhuid. Kies tussen het serum en de scrub voor hetzelfde verzorgingsmoment.",
+    "title": "Exfoliërend hoofdhuidserum"
+  },
+  "leave-in-conditioner": {
+    "term": "leave-in conditioner spray",
+    "description": "Een conditioner die je niet uitspoelt. Handig als je na het douchen nog iets in je haar wilt verdelen.",
+    "title": "Leave-in conditioner in sprayvorm"
+  },
+  "flexibele-haargel": {
+    "term": "haargel met plantaardig eiwit",
+    "description": "Kies de gel als je het product met je vingers over afzonderlijke plukken wilt verdelen. Hoe breng je haargel aan op losse plukken?",
+    "title": "Haargel met plantaardig eiwit"
+  },
+  "haarspray": {
+    "term": "haarspray zonder drijfgas",
+    "description": "Een vernevelbare stylingstap in een flacon zonder drijfgas. Voor de afwerking van je kapsel. Hoe werkt haarspray zonder drijfgas?",
+    "title": "Haarspray zonder drijfgas"
+  },
+  "droogshampoo": {
+    "term": "droogshampoo spray",
+    "description": "Een spray voor tussen twee wasbeurten, als je geen volledige wasroutine wilt doen. Hoe gebruik je droogshampoo tussen twee wasbeurten?",
+    "title": "Droogshampoospray"
+  },
+  "haar-en-bodywash": {
+    "term": "haar en body wash mannen",
+    "description": "Eén fles voor haar en lichaam. Handig voor de sportschool, de douche of een korte reis. Welke douchegel kun je ook als shampoo gebruiken?",
+    "title": "2-in-1 haar- en douchegel voor mannen"
+  },
+  "baardolie": {
+    "term": "baardolie 20 ml",
+    "description": "Een olie om met je handen door je baard te verdelen. Een aparte stap naast je gezichtsverzorging.",
+    "title": "Baardolie"
+  },
+  "babyshampoo": {
+    "term": "babyshampoo 400 ml",
+    "description": "De shampoo uit de babylijn. Bekijk ook de wasgel en lotion in dezelfde collectie. Wat is het verschil tussen babyshampoo en babywasgel?",
+    "title": "Babyshampoo"
+  },
+  "hand-en-bodywash": {
+    "term": "hand en body wash",
+    "description": "Voor je handen en onder de douche. Kies je geur en de kleur van de fles. Welke geuren zijn er van de hand- en douchegel?",
+    "title": "Hand- en douchegel"
+  },
+  "lichaamsserum": {
+    "term": "lichaamsserum met hyaluronzuur",
+    "description": "Een bodyserum in twee warme geurrichtingen. Bij elk serum is er een handcrème in dezelfde geur.",
+    "title": "Silk Skin lichaamsserum met hyaluronzuur"
+  },
+  "handcreme": {
+    "term": "handcrème met hyaluronzuur",
+    "description": "Een handcrème voor na het wassen. Kies je liever kruidig sandelhout of houtachtige amber met leer?",
+    "title": "Silk Skin handcrème met hyaluronzuur"
+  },
+  "omega-lichaamsolie": {
+    "term": "omega lichaamsolie",
+    "description": "Een lichaamsolie voor een glanzende finish op armen en benen. Vergelijk met de vollere textuur van bodycrème.",
+    "title": "Omega 6–9 lichaamsolie"
+  },
+  "bodycreme-gevoelige-huid": {
+    "term": "bodycrème gevoelige huid",
+    "description": "Een crème voor je lichaam, naast de reiniger voor gezicht en lichaam uit dezelfde lijn. Is de bodycrème voor de gevoelige huid parfumvrij?",
+    "title": "Bodycrème voor de gevoelige huid"
+  },
+  "bodycreme-ureum-panthenol": {
+    "term": "bodycrème met hydroxyethylureum",
+    "description": "Een bodycrème met hydroxyethylureum en panthenol. Kies een groene of amberkleurige fles.",
+    "title": "Bodycrème met hydroxyethylureum en panthenol"
+  },
+  "deodorant-roller": {
+    "term": "deodorant roller",
+    "description": "Een compacte roller voor de oksels. Voor wie een vloeibare deodorant verkiest boven een spray.",
+    "title": "Deodorantroller"
+  },
+  "badzout": {
+    "term": "mineraal badzout",
+    "description": "Kies zelf hoeveel zout je per bad wilt gebruiken. Vier geuren, van lavendel tot kokos en amber. Welke geur badzout past bij een warm bad?",
+    "title": "Mineraal badzout"
+  },
+  "bruisbal": {
+    "term": "bruisbal voor bad",
+    "description": "Een bruisbal voor één badmoment. Kies eucalyptus, vanille, neroli of bergamot als basisgeur. Welke bruisbal ruikt fris en welke juist warm?",
+    "title": "Bruisbal"
+  },
+  "baby-bodylotion": {
+    "term": "baby bodylotion",
+    "description": "De lotion uit de babylijn voor het verzorgingsmoment na een bad. Wanneer gebruik je babybodylotion na het badje?",
+    "title": "Baby bodylotion"
+  },
+  "baby-wasschuim": {
+    "term": "baby wasschuim",
+    "description": "De schuimvariant uit de babylijn. Vergelijk met de vloeibare wasgel. Wat is het verschil tussen babywasschuim en babywasgel?",
+    "title": "Baby wasschuim"
+  },
+  "baby-wasgel": {
+    "term": "baby wasgel",
+    "description": "Een vloeibare wasgel uit dezelfde collectie als de babyshampoo en bodylotion. Kun je babywasgel ook aan het badwater toevoegen?",
+    "title": "Baby wasgel"
+  },
+  "foundation-peptiden": {
+    "term": "foundation met peptiden",
+    "description": "Kies eerst de kleurdiepte en dan de ondertoon. De tinten lopen van Fair Neutral tot Deep Cool.",
+    "title": "Foundation met peptiden"
+  },
+  "concealer": {
+    "term": "concealer op ondertoon",
+    "description": "Voor plaatselijke dekking. Vergelijk de ondertoon van je foundation met de naam van de concealertint.",
+    "title": "Concealer in zeven tinten"
+  },
+  "cc-stick-ceramiden": {
+    "term": "CC stick met ceramiden",
+    "description": "Een compacte stick in vier tinten als je liever geen vloeibare basis gebruikt. Hoe kies je een tint voor de CC-stick met ceramiden?",
+    "title": "CC-stick met ceramiden"
+  },
+  "mascara": {
+    "term": "mascara 6 ml",
+    "description": "Het borsteltje verdeelt de mascara van aanzet tot punt. Combineer met een lipkleur voor een korte make-uproutine.",
+    "title": "Mascara"
+  },
+  "matte-lippenstift": {
+    "term": "matte lippenstift",
+    "description": "Kies Dusty Rose voor een gedempte rozetint of Terracotta Nude voor een warmere kleur.",
+    "title": "Matte lippenstift in twee tinten"
+  },
+  "krullen-set": {
+    "term": "cadeauset voor krullen",
+    "description": "Drie stappen voor krullen, van wassen en verzorgen tot de laatste styling met een mist.",
+    "title": "Krullenset met shampoo en mist"
+  },
+  "keratine-set": {
+    "term": "keratine haarverzorging set",
+    "description": "Was en verzorg je haar met shampoo en conditioner. De leave-in mist is voor erna. Welke producten uit de Keratineset spoel je uit?",
+    "title": "Keratineset voor je haar"
+  },
+  "hoofdhuid-haar-set": {
+    "term": "haar en hoofdhuid set",
+    "description": "Een uitgebreidere wasdag met vier producten voor de hoofdhuid, het haar en de punten.",
+    "title": "Haarverzorging van hoofdhuid tot punt"
+  },
+  "warm-spices-set": {
+    "term": "doucheset gember en kardemom",
+    "description": "Een doucheset met kruidige geurnoten, een scrub en een lichaamsolie voor na het afdrogen. Welke doucheset met lichaamsolie ruikt kruidig?",
+    "title": "Warm Spices · Doucheset met gember"
+  },
+  "amber-gourmand-set": {
+    "term": "doucheset patchoeli en vanille",
+    "description": "Twee stappen onder de douche, met een warme combinatie van patchoeli, amber en vanille.",
+    "title": "Amber Gourmand · Doucheset met patchoeli"
+  },
+  "fresh-escape-set": {
+    "term": "badset met bruisbal en geurkaars",
+    "description": "Een badmoment met een frisse geur. Bekijk de combinatie van grapefruit, munt en bloemen.",
+    "title": "Fresh Escape · Badset met bruisbal"
+  },
+  "forest-badset": {
+    "term": "badset met badzout en kaars",
+    "description": "Een badset met bosgeuren, munt en lavendel. Kies tussen de uitvoeringen Forest Air en Green Forest.",
+    "title": "Forest · Badset met badzout en kaars"
+  },
+  "bruisballen-trio": {
+    "term": "bruisballen cadeauset",
+    "description": "Drie badmomenten in één doos. Kies een frisse of een houtachtige geurrichting.",
+    "title": "Cadeauset met drie bruisballen"
+  },
+  "peptiden-cadeauset": {
+    "term": "peptiden cadeauset met oogcrème",
+    "description": "Een cadeau voor wie graag één lijn gebruikt, van serum en oogcrème tot de dag- en nachtcrème. Welke peptidenset bevat ook een oogcrème?",
+    "title": "Peptidenset met oogcrème"
+  },
+  "peptiden-duo": {
+    "term": "peptidenserum en dagcrème set",
+    "description": "Een korte routine met peptidenserum en dagcrème. Er is ook een driedelige set met oogverzorging. Wat breng je eerst aan uit het Peptidenduo?",
+    "title": "Peptidenduo met serum en dagcrème"
+  },
+  "teint-duo": {
+    "term": "serum duo vitamine C",
+    "description": "Twee verschillende serums in één doos. Bekijk per serum de samenstelling en het gebruik. Welke twee serums zitten er in het Teintduo?",
+    "title": "Teintduo met vitamine C-serum"
+  },
+  "hydratatie-duo": {
+    "term": "hydratatie duo gel en serum",
+    "description": "Twee texturen voor onder je crème. Vergelijk de gel met het vloeibare serum. Waarin verschillen de twee producten uit het Hydratatieduo?",
+    "title": "Hydratatieduo met gel en serum"
+  },
+  "clear-complexion-set": {
+    "term": "gezichtsverzorging set met gelreiniger",
+    "description": "Een gezichtsroutine met een afspoelbare reiniger en twee texturen voor je verzorging. Welke gel uit Clear Complexion moet je afspoelen?",
+    "title": "Clear Complexion · Set met gelreiniger"
+  },
+  "timeless-radiance-set": {
+    "term": "gezichtsset met make-upremover",
+    "description": "Van make-up verwijderen naar een gel en een dagcrème. Voor wie graag meerdere texturen gebruikt.",
+    "title": "Timeless Radiance · Set met make-upremover"
+  },
+  "evening-glow-set": {
+    "term": "avondroutine cadeauset",
+    "description": "Een trio rond schuim, olieserum en oogverzorging. Een cadeau voor wie graag tijd neemt voor de avondroutine.",
+    "title": "Evening Glow · Cadeauset voor de avond"
+  },
+  "verzorging-trio": {
+    "term": "gezichtsset met oogcrème voor mannen",
+    "description": "Een combinatie voor gezicht en oogcontour met een apart serum en dagverzorging.",
+    "title": "Verzorgingstrio met oogcrème voor mannen"
+  },
+  "glow-trio": {
+    "term": "gezichtsset reinigingsmelk en olie",
+    "description": "Melk, crème en olie. Een set voor wie de voorkeur geeft aan romige texturen en een glanzende finish.",
+    "title": "Glow Trio met reinigingsmelk en olie"
+  },
+  "deep-moisture-set": {
+    "term": "gezichtsset met rijke crème",
+    "description": "Combineert een lichte gel, een aparte oogcrème en een rijke afsluitende crème. Welke crème uit Deep Moisture is zonder parfum?",
+    "title": "Deep Moisture · Set met rijke crème"
+  },
+  "renewal-set": {
+    "term": "cadeauset met AHA peeling",
+    "description": "Een cadeau met onder meer een peeling. Lees voor elk product de aanbevolen frequentie op het etiket.",
+    "title": "Renewal · Cadeauset met AHA-peeling"
+  },
+  "daily-radiance-set": {
+    "term": "gezichtsset met reinigingsschuim",
+    "description": "Een routine die begint met schuim. Voor de volgende stappen zijn er een dagcrème en een olie.",
+    "title": "Daily Radiance · Set met reinigingsschuim"
+  },
+  "hydratatie-set": {
+    "term": "hydratatieset met reinigingsolie",
+    "description": "Een olie die met water melk wordt, een gel en een dagcrème. Van reinigen naar verzorgen in drie stappen.",
+    "title": "Hydratatieset met reinigingsolie"
+  },
+  "oog-en-gezicht-set": {
+    "term": "peptidenserum en oogcrème set",
+    "description": "Een set met peptidenserum en twee aparte crèmes voor gezicht en oogcontour. Wat is het verschil tussen Ogen en gezicht en het Peptidenduo?",
+    "title": "Peptidenserum met dagcrème en oogcrème"
+  },
+  "geurkaars-sojawas": {
+    "term": "geurkaars sojawas",
+    "description": "Vier geuren voor thuis. Kies een groene mosgeur, veldbloemen, lavendel of heide. Welke geurkaars van sojawas heeft een groene geur?",
+    "title": "Geurkaars van sojawas"
+  },
+  "mini-peptidencreme": {
+    "term": "mini peptidencrème",
+    "description": "Een klein zakje om de textuur van de dag- en nachtcrème te leren kennen. Kun je de mini peptidencrème ook als nachtcrème gebruiken?",
+    "title": "Mini peptidencrème"
+  },
+  "mini-peptidenserum": {
+    "term": "mini peptidenserum",
+    "description": "Het peptidenserum in een sachet. Vergelijk daarna met de grotere flacon. Past het mini peptidenserum onder mijn eigen dagcrème?",
+    "title": "Mini peptidenserum"
+  },
+  "mini-teintserum": {
+    "term": "mini teintserum",
+    "description": "Een klein formaat van het teintserum om de textuur op je huid te voelen. Hoe kan ik het teintserum proberen voordat ik een hele flacon kies?",
+    "title": "Mini teintserum"
+  },
+  "mini-olie-naar-melk": {
+    "term": "mini reinigingsolie",
+    "description": "Probeer hoe een reinigingsolie met water in een melk verandert. Hoe verandert de mini reinigingsolie in melk?",
+    "title": "Mini olie-naar-melk reiniger"
+  },
+  "mini-glow-serum": {
+    "term": "mini glow serum",
+    "description": "Een kleine hoeveelheid Glow Serum voor in je toilettas. Hoe neem ik Glow Serum mee zonder de hele flacon in te pakken?",
+    "title": "Mini Glow Serum"
+  },
+  "mini-nachtcreme": {
+    "term": "mini nachtcrème ceramiden",
+    "description": "Een nachtcrème in een plat sachet, handig voor een nachtje weg. Wanneer gebruik ik de mini nachtcrème met ceramiden?",
+    "title": "Mini nachtcrème met ceramiden"
+  },
+  "mini-vitamine-c": {
+    "term": "mini vitamine C serum",
+    "description": "De kleine variant van het vitamine C-serum, om het te voelen onder je eigen crème. Welke vorm van vitamine C zit in het mini vitamine C-serum?",
+    "title": "Mini vitamine C-serum"
+  },
+  "mini-keratine-masker": {
+    "term": "mini keratine haarmasker",
+    "description": "Een kleine verpakking van het haarmasker om een wasdag mee aan te vullen. Is het mini keratinemasker handig voor een wasdag op reis?",
+    "title": "Mini keratinemasker"
+  },
+  "mini-keratine-conditioner": {
+    "term": "mini keratine conditioner",
+    "description": "De conditioner in een sachet. Combineer met de kleine shampoo uit dezelfde lijn. Moet je de mini keratineconditioner uitspoelen?",
+    "title": "Mini keratineconditioner"
+  },
+  "mini-keratine-shampoo": {
+    "term": "mini keratine shampoo",
+    "description": "Een plat zakje shampoo dat weinig ruimte inneemt in je sporttas. Hoeveel shampoo zit er in een zakje mini keratineshampoo?",
+    "title": "Mini keratineshampoo"
+  }
+}

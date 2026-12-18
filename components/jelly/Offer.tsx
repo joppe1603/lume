@@ -1,5 +1,6 @@
 'use client'
 
+import Pluspunten from '@/components/collectie/Pluspunten'
 import { canOrder, type Offers } from '@/lib/offer-state'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -196,6 +197,7 @@ export function ProductOffer({ sales, reminders }: { sales: boolean; shared: boo
       <p className="product-summary">
         Lichte gel met hyaluronzuur voor <a href="#zo-gebruik-je-het">onder je crème</a>. Bevat parfum.
       </p>
+      <Pluspunten slug="jelly-serum" />
       <div className="product-purchase" id="jouw-keuze">
         <PackSelector />
         <RoutineOptions />
