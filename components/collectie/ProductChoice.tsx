@@ -64,7 +64,7 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
         </button>
         {selected && <input type="hidden" name="ma_add" value={id}/>}
       </div>}
-      {live ? <button type="submit">Naar de kassa <b aria-live="polite">€{total}</b></button> :
+      {live ? <><button type="submit">Naar de kassa <b aria-live="polite">€{total}</b></button><span className={css.delivery}>Gratis bezorging in Nederland</span></> :
         <SaveSelection paths={selected ? [link(variant), link(id)] : [link(variant)]} total={total}/>}
     </form>
   )

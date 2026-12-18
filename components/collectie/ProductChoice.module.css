@@ -22,3 +22,10 @@ form.choice>button:hover{background:#20555c}
  .pair button{font-size:13px;padding:0 11px}
  form.choice{margin:14px 0}
 }
+
+form.choice .pair,form.choice .pair img,form.choice .pair button,form.choice>button{border-radius:2px}
+form.choice .pair{background:#f7f5ef}
+form.choice .pair[data-added=true]{background:#e8f1ed}
+form.choice .pair img{mix-blend-mode:multiply}
+form.choice>button{min-height:58px;letter-spacing:.02em}
+.delivery{text-align:center;font-size:13px;line-height:1.5;color:#465956}

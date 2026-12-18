@@ -48,7 +48,7 @@ function CategoryThumb({ index }: { index: number }) {
 export default function Navigation({
   sales,
   pages,
-  departments = [],
+  departments: allDepartments = [],
 }: {
   sales: boolean
   pages: SearchPage[]
@@ -65,6 +65,9 @@ export default function Navigation({
   const shop = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
   const words = searchTerms(query)
+  const departments = allDepartments.filter(([url]) =>
+    ['/shop/gezicht', '/shop/haar', '/shop/lichaam', '/shop/huis', '/shop/minis'].includes(url))
+  const thumb = (url: string) => allDepartments.findIndex(([path]) => path === url)
   const catalog = departments.length > 1
   const matches = searchPages(pages, words)
   const suggestions = catalog
@@ -141,7 +144,7 @@ export default function Navigation({
           </Link>
           <div className="site-tools">
             <nav className="main-links" aria-label="Ontdekken">
-              {links(catalog ? [...departments.slice(3, 5), ['/keuzehulp', 'Keuzehulp']] : brandLinks)}
+              {links(catalog ? [...departments.filter(([url]) => ['/shop/huis', '/shop/minis'].includes(url)), ['/keuzehulp', 'Keuzehulp']] : brandLinks)}
             </nav>
             <button
               type="button"
@@ -198,7 +201,7 @@ export default function Navigation({
                 onClick={() => shop.current?.close()}
                 aria-current={path === href ? 'page' : undefined}
               >
-                {catalog && i > 0 && <CategoryThumb index={i - 1} />}
+                {catalog && i > 0 && <CategoryThumb index={thumb(href)} />}
                 {name}
               </Link>
             ))}
@@ -277,7 +280,7 @@ export default function Navigation({
               <Link href="/shop" prefetch={false} onClick={() => menu.current?.close()}>
                 Alle producten
               </Link>
-              {departments.map(([href, label], i) => (
+              {departments.map(([href, label]) => (
                 <Link
                   key={href}
                   href={href}
@@ -285,7 +288,7 @@ export default function Navigation({
                   onClick={() => menu.current?.close()}
                   aria-current={path === href ? 'page' : undefined}
                 >
-                  <CategoryThumb index={i} />
+                  <CategoryThumb index={thumb(href)} />
                   {label}
                 </Link>
               ))}
@@ -400,9 +403,9 @@ export default function Navigation({
                     </Link>
                   )
                 })
-              : suggestions.map(([href, label], i) => (
+              : suggestions.map(([href, label]) => (
                   <Link key={href} href={href} prefetch={false} onClick={() => search.current?.close()}>
-                    {catalog && i > 0 && i <= departments.length && <CategoryThumb index={i - 1} />}
+                    {catalog && thumb(href) >= 0 && <CategoryThumb index={thumb(href)} />}
                     {label}
                   </Link>
                 ))}

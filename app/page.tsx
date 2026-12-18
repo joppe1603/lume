@@ -1,9 +1,10 @@
+import { storeDepartments } from '@/lib/collectie/store'
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
 import { SavedOnReturn } from '@/components/jelly/KeepChoice'
 import { Frame } from '@/components/jelly/Frame'
 import { Mood, ProductCard } from '@/components/collectie/Collection'
-import { collectionPreview, departments, groupUrl, productLinks, guideList } from '@/lib/collectie'
+import { collectionPreview, groupUrl, productLinks, guideList } from '@/lib/collectie'
 import Hero from '@/components/Hero'
 import RoutineShelf from '@/components/collectie/RoutineShelf'
 import './etalage.css'
@@ -37,20 +38,13 @@ const moments = [
     label: 'Vergelijk de texturen',
     slugs: ['lichaamsserum', 'bodycreme-ureum-panthenol', 'omega-lichaamsolie'],
   },
-  {
-    title: 'Make-up',
-    lead: 'Een lichte basis of meer dekking',
-    guide: 'tint-kiezen',
-    label: 'Zo kies je je tint',
-    slugs: ['cc-stick-ceramiden', 'foundation-peptiden', 'concealer'],
-  },
 ]
 export default function Home() {
   const tabs = moments.filter(({ guide }) => guideList.some((g) => g.slug === guide))
   return (
     <Frame>
       <main className="ma-start">
-        <Hero finder={collectionPreview} />
+        <Hero />
         <SavedOnReturn />
         {collectionPreview && (
           <section aria-labelledby="genres" className="ma-groups">
@@ -61,7 +55,7 @@ export default function Home() {
               </Link>
             </div>
             <nav aria-label="Kies een categorie" className="ma-categories">
-              {departments.map((g) => (
+              {storeDepartments.map((g) => (
                 <Link key={g.slug} prefetch={false} href={groupUrl(g)}>
                   <span>
                     <Mood group={g} />
@@ -85,13 +79,12 @@ export default function Home() {
           <section className="ma-giving">
             <img src="/merk/geven.webp" alt="" width="1400" height="950" loading="lazy" />
             <div>
-              <h2>Voor wie kies je?</h2>
+              <h2>Een geur voor thuis</h2>
               <p>
-                Een set voor haar krullen, een geur voor zijn nieuwe huis of badzout voor je eigen vrije
-                avond.
+                Kies een geurkaars van sojawas voor jezelf of als cadeau.
               </p>
-              <Link href="/keuzehulp#sets" className="action">
-                Vind een cadeau
+              <Link href="/products/geurkaars-sojawas" className="action">
+                Ontdek de geuren
               </Link>
             </div>
           </section>

@@ -1,3 +1,4 @@
+import { storeDepartments, hasOffer } from '@/lib/collectie/store'
 import searchProfiles from '@/lib/collectie/zoekprofielen.json'
 import { designFile } from '@/lib/collectie/beeld'
 import { studioViews } from '@/lib/collectie/atelier'
@@ -198,7 +199,7 @@ function Page({ children }: { children: ReactNode }) {
 }
 export async function AllCollections() {
   const { sales, offers } = await jellyStatus()
-  const byDept = departments.map(groupItems)
+  const byDept = storeDepartments.map(groupItems)
   const leading = [
     'reinigingsmelk',
     'krullenshampoo',
@@ -219,7 +220,7 @@ export async function AllCollections() {
     ...Array.from({ length: Math.max(...byDept.map((x) => x.length)) }, (_, i) =>
       byDept.flatMap((items) => (items[i] ? [items[i].slug] : [])),
     ).flat(),
-  ])
+  ]).filter(hasOffer)
   return (
     <Page>
       <Crumbs trail={[]} />
@@ -233,7 +234,7 @@ export async function AllCollections() {
       </div>
       {collectionPreview && (
         <nav className="mc-depts" aria-label="Alle categorieën">
-          {departments.map((g) => (
+          {storeDepartments.map((g) => (
             <Link key={g.slug} href={groupUrl(g)} prefetch={false}>
               <Mood group={g} />
               <span>{g.name}</span>
@@ -249,7 +250,7 @@ export async function AllCollections() {
         name: 'De collectie',
         mainEntity: {
           '@type': 'ItemList',
-          itemListElement: departments.map((group, i) => ({
+          itemListElement: storeDepartments.map((group, i) => ({
             '@type': 'ListItem', position: i + 1, name: group.title, url: root + groupUrl(group),
           })),
         },
@@ -286,7 +287,9 @@ function GroupLinks({ except }: { except: string }) {
   )
 }
 export function Category({ group: g }: { group: Group }) {
-  const list = groupItems(g)
+  const guides = groupItems(g)
+  const products = guides.filter(hasOffer)
+  const list = products.length ? products : guides
   const editorial = forGroup(g)
   return (
     <Page>

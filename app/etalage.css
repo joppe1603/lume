@@ -445,3 +445,21 @@
  .ma-start .ma-intro>div{justify-content:flex-start;gap:22px;margin-top:16px}
  .ma-start .ma-intro .action{padding:0 20px;min-width:0;min-height:48px}
 }
+
+.ma-start .ma-intro small {display:block;font:550 12px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;margin-bottom:20px}
+.ma-start .ma-intro h1 {max-width:none;font-size:clamp(68px,8.2vw,158px)}
+.ma-start .ma-intro h1 span {font-style:italic}
+.ma-start .ma-intro .action,.ma-start .ma-giving .action,.ma-start .ma-categories a>span:first-child {border-radius:2px}
+.ma-start .ma-categories a>span:last-child {font:400 clamp(23px,2.1vw,38px)/1.2 var(--display)}
+@media(min-width:761px){
+ .ma-start .ma-categories {grid-template-columns:repeat(5,1fr)}
+ .ma-start .ma-intro h1 span {display:block}
+}
+@media(max-width:760px){
+ .ma-start .ma-intro h1 {font-size:clamp(39px,12vw,70px)}
+ .ma-start .ma-intro h1 span {display:inline}
+ .ma-start .ma-intro small {display:none}
+ .ma-start .ma-intro>div {gap:16px}
+ .ma-start .ma-intro .action {padding:0 14px;font-size:14px}
+ .ma-start .brand-cover picture:after {background:linear-gradient(0deg,#071e28ee,#071e2899 29%,transparent 62%)}
+}

@@ -178,3 +178,11 @@
  .mc-editorial>.mc-mood.mood-6{height:auto;aspect-ratio:1;max-width:240px;background-size:304% 304%;margin-inline:auto}
 }
 @media(max-width:360px){.mc-variants .mc-swatches label{font-size:13px;padding:8px 7px}.mc-compare>div{grid-template-columns:1fr}}
+
+.mc-page .mc-shop-title .action,.mc-page .mc-depts .mc-mood,.mc-page .mc-product .mc-image,.mc-page .mc-filter :is(input,select) {border-radius:2px}
+.mc-page .mc-depts a>span:last-child {font:400 clamp(22px,2vw,36px)/1.2 var(--display)}
+@media(min-width:901px){
+ .mc-page .mc-depts {grid-template-columns:repeat(5,minmax(0,1fr))}
+ .mc-page .mc-depts a {overflow:hidden}
+ .mc-page .mc-depts .mc-mood {clip-path:inset(16% 0);margin-block:-16%}
+}
