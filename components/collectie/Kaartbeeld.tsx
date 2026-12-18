@@ -16,13 +16,26 @@ const originals: Record<string, [string, string]> = {
 
 type Props = { href: string; photo: string; label: string; children: ReactNode }
 
+function cardPhoto(src: string) {
+  const smaller = src.replace(/\.webp$/, '-card.webp')
+  return {
+    src: smaller,
+    srcSet: smaller + ' 480w, ' + src + ' 960w',
+    sizes: '(max-width: 730px) 45vw, (max-width: 1050px) 30vw, (max-width: 1600px) 22vw, 360px',
+    width: 480,
+    height: 600,
+  }
+}
+
 export function Kaartbeeld({ href, photo, label, children }: Props) {
   const design = photo.startsWith('/ontwerpen/')
   const [front, back] = studioViews(photo, label)
   const title = design ? 'Verpakkingsontwerp van MAUYI ' + label : 'MAUYI ' + label
-  const source = design ? photo : '/ontwerpen/' + href.split('/').pop() + '.webp'
-  const scene = campaignViews(source, label).find(item => item.title === 'Campagne')
-  const alternate = scene || back || (design
+  const source = design ? photo : '/ontwerpen/' + href.split(/[?#]/)[0].split('/').pop() + '.webp'
+  const [still, model] = campaignViews(source, label)
+  const [unavailable, setUnavailable] = useState('')
+  const hero = still?.title === 'Campagne' && still.src !== unavailable ? still : undefined
+  const alternate = (hero && model) || back || (design
     ? designViews(photo, label).find((view) => view.title === 'In het licht')
     : originals[photo] && { src: pictureSrc(originals[photo][0]), alt: title + ' ' + originals[photo][1] })
   const [active, setActive] = useState(false)
@@ -64,27 +77,29 @@ export function Kaartbeeld({ href, photo, label, children }: Props) {
     >
       <span
         className={'mc-image ' + (design ? 'mc-printed' : 'mc-original')}
-        data-photo={front ? 'studio' : design ? 'ontwerp' : photo}
+        data-photo={hero ? 'campagne' : front ? 'studio' : design ? 'ontwerp' : photo}
         aria-hidden="true"
       >
         <img
-          src={front?.src ?? pictureSrc(photo)}
-          style={studioFraming(front?.src)}
-          alt={front?.alt ?? title}
+          key={hero?.src ?? photo}
+          {...(hero ? cardPhoto(hero.src) : {
+            src: front?.src ?? pictureSrc(photo),
+            style: studioFraming(front?.src),
+            width: front ? 1500 : 696,
+            height: front ? 1990 : 870,
+          })}
+          onError={hero ? () => setUnavailable(hero.src) : undefined}
+          alt={hero?.alt ?? front?.alt ?? title}
           loading="lazy"
           decoding="async"
-          width={front ? 1500 : 696}
-          height={front ? 1990 : 870}
         />
         {alternate && (image === 'loading' || image === 'ready') && (
           <span className="mc-second-view" data-visible={active && image === 'ready'}>
             <img
               key={alternate.src}
-              src={alternate.src}
+              {...(hero && model ? cardPhoto(model.src) : { src: alternate.src, width: 696, height: 870 })}
               alt={alternate.alt}
               decoding="async"
-              width={696}
-              height={870}
               onLoad={() => setImage('ready')}
               onError={() => setImage('failed')}
             />
