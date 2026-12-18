@@ -1,6 +1,8 @@
 'use client'
 
-import ProductChoice from './ProductChoice'
+import { Choice as ProductChoice, useOfferList } from './ProductChoice'
+import variantPhotos from '@/lib/collectie/keuzebeeld.json'
+import priceMap from '@/lib/collectie/keuzeprijzen.json'
 import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
 import { Children, useEffect, useState, type ReactNode } from 'react'
@@ -73,6 +75,16 @@ type DetailProps = {
   topic?: { href: string; title: string }
 }
 
+const summaries: Record<string, string> = {
+  'keratine-shampoo': 'Masseer in nat haar en spoel uit. Gebruik daarna de conditioner in de lengtes en punten.',
+  'keratine-conditioner': 'Verdeel na het wassen over de lengtes en punten en spoel uit.',
+  'mini-keratine-masker': 'Een haarmasker in een sachet, voor onderweg of om te proberen.',
+  'niacinamide-exosomen-serum': 'Een vloeibaar serum met niacinamide voor onder je dagcrème.',
+  'lichte-gezichtscreme': 'Een lichte crème voor de onzuivere huid.',
+  'nachtcreme-zonder-parfum': 'Parfumvrije crème voor de avond.',
+  'hydratatie-set': 'Reinigingsolie, gel en dagcrème in één set.',
+  'vitamine-c-serum': 'Breng het serum aan op een schoon gezicht, vóór je crème.',
+}
 export function VariantSelection({
   items,
   name,
@@ -88,7 +100,9 @@ export function VariantSelection({
     'variant',
     items.map((i) => i.id),
   )
-  const v = items.find((i) => i.id === id) || items[0]
+  const offers = useOfferList()
+  const first = items.find((item) => offers.choices[item.id]) ?? items[0]
+  const v = items.find((i) => i.id === id) || first
   if (!v) return null
   const multiple = items.length > 1
   const swatches = group === 'make-up' && multiple && items.every((i) => i.swatch)
@@ -116,10 +130,12 @@ export function VariantSelection({
       <div className="mc-sheet">
         <div className="mc-meta">
           <Link href={sectionUrl}>{sectionName}</Link>
-          <span>Collectie</span>
+          <span>{v.size}</span>
         </div>
-        <h1 id="product-heading">{name}</h1>
-        <p className="mc-open">{introduction}</p>
+        <div className="ma-title-row"><h1 id="product-heading">{name}</h1>
+          {offers.choices[v.id] && <strong>€{offers.choices[v.id].price}</strong>}
+        </div>
+        <p className="mc-open">{summaries[path.split('/').pop() || ''] || introduction.split(/(?<=[.!?]) /)[0]}</p>
         <Pluspunten slug={path.split('/').pop() || ''} />
         <div className="mc-variants">
           {multiple && (
@@ -133,25 +149,25 @@ export function VariantSelection({
                       name="variant"
                       value={x.id}
                       checked={x === v}
-                      onChange={() => choose(x === items[0] ? '' : x.id)}
+                      onChange={() => choose(x === first ? '' : x.id)}
                     />
                     {x.swatch && (
                       <span aria-hidden="true" className="mc-dot" style={{ backgroundColor: x.swatch }} />
                     )}
-                    <span>{x.label}</span>
+                    <span>{x.label}{offers.choices[x.id] && ' · €' + offers.choices[x.id].price}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
           )}
-          {description && (
+          {multiple && description && !v.size && (
             <p className="mc-size" aria-live="polite">
               {description}
             </p>
           )}
           {swatches && <small>De tint op je scherm kan afwijken.</small>}
-          <ProductChoice key={v.id} variant={v.id} />
-          <SaveFavourite name={name} path={chosenPath} />
+          {offers.choices[v.id] ? <ProductChoice key={v.id} variant={v.id} offers={offers} /> :
+            <SaveFavourite name={name} path={chosenPath} />}
           {v.inside.length > 0 && (
             <div className="mc-parts">
               <h2>In deze set</h2>
@@ -213,12 +229,25 @@ type Row = SearchPage & { section: string }
 export function Filter({ rows, children, all = false }: { rows: Row[]; children: ReactNode; all?: boolean }) {
   const choices = Array.from(new Set(rows.map((i) => i.section)))
   const [type, select] = useSelection('soort', choices)
+  const [sort, sortBy] = useState('')
   const [query, search] = useState('')
   const [limit, more] = useState(12)
   const terms = searchTerms(query)
-  useEffect(() => more(12), [type, query])
+  useEffect(() => more(12), [type, query, sort])
   const cards = Children.toArray(children)
-  const filtered = cards.flatMap<ReactNode>((card, i) => {
+  const amounts = new Map<string, number>()
+  for (const [id, product] of Object.entries(priceMap)) {
+    const key = '/products/' + variantPhotos[id as keyof typeof variantPhotos]?.[0]
+    amounts.set(key, Math.min(amounts.get(key) ?? Infinity, product.price))
+  }
+  const indices = cards.map((_, i) => i)
+  if (sort) indices.sort((a,b) => {
+    const left = amounts.get(rows[a].path), right = amounts.get(rows[b].path)
+    if (!left || !right) return Number(!left) - Number(!right)
+    return sort === 'low' ? left - right : right - left
+  })
+  const filtered = indices.flatMap<ReactNode>((i) => {
+    const card = cards[i]
     const row = rows[i]
     if (!row || (type && row.section !== type)) return []
     const result = terms.length ? findPage(row, terms) : row
@@ -254,7 +283,7 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
           </div>
           <small>{variant || (day ? 'Andere uitvoeringen' : 'Productgids')}</small>
           <span className="mc-card-info">
-            <span className="mc-look-inside">{day ? 'Bekijk uitvoeringen' : 'Bekijk gids'}</span>
+            <span className="mc-look-inside">{day ? 'Bekijk uitvoeringen' : 'Bekijk product'}</span>
           </span>
         </Kaartbeeld>,
       ]
@@ -297,20 +326,26 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
         </div>
       )}
       {rows.length > 4 && (
-        <p className="mc-count" role="status">
+        <div className="ma-sort"><p className="mc-count" role="status">
           {filtered.length} {filtered.length === 1 ? 'product' : 'producten'}
-          {(query || type) && (
+          {(query || type || sort) && (
             <button
               type="button"
               onClick={() => {
                 select('')
                 search('')
+                sortBy('')
               }}
             >
               Wis filters
             </button>
           )}
         </p>
+        <select value={sort} aria-label="Sorteer producten" onChange={event => sortBy(event.target.value)}>
+          <option value="">Aanbevolen</option>
+          <option value="low">Prijs laag naar hoog</option>
+          <option value="high">Prijs hoog naar laag</option>
+        </select></div>
       )}
       {filtered.length ? (
         <>

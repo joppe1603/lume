@@ -1,0 +1,922 @@
+{
+ "bioactive-prebiotics-jelly-serum": [
+  "jelly-serum",
+  "jelly-serum",
+  false
+ ],
+ "gentle-cleansing-milk": [
+  "reinigingsmelk",
+  "reinigingsmelk",
+  false
+ ],
+ "moisturising-day-cream-2": [
+  "dagcreme",
+  "dagcreme",
+  true
+ ],
+ "moisturising-day-cream-3": [
+  "dagcreme",
+  "dagcreme-v2",
+  true
+ ],
+ "moisturising-day-cream": [
+  "dagcreme",
+  "dagcreme-v3",
+  true
+ ],
+ "cleansing-foam": [
+  "reinigingsschuim",
+  "reinigingsschuim",
+  false
+ ],
+ "sensitive-skin-oil-to-milk-cleanser": [
+  "olie-naar-melk",
+  "olie-naar-melk",
+  false
+ ],
+ "biphasic-make-up-remover": [
+  "tweefasen-makeup-remover",
+  "tweefasen-makeup-remover",
+  false
+ ],
+ "micellar-cleansing-water": [
+  "micellair-water",
+  "micellair-water",
+  false
+ ],
+ "blemish-purifying-face-wash": [
+  "reinigingsgel-onzuivere-huid",
+  "reinigingsgel-onzuivere-huid",
+  false
+ ],
+ "radiant-glow-facial-wash": [
+  "glow-face-wash",
+  "glow-face-wash",
+  false
+ ],
+ "sensitive-skin-face-body-cleanser-4": [
+  "gezicht-lichaam-reiniger",
+  "gezicht-lichaam-reiniger",
+  false
+ ],
+ "purifying-mousse": [
+  "reinigingsmousse",
+  "reinigingsmousse",
+  false
+ ],
+ "clarifying-gel": [
+  "clarifying-gel",
+  "clarifying-gel",
+  false
+ ],
+ "hydrating-toner": [
+  "hydraterende-toner",
+  "hydraterende-toner",
+  false
+ ],
+ "purifying-toner": [
+  "zuiverende-toner",
+  "zuiverende-toner",
+  false
+ ],
+ "microbiome-prebiotics-face-mist": [
+  "gezichtsmist-prebiotica",
+  "gezichtsmist-prebiotica",
+  false
+ ],
+ "glycolic-acid-liquid-exfoliator": [
+  "glycolzuur-toner",
+  "glycolzuur-toner",
+  false
+ ],
+ "caffeine-dewy-hydra-stick": [
+  "cafeine-stick",
+  "cafeine-stick",
+  false
+ ],
+ "0-3-spicule-pdrn-centella-asiatica-serum": [
+  "centella-pdrn-serum",
+  "centella-pdrn-serum",
+  false
+ ],
+ "peptide-serum": [
+  "peptidenserum",
+  "peptidenserum",
+  false
+ ],
+ "exosome-and-niacinamide-serum": [
+  "niacinamide-exosomen-serum",
+  "niacinamide-exosomen-serum",
+  false
+ ],
+ "retinol-alternative-serum": [
+  "retinol-alternatief-serum",
+  "retinol-alternatief-serum",
+  false
+ ],
+ "targeted-dark-spot-care-with-kojic-acid": [
+  "kojinezuur-plaatselijk",
+  "kojinezuur-plaatselijk",
+  false
+ ],
+ "caffeine-gel-booster-4": [
+  "cafeine-gel",
+  "cafeine-gel",
+  true
+ ],
+ "caffeine-gel-booster": [
+  "cafeine-gel",
+  "cafeine-gel-v2",
+  true
+ ],
+ "antioxidant-ginkgo-gel-booster-4": [
+  "ginkgo-gel",
+  "ginkgo-gel",
+  true
+ ],
+ "antioxidant-ginkgo-gel-booster": [
+  "ginkgo-gel",
+  "ginkgo-gel-v2",
+  true
+ ],
+ "pigment-perfecting-serum-2": [
+  "teintserum",
+  "teintserum",
+  false
+ ],
+ "collagen-boost-serum": [
+  "glow-serum",
+  "glow-serum",
+  false
+ ],
+ "double-hydration-boost-gel": [
+  "hyaluron-gel",
+  "hyaluron-gel",
+  false
+ ],
+ "vitamin-c-serum": [
+  "vitamine-c-serum",
+  "vitamine-c-serum",
+  false
+ ],
+ "hydrating-serum-2": [
+  "hydraterend-serum",
+  "hydraterend-serum",
+  true
+ ],
+ "hydrating-serum": [
+  "hydraterend-serum",
+  "hydraterend-serum-v2",
+  true
+ ],
+ "peptide-ageless-am-pm-cream-o7VB3": [
+  "peptidencreme",
+  "peptidencreme",
+  false
+ ],
+ "blemish-care-moisturiser": [
+  "lichte-gezichtscreme",
+  "lichte-gezichtscreme",
+  false
+ ],
+ "sensitive-skin-overnight-cream-fragrance-free": [
+  "nachtcreme-zonder-parfum",
+  "nachtcreme-zonder-parfum",
+  false
+ ],
+ "retinol-alternative-moisturiser": [
+  "retinol-alternatief-creme",
+  "retinol-alternatief-creme",
+  false
+ ],
+ "dark-spot-face-cream-with-kojic-acid": [
+  "kojinezuur-gezichtscreme",
+  "kojinezuur-gezichtscreme",
+  false
+ ],
+ "sensitive-skin-moisturiser": [
+  "gezichtscreme-zonder-parfum",
+  "gezichtscreme-zonder-parfum",
+  false
+ ],
+ "anti-age-day-cream-4": [
+  "rijke-dagverzorging",
+  "rijke-dagverzorging",
+  true
+ ],
+ "anti-age-day-cream-3": [
+  "rijke-dagverzorging",
+  "rijke-dagverzorging-v2",
+  true
+ ],
+ "anti-age-day-cream-2": [
+  "rijke-dagverzorging",
+  "rijke-dagverzorging-v3",
+  true
+ ],
+ "oil-free-zinc-face-gel-for-men": [
+  "gezichtsgel-zink",
+  "gezichtsgel-zink",
+  false
+ ],
+ "hyaluronic-acid-face-cream-for-men": [
+  "gezichtscreme-hyaluronzuur",
+  "gezichtscreme-hyaluronzuur",
+  false
+ ],
+ "collagen-anti-age-night-cream": [
+  "nachtverzorging",
+  "nachtverzorging",
+  false
+ ],
+ "ceramide-hydrating-night-cream": [
+  "ceramiden-nachtcreme",
+  "ceramiden-nachtcreme",
+  false
+ ],
+ "niacinamide-gel-moisturiser": [
+  "gelcreme-niacinamide",
+  "gelcreme-niacinamide",
+  false
+ ],
+ "oil-free-hydrating-gel": [
+  "olievrije-gezichtsgel",
+  "olievrije-gezichtsgel",
+  true
+ ],
+ "oil-free-hydrating-gel-2": [
+  "olievrije-gezichtsgel",
+  "olievrije-gezichtsgel-v2",
+  true
+ ],
+ "nourishing-rich-cream": [
+  "rijke-creme-zonder-parfum",
+  "rijke-creme-zonder-parfum",
+  false
+ ],
+ "light-moisturising-day-cream": [
+  "lichte-dagcreme",
+  "lichte-dagcreme",
+  false
+ ],
+ "nourishing-facial-oil-3": [
+  "voedende-gezichtsolie",
+  "voedende-gezichtsolie",
+  true
+ ],
+ "nourishing-facial-oil": [
+  "voedende-gezichtsolie",
+  "voedende-gezichtsolie-v2",
+  true
+ ],
+ "natural-retinol-alternative-oil-serum": [
+  "olieserum-retinol-alternatief",
+  "olieserum-retinol-alternatief",
+  false
+ ],
+ "all-in-one-facial-oil": [
+  "gezichtsolie",
+  "gezichtsolie",
+  false
+ ],
+ "calming-facial-oil-2": [
+  "zachte-gezichtsolie",
+  "zachte-gezichtsolie",
+  false
+ ],
+ "eye-patches-7-pcs-2AuDU": [
+  "oogpatches-cafeine-vitamine-c",
+  "oogpatches-cafeine-vitamine-c",
+  false
+ ],
+ "peptide-age-defying-eye-cream-A4YQs": [
+  "oogcreme-peptiden",
+  "oogcreme-peptiden",
+  false
+ ],
+ "Hyaluronic-Hydrogel-Lip-Mask": [
+  "lipmasker-hyaluronzuur",
+  "lipmasker-hyaluronzuur",
+  false
+ ],
+ "anti-age-hydrogel-eye-patches-7-pcs": [
+  "hydrogel-oogpatches",
+  "hydrogel-oogpatches",
+  false
+ ],
+ "Anti-Fatigue-eye-patches-7-pcs-2AuDU-BTCtq": [
+  "frisse-oogpatches",
+  "frisse-oogpatches",
+  false
+ ],
+ "retinol-alternative-eye-serum": [
+  "oogserum-retinol-alternatief",
+  "oogserum-retinol-alternatief",
+  false
+ ],
+ "3-in-1-eye-cream-for-men": [
+  "oogcreme-mannen",
+  "oogcreme-mannen",
+  false
+ ],
+ "calming-eye-cream": [
+  "zachte-oogcreme",
+  "zachte-oogcreme",
+  false
+ ],
+ "brightening-eye-cream": [
+  "glow-oogcreme",
+  "glow-oogcreme",
+  false
+ ],
+ "smoothing-eye-cream-2": [
+  "gladmakende-oogcreme",
+  "gladmakende-oogcreme",
+  false
+ ],
+ "clay-mask-for-pores-and-blackheads": [
+  "kleimasker",
+  "kleimasker",
+  false
+ ],
+ "brightening-face-and-body-exfoliator-with-kojic-acid": [
+  "gezicht-hand-scrub",
+  "gezicht-hand-scrub",
+  false
+ ],
+ "icelandic-volcano-aha-face-body-scrub": [
+  "vulkanische-scrub",
+  "vulkanische-scrub",
+  false
+ ],
+ "aha-peeling-concentrate": [
+  "aha-peeling",
+  "aha-peeling",
+  false
+ ],
+ "curly-hair-shampoo": [
+  "krullenshampoo",
+  "krullenshampoo",
+  false
+ ],
+ "3-in-1-curly-hair-treatment": [
+  "krullenverzorging-3-in-1",
+  "krullenverzorging-3-in-1",
+  false
+ ],
+ "anti-frizz-curly-hair-texture-mist": [
+  "krullenmist",
+  "krullenmist",
+  false
+ ],
+ "keratin-volume-boost-shampoo": [
+  "keratine-shampoo",
+  "keratine-shampoo",
+  false
+ ],
+ "keratin-volume-boost-conditioner": [
+  "keratine-conditioner",
+  "keratine-conditioner",
+  false
+ ],
+ "keratin-hair-mask-170ml": [
+  "keratine-haarmasker",
+  "keratine-haarmasker",
+  false
+ ],
+ "keratin-shine-leave-in-hair-mist": [
+  "keratine-leave-in",
+  "keratine-leave-in",
+  false
+ ],
+ "gloss-shampoo-smoky-green-vetiver": [
+  "glansshampoo-vetiver",
+  "glansshampoo-vetiver",
+  false
+ ],
+ "gloss-conditioner-smoky-green-vetiver": [
+  "glansconditioner-vetiver",
+  "glansconditioner-vetiver",
+  false
+ ],
+ "fresh-conditioner-citrus-cocktail": [
+  "citrus-conditioner",
+  "citrus-conditioner",
+  false
+ ],
+ "moisturising-shampoo": [
+  "hydraterende-shampoo",
+  "hydraterende-shampoo",
+  false
+ ],
+ "sensitive-scalp-shampoo": [
+  "shampoo-gevoelige-hoofdhuid",
+  "shampoo-gevoelige-hoofdhuid",
+  false
+ ],
+ "rosemary-hair-scalp-strengthening-oil": [
+  "rozemarijn-haarolie",
+  "rozemarijn-haarolie",
+  false
+ ],
+ "deep-cleanse-scalp-scrub-rosemary-mint": [
+  "hoofdhuid-scrub",
+  "hoofdhuid-scrub",
+  false
+ ],
+ "scalp-care-exfoliating-serum": [
+  "hoofdhuid-serum",
+  "hoofdhuid-serum",
+  false
+ ],
+ "leave-in-conditioner-spray": [
+  "leave-in-conditioner",
+  "leave-in-conditioner",
+  false
+ ],
+ "flexible-hold-hair-gel": [
+  "flexibele-haargel",
+  "flexibele-haargel",
+  false
+ ],
+ "non-aerosol-hairspray": [
+  "haarspray",
+  "haarspray",
+  false
+ ],
+ "quick-refresh-dry-shampoo-spray": [
+  "droogshampoo",
+  "droogshampoo",
+  false
+ ],
+ "2-in-1-hair-body-wash-for-men": [
+  "haar-en-bodywash",
+  "haar-en-bodywash",
+  false
+ ],
+ "softening-beard-oil": [
+  "baardolie",
+  "baardolie",
+  false
+ ],
+ "gentle-baby-shampoo": [
+  "babyshampoo",
+  "babyshampoo",
+  false
+ ],
+ "hand-body-wash-grapefruit-5": [
+  "hand-en-bodywash",
+  "hand-en-bodywash",
+  true
+ ],
+ "hand-body-wash-grapefruit-6": [
+  "hand-en-bodywash",
+  "hand-en-bodywash-v2",
+  true
+ ],
+ "hand-body-wash-ginger-smoky-cardamom-3": [
+  "hand-en-bodywash",
+  "hand-en-bodywash-v3",
+  true
+ ],
+ "hand-body-wash-ginger-smoky-cardamom-2": [
+  "hand-en-bodywash",
+  "hand-en-bodywash-v4",
+  true
+ ],
+ "hand-body-wash-peppermint-dark-cedar-3": [
+  "hand-en-bodywash",
+  "hand-en-bodywash-v5",
+  true
+ ],
+ "hand-body-wash-peppermint-dark-cedar-2": [
+  "hand-en-bodywash",
+  "hand-en-bodywash-v6",
+  true
+ ],
+ "hand-body-wash-patchouli-amber-vanilla-4": [
+  "hand-en-bodywash",
+  "hand-en-bodywash-v7",
+  true
+ ],
+ "hand-body-wash-patchouli-amber-vanilla": [
+  "hand-en-bodywash",
+  "hand-en-bodywash-v8",
+  true
+ ],
+ "silk-skin-body-serum-woody-amber-leather": [
+  "lichaamsserum",
+  "lichaamsserum",
+  true
+ ],
+ "silk-skin-body-serum-spices-sandalwood": [
+  "lichaamsserum",
+  "lichaamsserum-v2",
+  true
+ ],
+ "silk-skin-hand-cream-spices-sandalwood": [
+  "handcreme",
+  "handcreme",
+  true
+ ],
+ "silk-skin-hand-cream-woody-amber-leather": [
+  "handcreme",
+  "handcreme-v2",
+  true
+ ],
+ "omega-6-9-glowing-skin-body-oil": [
+  "omega-lichaamsolie",
+  "omega-lichaamsolie",
+  false
+ ],
+ "sensitive-skin-body-cream": [
+  "bodycreme-gevoelige-huid",
+  "bodycreme-gevoelige-huid",
+  false
+ ],
+ "urea-body-cream-for-rough-skin-2": [
+  "bodycreme-ureum-panthenol",
+  "bodycreme-ureum-panthenol",
+  true
+ ],
+ "urea-body-cream-for-rough-skin": [
+  "bodycreme-ureum-panthenol",
+  "bodycreme-ureum-panthenol-v2",
+  true
+ ],
+ "roll-on-deodorant-50ml": [
+  "deodorant-roller",
+  "deodorant-roller",
+  true
+ ],
+ "roll-on-deodorant-50ml-tp2vM": [
+  "deodorant-roller",
+  "deodorant-roller-v2",
+  true
+ ],
+ "mineral-bath-salt-e5Kc4": [
+  "badzout",
+  "badzout",
+  true
+ ],
+ "l-bath-salt-e5Kc4-1rAXc": [
+  "badzout",
+  "badzout-v2",
+  true
+ ],
+ "mineral-bath-salt-e5Kc4-tRc04": [
+  "badzout",
+  "badzout-v3",
+  true
+ ],
+ "creamy-coconut-and-warm-amber-mineral-bath-salt": [
+  "badzout",
+  "badzout-v4",
+  true
+ ],
+ "bath-bomb-eucalyptus-and-wild-mint": [
+  "bruisbal",
+  "bruisbal",
+  true
+ ],
+ "bath-bomb-e": [
+  "bruisbal",
+  "bruisbal-v2",
+  true
+ ],
+ "mint-MIi8X": [
+  "bruisbal",
+  "bruisbal-v3",
+  true
+ ],
+ "bath-bomb-bergamot-and-pine": [
+  "bruisbal",
+  "bruisbal-v4",
+  true
+ ],
+ "baby-body-lotion": [
+  "baby-bodylotion",
+  "baby-bodylotion",
+  false
+ ],
+ "baby-foaming-wash": [
+  "baby-wasschuim",
+  "baby-wasschuim",
+  false
+ ],
+ "baby-body-wash": [
+  "baby-wasgel",
+  "baby-wasgel",
+  false
+ ],
+ "semi-matte-peptide-foundation-bmP4_": [
+  "foundation-peptiden",
+  "foundation-peptiden",
+  true
+ ],
+ "semi-matte-peptide-foundation-phJhT-JyBTy-2ng87": [
+  "foundation-peptiden",
+  "foundation-peptiden-v2",
+  true
+ ],
+ "semi-matte-peptide-foundation-phJhT-JyBTy": [
+  "foundation-peptiden",
+  "foundation-peptiden-v3",
+  true
+ ],
+ "semi-matte-peptide-foundation-phJhT-JyBTy-OM8pA": [
+  "foundation-peptiden",
+  "foundation-peptiden-v4",
+  true
+ ],
+ "semi-matte-peptide-foundation-phJhT-JyBTy-2ng87-bc_Gh": [
+  "foundation-peptiden",
+  "foundation-peptiden-v5",
+  true
+ ],
+ "semi-matte-peptide-foundation-phJhT-mxl80": [
+  "foundation-peptiden",
+  "foundation-peptiden-v6",
+  true
+ ],
+ "semi-matte-peptide-foundation-phJhT-JyBTy-3HPIo": [
+  "foundation-peptiden",
+  "foundation-peptiden-v7",
+  true
+ ],
+ "semi-matte-peptide-foundation-phJhT-hFI_h": [
+  "foundation-peptiden",
+  "foundation-peptiden-v8",
+  true
+ ],
+ "semi-matte-peptide-foundation-phJhT": [
+  "foundation-peptiden",
+  "foundation-peptiden-v9",
+  true
+ ],
+ "semi-matte-peptide-foundation": [
+  "foundation-peptiden",
+  "foundation-peptiden-v10",
+  true
+ ],
+ "full-coverage-creamy-concealer-2AomH": [
+  "concealer",
+  "concealer",
+  true
+ ],
+ "full-coverage-creamy-concealer-2AomH-8P-lM": [
+  "concealer",
+  "concealer-v2",
+  true
+ ],
+ "full-coverage-creamy-concealer-2AomH-8P-lM-CcOcf": [
+  "concealer",
+  "concealer-v3",
+  true
+ ],
+ "full-coverage-creamy-concealer-2AomH-8P-lM-CcOcf-qAPkw": [
+  "concealer",
+  "concealer-v4",
+  true
+ ],
+ "full-coverage-creamy-concealer-2AomH-8P-lM-CcOcf-qAPkw-gpQlJ": [
+  "concealer",
+  "concealer-v5",
+  true
+ ],
+ "full-coverage-creamy-concealer": [
+  "concealer",
+  "concealer-v6",
+  true
+ ],
+ "full-coverage-creamy-concealer-2AomH-8P-lM-CcOcf-qAPkw-J9nYH": [
+  "concealer",
+  "concealer-v7",
+  true
+ ],
+ "cc-cream-ceramide-spf30-stick-35-deep-EP3IZ": [
+  "cc-stick-ceramiden",
+  "cc-stick-ceramiden",
+  true
+ ],
+ "cc-cream-ceramide-spf30-stick-35-deep-Fa59u": [
+  "cc-stick-ceramiden",
+  "cc-stick-ceramiden-v2",
+  true
+ ],
+ "cc-cream-ceramide-spf30-stick-35-deep-TTCkT": [
+  "cc-stick-ceramiden",
+  "cc-stick-ceramiden-v3",
+  true
+ ],
+ "cc-cream-ceramide-spf30-stick-35-deep": [
+  "cc-stick-ceramiden",
+  "cc-stick-ceramiden-v4",
+  true
+ ],
+ "lengthening-volumising-mascara": [
+  "mascara",
+  "mascara",
+  false
+ ],
+ "matte-lipstick": [
+  "matte-lippenstift",
+  "matte-lippenstift",
+  true
+ ],
+ "matte-lipstick--IGJL": [
+  "matte-lippenstift",
+  "matte-lippenstift-v2",
+  true
+ ],
+ "3-step-curly-hair-care-routine": [
+  "krullen-set",
+  "krullen-set",
+  false
+ ],
+ "3-step-keratin-hair-care-routine": [
+  "keratine-set",
+  "keratine-set",
+  false
+ ],
+ "4-step-scalp-to-ends-ritual": [
+  "hoofdhuid-haar-set",
+  "hoofdhuid-haar-set",
+  false
+ ],
+ "3-step-body-ritual-set-warm-spices": [
+  "warm-spices-set",
+  "warm-spices-set",
+  false
+ ],
+ "2-step-body-ritual-set-amber-gourmand": [
+  "amber-gourmand-set",
+  "amber-gourmand-set",
+  false
+ ],
+ "aroma-spa-bath-ritual-fresh-escape": [
+  "fresh-escape-set",
+  "fresh-escape-set",
+  false
+ ],
+ "mineral-soak-bath-ritual-forest-air": [
+  "forest-badset",
+  "forest-badset",
+  true
+ ],
+ "mineral-soak-bath-ritual-green-forest": [
+  "forest-badset",
+  "forest-badset-v2",
+  true
+ ],
+ "bath-bomb-discovery-set-of-3-cozy-and-fresh": [
+  "bruisballen-trio",
+  "bruisballen-trio",
+  true
+ ],
+ "bath-bomb-discovery-set-of-3-warm-and-woody": [
+  "bruisballen-trio",
+  "bruisballen-trio-v2",
+  true
+ ],
+ "Anti-Age-Peptide-Collection": [
+  "peptiden-cadeauset",
+  "peptiden-cadeauset",
+  false
+ ],
+ "anti-ageing-performance-duo-2": [
+  "peptiden-duo",
+  "peptiden-duo",
+  false
+ ],
+ "dark-spot-routine-duo-2": [
+  "teint-duo",
+  "teint-duo",
+  false
+ ],
+ "the-ultimate-hydration-duo": [
+  "hydratatie-duo",
+  "hydratatie-duo",
+  false
+ ],
+ "clear-complexion-collection-box": [
+  "clear-complexion-set",
+  "clear-complexion-set",
+  false
+ ],
+ "timeless-radiance-collection-box": [
+  "timeless-radiance-set",
+  "timeless-radiance-set",
+  false
+ ],
+ "rejuvenating-glow-collection-box": [
+  "evening-glow-set",
+  "evening-glow-set",
+  false
+ ],
+ "the-age-defying-trio-collection-box": [
+  "verzorging-trio",
+  "verzorging-trio",
+  false
+ ],
+ "glowy-skin-trio-collection-box": [
+  "glow-trio",
+  "glow-trio",
+  false
+ ],
+ "deep-moisture-collection-box": [
+  "deep-moisture-set",
+  "deep-moisture-set",
+  false
+ ],
+ "the-ultimate-renewal-collection-box": [
+  "renewal-set",
+  "renewal-set",
+  false
+ ],
+ "daily-radiance-collection-box-2": [
+  "daily-radiance-set",
+  "daily-radiance-set",
+  false
+ ],
+ "hydration-ritual-collection-box": [
+  "hydratatie-set",
+  "hydratatie-set",
+  false
+ ],
+ "anti-ageing-collection-box-2": [
+  "oog-en-gezicht-set",
+  "oog-en-gezicht-set",
+  false
+ ],
+ "soy-wax-candle-moss": [
+  "geurkaars-sojawas",
+  "geurkaars-sojawas",
+  true
+ ],
+ "soy-wax-candle-wild-flower": [
+  "geurkaars-sojawas",
+  "geurkaars-sojawas-v2",
+  true
+ ],
+ "soy-wax-candle-lavander": [
+  "geurkaars-sojawas",
+  "geurkaars-sojawas-v3",
+  true
+ ],
+ "soy-wax-candle-heather": [
+  "geurkaars-sojawas",
+  "geurkaars-sojawas-v4",
+  true
+ ],
+ "of-peptide-ageless-am-pm-cream-o7VB3-RHZl3": [
+  "mini-peptidencreme",
+  "mini-peptidencreme",
+  false
+ ],
+ "of-peptide-serum-QIPYx": [
+  "mini-peptidenserum",
+  "mini-peptidenserum",
+  false
+ ],
+ "of-pigment-perfecting-serum-2-P16Tu": [
+  "mini-teintserum",
+  "mini-teintserum",
+  false
+ ],
+ "of-sensitive-skin-oil-to-milk-cleanser-Hehqk": [
+  "mini-olie-naar-melk",
+  "mini-olie-naar-melk",
+  false
+ ],
+ "of-collagen-boost-serum-kC8wQ": [
+  "mini-glow-serum",
+  "mini-glow-serum",
+  false
+ ],
+ "of-ceramide-hydrating-night-cream-X6_MQ": [
+  "mini-nachtcreme",
+  "mini-nachtcreme",
+  false
+ ],
+ "of-vitamin-c-serum-vg10y": [
+  "mini-vitamine-c",
+  "mini-vitamine-c",
+  false
+ ],
+ "of-keratin-hair-mask-170ml-y2qbL": [
+  "mini-keratine-masker",
+  "mini-keratine-masker",
+  false
+ ],
+ "of-keratin-volume-boost-conditioner-rmp8Q": [
+  "mini-keratine-conditioner",
+  "mini-keratine-conditioner",
+  false
+ ],
+ "of-keratin-volume-boost-shampoo-BG5y6": [
+  "mini-keratine-shampoo",
+  "mini-keratine-shampoo",
+  false
+ ]
+}

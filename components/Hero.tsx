@@ -16,14 +16,14 @@ export default function Hero({ finder }: { finder: boolean }) {
         <h1 id="home-title">
           Voor huid <span>&amp; haar</span>
         </h1>
-        <p>Van je eerste reiniging tot de laatste krul.</p>
+
         <div>
           <Link className="action" href="/shop">
-            Bekijk de collectie
+            Shop de collectie
           </Link>
           {finder && (
             <Link className="text-link" href="/keuzehulp">
-              Help me kiezen
+              Keuzehulp
             </Link>
           )}
         </div>

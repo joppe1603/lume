@@ -86,6 +86,28 @@ function Heart({ filled = false }: { filled?: boolean }) {
     </svg>
   )
 }
+export function SaveSelection({ paths, total }: { paths: string[]; total: number }) {
+  const { list } = useList()
+  const [failed, setFailed] = useState(false)
+  const saved = paths.every((path) => list.some((x) => x.path === path))
+  function save() {
+    if (saved) return window.dispatchEvent(new Event('mauyi:open'))
+    try {
+      const current = read().filter((x) => !paths.includes(x.path))
+      const add = paths.map((path) => ({ path, expires: Date.now() + DURATION }))
+      localStorage.setItem(STORE, JSON.stringify([...add, ...current]))
+      window.dispatchEvent(new Event(CHANGE))
+      setFailed(false)
+    } catch { setFailed(true) }
+  }
+  return <>
+    <button type="button" onClick={save}>
+      <Heart filled={saved} /><span>{saved ? 'Bekijk favorieten' : paths.length > 1 ? 'Bewaar beide' : 'Bewaar favoriet'}</span>
+      <b aria-live="polite">€{total}</b>
+    </button>
+    {failed && <small role="alert">Je browser blokkeert het bewaren.</small>}
+  </>
+}
 export function SaveFavourite({ path, name }: { path: string; name: string }) {
   const { list, toggle, error } = useList()
   const active = list.some((x) => x.path === path)
@@ -93,7 +115,7 @@ export function SaveFavourite({ path, name }: { path: string; name: string }) {
     <div className="mf-save">
       <button className="action" type="button" aria-pressed={active} onClick={() => toggle(path, active)}>
         <Heart filled={active} />
-        {active ? 'Uit favorieten verwijderen' : 'Bewaar als favoriet'}
+        {active ? 'Uit favorieten verwijderen' : 'Bewaar favoriet'}
         <span className="sr-only"> · {name}</span>
       </button>
       <div role="status">
@@ -204,7 +226,7 @@ export function Favourites({ pages }: { pages: SearchPage[] }) {
             {!ready
               ? 'Je bewaarde keuzes worden geladen.'
               : n
-                ? '30 dagen op dit apparaat. Je hebt nog niets besteld.'
+                ? '30 dagen bewaard op dit apparaat.'
                 : 'Bewaar een product of set om hier later verder te gaan.'}
           </p>
           <div role="status">{error || setError}</div>
@@ -224,7 +246,7 @@ export function Favourites({ pages }: { pages: SearchPage[] }) {
           )}
           {pair.length > 0 && (
             <section aria-labelledby="mf-compare-title" className="mf-compare">
-              <h2 id="mf-compare-title">Vergelijk ontwerpen</h2>
+              <h2 id="mf-compare-title">Vergelijk producten</h2>
               <div className="mf-columns">
                 {pair.map((x, i) => (
                   <div className="mf-kept" key={i}>

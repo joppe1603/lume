@@ -2,49 +2,63 @@
 
 import { useEffect, useState } from 'react'
 import initial from '@/lib/collectie/keuzeprijzen.json'
+import photos from '@/lib/collectie/keuzebeeld.json'
+import { studioViews } from '@/lib/collectie/atelier'
+import { SaveSelection } from './Favourites'
 import css from './ProductChoice.module.css'
 
 type Choices = Record<string, { name: string; size: string; price: number; extra: string | null }>
-export default function ProductChoice({ variant }: { variant: string }) {
+const visuals: Record<string, (string | boolean)[]> = photos
+function link(id: string) {
+  const [slug, , multiple] = visuals[id]
+  return '/products/' + slug + (multiple ? '?variant=' + encodeURIComponent(id) : '')
+}
+export function useOfferList() {
   const [choices, setChoices] = useState<Choices>(initial)
   const [prices, setPrices] = useState<Record<string, number>>({})
-  const [added, setAdded] = useState('')
   useEffect(() => {
     const controller = new AbortController()
     fetch('/api/collection', { signal: controller.signal, cache: 'no-store' })
       .then(async (r): Promise<{preview?: Choices; prices?: Record<string, number>}> => r.ok ? await r.json() : {})
       .then(({ preview, prices }) => {
-        if (preview && preview[variant]) setChoices(preview)
+        if (preview && Object.keys(preview).length) setChoices(preview)
         if (prices) setPrices(prices)
       }).catch(() => {})
     return () => controller.abort()
-  }, [variant])
+  }, [])
+  return {choices, prices}
+}
+export default function ProductChoice({ variant }: { variant: string }) {
+  const offers = useOfferList()
+  return <Choice variant={variant} offers={offers} />
+}
+export function Choice({ variant, offers }: {variant:string; offers: ReturnType<typeof useOfferList>}) {
+  const { choices, prices } = offers
+  const [added, setAdded] = useState('')
   const p = choices[variant]
-  if (!p) return <small>Deze uitvoering is nog niet te bestellen.</small>
+  if (!p || !visuals[variant]) return null
   const live = prices[variant] === p.price
-  const extra = p.extra ? choices[p.extra] : null
-  const show = extra && (!live || prices[p.extra!] === extra.price)
-  const selected = show && added === p.extra
+  const id = p.extra || ''
+  const extra = choices[id]
+  const show = extra && visuals[id] && (!live || prices[id] === extra.price)
+  const selected = !!show && added === id
   const total = p.price + (selected ? extra.price : 0)
+  const photo = show ? '/ontwerpen/' + visuals[id][1] + '.webp' : ''
   return (
-    <details className={css.choice}>
-      <summary>Bekijk je keuze · €{total}</summary>
-      <div>
-        <p>{p.name} · {p.size} <strong>€{p.price}</strong></p>
-        <form action="/kassa/start" method="post">
-          <input type="hidden" name="ma_variant" value={variant} />
-          {show && (
-            <label>
-              <input type="checkbox" name="ma_add" value={p.extra!} checked={!!selected}
-                onChange={(e) => setAdded(e.target.checked ? p.extra! : '')} />
-              <span>{extra.name} · {extra.size}</span><b>+ €{extra.price}</b>
-            </label>
-          )}
-          <p aria-live="polite">Totaal <strong>€{total}</strong></p>
-          {live ? <button type="submit">Naar de kassa · €{total}</button> :
-            <small>Afrekenen is nog niet mogelijk.</small>}
-        </form>
-      </div>
-    </details>
+    <form className={css.choice} action="/kassa/start" method="post">
+      <input type="hidden" name="ma_variant" value={variant} />
+      {show && <div className={css.pair} data-added={selected}>
+        <a href={link(id)}>
+          <img src={studioViews(photo, extra.name)[0]?.src || photo} alt="" width="68" height="84"/>
+          <span><small>Past erbij</small><strong>{extra.name}</strong><span>{extra.size} · €{extra.price}</span></span>
+        </a>
+        <button type="button" aria-pressed={selected} aria-label={extra.name + (selected ? ' verwijderen' : ' toevoegen')} onClick={() => setAdded(selected ? '' : id)}>
+          {selected ? 'Verwijder' : 'Voeg toe'}
+        </button>
+        {selected && <input type="hidden" name="ma_add" value={id}/>}
+      </div>}
+      {live ? <button type="submit">Naar de kassa <b aria-live="polite">€{total}</b></button> :
+        <SaveSelection paths={selected ? [link(variant), link(id)] : [link(variant)]} total={total}/>}
+    </form>
   )
 }

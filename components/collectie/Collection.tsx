@@ -31,7 +31,7 @@ import { Advice } from './Advice'
 import { Frame } from '@/components/jelly/Frame'
 import { BuildRoutine, Filter, VariantSelection } from './Controls'
 import { jellyStatus } from '@/lib/jelly-service'
-import { jellyOffer } from '@/lib/jelly'
+import priceMap from '@/lib/collectie/keuzeprijzen.json'
 import { buyerQuestion } from '@/lib/collectie/vragen'
 import { detailLabel } from '@/lib/collectie/advies'
 import './collectie.css'
@@ -128,8 +128,9 @@ export function Categories({ home = false }: { home?: boolean }) {
 export function ProductCard({ item: p }: { item: Product }) {
   const live = installed[p.slug]
   const first = p.options.find((option) => !option.incomplete)
-  const extra = p.slug === 'dagcreme' ? 'cream' : p.slug === 'reinigingsmelk' ? 'milk' : 'none'
-  const detail = live ? detailLabel(p) : [detailLabel(p), 'Productgids'].filter(Boolean).join(' · ')
+  const prices: Record<string, {price:number}> = priceMap
+  const amounts = p.options.map(x=>prices[x.id]?.price).filter(Boolean)
+  const detail = detailLabel(p)
   return (
     <Kaartbeeld
       href={productUrl(p)}
@@ -141,12 +142,8 @@ export function ProductCard({ item: p }: { item: Product }) {
       </div>
       <small>{detail}</small>
       <span className="mc-card-info">
-        {live ? (
-          <span>
-            {extra === 'none' ? 'Vanaf ' : 'Met serum vanaf '}€{jellyOffer('single', extra).total}
-          </span>
-        ) : null}
-        <span className="mc-look-inside">{live ? 'Bekijk product' : 'Bekijk gids'}</span>
+        {amounts.length > 0 && <span>{new Set(amounts).size > 1 ? 'Vanaf ' : ''}€{Math.min(...amounts)}</span>}
+        <span className="mc-look-inside">{p.options.length > 1 ? 'Kies uitvoering' : 'Bekijk product'}</span>
       </span>
     </Kaartbeeld>
   )

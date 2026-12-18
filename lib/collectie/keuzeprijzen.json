@@ -556,5 +556,35 @@
   "price": 30,
   "size": "500 g",
   "extra": "omega-6-9-glowing-skin-body-oil"
+ },
+ "mineral-bath-salt-e5Kc4-tRc04": {
+  "name": "Mineraal badzout · Lavendel",
+  "price": 32,
+  "size": "500 g",
+  "extra": "omega-6-9-glowing-skin-body-oil"
+ },
+ "caffeine-gel-booster": {
+  "name": "Cafeïnegel · amberkleurige fles",
+  "price": 34,
+  "size": "20 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "all-in-one-facial-oil": {
+  "name": "Multifunctionele gezichtsolie",
+  "price": 40,
+  "size": "30 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "antioxidant-ginkgo-gel-booster": {
+  "name": "Ginkgogel · amberkleurige fles",
+  "price": 32,
+  "size": "20 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "smoothing-eye-cream-2": {
+  "name": "Oogcrème voor de oogcontour",
+  "price": 36,
+  "size": "15 ml",
+  "extra": "collagen-anti-age-night-cream"
  }
 }
