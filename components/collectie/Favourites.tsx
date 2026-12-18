@@ -135,7 +135,17 @@ export function SaveFavourite({ path, name }: { path: string; name: string }) {
     </div>
   )
 }
+const originals: Record<string, [string,string,string]> = {
+  '/products/jelly-serum': ['Jelly Serum','30 ml','flacon-en-doos'],
+  '/products/reinigingsmelk': ['Reinigingsmelk','190 ml','reinigingsmelk'],
+  '/products/dagcreme': ['Dagcrème','50 ml','dagcreme-pomp'],
+  '/products/dagcreme?variant=moisturising-day-cream-2': ['Dagcrème','50 ml','dagcreme-pomp'],
+}
 function resolve(page: SearchPage | undefined, path: string) {
+  if (originals[path]) {
+    const [name,size,photo] = originals[path]
+    return {path,name,size,image: pictureSrc(photo),detail:size,variant:'',swatch:undefined}
+  }
   if (!page?.photo || !page.photo.startsWith('/ontwerpen/')) return
   const option = path.split('?variant=')[1]
   const n = option ? (page.options?.findIndex((o) => o.id === option) ?? -1) : 0

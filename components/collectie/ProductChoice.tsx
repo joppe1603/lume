@@ -43,7 +43,12 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   const show = extra && visuals[id] && (!live || prices[id] === extra.price)
   const selected = !!show && added === id
   const total = p.price + (selected ? extra.price : 0)
-  const photo = show ? '/ontwerpen/' + visuals[id][1] + '.webp' : ''
+  const originals: Record<string,string> = {
+    'bioactive-prebiotics-jelly-serum': '/jelly/flacon-en-doos.webp',
+    'gentle-cleansing-milk': '/jelly/reinigingsmelk.webp',
+    'moisturising-day-cream-2': '/jelly/dagcreme-pomp.webp',
+  }
+  const photo = show ? originals[id] || '/ontwerpen/' + visuals[id][1] + '.webp' : ''
   return (
     <form className={css.choice} action="/kassa/start" method="post">
       <input type="hidden" name="ma_variant" value={variant} />
