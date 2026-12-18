@@ -89,14 +89,17 @@ export default function ProductGallery({ photos, campaign }: {
     const button = event.currentTarget
     const viewport = button.parentElement
     const img = button.querySelector('img')
-    if (!viewport || !img?.naturalWidth || !img.naturalHeight) return
+    if (!viewport || !img) return
     const rect = img.getBoundingClientRect()
-    const scale = Math.min(rect.width / img.naturalWidth, rect.height / img.naturalHeight)
-    const x = event.detail
-      ? 0.5 + (event.clientX - rect.left - rect.width / 2) / (img.naturalWidth * scale)
+    // Keep an early tap while the selected photo is still decoding.
+    const width = img.naturalWidth || rect.width
+    const height = img.naturalHeight || rect.height
+    const scale = Math.min(rect.width / width, rect.height / height)
+    const x = event.detail && scale
+      ? 0.5 + (event.clientX - rect.left - rect.width / 2) / (width * scale)
       : 0.5
-    const y = event.detail
-      ? 0.5 + (event.clientY - rect.top - rect.height / 2) / (img.naturalHeight * scale)
+    const y = event.detail && scale
+      ? 0.5 + (event.clientY - rect.top - rect.height / 2) / (height * scale)
       : 0.5
     setZoomed(!zoomed)
     requestAnimationFrame(() => {

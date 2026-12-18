@@ -35,6 +35,13 @@ export function Kaartbeeld({ href, photo, label, children }: Props) {
   const [still, model] = campaignViews(source, label)
   const [unavailable, setUnavailable] = useState('')
   const hero = still?.title === 'Campagne' && still.src !== unavailable ? still : undefined
+  const primary = useRef<HTMLImageElement>(null)
+  const heroSrc = hero?.src
+  // A fast failure can arrive before React has attached the error handler.
+  useEffect(() => {
+    const img = primary.current
+    if (heroSrc && img?.complete && !img.naturalWidth) setUnavailable(heroSrc)
+  }, [heroSrc])
   const alternate = (hero && model) || back || (design
     ? designViews(photo, label).find((view) => view.title === 'In het licht')
     : originals[photo] && { src: pictureSrc(originals[photo][0]), alt: title + ' ' + originals[photo][1] })
@@ -82,6 +89,7 @@ export function Kaartbeeld({ href, photo, label, children }: Props) {
       >
         <img
           key={hero?.src ?? photo}
+          ref={primary}
           {...(hero ? cardPhoto(hero.src) : {
             src: front?.src ?? pictureSrc(photo),
             style: studioFraming(front?.src),
