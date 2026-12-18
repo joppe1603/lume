@@ -1,4 +1,4 @@
-import { departments, groupUrl, guideList, guideUrl, collectionPreview } from '@/lib/collectie'
+import { groupItems, productUrl, departments, groupUrl, guideList, guideUrl, collectionPreview } from '@/lib/collectie'
 import { JELLY_URL, JELLY_PRICE, JELLY_DUO, JELLY_TRIO, jellyOffer, PRODUCTS } from '@/lib/jelly'
 import { jellySalesOpen } from '@/lib/jelly-service'
 import { SITE_URL } from '@/lib/site-metadata'
@@ -17,6 +17,10 @@ export async function GET() {
       ...guideList
         .filter((guide) => guide.group === group.slug)
         .map((guide) => '- [' + guide.query + '](' + SITE_URL + guideUrl(guide) + ')'),
+      '',
+      ...groupItems(group).filter(p => p.group === group.slug).map(p =>
+        '- [' + p.name + '](' + SITE_URL + productUrl(p) + ') — ' + p.intro
+      ),
     ].join('\n'),
   )
 

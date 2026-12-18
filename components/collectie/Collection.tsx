@@ -32,7 +32,7 @@ import { Frame } from '@/components/jelly/Frame'
 import { BuildRoutine, Filter, VariantSelection } from './Controls'
 import { jellyStatus } from '@/lib/jelly-service'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
-import { ProductFaq, ProductMethod } from './ProductDetails'
+import { ProductFaq, ProductMethod, questions } from './ProductDetails'
 import { detailLabel } from '@/lib/collectie/advies'
 import './collectie.css'
 import './advies.css'
@@ -241,6 +241,19 @@ export async function AllCollections() {
           ))}
         </nav>
       )}
+      <Schema data={{
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        url: root + '/shop',
+        inLanguage: 'nl-NL',
+        name: 'De collectie',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: departments.map((group, i) => ({
+            '@type': 'ListItem', position: i + 1, name: group.title, url: root + groupUrl(group),
+          })),
+        },
+      }} />
       <h2 className="sr-only">Alle producten</h2>
       <Filter
         rows={all.map((p) => ({
@@ -359,15 +372,30 @@ export function FamilyPage({ product: p }: { product: Product }) {
           inLanguage: 'nl-NL',
           about: {
             '@type': 'Thing',
+            '@id': root + productUrl(p) + '#product',
+            url: root + productUrl(p),
+            additionalType: 'https://schema.org/Product',
+            description: p.intro,
+            image: root + (studioViews(mainPhoto, p.name)[0]?.src ?? mainPhoto),
             name: p.name,
             alternateName: searchProfiles[p.slug as keyof typeof searchProfiles]?.term,
           },
-          ...(advice && { hasPart: {
-            '@type': 'WebPageElement',
-            '@id': root + productUrl(p) + '#keuzeadvies',
-            name: advice.question,
-            text: advice.answer,
-          } }),
+          hasPart: [
+            ...(advice ? [{
+              '@type': 'WebPageElement',
+              '@id': root + productUrl(p) + '#keuzeadvies',
+              name: advice.question,
+              text: advice.answer,
+            }] : []),
+            {
+              '@type': 'WebPageElement',
+              '@id': root + productUrl(p) + '#productvragen',
+              name: 'Veelgestelde vragen over ' + p.name,
+              hasPart: questions(p).map(([name, text]) => ({
+                '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+              })),
+            },
+          ],
           isPartOf: { '@type': 'CollectionPage', name: g.title, url: root + groupUrl(g) },
           relatedLink: [
             ...(guide ? [root + guideUrl(guide)] : []),

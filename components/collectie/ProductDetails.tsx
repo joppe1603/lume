@@ -24,7 +24,7 @@ const original: Record<string, string[][]> = {
   ],
 }
 
-function questions(p: Product) {
+export function questions(p: Product) {
   const product = info[p.slug as keyof typeof info]
   const buyer = buyerQuestion(p.slug)
   const answers = [...product.faq, ...(original[p.slug] ?? [])]

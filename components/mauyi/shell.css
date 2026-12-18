@@ -129,3 +129,16 @@ dialog[open]::backdrop { animation: backdrop-in .25s ease; }
 .shop-collection-link:hover span {color:#31596f;}
 .shop-collection-link:hover img {filter:brightness(.968);}
 @media (min-width:981px) and (max-width:1180px) {.main-links {gap:16px;}}
+
+/* Keep touch controls clear of the browser chrome and the software keyboard. */
+@media(max-width: 760px){
+  .site-header .wordmark,header a.wordmark{min-height:44px;display:inline-flex;align-items:center}
+  body :is(.search-field,.mc-filter,.ma-sort,dialog,form) :is(input:not([type=checkbox],[type=radio]),select,textarea){font-size:16px}
+  body :is(.search-results,.site-footer) a{min-height:44px;display:flex;align-items:center}
+  body dialog[open]{max-height:100dvh;overscroll-behavior:contain}
+  body dialog[open] nav:last-child{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  body main :is(h1,h2,h3){overflow-wrap:anywhere;text-wrap:balance}
+  body main :is(details summary,a.text-link){min-height:44px}
+  body main a.text-link{display:inline-flex;align-items:center}
+  body main :is(section,details,h2,div)[id]{scroll-margin-top:84px}
+}

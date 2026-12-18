@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   )
   const articles = await publishedArticleLinks()
   return [
-    ...[...paths, ...editorialProducts.map(productUrl), '/journal', '/sitemap'].map((path) => ({
+    ...Array.from(new Set([...paths, ...editorialProducts.map(productUrl), '/journal', '/sitemap'])).map((path) => ({
       url: new URL(path, SITE_URL).href,
     })),
     ...articles.map((post) => ({

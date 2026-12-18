@@ -725,3 +725,20 @@
  .mc-grid .mc-product{transition:transform .24s ease}
  .mc-grid .mc-product:hover{transform:translateY(-3px)}
 }
+
+@media(max-width:760px){
+  .mc-page nav.mc-crumbs{padding-block:0 6px;font-size:13px}
+  .mc-page .mc-crumbs a,.mc-page .mc-meta a{display:inline-flex;align-items:center;min-height:44px}
+  .mc-page .mc-meta a{margin-block:-10px}
+  .mc-page .mc-heading:has(+.mc-quick){gap:6px;margin-bottom:4px}
+  .mc-page .mc-heading:has(+.mc-quick) p{line-height:1.45}
+  .mc-page nav.mc-quick{margin:0 0 8px;gap:6px 16px;justify-content:space-between}
+  .mc-page nav.mc-quick a:not(.mc-guide-first):not([href="#keuzehulpen"]){display:none}
+  .mc-page nav.mc-quick a.text-link{font-size:14px;min-height:44px}
+  .mc-page .mc-filter .mc-tabrow{scroll-padding-inline:6px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  .mc-page .mc-tabrow button{min-height:44px;scroll-snap-align:start}
+  .mc-page .ma-sort{display:flex;gap:4px;flex-wrap:wrap;margin-block:6px 12px}
+  .mc-page .ma-sort select{min-height:44px;max-width:100%;flex-shrink:1}
+  .mc-page .ma-sort .mc-count button{min-height:44px}
+  .mc-page .mc-help-links{row-gap:0}
+}

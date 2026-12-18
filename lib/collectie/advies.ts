@@ -76,7 +76,8 @@ export function productGuideMeta(p: Product) {
     ? title + ' · ' + detail
     : title
   const about = a ? [p.intro, a.question].join(' ') : p.intro
-  const description = (profile?.description ?? (about.length <= 135 ? about : p.intro)) + ' Ontwerp van MAUYI.'
+  const copy = profile?.description ?? about
+  const description = copy.length <= 158 ? copy : p.intro
   return {
     ...pageMetadata(productUrl(p), heading, description, '/collectie/kaart/' + p.slug),
     robots: { index: hasGuide(p), follow: true },
