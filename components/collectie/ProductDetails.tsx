@@ -92,7 +92,7 @@ export function ProductMethod({ item }: {item: Product}) {
           return <Link key={part.href} href={part.href} prefetch={false}>
             <PackShot photo={part.photo} />
             <span><strong>{part.name}</strong><small>{part.detail}</small>
-            {product && <span>{product.intro.split(/(?<=[.!?]) /)[0]}</span>}</span>
+            {product && <span>{product.intro.match(/^.*?[.!?](?= |$)/)?.[0] ?? product.intro}</span>}</span>
           </Link>
         })}
       </div>
