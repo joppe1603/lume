@@ -225,7 +225,7 @@ export function OfferPaymentText({ sales }: { sales: boolean }) {
     <p id="bezorging">
       De prijs is inclusief btw en standaardbezorging in Nederland.{' '}
       {sales && available
-        ? 'Betaal in één keer met iDEAL of achteraf na akkoord van Billink.'
+        ? 'Betaal in één keer met iDEAL of achteraf na akkoord van Klarna.'
         : sales
           ? 'Kies een andere combinatie om te bestellen.'
           : 'Bestellen is nog niet mogelijk.'}

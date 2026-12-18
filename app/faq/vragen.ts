@@ -76,7 +76,7 @@ export function helpTopics(sales: boolean): Topic[] {
         sales
           ? {
               q: 'Hoe kan ik betalen?',
-              a: 'Je kunt het hele bedrag direct met iDEAL betalen of achteraf via Billink. Billink beoordeelt je aanvraag. Bij akkoord krijg je bij verzending een factuur die je binnen 14 dagen betaalt.',
+              a: 'Je kunt het hele bedrag direct met iDEAL betalen of achteraf via Klarna. Klarna beoordeelt je aanvraag en toont de betaaltermijn vóór bevestiging.',
               href: '/voorwaarden',
               label: 'Lees de betaalvoorwaarden',
             }

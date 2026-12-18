@@ -18,7 +18,7 @@ export default async function Privacy() {
       <main className="legal-page">
         <header>
           <h1>Privacy en cookies</h1>
-          <p>Versie van 15 december 2026 voor mauyi.nl</p>
+          <p>Versie van 18 december 2026 voor mauyi.nl</p>
         </header>
         <div>
           <section>
@@ -44,18 +44,18 @@ export default async function Privacy() {
             <p>
               WooCommerce verwerkt de order in onze eigen winkelomgeving. Voor betalingen delen we de
               benodigde bestel-, betaal- en contactgegevens met{' '}
-              <a href="https://www.mollie.com/nl/legal/privacy">Mollie</a>. Mollie bepaalt zelf hoe het
+              <a href="https://stripe.com/nl/privacy">Stripe</a> via WooPayments. Stripe bepaalt zelf hoe het
               betalingen, fraudecontroles en wettelijke verplichtingen afhandelt. De winkel ontvangt de
               betalingsreferentie en de status. De volledige kaartgegevens of inloggegevens van je bank
               krijgen wij niet.
             </p>
             <p>
               Alleen als je achteraf wilt betalen, krijgt{' '}
-              <a href="https://www.billink.nl/privacy-statement">Billink</a> via Mollie de gegevens voor je
+              <a href="https://www.klarna.com/nl/privacy/">Klarna</a> via WooPayments de gegevens voor je
               aanvraag, zoals je naam, contactgegevens, adres, artikelen en bedrag. Wij delen die om je
-              gekozen betaling uit te voeren. Billink is zelf verantwoordelijk voor de beoordeling,
+              gekozen betaling uit te voeren. Klarna is zelf verantwoordelijk voor de beoordeling,
               facturering en inning. Het kan daarvoor ook je identiteit en kredietwaardigheid bij andere
-              bronnen controleren. Lees in de privacyverklaring van Billink hoe je hierover een vraag stelt of
+              bronnen controleren. Lees in de privacyverklaring van Klarna hoe je hierover een vraag stelt of
               je rechten uitoefent.
             </p>
             <p>

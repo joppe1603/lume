@@ -136,7 +136,7 @@ export function jellyFaq(sales: boolean) {
     {
       q: 'Hoe betaal ik?',
       a: sales
-        ? 'Je betaalt in één keer met iDEAL of achteraf via Billink. Billink beoordeelt je aanvraag.'
+        ? 'Je betaalt in één keer met iDEAL of achteraf via Klarna. Klarna beoordeelt je aanvraag.'
         : 'De kassa is tijdelijk gesloten.',
     },
     {

@@ -24,7 +24,7 @@ export default async function Terms() {
               voorbeelden en is geen aanbod.
             </p>
           )}
-          <p>Versie van 15 december 2026 voor aankopen op mauyi.nl</p>
+          <p>Versie van 18 december 2026 voor aankopen op mauyi.nl</p>
         </header>
         <div>
           <section>
@@ -63,13 +63,11 @@ export default async function Terms() {
             </p>
             <p>
               Je betaalt het totaalbedrag in één keer. Je kunt direct betalen met iDEAL of achteraf via
-              Billink. Vooruitbetalen is vrijwillig. Clamz rekent geen betaaltoeslag.
+              Klarna. Vooruitbetalen is vrijwillig. Clamz rekent geen betaaltoeslag.
             </p>
             <p>
-              Billink beoordeelt of je achteraf kunt betalen. Na acceptatie krijg je bij verzending een
-              factuur van Billink. Je betaalt het volledige bedrag binnen 14 dagen aan Billink. Houd de
-              vervaldatum op de factuur aan. Bij te late betaling kunnen er kosten bijkomen. Zie de{' '}
-              <a href="https://www.billink.nl/gebruikersvoorwaarden">voorwaarden van Billink</a>. Krijg je
+              Klarna beoordeelt of je achteraf kunt betalen. Je ziet vóór bevestiging welke opties en termijnen gelden. Volg de betaalinstructies van Klarna. Bij te late betaling kunnen er kosten bijkomen. Zie de{' '}
+              <a href="https://www.klarna.com/nl/voorwaarden/">voorwaarden van Klarna</a>. Krijg je
               geen akkoord of is je pakket niet op tijd binnen? Neem contact op met Clamz. Je hoeft niet
               alsnog vooruit te betalen.
             </p>
