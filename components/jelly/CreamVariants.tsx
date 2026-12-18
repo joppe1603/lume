@@ -19,7 +19,7 @@ function designPhotos({ image, label }: Bottle): View[] {
   const subject = 'Ontwerp van de MAUYI Dagcrème · ' + label
   return [
     { src: image, label: 'Ontwerp', alt: subject },
-    ...designViews(image, 'MAUYI Dagcrème · ' + label).map((view) => ({
+    ...designViews(image, 'MAUYI Dagcrème · ' + label).filter(view => view.title !== 'In het licht').map((view) => ({
       src: view.src,
       label: view.title,
       alt: view.alt,
@@ -61,16 +61,17 @@ export default function CreamVariants({ variants, photos }: { variants: Bottle[]
         {(selected.inSet || selected.id === mini) && <ProductChoice key={selected.id} variant={selected.id} />}
       </div>
       <div id="ma-cream-images">
+        {!selected.inSet && selected.id !== mini && <small>Concept · {selected.label}</small>}
         <span className="sr-only" aria-live="polite">
           {selected.label} · {caption(selected)}
         </span>
         <ProductGallery
           key={selected.id}
           photos={selected.inSet ? [...photos] : designPhotos(selected)}
-          campaign={selected.inSet || selected.id === mini ? {
+          campaign={{
             photo: selected.inSet ? '/ontwerpen/dagcreme.webp' : selected.image,
             product: 'MAUYI Dagcrème · ' + selected.label,
-          } : undefined}
+          }}
         />
       </div>
     </section>

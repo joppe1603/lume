@@ -64,13 +64,15 @@ type Gesture = { id: number; x: number; y: number; sx: number; sy: number }
 export default function OntwerpGalerij({ photo, name, label, inside, extra }: Props) {
   const product = [name, label].filter(Boolean).join(' · ')
   const studio = studioViews(photo, product)
-  const campaign = studio.length ? campaignViews(photo, product) : []
-  const views: View[] = campaign.length
+  const campaign = campaignViews(photo, product)
+  const concept = !studio.length && campaign.length > 0
+  const views: View[] = studio.length && campaign.length
     ? [studio[0], ...campaign, ...studio.slice(1)]
     : [
         ...studio,
-        { src: photo, title: studio.length ? 'Ontwerp' : 'Verpakking', alt: 'MAUYI-verpakkingsontwerp voor ' + product },
-        ...designViews(photo, product, inside.length > 0),
+        { src: photo, title: 'Ontwerp', alt: 'MAUYI-verpakkingsontwerp voor ' + product },
+        ...campaign,
+        ...designViews(photo, product, inside.length > 0).filter(item => !concept || item.title !== 'In het licht'),
       ]
   if (extra) views.splice(views[views.length - 1].title === 'Etiket' ? views.length - 1 : views.length, 0, extra)
   if (inside.length) views.push({ title: 'In de set', inside })
@@ -173,7 +175,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
   return (
     <div
       className="mc-photos mg-gallery"
-      data-studio={studio.length ? 'true' : undefined}
+      data-studio={studio.length || concept ? 'true' : undefined}
       role="region"
       aria-label={'Productbeelden van ' + product}
       onKeyDown={onKey}
@@ -193,7 +195,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
           <Zoom size={20} />
         </span>
         <span className="mg-count" aria-hidden="true">
-          {studio.length > 0 && <span>{view.title} · </span>}
+          {concept ? 'Concept · ' : studio.length > 0 && <span>{view.title} · </span>}
           {number}
         </span>
         <span className="sr-only" aria-live="polite" aria-atomic="true">
