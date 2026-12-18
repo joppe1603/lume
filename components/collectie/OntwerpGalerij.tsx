@@ -1,5 +1,6 @@
 'use client'
 
+import { campaignViews } from '@/lib/collectie/campaign'
 import { designViews, studioViews } from '@/lib/collectie/atelier'
 import {
   useRef,
@@ -43,7 +44,7 @@ function Picture({ view, thumb = false }: { view: View; thumb?: boolean }) {
     <span className="mc-image mc-printed" data-photo={view.studio ? 'studio' : 'ontwerp'}>
       <img
         src={view.src}
-        style={view.studio ? studioFraming(view.src) : undefined}
+        style={view.src.startsWith('/kassa/') ? {transform:'none',clipPath:'none',objectFit:'contain'} : view.studio ? studioFraming(view.src) : undefined}
         alt={thumb ? '' : view.alt}
         width={view.studio ? 1500 : 696}
         height={view.studio ? 1990 : 870}
@@ -61,11 +62,14 @@ type Gesture = { id: number; x: number; y: number; sx: number; sy: number }
 export default function OntwerpGalerij({ photo, name, label, inside, extra }: Props) {
   const product = [name, label].filter(Boolean).join(' · ')
   const studio = studioViews(photo, product)
-  const views: View[] = [
-    ...studio,
-    { src: photo, title: studio.length ? 'Ontwerp' : 'Verpakking', alt: 'MAUYI-verpakkingsontwerp voor ' + product },
-    ...designViews(photo, product, inside.length > 0),
-  ]
+  const campaign = studio.length ? campaignViews(photo, product) : []
+  const views: View[] = campaign.length
+    ? [studio[0], ...campaign, ...studio.slice(1)]
+    : [
+        ...studio,
+        { src: photo, title: studio.length ? 'Ontwerp' : 'Verpakking', alt: 'MAUYI-verpakkingsontwerp voor ' + product },
+        ...designViews(photo, product, inside.length > 0),
+      ]
   if (extra) views.splice(views[views.length - 1].title === 'Etiket' ? views.length - 1 : views.length, 0, extra)
   if (inside.length) views.push({ title: 'In de set', inside })
   const [active, setActive] = useState(0)

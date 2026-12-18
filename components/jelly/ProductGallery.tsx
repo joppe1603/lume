@@ -1,5 +1,6 @@
 'use client'
 
+import { campaignViews } from '@/lib/collectie/campaign'
 import Image from 'next/image'
 import { useRef, useState, useEffect, type MouseEvent, type KeyboardEvent, type TouchEvent } from 'react'
 import { Close, Zoom } from '@/components/mauyi/icons'
@@ -56,17 +57,23 @@ const milkView = {
 const creamView = { src: '/jelly/dagcreme.webp', label: 'Dagcrème', alt: 'De dagcrème van 50 ml met doosje' }
 
 type View = (typeof singleViews)[number]
-export default function ProductGallery({ photos }: { photos?: View[] } = {}) {
+export default function ProductGallery({ photos, campaign }: {
+  photos?: View[]
+  campaign?: { photo: string; product: string }
+} = {}) {
   const { duo, trio, extras, pack } = useOffer()
   const main = trio ? trioView : duo ? pairedViews[0] : singleViews[0]
   const standard = trio ? [trioView, ...pairedViews.slice(1)] : duo ? pairedViews : singleViews
-  const views =
+  const base =
     photos ??
     (extras === 'none'
       ? standard
       : extras === 'both'
         ? [pack === 'single' ? routineView : main, milkView, creamView, singleViews[0], singleViews[4]]
         : [main, extras === 'milk' ? milkView : creamView, singleViews[1], singleViews[3], singleViews[4]])
+  const source = photos ? campaign : { photo: '/ontwerpen/jelly-serum.webp', product: 'MAUYI Jelly Serum' }
+  const scenes = source ? campaignViews(source.photo, source.product) : []
+  const views = [base[0], ...scenes.map(({ src, title, alt }) => ({ src, label: title, alt })), ...base.slice(1)]
   const [active, setActive] = useState(0)
   const [zoomed, setZoomed] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -134,7 +141,7 @@ export default function ProductGallery({ photos }: { photos?: View[] } = {}) {
             aria-label={view.label}
             onClick={() => select(index)}
           >
-            <Image src={view.src} alt="" width={84} height={96} sizes="84px" />
+            <Image unoptimized={view.src.startsWith("/kassa/")} src={view.src} alt="" width={84} height={96} sizes="84px" />
           </button>
         ))}
       </div>
@@ -158,6 +165,7 @@ export default function ProductGallery({ photos }: { photos?: View[] } = {}) {
       >
         <Image
           key={current.src}
+          unoptimized={current.src.startsWith("/kassa/")}
           src={current.src}
           alt={current.alt}
           fill

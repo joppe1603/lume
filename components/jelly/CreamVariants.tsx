@@ -64,7 +64,14 @@ export default function CreamVariants({ variants, photos }: { variants: Bottle[]
         <span className="sr-only" aria-live="polite">
           {selected.label} · {caption(selected)}
         </span>
-        <ProductGallery key={selected.id} photos={selected.inSet ? [...photos] : designPhotos(selected)} />
+        <ProductGallery
+          key={selected.id}
+          photos={selected.inSet ? [...photos] : designPhotos(selected)}
+          campaign={selected.inSet || selected.id === mini ? {
+            photo: selected.inSet ? '/ontwerpen/dagcreme.webp' : selected.image,
+            product: 'MAUYI Dagcrème · ' + selected.label,
+          } : undefined}
+        />
       </div>
     </section>
   )

@@ -200,7 +200,13 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
       <main className={'companion-page companion-' + id}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <section className="product-view" aria-labelledby="companion-title">
-          <ProductGallery key={id + pack + offer.extras} photos={photos} />
+          <ProductGallery
+            key={id + pack + offer.extras}
+            photos={photos}
+            campaign={id === 'milk'
+              ? { photo: '/ontwerpen/reinigingsmelk.webp', product: 'MAUYI Reinigingsmelk' }
+              : { photo: '/ontwerpen/dagcreme.webp', product: 'MAUYI Dagcrème 50 ml' }}
+          />
           <ProductTargets />
           <div className="companion-info" id="set-info">
             <div className="companion-meta">
