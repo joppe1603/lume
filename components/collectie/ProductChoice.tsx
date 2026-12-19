@@ -111,7 +111,7 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
           <Image src={studioViews(photo, extra.name)[0]?.src || photo} alt="" width={68} height={84} sizes="(max-width: 540px) 50px, 64px" />
           <span><small>Past erbij</small><strong>{extra.name}</strong><span>{extra.size} · €{extra.price}</span></span>
         </a>
-        <button type="button" aria-pressed={selected} aria-label={extra.name + (selected ? ' verwijderen' : ' toevoegen')} onClick={() => setAdded(selected ? '' : id)}>
+        <button type="button" aria-pressed={selected} aria-label={(selected ? 'Verwijder ' : 'Voeg toe · ') + extra.name} onClick={() => setAdded(selected ? '' : id)}>
           {selected ? 'Verwijder' : 'Voeg toe'}
         </button>
         {selected && <input type="hidden" name="ma_add" value={id}/>}

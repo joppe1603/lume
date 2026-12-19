@@ -1,6 +1,7 @@
 .mf-flow{display:grid;grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,5.4vw,86px);align-items:center;scroll-margin-top:110px}
 .mf-art{overflow:hidden;position:relative;display:grid;align-content:center;aspect-ratio:1/1.055;background:#e8ebee}
-.mf-art>.mc-scene{width:106%;margin-left:-3%}
+.mf-art>.mf-scene{display:block;position:relative;overflow:hidden;width:106%;margin-left:-3%;aspect-ratio:1}
+.mf-scene>img{position:absolute;width:304%;height:304%;max-width:none;max-height:none}
 .mf-art>.mc-image{aspect-ratio:1/1.055}
 .mf-sheet{padding-block:20px;max-width:620px}
 .mf-head,.mf-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}

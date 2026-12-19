@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState, useRef, useEffect } from 'react'
-import { PackShot, Scene } from '@/components/collectie/Pack'
+import { PackShot } from '@/components/collectie/Pack'
 import type { Tree, Suggestion } from '@/lib/collectie/keuze'
 
 const images = [0, 3, 6, 5, 8, 2, 7]
@@ -15,6 +15,24 @@ const help = [
   'Kaarsen en geuren',
   'Een kleine toilettas',
 ]
+function FinderScene({ index }: { index: number }) {
+  // Match the advice sections’ 304% crop, with a discoverable image in the initial HTML.
+  return (
+    <span className="mf-scene" aria-hidden="true">
+      <img
+        src="/_next/image?url=%2Fcollectie%2Fritueel.webp&w=1200&q=75"
+        width={1200}
+        height={1200}
+        alt=""
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        style={{ left: (index % 3) * -102 + '%', top: Math.floor(index / 3) * -102 + '%' }}
+      />
+    </span>
+  )
+}
+
 function keyFor(option: Suggestion) {
   const variant = option.href.split('?variant=')[1]
   return option.slug + (variant ? '~' + variant : '')
@@ -104,7 +122,7 @@ export default function Finder({ tree }: { tree: Tree }) {
         {picked ? (
           <PackShot photo={picked.image} name={picked.name} eager />
         ) : (
-          <Scene index={group ? images[group.image] : 4} />
+          <FinderScene index={group ? images[group.image] : 4} />
         )}
       </div>
       <div className="mf-sheet">
