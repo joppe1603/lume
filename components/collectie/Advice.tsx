@@ -1,6 +1,7 @@
+import { hasOffer } from '@/lib/collectie/store'
 import { designFile } from '@/lib/collectie/beeld'
 import Link from 'next/link'
-import { type Product, productUrl, isInstalled, installed } from '@/lib/collectie'
+import { type Product, productUrl, installed } from '@/lib/collectie'
 import { editorialImage, guidance, detailLabel } from '@/lib/collectie/advies'
 import { PackShot, Scene } from './Pack'
 
@@ -19,11 +20,11 @@ export function Advice({ item }: { item: Product }) {
         <p className="mc-tip">{copy.tip}</p>
         {alt && (
           <Link className="mc-instead" href={productUrl(alt)} prefetch={false}>
-            <PackShot photo={installed[alt.slug]?.image ?? designFile(alt)} />
+            <PackShot photo={installed[alt.slug]?.image ?? designFile(alt, alt.options.find(o => !o.incomplete && hasOffer({ options: [o] }))?.id)} />
             <span>
               <strong>{alt.name}</strong>
               <span>{copy.difference}</span>
-              <small>{[detailLabel(alt), !isInstalled(alt) && 'Productgids'].filter(Boolean).join(' · ')}</small>
+              <small>{[detailLabel(alt), !hasOffer(alt) && 'Productgids'].filter(Boolean).join(' · ')}</small>
             </span>
             <span className="text-link">Bekijk</span>
           </Link>

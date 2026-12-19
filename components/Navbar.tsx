@@ -2,6 +2,7 @@ import { shopLinks, previews, bySlug, installed, collectionPreview } from '@/lib
 import { getAllPosts } from '@/lib/journal'
 import { jellySalesOpen } from '@/lib/jelly-service'
 import { directorySections } from '@/lib/site-directory'
+import { hasOffer } from '@/lib/collectie/store'
 import { productSearchPage } from '@/lib/page-search'
 import Navigation from './mauyi/Navigation'
 
@@ -32,7 +33,7 @@ export default async function Navbar() {
         { label: 'MAUYI Journal', path: '/journal' },
         ...previews
           .filter((p) => p.options.some((o) => !o.incomplete))
-          .map((p) => ({ ...productSearchPage(p), label: p.name + ' · Productgids' })),
+          .map((p) => ({ ...productSearchPage(p), label: hasOffer(p) ? p.name : p.name + ' · Productgids' })),
         ...articles,
       ]}
     />

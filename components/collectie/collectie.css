@@ -182,7 +182,7 @@
 .mc-page .mc-shop-title .action,.mc-page .mc-depts .mc-mood,.mc-page .mc-product .mc-image,.mc-page .mc-filter :is(input,select) {border-radius:2px}
 .mc-page .mc-depts a>span:last-child {font:400 clamp(22px,2vw,36px)/1.2 var(--display)}
 @media(min-width:901px){
- .mc-page .mc-depts {grid-template-columns:repeat(5,minmax(0,1fr))}
+ .mc-page .mc-depts:has(>a:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
  .mc-page .mc-depts a {overflow:hidden}
  .mc-page .mc-depts .mc-mood {clip-path:inset(16% 0);margin-block:-16%}
 }

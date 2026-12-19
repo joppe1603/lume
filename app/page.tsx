@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
 import { SavedOnReturn } from '@/components/jelly/KeepChoice'
 import { Frame } from '@/components/jelly/Frame'
-import { Mood, ProductCard } from '@/components/collectie/Collection'
+import { shelves } from '@/lib/collectie/themas'
+import { Mood, ProductCard, ThemaLinks } from '@/components/collectie/Collection'
 import { collectionPreview, groupUrl, productLinks, guideList } from '@/lib/collectie'
 import Hero from '@/components/Hero'
 import RoutineShelf from '@/components/collectie/RoutineShelf'
@@ -12,8 +13,8 @@ import './etalage.css'
 
 export const metadata = pageMetadata(
   '/',
-  'MAUYI | Verzorging voor huid en haar, make-up en cadeaus',
-  'Ontdek de verzorging van MAUYI voor je gezicht, haar en lichaam. Vergelijk texturen, kleuren en formaten en kies de stappen die jij wilt gebruiken.',
+  'MAUYI | Huidverzorging, haarverzorging en make-up',
+  'Shop verzorging voor gezicht, haar en lichaam, van serum tot krullenshampoo. Vergelijk formules en kies je make-uptint. Gratis bezorging in Nederland.',
   '/merk/kust.webp',
 )
 
@@ -65,6 +66,7 @@ export default function Home() {
                 </Link>
               ))}
             </nav>
+            <ThemaLinks name="Verzorging vergelijken" items={shelves.filter(s => ['serums','gezichtscremes','reiniging','shampoo','conditioners','bodycreme-en-olie'].includes(s.slug))} />
           </section>
         )}
         <RoutineShelf tabs={tabs.map(({ slugs, ...tab }) => tab)}>

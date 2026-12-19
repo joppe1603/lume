@@ -77,8 +77,8 @@ export const groups: Group[] = [
   {
     slug: 'sets',
     name: 'Cadeaus',
-    title: 'Cadeaus en sets',
-    intro: 'Een hele wasdag in één doos of een avond voor jezelf.',
+    title: 'Cadeaugids',
+    intro: 'Bekijk combinaties voor huid, haar en bad. Deze sets zijn nog niet als geheel te bestellen. Je kunt de losse producten per set bekijken.',
     photo: 4,
     picks: ['krullen-set', 'hydratatie-set', 'bruisballen-trio', 'warm-spices-set'],
   },

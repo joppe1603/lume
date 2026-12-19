@@ -1,5 +1,5 @@
-import { packPhotos } from '@/lib/merchant-feed'
 import { editorialProducts } from '@/lib/collectie/advies'
+import { shelves } from '@/lib/collectie/themas'
 import { productUrl } from '@/lib/collectie'
 import type { MetadataRoute } from 'next'
 import { directorySections, publishedArticleLinks } from '@/lib/site-directory'
@@ -12,15 +12,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     pages.filter((page) => page.index !== false).map((page) => page.path),
   )
   const articles = await publishedArticleLinks()
-  // Fixed release date of the labelled photo URLs and merchant schema.
-  // Never emit today's date on rebuilds or touch editorial-only pages.
-  const updatedProducts = new Set(editorialProducts
-    .filter((p) => p.options.some((option) => packPhotos(p, option).length > 0))
-    .map(productUrl))
+  // A fixed publishing date for the revised cards, category links and comparisons.
+  // Keep the Journal's editorial dates, and never advance dates during a rebuild.
+  const updated = new Set([
+    '/', '/shop', '/sitemap', '/journal', ...shelves.map(s => s.path),
+    ...paths.filter(p => p.startsWith('/shop/')),
+    ...editorialProducts.map(productUrl),
+    '/products/jelly-serum', '/products/reinigingsmelk', '/products/dagcreme',
+  ])
   return [
     ...Array.from(new Set([...paths, ...editorialProducts.map(productUrl), '/journal', '/sitemap'])).map((path) => ({
       url: new URL(path, SITE_URL).href,
-      ...(updatedProducts.has(path) && { lastModified: '2026-12-19' }),
+      ...(updated.has(path) && { lastModified: '2026-12-19' }),
     })),
     ...articles.map((post) => ({
       url: `${SITE_URL}/journal/${encodeURIComponent(post.slug)}`,

@@ -18,9 +18,9 @@ export const revalidate = 900
 export default async function SitemapPage() {
   const articles = await publishedArticleLinks()
   const groups = [
-    ...directorySections.slice(0, 2),
+    ...directorySections.slice(0, 3),
     ...catalogueSections,
-    ...directorySections.slice(2),
+    ...directorySections.slice(3),
     {
       title: 'MAUYI Journal',
       pages: [

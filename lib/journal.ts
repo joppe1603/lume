@@ -9,6 +9,7 @@ export type JournalPost = {
   updatedISO?: string
   sources?: { label: string; url: string }[]
   image: string
+  imageAlt: string
   body: Section[]
   seo: { title: string; description: string }
   featured?: boolean
@@ -30,9 +31,10 @@ const POSTS: JournalPost[] = [
     dateISO: '2026-06-01',
     category: 'Ingrediënten',
     image: '/journal-serum.jpg',
+    imageAlt: 'Bruin pipetflesje op een vierkant blok natuursteen naast een gedroogde grasspriet',
     excerpt:
-      'Op het doosje staat soms “plantaardig alternatief voor retinol”. Wat zegt het onderzoek dat de twee ingrediënten rechtstreeks vergeleek?',
-    updatedISO: '2026-12-15',
+      'Wat gebeurt er als je een crème met bakuchiol vergelijkt met een crème met retinol? In een onderzoek met 44 mensen bleek zelfs het aantal keren smeren te verschillen.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -101,21 +103,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Bakuchiol of retinol? Wat is het verschil?',
+      title: 'Bakuchiol vs. retinol in één onderzoek vergeleken',
       description:
-        'Op het doosje staat soms “plantaardig alternatief voor retinol”. Wat zegt het onderzoek dat de twee ingrediënten rechtstreeks vergeleek?',
+        'Twee crèmes, 44 deelnemers en twaalf weken smeren. Hoe verschilden gebruik en verdraagbaarheid in het onderzoek naar bakuchiol en retinol?',
     },
   },
   {
     slug: 'waarom-minder-beter-werkt',
-    title: 'Welke producten pak je elke ochtend?',
+    title: 'Hoe maak je je huidverzorging eenvoudiger?',
     date: 'Mei 2026',
     dateISO: '2026-05-15',
     category: 'Routine',
     image: '/journal-minder-beter.jpg',
+    imageAlt: 'Witte pompflacon op licht gemarmerde steen',
     excerpt:
-      'Leg de flacons die je gisteren hebt gebruikt eens naast elkaar. Een korte inventarisatie kan je meer vertellen dan de belofte op een nieuw potje.',
-    updatedISO: '2026-12-15',
+      'Leg je reiniger, crème en zonnebrand op een rij. Kijk daarna welke extra stap je zou missen als je de rest van de week met alleen die drie producten op pad ging.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -184,21 +187,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Welke producten pak je elke ochtend?',
+      title: 'Een simpele skincare routine in drie stappen',
       description:
-        'Leg de flacons die je gisteren hebt gebruikt eens naast elkaar. Een korte inventarisatie kan je meer vertellen dan de belofte op een nieuw potje.',
+        'Welke huidverzorging gebruik je echt? Loop je flacons langs, herken dubbele ingrediënten en houd een korte routine over voor drukke ochtenden.',
     },
   },
   {
     slug: 'retinol-beginners-gids',
-    title: 'Retinol voor beginners',
+    title: 'Hoe begin je met retinol?',
     date: 'April 2026',
     dateISO: '2026-04-10',
     category: 'Ingrediënten',
-    image: '/journal-retinol-gids.jpg',
+    image: '/jelly/druppel.webp',
+    imageAlt: 'Heldere druppel aan het uiteinde van een pipet boven een vingertop',
     excerpt:
-      'Wat betekent retinol op een etiket, wanneer gebruik je het en wanneer kun je beter eerst advies vragen?',
-    updatedISO: '2026-12-15',
+      'Begin ’s avonds, bouw rustig op en volg de aanwijzingen op je eigen verpakking. De juiste frequentie hangt af van de formule en hoe je huid erop reageert.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -271,21 +275,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Retinol voor beginners',
+      title: 'Retinol voor beginners in je avondroutine',
       description:
-        'Wat betekent retinol op een etiket, wanneer gebruik je het en wanneer kun je beter eerst advies vragen?',
+        'Hoe vaak gebruik je retinol als beginner? Lees hoe je het etiket gebruikt, waarom je rustig opbouwt en wat je doet als je huid reageert.',
     },
   },
   {
     slug: 'huidbarriere-herstellen',
-    title: 'Hoe verzorg je de huidbarrière bij een droge huid?',
+    title: 'Hoe help je je huidbarrière herstellen?',
     date: 'Mei 2026',
     dateISO: '2026-05-20',
     category: 'Huidverzorging',
     image: '/journal-barriere.jpg',
+    imageAlt: 'Detail van een wang in zacht zijlicht',
     excerpt:
-      'Trekt je huid na het wassen? Lees wat je huidbarrière doet, hoe je mild reinigt, waar je op let bij een crème en wanneer je de huisarts belt.',
-    updatedISO: '2026-12-15',
+      'Begin bij het wassen. Gebruik lauw water, dep je gezicht droog en smeer een crème zonder parfum die je goed verdraagt. Ook de tijd die je onder de douche staat telt mee.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -351,21 +356,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Hoe verzorg je de huidbarrière bij een droge huid?',
+      title: 'Huidbarrière herstellen bij een droge huid',
       description:
-        'Trekt je huid na het wassen? Lees wat je huidbarrière doet, hoe je mild reinigt, waar je op let bij een crème en wanneer je de huisarts belt.',
+        'Trekt je huid na het wassen? Lees hoe je milder reinigt, een crème zonder parfum herkent en wanneer je een droge huid met je huisarts bespreekt.',
     },
   },
   {
     slug: 'niacinamide-serum-gids',
-    title: 'Wat doet niacinamide in je serum?',
+    title: 'Wat doet een serum met niacinamide?',
     date: 'Juni 2026',
     dateISO: '2026-06-01',
     category: 'Ingrediënten',
     image: '/journal-niacinamide.jpg',
+    imageAlt: 'Doorzichtige pipetflacon in koelblauw licht',
     excerpt:
-      'Niacinamide zit in serums, maar ook in veel gezichtscrèmes. Zo herken je het op de verpakking en bepaal je of een extra flacon iets toevoegt.',
-    updatedISO: '2026-12-15',
+      'Een hoog percentage valt op aan de voorkant van een flesje. Op de achterkant van je dagcrème kun je ontdekken dat je niacinamide al elke ochtend gebruikt.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -429,21 +435,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Wat doet niacinamide in je serum?',
+      title: 'Wat zegt het percentage niacinamide in een serum?',
       description:
-        'Niacinamide zit in serums, maar ook in veel gezichtscrèmes. Zo herken je het op de verpakking en bepaal je of een extra flacon iets toevoegt.',
+        'Niacinamide staat ook wel bekend als vitamine B3. Bekijk wat het in je serum doet, wat een percentage zegt en of het al in je crème zit.',
     },
   },
   {
     slug: 'vitamine-c-serum-gids',
-    title: 'Vitamine C in je ochtendroutine',
+    title: 'Wat doet een vitamine C-serum voor je huid?',
     date: 'Juni 2026',
     dateISO: '2026-06-05',
     category: 'Ingrediënten',
     image: '/journal-vitaminec.jpg',
+    imageAlt: 'Pipet met goudkleurig serum naast een halve citroen',
     excerpt:
-      'Waar laat je een vitamine C-serum tussen je reiniger, crème en zonnebrand? En wat als de inhoud plotseling donkerder wordt?',
-    updatedISO: '2026-12-15',
+      'Vitamine C is een antioxidant. Kies je voor een serum in de ochtend, dan komt het meestal na het reinigen en vóór je crème en zonnebrand.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -477,7 +484,7 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content:
-          'Reinig je gezicht en volg de aanwijzingen op het serum. Gebruik daarna je gezichtscrème en sluit overdag af met zonbescherming. Je hebt daarnaast ook zonbescherming nodig.',
+          'Reinig je gezicht en volg de aanwijzingen op het serum. Gebruik daarna je gezichtscrème en sluit overdag af met zonbescherming.',
       },
       {
         type: 'p',
@@ -513,21 +520,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Vitamine C in je ochtendroutine',
+      title: 'Wat doet vitamine C-serum en wanneer gebruik je het?',
       description:
-        'Waar laat je een vitamine C-serum tussen je reiniger, crème en zonnebrand? En wat als de inhoud plotseling donkerder wordt?',
+        'Waar past vitamine C-serum in je ochtendroutine? Lees over antioxidanten, de volgorde met crème en SPF en wat je doet als het serum verkleurt.',
     },
   },
   {
     slug: 'hyaluronzuur-serum-gids',
-    title: 'Hyaluronzuur in een serum of in je crème?',
+    title: 'Wat doet een serum met hyaluronzuur?',
     date: 'Juni 2026',
     dateISO: '2026-06-08',
     category: 'Ingrediënten',
     image: '/jelly/gel.webp',
+    imageAlt: 'Transparante gel met ronde luchtbelletjes tegen een blauwe achtergrond',
     excerpt:
-      'Hyaluronzuur helpt vocht vast te houden. Zit het al in je crème? Check je ingrediëntenlijst en lees wanneer je een serum onder je crème gebruikt.',
-    updatedISO: '2026-12-15',
+      'Hyaluronzuur bindt water. Een dun serum gebruik je meestal vóór je crème. Staat er al Sodium Hyaluronate op je potje? Dan kun je die extra stap vaak overslaan.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -542,7 +550,7 @@ const POSTS: JournalPost[] = [
     body: [
       {
         type: 'h2',
-        content: 'Wat doet een serum met hyaluronzuur?',
+        content: 'Hoe houdt hyaluronzuur vocht vast?',
       },
       {
         type: 'p',
@@ -618,22 +626,23 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Hyaluronzuur in serum of crème? Check je etiket',
+      title: 'Hoe gebruik je een serum met hyaluronzuur?',
       description:
-        'Hyaluronzuur helpt vocht vast te houden. Zit het al in je crème? Check je ingrediëntenlijst en lees wanneer je een serum onder je crème gebruikt.',
+        'Een serum met hyaluronzuur bindt vocht. Herken drie namen op het etiket en ontdek wanneer een losse gel iets toevoegt aan je gezichtscrème.',
     },
     featured: true,
   },
   {
     slug: 'huidverzorging-routine-ochtend-avond',
-    title: 'Dagelijkse gezichtsverzorging voor ochtend en avond',
+    title: 'Je skincare routine in de ochtend en avond',
     date: 'Juni 2026',
     dateISO: '2026-06-10',
     category: 'Routine',
     image: '/jelly/aanbrengen.webp',
+    imageAlt: 'Vrouw brengt met twee vingertoppen verzorging aan op haar wang',
     excerpt:
-      'Na het reinigen komt je serum, dan je crème en overdag je zonbescherming. Bekijk de volgorde voor ochtend en avond en bewaar je eigen routinekaart.',
-    updatedISO: '2026-12-15',
+      '’s Ochtends eindig je met zonnebrand vóór je make-up. ’s Avonds begin je met het verwijderen van beide. Dit zijn de stappen die je ertussen kunt zetten.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -723,21 +732,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Dagelijkse gezichtsverzorging voor ochtend en avond',
+      title: 'Skincare routine voor ochtend en avond in stappen',
       description:
-        'Na het reinigen komt je serum, dan je crème en overdag je zonbescherming. Bekijk de volgorde voor ochtend en avond en bewaar je eigen routinekaart.',
+        'Welke stappen horen bij de ochtend en wat doe je ’s avonds anders? Twee korte routines met reiniging, serum, crème, zonnebrand en make-up.',
     },
   },
   {
     slug: 'retinol-niacinamide-samen-gebruiken',
-    title: 'Kun je retinol en niacinamide samen gebruiken?',
+    title: 'Kun je niacinamide en retinol samen gebruiken?',
     date: 'Juni 2026',
     dateISO: '2026-06-14',
     category: 'Ingrediënten',
     image: '/journal-retinol-niacinamide.jpg',
+    imageAlt: 'Witte pompflacon en pipetflesje naast elkaar op travertijn',
     excerpt:
-      'Het ene ingrediënt staat op je nachtcrème, het andere op een serum. Zo bepaal je of ze al in je routine zitten en hoe je de stappen overzichtelijk houdt.',
-    updatedISO: '2026-12-15',
+      'Je kunt de producten over de dag verdelen. Gebruik bijvoorbeeld niacinamide in de ochtend en retinol in de avond. Lees eerst de aanwijzingen van beide producten.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -811,21 +821,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Kun je retinol en niacinamide samen gebruiken?',
+      title: 'Welke volgorde kies je voor niacinamide en retinol?',
       description:
-        'Het ene ingrediënt staat op je nachtcrème, het andere op een serum. Zo bepaal je of ze al in je routine zitten en hoe je de stappen overzichtelijk houdt.',
+        'Niacinamide in de ochtend en retinol in de avond? Bekijk een voorbeeld en controleer of je crème al een van beide ingrediënten bevat.',
     },
   },
   {
     slug: 'pigmentvlekken-verminderen-serum',
-    title: 'Wat kun je doen aan een donkere vlek na een puistje?',
+    title: 'Hoe ontstaat een donkere vlek na een puistje?',
     date: 'Juni 2026',
     dateISO: '2026-06-16',
     category: 'Huidverzorging',
     image: '/journal-pigmentvlekken.jpg',
+    imageAlt: 'Zonlicht valt schuin over een wang en de neusbrug',
     excerpt:
-      'Soms is het puistje weg en blijft de kleur nog lang zichtbaar. Waar komt zo’n vlak plekje vandaan en wanneer laat je het beoordelen?',
-    updatedISO: '2026-12-15',
+      'De huid kan na een ontsteking donkerder blijven. Let op de kleur én op het oppervlak van de plek. Bij twijfel kan je huisarts meekijken.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -903,21 +914,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Wat kun je doen aan een donkere vlek na een puistje?',
+      title: 'Wat kun je doen aan pigmentvlekken na puistjes?',
       description:
-        'Soms is het puistje weg en blijft de kleur nog lang zichtbaar. Waar komt zo’n vlak plekje vandaan en wanneer laat je het beoordelen?',
+        'Een puistje is weg, maar de verkleuring blijft. Lees hoe zo’n pigmentvlek ontstaat en wanneer je een plekje aan je huisarts laat zien.',
     },
   },
   {
     slug: 'retinol-bijwerkingen-gevoelige-huid',
-    title: 'Een gevoelige huid en retinol',
+    title: 'Je huid reageert op retinol. Wat nu?',
     date: 'Juni 2026',
     dateISO: '2026-06-18',
     category: 'Huidverzorging',
     image: '/journal-retinol-bijwerkingen.jpg',
+    imageAlt: 'Witte tulp op licht linnen tegen een roze achtergrond',
     excerpt:
-      'Een strakke huid na het wassen, schilfers bij je neus of een branderig gevoel. Wat doe je als dat begint na een nieuw retinolproduct?',
-    updatedISO: '2026-12-15',
+      'Een prikkend gevoel zegt weinig over het effect van retinol. Kijk terug naar de veranderingen in je routine en houd de verpakking bij de hand als je advies vraagt.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -986,21 +998,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Een gevoelige huid en retinol',
+      title: 'Bijwerkingen van retinol bij een gevoelige huid',
       description:
-        'Een strakke huid na het wassen, schilfers bij je neus of een branderig gevoel. Wat doe je als dat begint na een nieuw retinolproduct?',
+        'Droogte, roodheid of schilfers na retinol? Ga na wat er in je routine veranderde en lees wanneer je beter advies kunt vragen.',
     },
   },
   {
     slug: 'porieen-verkleinen-tips',
-    title: 'Waarom vallen je poriën soms meer op?',
+    title: 'Kun je je poriën verkleinen?',
     date: 'Juni 2026',
     dateISO: '2026-06-12',
     category: 'Huidverzorging',
     image: '/journal-porieen.jpg',
+    imageAlt: 'De huid van neus en wang van dichtbij, naast de bovenlip',
     excerpt:
-      'Je kijkt in de badkamerspiegel en ineens zie je vooral de poriën naast je neus. Licht, talg en de manier waarop je reinigt spelen allemaal mee.',
-    updatedISO: '2026-12-15',
+      'Hoe zichtbaar je poriën zijn, kan per dag verschillen. Een glimmende neus onder een felle badkamerlamp valt bijvoorbeeld extra op. Hard scrubben kan je huid irriteren.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -1064,21 +1077,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Waarom vallen je poriën soms meer op?',
+      title: 'Kun je poriën verkleinen of minder laten opvallen?',
       description:
-        'Je kijkt in de badkamerspiegel en ineens zie je vooral de poriën naast je neus. Licht, talg en de manier waarop je reinigt spelen allemaal mee.',
+        'Waarom lijken poriën op je neus soms groter? Lees wat talg, reinigen en de keuze van je gezichtscrème met zichtbare poriën te maken hebben.',
     },
   },
   {
     slug: 'skincare-routine-volgorde',
-    title: 'In welke volgorde gebruik je je huidverzorging?',
+    title: 'In welke volgorde breng je huidverzorging aan?',
     date: 'Juni 2026',
     dateISO: '2026-06-02',
     category: 'Routine',
     image: '/journal-skincare-volgorde.jpg',
+    imageAlt: 'Een pompflacon, potje en klein flesje op een lichte rand',
     excerpt:
-      'Van de producten op een volle badkamerplank heb je er op één moment vaak maar een paar nodig. Zo bepaal je welke eerst komt.',
-    updatedISO: '2026-12-15',
+      'Een dun, hydraterend serum komt meestal na je reiniger en vóór je crème. Gebruik je overdag zonnebrand, breng die dan als laatste aan vóór je make-up.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -1151,21 +1165,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'In welke volgorde gebruik je je huidverzorging?',
+      title: 'Skincare volgorde van serum tot crème en SPF',
       description:
-        'Van de producten op een volle badkamerplank heb je er op één moment vaak maar een paar nodig. Zo bepaal je welke eerst komt.',
+        'Eerst serum, crème of SPF? Zet je huidverzorging in de juiste volgorde en lees wat je kunt proberen als de laagjes onder je make-up gaan rollen.',
     },
   },
   {
     slug: 'collageen-stimuleren-huid',
-    title: 'Collageen en je huid',
+    title: 'Kun je met crème de aanmaak van collageen stimuleren?',
     date: 'Juni 2026',
     dateISO: '2026-06-02',
     category: 'Ingrediënten',
     image: '/journal-collageen.jpg',
+    imageAlt: 'Weerkaatsing van daglicht op een jukbeen',
     excerpt:
-      'Een crème kan je huid direct soepeler laten aanvoelen. Kun je daar ook uit afleiden dat je huid meer collageen aanmaakt?',
-    updatedISO: '2026-12-15',
+      'Een crème kan je huid soepel laten aanvoelen. Of je huid meer collageen aanmaakt, kun je in de spiegel niet zien. Daarvoor maakt het uit wat onderzoekers precies hebben gemeten.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -1233,21 +1248,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Collageen en je huid',
+      title: 'Kun je met crème de aanmaak van collageen stimuleren?',
       description:
-        'Een crème kan je huid direct soepeler laten aanvoelen. Kun je daar ook uit afleiden dat je huid meer collageen aanmaakt?',
+        'Je huid voelt na het smeren gladder aan. Wat zegt dat over collageen? Zo beoordeel je de onderbouwing van een claim op een crème.',
     },
   },
   {
     slug: 'niacinamide-gevoelige-huid',
-    title: 'Niacinamide als je huid snel reageert',
+    title: 'Niacinamide proberen bij een gevoelige huid',
     date: 'Juni 2026',
     dateISO: '2026-06-03',
     category: 'Huidverzorging',
     image: '/journal-niacinamide-gevoelige-huid.jpg',
+    imageAlt: 'Bruin pipetflesje tussen plooien van een beige doek',
     excerpt:
-      'Je leest dat niacinamide veel wordt gebruikt bij een gevoelige huid. Hoe kies je dan tussen een crème en een serum?',
-    updatedISO: '2026-12-15',
+      'Pak eerst de crème die je al goed verdraagt. Staat er Niacinamide tussen de ingrediënten? Dan gebruik je deze vorm van vitamine B3 misschien al langer dan je denkt.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -1312,21 +1328,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Niacinamide als je huid snel reageert',
+      title: 'Hoe probeer je niacinamide bij een gevoelige huid?',
       description:
-        'Je leest dat niacinamide veel wordt gebruikt bij een gevoelige huid. Hoe kies je dan tussen een crème en een serum?',
+        'Reageert je huid snel op nieuwe producten? Controleer je huidige crème op niacinamide en lees hoe je voorzichtig een nieuwe formule probeert.',
     },
   },
   {
     slug: 'bakuchiol-zwangerschap',
-    title: 'Bakuchiol tijdens de zwangerschap',
+    title: 'Kun je bakuchiol gebruiken als je zwanger bent?',
     date: 'Juni 2026',
     dateISO: '2026-06-04',
     category: 'Ingrediënten',
     image: '/journal-bakuchiol-zwangerschap.jpg',
+    imageAlt: 'Amberkleurig pipetflesje naast droogbloemen',
     excerpt:
-      'Een onderzoek naar fijne lijntjes geeft geen uitsluitsel over gebruik tijdens een zwangerschap. Zo kijk je naar de informatie op de verpakking.',
-    updatedISO: '2026-12-15',
+      'Er is te weinig onderzoek om te zeggen dat bakuchiol veilig is tijdens de zwangerschap. Bespreek de ingrediënten van je product met je arts, verloskundige of apotheker.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -1382,21 +1399,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Bakuchiol tijdens de zwangerschap',
+      title: 'Is bakuchiol veilig tijdens de zwangerschap?',
       description:
-        'Een onderzoek naar fijne lijntjes geeft geen uitsluitsel over gebruik tijdens een zwangerschap. Zo kijk je naar de informatie op de verpakking.',
+        'Er is weinig onderzoek naar bakuchiol tijdens de zwangerschap. Lees welke vragen je over je eigen product kunt bespreken met je zorgverlener.',
     },
   },
   {
     slug: 'wat-is-bakuchiol',
-    title: 'Wat is bakuchiol?',
+    title: 'Wat is bakuchiol en waarom zit het in een serum?',
     date: 'Juni 2026',
     dateISO: '2026-06-05',
     category: 'Ingrediënten',
     image: '/journal-wat-is-bakuchiol.jpg',
+    imageAlt: 'Crème en goudkleurige vloeistof naast rode bessen en blaadjes',
     excerpt:
-      'Je ziet de naam vaak naast retinol opduiken. Waar komt bakuchiol vandaan en wat vertelt de ingrediëntenlijst je over de formule die je koopt?',
-    updatedISO: '2026-12-15',
+      'Bakuchiol is een plantaardig ingrediënt dat je in serums en crèmes tegenkomt. Je herkent het aan de naam Bakuchiol in de ingrediëntenlijst.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -1465,21 +1483,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Wat is bakuchiol?',
+      title: 'Wat is bakuchiol en hoe herken je het in een serum?',
       description:
-        'Je ziet de naam vaak naast retinol opduiken. Waar komt bakuchiol vandaan en wat vertelt de ingrediëntenlijst je over de formule die je koopt?',
+        'Bakuchiol komt uit de babchi-plant. Lees hoe je het op een etiket vindt en waar je bij de keuze tussen een crème en een serum op let.',
     },
   },
   {
     slug: 'acne-littekens-verminderen',
-    title: 'Is het een acnelitteken of een vlekje?',
+    title: 'Kunnen littekens van acne verdwijnen?',
     date: 'Juni 2026',
     dateISO: '2026-06-02',
     category: 'Huidverzorging',
     image: '/journal-acne-littekens.jpg',
+    imageAlt: 'Wang, neus en lippen in zijaanzicht',
     excerpt:
-      'Na acne kan een vlakke verkleuring of een putje achterblijven. Lees wat dat verschil betekent, wat een serum kan doen en wanneer je advies vraagt.',
-    updatedISO: '2026-12-15',
+      'Een vlakke verkleuring kan na verloop van tijd vervagen. Bij een putje of verdikking is het oppervlak van de huid veranderd. Een arts kan beoordelen welke mogelijkheden er zijn.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -1552,21 +1571,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Acnelittekens of vlekjes na acne? Zo zie je het verschil',
+      title: 'Kunnen littekens van acne verdwijnen?',
       description:
-        'Na acne kan een vlakke verkleuring of een putje achterblijven. Lees wat dat verschil betekent, wat een serum kan doen en wanneer je advies vraagt.',
+        'Een vlak vlekje na acne kan vervagen. Wat is het verschil met een putje of een verdikking? Lees wanneer het zinvol is je huisarts te raadplegen.',
     },
   },
   {
     slug: 'zonnebescherming-skincare-routine',
-    title: 'Waar hoort zonnebrand in je routine?',
+    title: 'Zonnebrand voor of na je dagcrème?',
     date: 'Juni 2026',
     dateISO: '2026-06-15',
     category: 'Routine',
-    image: '/journal-spf-routine.jpg',
+    image: '/journal-barrier.jpg',
+    imageAlt: 'Vingertop bij een toefje witte crème op de huid',
     excerpt:
-      'Je serum is ingetrokken, je crème zit erop. Dan komt de zonbescherming, nog vóór je eventuele make-up.',
-    updatedISO: '2026-12-15',
+      'Gebruik een aparte zonnebrand na je dagcrème. Breng je make-up daarna aan, zodat je de zonnebrand als een gelijkmatige laag kunt verdelen.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -1635,21 +1655,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Waar hoort zonnebrand in je routine?',
+      title: 'SPF voor of na dagcrème? De volgorde met make-up',
       description:
-        'Je serum is ingetrokken, je crème zit erop. Dan komt de zonbescherming, nog vóór je eventuele make-up.',
+        'Breng zonnebrand na je dagcrème en voor je make-up aan. Lees welke plekken je gemakkelijk overslaat en wanneer je opnieuw smeert.',
     },
   },
   {
     slug: 'droge-huid-routine-verzorging',
-    title: 'Een dagelijkse routine voor een droge huid',
+    title: 'Welke verzorging past bij een droge huid?',
     date: 'Juni 2026',
     dateISO: '2026-06-16',
     category: 'Routine',
     image: '/journal-droge-huid.jpg',
+    imageAlt: 'Een veeg witte crème op de huid',
     excerpt:
-      'Soms begint een prettigere routine al bij het dichtdraaien van de warme kraan. Zo kies je een reiniger en crème voor een huid die snel droog aanvoelt.',
-    updatedISO: '2026-12-15',
+      'Zet je crème naast de wastafel, zodat je hem meteen na het wassen kunt aanbrengen. Kijk daarna hoe je huid aanvoelt voor je een extra product toevoegt.',
+    updatedISO: '2026-12-19',
     readTime: '2 min',
     sources: [
       {
@@ -1731,9 +1752,9 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Een dagelijkse routine voor een droge huid',
+      title: 'Skincare voor een droge huid in eenvoudige stappen',
       description:
-        'Soms begint een prettigere routine al bij het dichtdraaien van de warme kraan. Zo kies je een reiniger en crème voor een huid die snel droog aanvoelt.',
+        'Een korte routine voor de droge huid. Lees hoe je wast, wanneer je crème aanbrengt en hoe je bepaalt of je nog een serum wilt gebruiken.',
     },
   },
 ]

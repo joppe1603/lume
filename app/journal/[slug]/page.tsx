@@ -101,7 +101,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         publishedTime: post.dateISO,
         modifiedTime: post.updatedISO ?? post.dateISO,
         authors: ['MAUYI'],
-        images: [{ url: `${BASE_URL}${post.image}`, width: 1200, alt: post.title }],
+        images: [{ url: `${BASE_URL}${post.image}`, alt: post.imageAlt }],
       },
       twitter: {
         card: 'summary_large_image',
@@ -193,7 +193,34 @@ function renderSection(section: Section, i: number) {
   }
 }
 
+// Curated reading order for the published guides. CMS articles can fall back to topic matching.
+const nextReads: Record<string, string[]> = {
+  'bakuchiol-vs-retinol': ['retinol-beginners-gids', 'retinol-niacinamide-samen-gebruiken', 'bakuchiol-zwangerschap'],
+  'waarom-minder-beter-werkt': ['huidverzorging-routine-ochtend-avond', 'skincare-routine-volgorde', 'droge-huid-routine-verzorging'],
+  'retinol-beginners-gids': ['retinol-bijwerkingen-gevoelige-huid', 'retinol-niacinamide-samen-gebruiken', 'bakuchiol-vs-retinol'],
+  'huidbarriere-herstellen': ['porieen-verkleinen-tips', 'niacinamide-gevoelige-huid', 'waarom-minder-beter-werkt'],
+  'niacinamide-serum-gids': ['niacinamide-gevoelige-huid', 'retinol-niacinamide-samen-gebruiken', 'hyaluronzuur-serum-gids'],
+  'vitamine-c-serum-gids': ['pigmentvlekken-verminderen-serum', 'zonnebescherming-skincare-routine', 'skincare-routine-volgorde'],
+  'hyaluronzuur-serum-gids': ['skincare-routine-volgorde', 'droge-huid-routine-verzorging', 'niacinamide-serum-gids'],
+  'huidverzorging-routine-ochtend-avond': ['skincare-routine-volgorde', 'zonnebescherming-skincare-routine', 'waarom-minder-beter-werkt'],
+  'retinol-niacinamide-samen-gebruiken': ['retinol-beginners-gids', 'niacinamide-serum-gids', 'retinol-bijwerkingen-gevoelige-huid'],
+  'pigmentvlekken-verminderen-serum': ['vitamine-c-serum-gids', 'zonnebescherming-skincare-routine', 'porieen-verkleinen-tips'],
+  'retinol-bijwerkingen-gevoelige-huid': ['retinol-beginners-gids', 'retinol-niacinamide-samen-gebruiken', 'droge-huid-routine-verzorging'],
+  'porieen-verkleinen-tips': ['niacinamide-serum-gids', 'niacinamide-gevoelige-huid', 'acne-littekens-verminderen'],
+  'skincare-routine-volgorde': ['huidverzorging-routine-ochtend-avond', 'hyaluronzuur-serum-gids', 'vitamine-c-serum-gids'],
+  'collageen-stimuleren-huid': ['bakuchiol-vs-retinol', 'retinol-beginners-gids', 'zonnebescherming-skincare-routine'],
+  'niacinamide-gevoelige-huid': ['huidbarriere-herstellen', 'droge-huid-routine-verzorging', 'waarom-minder-beter-werkt'],
+  'bakuchiol-zwangerschap': ['bakuchiol-vs-retinol', 'waarom-minder-beter-werkt', 'huidbarriere-herstellen'],
+  'wat-is-bakuchiol': ['bakuchiol-zwangerschap', 'retinol-beginners-gids', 'collageen-stimuleren-huid'],
+  'acne-littekens-verminderen': ['porieen-verkleinen-tips', 'huidbarriere-herstellen', 'waarom-minder-beter-werkt'],
+  'zonnebescherming-skincare-routine': ['vitamine-c-serum-gids', 'huidverzorging-routine-ochtend-avond', 'pigmentvlekken-verminderen-serum'],
+  'droge-huid-routine-verzorging': ['huidbarriere-herstellen', 'hyaluronzuur-serum-gids', 'huidverzorging-routine-ochtend-avond'],
+}
+
 function getRelatedPosts(currentSlug: string, currentCategory: string) {
+  const links = Object.hasOwn(nextReads, currentSlug) ? nextReads[currentSlug] : []
+  const curated = links.map(getPost).filter((post) => post !== undefined).filter((post) => post.slug !== currentSlug)
+  if (curated.length === 3) return curated
   const all = getAllPosts()
   // Same category first, then others, exclude current
   const sameCategory = all.filter((p) => p.slug !== currentSlug && p.category === currentCategory)
@@ -333,6 +360,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${BASE_URL}/journal/${slug}#artikel`,
     headline: post.title,
     description: post.seo.description,
     image: `${BASE_URL}${post.image}`,
@@ -341,15 +369,16 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
     dateModified: post.updatedISO ?? post.dateISO,
     inLanguage: 'nl-NL',
     articleSection: post.category,
-    author: { '@type': 'Organization', name: 'MAUYI', url: BASE_URL },
+    author: { '@type': 'Organization', '@id': `${BASE_URL}/#organisatie`, name: 'MAUYI', url: BASE_URL },
     publisher: {
       '@type': 'Organization',
+      '@id': `${BASE_URL}/#organisatie`,
       name: 'MAUYI',
       url: BASE_URL,
       logo: { '@type': 'ImageObject', url: `${BASE_URL}/logo.png` },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/journal/${slug}` },
-    isPartOf: { '@type': 'Periodical', name: 'MAUYI Journal', url: `${BASE_URL}/journal` },
+    isPartOf: { '@type': 'CollectionPage', '@id': `${BASE_URL}/journal#collectie`, name: 'MAUYI Journal', url: `${BASE_URL}/journal` },
   }
 
   const breadcrumbSchema = {
@@ -394,6 +423,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
         }
         readTime={post.readTime}
         image={post.image}
+        imageAlt={post.imageAlt}
         related={related}
         headings={post.body.flatMap((section, i) =>
           section.type === 'h2' || section.type === 'faq'

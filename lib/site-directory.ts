@@ -1,5 +1,6 @@
 import { departments, groupUrl, guideList, guideUrl, collectionPreview } from '@/lib/collectie'
 import { createClient } from '@supabase/supabase-js'
+import { shelves } from '@/lib/collectie/themas'
 import { getAllPosts } from '@/lib/journal'
 import { JELLY_URL } from '@/lib/jelly'
 import { HUB_URL, competitors, guides } from '@/lib/seo-pages'
@@ -18,6 +19,7 @@ export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
       })),
     ],
   },
+  { title: 'Producten vergelijken', pages: shelves.map(s => ({ label: s.heading, path: s.path })) },
   { title: 'Keuzehulpen', pages: guideList.map((g) => ({ label: g.title, path: guideUrl(g) })) },
   {
     title: 'Gezichtsverzorging en ochtendset',

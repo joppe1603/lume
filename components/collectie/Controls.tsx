@@ -1,5 +1,6 @@
 'use client'
 
+import priceMap from '@/lib/collectie/keuzeprijzen.json'
 import { unitPriceText } from '@/lib/eenheidsprijs'
 import { Choice as ProductChoice, useOfferList } from './ProductChoice'
 import Pluspunten from '@/components/collectie/Pluspunten'
@@ -41,7 +42,7 @@ function useSelection(field: string, ids: string[]) {
 const labelFor: Record<MatchingLink['style'], string> = {
   mini: 'Eerst proberen',
   large: 'Ook in groot formaat',
-  box: 'Ook in deze set',
+  box: 'Bekijk de setgids',
   scent: 'In dezelfde geurrichting',
   part: 'In de set',
   tone: 'Vergelijk dezelfde kleurnaam',
@@ -230,24 +231,11 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
     const result = terms.length ? findPage(row, terms) : row
     if (!result) return []
     // A precise colour, scent or size goes straight to the matching package.
-    // The day cream has only one orderable size, its alternatives are informational.
-    if (result.path !== row.path && result.photo && result.photo.startsWith('/ontwerpen/')) {
-      const day = result.path.includes('#uitvoeringen')
-      // The cream link stays informational even when exactly one design matches.
-      const options = day ? (row.options ?? []) : []
-      const cream = options.filter((option) => findPage({ ...row, options: [option] }, terms))
-      const index = cream.length === 1 ? options.indexOf(cream[0]) : -1
-      const variant =
-        index >= 0
-          ? cream[0].label
-          : 'variant' in result && typeof result.variant === 'string'
-            ? result.variant
-            : ''
-      const photo = day
-        ? index > 0
-          ? result.photo.replace('.webp', '-v' + (index + 1) + '.webp')
-          : 'dagcreme-pomp'
-        : result.photo
+    if (result.path !== row.path && result.photo?.startsWith('/ontwerpen/')) {
+      const exact = row.options?.find(o => row.path + '?variant=' + encodeURIComponent(o.id) === result.path)
+      const offer = exact && Object.hasOwn(priceMap, exact.id) ? priceMap[exact.id as keyof typeof priceMap] : undefined
+      const variant = exact?.label ?? ''
+      const photo = result.photo
       return [
         <Kaartbeeld
           key={result.path + photo}
@@ -258,9 +246,10 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
           <div className="mc-line-name">
             <strong>{row.label}</strong>
           </div>
-          <small>{variant || (day ? 'Andere uitvoeringen' : 'Productgids')}</small>
+          <small>{variant || row.size || 'Bekijk uitvoering'}</small>
           <span className="mc-card-info">
-            <span className="mc-look-inside">{day ? 'Bekijk uitvoeringen' : 'Bekijk product'}</span>
+            {offer && <span>€{offer.price}<small style={{ display: 'block', fontWeight: 400, fontSize: '0.83em', margin: '2px 0 0' }}>{unitPriceText(offer.price, offer.size)}</small></span>}
+            <span className="mc-look-inside">{offer ? 'Bekijk product' : 'Bekijk de gids'}</span>
           </span>
         </Kaartbeeld>,
       ]

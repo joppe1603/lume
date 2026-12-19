@@ -1,6 +1,10 @@
+import { shelves, selectionFor, formatComparison, type Selection } from '@/lib/collectie/themas'
+import benefits from '@/lib/collectie/pluspunten.json'
+import Vergelijk, { type ComparisonOption } from './Vergelijk'
+import shelfStyle from './Themas.module.css'
 import { unitPriceText } from '@/lib/eenheidsprijs'
 import { storeDepartments, hasOffer } from '@/lib/collectie/store'
-import { liveCatalog } from '@/lib/live-catalog'
+import { liveCatalog, type LiveCatalog } from '@/lib/live-catalog'
 import { productData } from '@/lib/collectie/productdata'
 import searchProfiles from '@/lib/collectie/zoekprofielen.json'
 import { designFile } from '@/lib/collectie/beeld'
@@ -160,7 +164,7 @@ export function ProductCard({ item: p }: { item: Product }) {
         {offer && <span>€{offer.price}
           {perUnit && <small style={{ display: 'block', fontWeight: 400, fontSize: '0.83em', margin: '2px 0 0' }}>{perUnit}</small>}
         </span>}
-        <span className="mc-look-inside">{canChoose ? 'Kies uitvoering' : 'Bekijk product'}</span>
+        <span className="mc-look-inside">{!offer ? 'Bekijk de gids' : canChoose ? 'Kies uitvoering' : 'Bekijk product'}</span>
       </span>
     </Kaartbeeld>
   )
@@ -200,6 +204,7 @@ export function MoreCare({ item }: { item: string }) {
   return (
     <div className="mc-wrap mc-more" data-hide-sticky>
       <Advice item={p} />
+      <ThemaLinks items={shelves.filter(s => s.items.includes(p))} name="Vergelijk producten" />
       <Link className="text-link" href="/shop/gezicht">
         Alle gezichtsverzorging
       </Link>
@@ -241,7 +246,7 @@ export async function AllCollections() {
     <Page>
       <Crumbs trail={[]} />
       <div className="mc-shop-title">
-        <h1>De collectie</h1>
+        <h1>Shop de collectie</h1>
         {collectionPreview && (
           <Link className="action" href="/keuzehulp">
             Help me kiezen
@@ -263,7 +268,7 @@ export async function AllCollections() {
         '@type': 'CollectionPage',
         url: root + '/shop',
         inLanguage: 'nl-NL',
-        name: 'De collectie',
+        name: 'Shop de collectie',
         mainEntity: {
           '@type': 'ItemList',
           itemListElement: storeDepartments.map((group, i) => ({
@@ -271,6 +276,7 @@ export async function AllCollections() {
           })),
         },
       }} />
+      <ThemaLinks items={shelves.filter(s => ['serums','gezichtscremes','reiniging','shampoo','conditioners','bodycreme-en-olie'].includes(s.slug))} name="Kies een productsoort" />
       <h2 className="sr-only">Alle producten</h2>
       <Filter
         rows={all.map((p) => ({
@@ -303,11 +309,101 @@ function GroupLinks({ except }: { except: string }) {
     </nav>
   )
 }
+const features: Record<string, string[]> = benefits
+
+function optionsFor(page: Selection, sales: LiveCatalog): ComparisonOption[] {
+  if (!sales.ok) return []
+  const byItem = page.items.map(p => p.options.flatMap(o => {
+    if (o.incomplete || !Object.hasOwn(prices, o.id)) return []
+    const { size, price } = prices[o.id]
+    if (sales.prices[o.id] !== price || sales.preview[o.id]?.size !== size) return []
+    const photo = studioViews(designFile(p, o.id), p.name)[0]?.src
+    if (!photo) return []
+    const multi = p.options.filter(o => !o.incomplete).length > 1
+    return [{
+      key: o.id,
+      product: p.slug,
+      label: p.name + (multi ? ' · ' + o.label : ''),
+      size, amount: price, photo,
+      href: productUrl(p) + (multi ? '?variant=' + encodeURIComponent(o.id) : ''),
+      points: (features[p.slug] ?? []).slice(0, 3),
+    }]
+  }))
+  return [...byItem.flatMap(rows => rows.slice(0, 1)), ...byItem.flatMap(rows => rows.slice(1))]
+}
+
+export function ThemaLinks({ items, name }: { items: Selection[]; name: string }) {
+  if (!items.length) return null
+  return (
+    <nav className={shelfStyle.tabs} aria-label={name}>
+      {items.map(s => <Link key={s.path} href={s.path} prefetch={false}>{s.label}</Link>)}
+    </nav>
+  )
+}
+
+function CatalogueSchema({ path, name, description, list }: {
+  path: string; name: string; description: string; list: Product[]
+}) {
+  if (!list.length) return null
+  const url = root + path
+  return (
+    <Schema data={{
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': url + '#pagina',
+      name, description, url,
+      inLanguage: 'nl-NL',
+      isPartOf: { '@type': 'WebSite', '@id': root + '/#website', url: root },
+      mainEntity: {
+        '@type': 'ItemList', '@id': url + '#producten', name, numberOfItems: list.length,
+        itemListElement: list.map((p, i) => ({
+          '@type': 'ListItem', position: i + 1, name: p.name, url: root + productUrl(p),
+        })),
+      },
+    }} />
+  )
+}
+
+export async function SelectionPage({ page }: { page: Selection }) {
+  const g = page.parent
+  const rows = optionsFor(page, await liveCatalog())
+  const originalPair = page.items.slice(0, 2).every((p, index) =>
+    p.options.some(o => o.id === rows[index]?.key),
+  )
+  return (
+    <Page>
+      <Crumbs trail={[[groupUrl(g), g.name], [page.path, page.label]]} />
+      <CatalogueSchema path={page.path} name={page.heading} description={page.intro} list={page.items} />
+      <header className={shelfStyle.header}>
+        <h1>{page.heading}</h1>
+        <p>{page.intro}</p>
+      </header>
+      <Vergelijk title={originalPair ? page.compare : page.heading + ' vergelijken'} rows={rows} sizes={page.sizes} />
+      <section aria-label={page.heading} className="mc-grid">
+        {page.items.map(p => <ProductCard key={p.slug} item={p} />)}
+      </section>
+      <section className={shelfStyle.faq} aria-labelledby="vragen">
+        <h2 id="vragen">Hulp bij je keuze</h2>
+        <div>
+          {page.questions.map(([q,a]) => (
+            <details key={q}><summary>{q}</summary><p>{a}</p></details>
+          ))}
+          <nav className={shelfStyle.related} aria-label="Verder kijken">
+            {page.links.map(([href,label]) => <Link key={href} href={href} prefetch={false} className="text-link">{label}</Link>)}
+          </nav>
+        </div>
+      </section>
+      <Link href={groupUrl(g)} className="text-link">Alle {g.title.toLocaleLowerCase('nl-NL')}</Link>
+    </Page>
+  )
+}
+
 export function Category({ group: g }: { group: Group }) {
   const guides = groupItems(g)
   const products = guides.filter(hasOffer)
   const list = products.length ? products : guides
   const editorial = forGroup(g)
+  const topics = shelves.filter(s => s.group === g.slug)
   return (
     <Page>
       <Crumbs trail={[[groupUrl(g), g.name]]} />
@@ -327,28 +423,14 @@ export function Category({ group: g }: { group: Group }) {
               {x.title}
             </Link>
           ))}
-          {editorial.length > 2 && (
+          {(topics.length > 0 || editorial.length > 2) && (
             <a className="text-link" href="#keuzehulpen">
-              Alle {editorial.length} keuzehulpen
+              {topics.length ? 'Producten vergelijken' : 'Alle ' + editorial.length + ' keuzehulpen'}
             </a>
           )}
         </nav>
       )}
-      {list.length > 0 && (
-        <Schema
-          data={{
-            '@context': 'https://schema.org',
-            '@type': 'ItemList',
-            name: g.title,
-            itemListElement: list.map((p, i) => ({
-              '@type': 'ListItem',
-              position: i + 1,
-              name: p.name,
-              url: root + productUrl(p),
-            })),
-          }}
-        />
-      )}
+      <CatalogueSchema path={groupUrl(g)} name={g.title} description={g.intro} list={list} />
       <Filter
         rows={list.map((p) => ({
           ...productSearchPage(p),
@@ -361,6 +443,12 @@ export function Category({ group: g }: { group: Group }) {
         ))}
       </Filter>
       <div id="keuzehulpen">
+        {topics.length > 0 && (
+          <section className={shelfStyle.overview}>
+            <h2>Producten vergelijken</h2>
+            <ThemaLinks items={topics} name={'Vergelijk ' + g.title.toLowerCase()} />
+          </section>
+        )}
         <Guides guides={editorial} title="Hulp bij het kiezen" />
       </div>
       <GroupLinks except={g.slug} />
@@ -372,6 +460,8 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
   const guide = primaryGuide(p)
   const advice = guidance(p)
   const meta = productGuideMeta(p)
+  const shelf = selectionFor(p)
+  const formats = formatComparison(p)
   const { initialId, schema } = productData(p, await liveCatalog(), requested)
   const mainPhoto = designFile(p, initialId)
   return (
@@ -420,7 +510,7 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
               })),
             },
           ],
-          isPartOf: { '@type': 'CollectionPage', name: g.title, url: root + groupUrl(g) },
+          isPartOf: { '@type': 'CollectionPage', name: shelf?.heading ?? g.title, url: root + (shelf?.path ?? groupUrl(g)) },
           relatedLink: [
             ...(guide ? [root + guideUrl(guide)] : []),
             ...(advice?.other ? [root + productUrl(advice.other)] : []),
@@ -435,9 +525,14 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
         path={productUrl(p)}
         group={p.group}
         introduction={p.intro}
-        sectionUrl={groupUrl(g) + '?soort=' + encodeURIComponent(p.section)}
-        sectionName={p.section}
+        sectionUrl={shelf?.path ?? groupUrl(g) + '?soort=' + encodeURIComponent(p.section)}
+        sectionName={shelf?.label ?? p.section}
       />
+      {formats && (
+        <Link className={'text-link ' + shelfStyle.formatLink} href={formats} prefetch={false}>
+          Vergelijk de mini met het gewone formaat
+        </Link>
+      )}
       <ProductMethod item={p} />
       <Advice item={p} />
       <ProductFaq slug={p.slug} />

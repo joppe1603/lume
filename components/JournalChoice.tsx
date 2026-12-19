@@ -108,7 +108,7 @@ export type JournalPick = NonNullable<Awaited<ReturnType<typeof journalChoice>>>
 export default function JournalChoice({ pick }: { pick: JournalPick }) {
   return (
     <aside className="reading-serum" aria-label={'MAUYI · ' + pick.title}>
-      <img src={pick.photo} loading="lazy" decoding="async" width="144" height="164" alt="" />
+      <img src={pick.photo} loading="lazy" decoding="async" width="144" height="164" alt={`Verpakking van MAUYI ${pick.title}`} />
       <div>
         <span>{pick.label}</span>
         <strong>{pick.title}</strong>

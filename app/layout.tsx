@@ -56,6 +56,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': BASE_URL + '/#organisatie',
   name: 'MAUYI',
   url: BASE_URL,
   logo: {
@@ -73,12 +74,14 @@ const organizationSchema = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': BASE_URL + '/#website',
   name: 'MAUYI',
   url: BASE_URL,
   description: 'Verzorging voor huid en haar, make-up en het MAUYI Journal.',
   inLanguage: 'nl-NL',
   publisher: {
     '@type': 'Organization',
+    '@id': BASE_URL + '/#organisatie',
     name: 'MAUYI',
     url: BASE_URL,
   },

@@ -452,7 +452,8 @@
 .ma-start .ma-intro .action,.ma-start .ma-giving .action,.ma-start .ma-categories a>span:first-child {border-radius:2px}
 .ma-start .ma-categories a>span:last-child {font:400 clamp(23px,2.1vw,38px)/1.2 var(--display)}
 @media(min-width:761px){
- .ma-start .ma-categories {grid-template-columns:repeat(5,1fr)}
+ .ma-start .ma-categories {grid-template-columns:repeat(7,minmax(0,1fr))}
+ .ma-start .ma-categories:has(>a:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
  .ma-start .ma-intro h1 span {display:block}
 }
 @media(max-width:760px){

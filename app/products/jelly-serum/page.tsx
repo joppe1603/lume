@@ -37,8 +37,8 @@ export function generateMetadata({ searchParams }: Props) {
   }
   return pageMetadata(
     JELLY_URL,
-    'Jelly Serum met hyaluronzuur · 30 ml · €39 incl. bezorging',
-    'Een lichte gel met hyaluronzuur en glycerine. Bekijk het etiket, lees hoe je het serum gebruikt en check de beschikbaarheid. €39 voor 30 ml inclusief bezorging.',
+    'Jelly Serum met hyaluronzuur en prebiotica · 30 ml',
+    'Licht gelserum met twee vormen van hyaluronzuur, glycerine en prebiotica. Bevat parfum. Bekijk de flacon van 30 ml, de duo- en de trioset.',
   )
 }
 export default async function Product({ searchParams }: Props) {

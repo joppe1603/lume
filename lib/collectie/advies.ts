@@ -1,4 +1,6 @@
 import profiles from './zoekprofielen.json'
+import priceMap from './keuzeprijzen.json'
+import { categoryImage } from './themas'
 import face from './advies/gezicht.json'
 import care from './advies/verzorging.json'
 import sets from './advies/sets.json'
@@ -55,6 +57,17 @@ export function editorialImage(p: Product) {
 
 export function detailLabel(p: Product) {
   const valid = p.options.filter((o) => !o.incomplete)
+  const published = valid.filter(o => Object.hasOwn(priceMap, o.id))
+  const offers: Record<string, { size: string }> = priceMap
+  if (published.length === 1) return offers[published[0].id].size
+  if (published.length > 1) {
+    if (p.group === 'make-up') return published.length + ' tinten'
+    if (p.group === 'huis') return published.length + ' geuren'
+    const sizes = Array.from(new Set(published.map(o => offers[o.id].size)))
+    if (sizes.length === 1) return sizes[0]
+    if (sizes.length === 2) return sizes.join(' of ')
+    return published.length + ' uitvoeringen'
+  }
   if (valid.length === 1 && valid[0].parts?.length) {
     return valid[0].parts.length + ' producten'
   }
@@ -71,15 +84,16 @@ export function productGuideMeta(p: Product) {
   const a = guidance(p)
   const detail = p.group === 'sets' ? 'Cadeauset ' + (giftType[p.section] || 'verzorging') : detailLabel(p)
   const profile = profiles[p.slug as keyof typeof profiles]
-  const title = profile?.title ?? p.name
+  const sale = p.options.some(o => !o.incomplete && Object.hasOwn(priceMap, o.id))
+  const title = (profile?.title ?? p.name) + (sale ? '' : ' · Gids')
   const heading = detail && !title.includes(detail) && title.length + detail.length < 48
     ? title + ' · ' + detail
     : title
   const about = a ? [p.intro, a.question].join(' ') : p.intro
   const copy = profile?.description ?? about
-  const description = copy.length <= 158 ? copy : p.intro
+  const description = sale ? copy : 'Productgids. ' + p.intro + ' Nog niet te bestellen.'
   return {
-    ...pageMetadata(productUrl(p), heading, description, '/collectie/kaart/' + p.slug),
+    ...pageMetadata(productUrl(p), heading, description, sale ? categoryImage(p) : '/collectie/kaart/' + p.slug),
     robots: { index: hasGuide(p), follow: true },
   }
 }

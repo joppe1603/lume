@@ -13,6 +13,14 @@ export type SearchResult = SearchPage & { variant?: string }
 
 const topics: Record<string, string> = {
   '/shop': 'producten assortiment winkel',
+  '/shop/gezicht/serums': 'serum gezichtsserum hyaluronzuur vitamine c peptiden niacinamide vergelijken',
+  '/shop/gezicht/gezichtscremes': 'dagcreme gezichtscreme nachtcreme zonder parfum vergelijken',
+  '/shop/gezicht/reiniging': 'reiniger gezicht make up verwijderen cleanser reinigen reinigingsolie',
+  '/shop/gezicht/toners': 'toner mist glycolzuur salicylzuur',
+  '/shop/gezicht/oogverzorging': 'oogcreme oogserum oogpatches vergelijken',
+  '/shop/haar/conditioners': 'leavein masker conditioner keratine vergelijken',
+  '/shop/haar/shampoo': 'shampoo krullen gevoelige hoofdhuid vergelijken',
+  '/shop/haar/hoofdhuid': 'hoofdhuid rozemarijn scrub olie vergelijken',
   '/keuzehulp': 'product kiezen keuze advies zoek hulp routine vinden',
   '/shop/gezicht': 'gezicht skincare huidverzorging gezichtsverzorging',
   '/shop/lichaam': 'lichaam body bad douche lichaamsverzorging',
@@ -161,16 +169,14 @@ export function findPage(page: SearchPage, terms: string[], group = ''): SearchR
     return extra.every((word) => contains(details, word))
   })
   if (!choices?.length) return
-  if (page.path === '/products/dagcreme') {
-    return { ...page, label: label + ' · Uitvoeringen', path: page.path + '#uitvoeringen' }
-  }
   if (choices.length > 1) return page
   const [choice] = choices
   const index = page.options?.indexOf(choice) ?? 0
+  const base = page.path === '/products/dagcreme' ? '/ontwerpen/dagcreme.webp' : page.photo
   const photo =
-    index > 0 && page.photo?.startsWith('/ontwerpen/')
-      ? page.photo.replace('.webp', '-v' + (index + 1) + '.webp')
-      : page.photo
+    index > 0 && base?.startsWith('/ontwerpen/')
+      ? base.replace('.webp', '-v' + (index + 1) + '.webp')
+      : base
   return {
     ...page,
     photo,

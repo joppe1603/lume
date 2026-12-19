@@ -33,21 +33,24 @@ function JournalLinks({ slug }: { slug: string }) {
   const sequence: Route = ['/journal/skincare-routine-volgorde', 'De volgorde van je routine']
   const sun: Route = ['/journal/zonnebescherming-skincare-routine', 'Zonnebrand in je routine']
   const ingredients: Route = ['/ingredients#etiketcheck', 'Lees je etiket']
-  const face: Route = ['/shop/gezicht', 'Alle gezichtsverzorging']
+  const creams: Route = ['/shop/gezicht/gezichtscremes', 'Gezichtscrèmes vergelijken']
+  const cleansers: Route = ['/shop/gezicht/reiniging', 'Gezichtsreinigers vergelijken']
+  const serums: Route = ['/shop/gezicht/serums', 'Serums vergelijken']
   const links: Record<string, (Route | undefined)[]> = {
     'bakuchiol-vs-retinol': [guide('serum-of-olie'), ['/journal/wat-is-bakuchiol', 'Wat is bakuchiol?']],
-    'waarom-minder-beter-werkt': [guide('ochtend'), face],
+    'waarom-minder-beter-werkt': [guide('ochtend'), cleansers],
     'retinol-beginners-gids': [guide('avond'), sun],
     'huidbarriere-herstellen': [
       guide('creme-kiezen'),
       ['/journal/droge-huid-routine-verzorging', 'Een routine voor de droge huid'],
     ],
-    'niacinamide-serum-gids': [guide('serum-of-olie') || sequence],
-    'vitamine-c-serum-gids': [guide('ochtend')],
-    'hyaluronzuur-serum-gids': [guide('creme-kiezen')],
+    'niacinamide-serum-gids': [guide('serum-of-olie') || sequence, serums],
+    'vitamine-c-serum-gids': [guide('ochtend'), serums],
+    'hyaluronzuur-serum-gids': [guide('creme-kiezen'), serums],
     'huidverzorging-routine-ochtend-avond': [
       ['/routine/ochtend#ochtendset', 'Stel je eigen ochtendset samen'],
       guide('avond'),
+      cleansers,
     ],
     'retinol-niacinamide-samen-gebruiken': [sequence, ingredients],
     'pigmentvlekken-verminderen-serum': [['/journal/acne-littekens-verminderen', 'Litteken of vlekje?'], sun],
@@ -55,9 +58,9 @@ function JournalLinks({ slug }: { slug: string }) {
       ingredients,
       ['/journal/huidbarriere-herstellen', 'Lees over de huidbarrière'],
     ],
-    'porieen-verkleinen-tips': [guide('reinigen'), ingredients],
-    'skincare-routine-volgorde': [guide('ochtend'), guide('avond')],
-    'collageen-stimuleren-huid': [guide('creme-kiezen'), sun],
+    'porieen-verkleinen-tips': [guide('reinigen'), cleansers],
+    'skincare-routine-volgorde': [guide('ochtend'), guide('avond'), creams],
+    'collageen-stimuleren-huid': [guide('creme-kiezen'), creams],
     'niacinamide-gevoelige-huid': [ingredients, ['/journal/niacinamide-serum-gids', 'Lees over niacinamide']],
     'bakuchiol-zwangerschap': [['/journal/wat-is-bakuchiol', 'Wat is bakuchiol?'], ingredients],
     'wat-is-bakuchiol': [
@@ -69,7 +72,7 @@ function JournalLinks({ slug }: { slug: string }) {
       sun,
     ],
     'zonnebescherming-skincare-routine': [guide('ochtend'), sequence],
-    'droge-huid-routine-verzorging': [guide('creme-kiezen') || guide('ochtend'), face],
+    'droge-huid-routine-verzorging': [guide('creme-kiezen') || guide('ochtend'), cleansers],
   }
   const visible = links[slug]?.filter((link): link is Route => !!link)
   if (!visible?.length) return null
@@ -195,14 +198,14 @@ export default function JournalArticle({
               {hyaluron && <LabelCheck />}
               {barrier ? (
                 <aside className="reading-bridge">
-                  <h2>Liever zonder parfum?</h2>
+                  <h2>Welke crème is er zonder parfum?</h2>
                   <p>
-                    Het Jelly Serum bevat parfum. In de vergelijking kun je de producten laten zien die hun
-                    fabrikant als parfumvrij beschrijft.
+                    Zet de dagcrème en nachtcrème zonder parfum naast elkaar en bekijk de ingrediënten,
+                    de inhoud en de prijs per 100 ml.
                   </p>
                   <div className="action-row">
-                    <Link className="action action-outline" href="/hyaluronzuur-serum#vergelijken">
-                      Vergelijk op geur
+                    <Link className="action action-outline" href="/shop/gezicht/gezichtscremes#vergelijken">
+                      Vergelijk de crèmes
                     </Link>
                   </div>
                 </aside>
