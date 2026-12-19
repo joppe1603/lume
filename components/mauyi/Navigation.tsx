@@ -10,7 +10,8 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { JELLY_URL } from '@/lib/jelly'
 import Breadcrumbs from '../Breadcrumbs'
-import { Bag, Close, Menu, Search } from './icons'
+import Winkelmand from './Winkelmand'
+import { Close, Menu, Search } from './icons'
 
 const productLinks = [
   [JELLY_URL, 'Jelly Serum'],
@@ -162,11 +163,7 @@ export default function Navigation({
               <Search />
             </button>
             <Favourites pages={pages} />
-            {sales && (
-              <a className="icon-control" aria-label="Winkelmand" href="/kassa/winkelmand">
-                <Bag />
-              </a>
-            )}
+            {sales && <Winkelmand />}
           </div>
         </div>
       </header>

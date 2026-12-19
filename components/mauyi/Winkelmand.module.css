@@ -1,0 +1,49 @@
+.icon{position:relative}
+.icon span{position:absolute;top:3px;right:1px;display:grid;place-items:center;min-width:16px;height:16px;padding:0 3px;border-radius:20px;background:#10343c;color:white;font:600 10px/1 "DM Sans",sans-serif}
+.sheet{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(460px,100%);height:100%;height:100dvh;max-height:none;max-width:none;overflow:hidden;border:0;background:#fffefa;color:#102f36;text-align:left;overscroll-behavior:contain}
+.sheet::backdrop{background:#0b28314d}
+:global(html):has(.sheet[open]){overflow:hidden}
+.inner{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding-top:env(safe-area-inset-top)}
+.inner a{text-decoration:none;color:inherit}
+.inner button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;padding:0}
+.inner button:disabled{opacity:.6;cursor:progress}
+.inner :focus-visible{outline:2px solid #926829;outline-offset:3px}
+.head,.body,.bottom{padding-inline:clamp(18px,5vw,28px)}
+.head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #102f3626;padding-block:17px}
+.head h2,.empty p{font:400 36px/1.1 'Instrument Serif',serif;color:inherit;letter-spacing:-.02em;margin:0}
+.head sup{font:400 14px/1.1 "DM Sans",sans-serif;letter-spacing:0;margin-inline-start:8px;vertical-align:super}
+.head button{display:grid;place-items:center;height:44px;width:44px;margin-right:-10px}
+.body{overflow-y:auto;overscroll-behavior:contain}
+.note{display:flex;align-items:center;font-size:14px;min-height:44px;color:#375a59;line-height:1.4;padding-block:6px}
+.note:empty{display:none}
+.row{display:grid;align-items:start;grid-template-columns:clamp(62px,20vw,86px) 1fr auto;gap:14px;padding-block:18px;border-bottom:1px solid #14363f24;font-size:15px;line-height:1.35}
+.photo{background:#f5f4ed;display:block;line-height:0}
+.row img,.extra img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;mix-blend-mode:multiply}
+.row strong,.extra strong,.bottom strong,.name{font-weight:550;font-variant-numeric:tabular-nums}
+.name{overflow-wrap:anywhere}
+.name:hover,.row button:hover,.bottom button:hover{text-decoration:underline;text-underline-offset:3px}
+.row small,.extra small{display:block;font-size:13px;color:#4e6263;margin-top:5px}
+.row button{font-size:13px;min-height:44px;margin-bottom:-10px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8b9b9b}
+.extra{margin:24px 0;background:#f6f3eb;padding:16px;border-radius:3px}
+.extra h3{margin:0 0 12px;font:400 26px/1.08 'Instrument Serif',serif;letter-spacing:-.01em}
+.extra>div{display:grid;align-items:center;gap:12px;grid-template-columns:min(15vw,60px) minmax(0,1fr) auto;font-size:14px;line-height:1.35}
+.extra span{overflow-wrap:anywhere}
+.extra p{font-size:13px;line-height:1.45;margin:12px 0 0}
+.extra button{border:1px solid #415d5e;min-height:44px;padding-inline:12px;font-size:14px;border-radius:2px}
+.extra button:hover{background:#fffefa}
+.bottom{padding-top:16px;padding-bottom:max(6px,env(safe-area-inset-bottom));border-top:1px solid #102f3626}
+.bottom>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;margin-bottom:8px}
+.bottom>div+div{font-size:20px;margin-bottom:16px}
+.bottom small{font-size:13px;color:#435759}
+.bottom button{display:block;font-size:14px;min-height:46px;width:100%}
+.bottom a.pay,.empty a{display:flex;align-items:center;justify-content:center;min-height:54px;padding-inline:14px;font-weight:550;color:white;background:#10343c;border-radius:2px;cursor:pointer}
+.bottom a.pay:hover,.empty a:hover{background:#20555c}
+.bottom a.pay[aria-disabled=true]{opacity:.5;pointer-events:none}
+.problem{padding:18px 0;font-size:15px;line-height:1.5}
+.problem button,.problem a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;margin-right:16px}
+.empty{display:grid;justify-items:center;gap:22px;text-align:center;padding:18vh 0 0}
+.empty p{font-size:30px}
+.empty a{padding-inline:24px}
+@media(max-width:355px){.extra{padding:12px}.extra>div{gap:8px}.extra button{padding-inline:9px}.row{gap:10px}}
+@media(max-height:500px){.head{padding-block:3px}.head h2{font-size:27px}.bottom{padding-top:6px}.bottom>div:first-child{display:none}.bottom>div+div{margin-bottom:5px;font-size:16px}.bottom a.pay{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){.sheet[open]{animation:slideIn .27s cubic-bezier(.15,.7,.25,1) both}@keyframes slideIn{from{transform:translateX(100%)}}}

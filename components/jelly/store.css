@@ -307,3 +307,5 @@
 @media(min-width:801px){
  .product-gallery .gallery-stage[data-view='flacon-en-doos.webp']>img{transform:scale(1.3);transform-origin:center 53%}
 }
+.ma-direct button.ma-to-checkout{display:block;margin:0 auto;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.quick-shop .ma-direct.compact .action{padding:10px 12px;font-size:14px}

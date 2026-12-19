@@ -1,0 +1,181 @@
+'use client'
+
+import Image from 'next/image'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { Bag, Close } from './icons'
+import { cartEvent, showCart, type CartAction, type RequestItem } from './mand'
+import css from './Winkelmand.module.css'
+
+type Item = { id: string; name: string; image: string; size: string; cents: number }
+type Cart = {
+  items: (Item & { units: number; slug: string })[]
+  cents: number
+  offer: (Item & { regular: number }) | null
+  revision: string
+  nonce: string
+  message?: string
+}
+
+const checkout = '/kassa/afrekenen'
+const fallback = '/kassa/winkelmand'
+const hint = 'ma-winkelmand'
+const euro = (cents: number) => '€' + (cents / 100).toLocaleString('nl-NL', { minimumFractionDigits: cents % 100 ? 2 : 0 })
+const countItems = (cart?: Cart) => cart?.items.reduce((sum, item) => sum + item.units, 0) || 0
+const address = (item: Cart['items'][number]) => '/products/' + item.slug + '?variant=' + encodeURIComponent(item.id)
+
+async function request(fields: Record<string, string>, cart?: Cart): Promise<Cart> {
+  const response = await fetch('/kassa/start', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    body: new URLSearchParams({ ...fields, ...(cart && { nonce: cart.nonce, revision: cart.revision }) }),
+    redirect: 'error',
+    cache: 'no-store',
+    signal: AbortSignal.timeout(24000),
+  })
+  const data = await response.json()
+  if (!response.ok || !Array.isArray(data.items) || !data.nonce || !data.revision || !Number.isInteger(data.cents))
+    throw new Error(typeof data.message === 'string' ? data.message : '')
+  return data
+}
+
+function fields(item: RequestItem) {
+  return { ma_bag: 'pack' in item ? 'routine' : 'add', ...item }
+}
+
+export default function Winkelmand() {
+  const sheet = useRef<HTMLDialogElement>(null)
+  const [cart, setCart] = useState<Cart>()
+  const [busy, setBusy] = useState(false)
+  const [issue, setIssue] = useState('')
+  const [message, setMessage] = useState('')
+  const running = useRef(false)
+  const [ready, setReady] = useState(false)
+  const count = countItems(cart)
+
+  const save = useCallback((data: Cart) => {
+    setCart(data)
+    try {
+      if (data.items.length) sessionStorage.setItem(hint, '1')
+      else sessionStorage.removeItem(hint)
+    } catch { /* Woo keeps the cart even if browser storage is disabled. */ }
+  }, [])
+
+  const open = useCallback(async (action: CartAction, remove?: string) => {
+    if (running.current || !sheet.current) return
+    running.current = true
+    setBusy(true)
+    setIssue('')
+    setMessage('')
+    const display = () => {
+      if (sheet.current && !sheet.current.open) sheet.current.showModal()
+    }
+    if (!action.direct) display()
+    try {
+      const current = await request({ ma_bag: 'read' })
+      if (action.direct && !current.items.length) {
+        // With an empty cart the original checkout supports inline edits to the offer.
+        try { sessionStorage.setItem(hint, '1') } catch {}
+        action.direct.submit()
+        return
+      }
+      let next = current
+      if (action.item) next = await request(fields(action.item), current)
+      else if (remove) next = await request({ ma_bag: 'remove', ma_variant: remove }, current)
+      save(next)
+      if (action.direct) display()
+      setMessage(next.message || (remove ? 'Artikel verwijderd.' : action.item ? 'Toegevoegd aan je winkelmand.' : ''))
+    } catch (e) {
+      if (action.direct) display()
+      setIssue(e instanceof Error && /^([A-Z][a-z]+ )/.test(e.message) && !/fetch|load|JSON|network|timeout|operation/i.test(e.message)
+        ? e.message : 'De winkelmand kon niet worden bijgewerkt. Controleer je keuze.')
+    } finally {
+      running.current = false
+      setBusy(false)
+    }
+  }, [save])
+
+  useEffect(() => {
+    setReady(true)
+    const receive = (e: Event) => {
+      if (!sheet.current) return
+      e.preventDefault()
+      void open((e as CustomEvent<CartAction>).detail)
+    }
+    const restore = () => {
+      if (running.current) return
+      let active = false
+      try { active = sessionStorage.getItem(hint) === '1' } catch {}
+      if (active) request({ ma_bag: 'read' }).then(data => { if (!running.current) save(data) }).catch(() => {})
+    }
+    window.addEventListener(cartEvent, receive)
+    window.addEventListener('pageshow', restore)
+    restore()
+    return () => {
+      window.removeEventListener(cartEvent, receive)
+      window.removeEventListener('pageshow', restore)
+    }
+  }, [open, save])
+
+  return <>
+    <a className={'icon-control ' + css.icon} aria-label={count ? 'Winkelmand, ' + count + ' artikelen' : 'Winkelmand'}
+      href={fallback} aria-haspopup="dialog" onClick={e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        if (showCart()) e.preventDefault()
+      }}>
+      <Bag />
+      {count > 0 && <span aria-hidden="true">{count}</span>}
+    </a>
+    {ready && createPortal(
+      <dialog ref={sheet} className={css.sheet} aria-labelledby="ma-bag-title"
+        onClick={e => { if (e.target === e.currentTarget) sheet.current?.close() }}>
+        <div className={css.inner}>
+          <div className={css.head}>
+            <h2 id="ma-bag-title">Winkelmand{count > 0 && <sup>({count})</sup>}</h2>
+            <button type="button" aria-label="Winkelmand sluiten" onClick={() => sheet.current?.close()}><Close /></button>
+          </div>
+          <div className={css.body}>
+            <div className={css.note} role="status">{busy ? 'Winkelmand bijwerken…' : message || (!issue && count ? 'Gratis bezorging in Nederland' : '')}</div>
+            {issue && <div role="alert" className={css.problem}>
+              <p>{issue}</p>
+              <button type="button" onClick={() => void open({})}>Opnieuw laden</button>
+              <a href={fallback}>Open in WooCommerce</a>
+            </div>}
+            {!count && !busy && !issue && <div className={css.empty}>
+              <Bag size={40} /><p>Je winkelmand is nog leeg.</p><a href="/shop">Bekijk de collectie</a>
+            </div>}
+            {cart?.items.map(item => (
+              <div key={item.id} className={css.row}>
+                <a className={css.photo} href={address(item)} tabIndex={-1} aria-hidden="true">
+                  <Image src={item.image} alt="" width={86} height={108} sizes="86px" />
+                </a>
+                <div>
+                  <a className={css.name} href={address(item)}>{item.name}</a>
+                  <small>{item.units > 1 ? item.units + ' × ' : ''}{item.size}</small>
+                  <button disabled={busy} type="button" aria-label={item.name + ' verwijderen'}
+                    onClick={() => void open({}, item.id)}>Verwijder</button>
+                </div>
+                <strong>{euro(item.cents)}</strong>
+              </div>
+            ))}
+            {cart?.offer && !issue && <section className={css.extra}>
+              <h3>Past bij je keuze</h3>
+              <div>
+                <Image src={cart.offer.image} alt="" width={60} height={76} sizes="60px" />
+                <span><strong>{cart.offer.name}</strong><small>{cart.offer.size} · + {euro(cart.offer.cents)}</small></span>
+                <button type="button" disabled={busy} onClick={() => void open({ item: { ma_variant: cart.offer!.id } })}>Voeg toe</button>
+              </div>
+              {cart.offer.cents < cart.offer.regular && <p>Met dit product betaal je {euro(cart.offer.regular - cart.offer.cents)} minder voor de complete routine.</p>}
+            </section>}
+          </div>
+          {cart && count > 0 && <div className={css.bottom}>
+            <div><span>Bezorging in Nederland</span><strong>Gratis</strong></div>
+            <div><span>Totaal <small>incl. btw</small></span><strong>{euro(cart.cents)}</strong></div>
+            <a href={!busy && !issue ? checkout : undefined} aria-disabled={!!issue || busy} className={css.pay}>Naar de kassa</a>
+            <button type="button" onClick={() => sheet.current?.close()}>Verder winkelen</button>
+          </div>}
+        </div>
+      </dialog>, document.body)}
+  </>
+}

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { JELLY_URL, jellyOffer, type JellyPack, type JellyExtras } from '@/lib/jelly'
 import { countStep } from '@/lib/jelly-flow'
+import { showCart } from '../mauyi/mand'
 import { EntrySource } from './Forms'
 
 export default function OrderButton({
@@ -48,6 +49,10 @@ export default function OrderButton({
           event.preventDefault()
           return
         }
+        if (showCart({ item: { pack, extras }, direct: event.currentTarget })) {
+          event.preventDefault()
+          return
+        }
         lock.current = true
         setLeaving(true)
         countStep('checkout')
@@ -57,12 +62,13 @@ export default function OrderButton({
       <input type="hidden" name="pack" value={pack} />
       <input type="hidden" name="extras" value={extras} />
       <input type="hidden" name="plan" value="full" />
-      <button className="action" type="submit" aria-disabled={leaving} aria-busy={leaving}>
+      <button className="action" type="button" aria-disabled={leaving} aria-busy={leaving}
+        onClick={e => { if (!showCart({ item: { pack, extras } })) e.currentTarget.form?.requestSubmit() }}>
         {leaving ? (
           'Naar de kassa…'
         ) : (
           <>
-            {priceInSummary ? 'Naar de kassa' : 'Bestel voor €' + total}
+            {priceInSummary ? 'In winkelmand' : 'In winkelmand · €' + total}
             <span className="sr-only">
               {' '}
               · {contents}
@@ -71,6 +77,7 @@ export default function OrderButton({
           </>
         )}
       </button>
+      {!compact && <button className="ma-to-checkout" type="submit">Direct afrekenen</button>}
     </form>
   )
 }

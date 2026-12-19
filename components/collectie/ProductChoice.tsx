@@ -3,6 +3,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
+import { showCart } from '../mauyi/mand'
+import { Bag } from '../mauyi/icons'
 import initial from '@/lib/collectie/keuzeprijzen.json'
 import photos from '@/lib/collectie/keuzebeeld.json'
 import { studioViews } from '@/lib/collectie/atelier'
@@ -75,6 +77,10 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   const show = extra && visuals[id] && (!live || prices[id] === extra.price)
   const selected = !!show && added === id
   const total = p.price + (selected ? extra.price : 0)
+  const item = { ma_variant: variant, ...(selected && { ma_add: id }) }
+  const add = () => {
+    if (live && !showCart({ item })) mainBuy.current?.form?.requestSubmit()
+  }
   const originals: Record<string,string> = {
     'bioactive-prebiotics-jelly-serum': '/jelly/flacon-en-doos.webp',
     'gentle-cleansing-milk': '/jelly/reinigingsmelk.webp',
@@ -84,6 +90,7 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   return (
     <form className={css.choice} action="/kassa/start" method="post" id={formId} onSubmit={event => {
       if (!live || locked.current) return event.preventDefault()
+      if (showCart({ item, direct: event.currentTarget })) return event.preventDefault()
       locked.current = true
       setLeaving(true)
     }}>
@@ -100,15 +107,18 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
         {selected && <input type="hidden" name="ma_add" value={id}/>}
       </div>}
       {live ? <>
-        <button ref={mainBuy} type="submit" aria-busy={leaving}>
-          {leaving ? 'Kassa openen…' : 'Direct afrekenen'} <b aria-live="polite">€{total}</b>
+        <button ref={mainBuy} type="button" onClick={add}>
+          <Bag size={20} /> In winkelmand <b aria-live="polite">€{total}</b>
         </button>
-        <span className={css.delivery}>Gratis bezorging in Nederland</span>
+        <div className={css.after}>
+          <button type="submit" aria-busy={leaving}>{leaving ? 'Kassa openen…' : 'Direct afrekenen'}</button>
+          <span className={css.delivery}>Gratis bezorging in NL</span>
+        </div>
         {sticky && createPortal(
           <aside className={css.dock} aria-label="Je productkeuze">
             <div>
               <span><strong>{p.name}</strong><small>{selected ? 'Inclusief ' + extra.name : p.size} · €{total}</small></span>
-              <button type="submit" form={formId} aria-busy={leaving}>{leaving ? 'Kassa openen…' : 'Afrekenen'}</button>
+              <button type="button" form={formId} onClick={add}><Bag size={18} /> In winkelmand</button>
             </div>
           </aside>, document.body)}
       </> : !settled ? <span className={css.wait} role="status">Beschikbaarheid controleren…</span> :
