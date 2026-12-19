@@ -137,7 +137,7 @@ export default function JournalArticle({
                     Check mijn etiket
                   </a>
                   <Link className="text-link" href="/hyaluronzuur-serum#vergelijken">
-                    Vergelijk acht formules
+                    Vergelijk de formules
                   </Link>
                 </div>
               )}

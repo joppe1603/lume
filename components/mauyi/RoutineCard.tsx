@@ -4,41 +4,10 @@ import { useRef, useState } from 'react'
 import { countStep } from '@/lib/jelly-flow'
 import { Close } from './icons'
 
-type Preferences = Record<string, string>
+import { serumChoice, type Preferences } from '@/lib/serumkeuze'
 
-export function routineFor({ scent, texture, now, feel }: Preferences) {
-  const fragranceFree = scent !== 'ok'
-  const rich = texture === 'rich'
-  const stay = now === 'serum' && feel === 'fine'
-  const basic = now === 'basic'
-  const cream = fragranceFree ? 'Parfumvrije crème' : rich ? 'Volle crème' : 'Je eigen crème'
-  const serum = fragranceFree || rich || basic ? '' : stay ? 'Je vertrouwde serum' : 'Een dun laagje gelserum'
-  const morning = ['Mild reinigen', serum, cream, 'Zonbescherming'].filter(Boolean)
-  const evening = [
-    'Make-up en SPF verwijderen',
-    'Gezicht reinigen',
-    now === 'actives' ? 'Volg je eigen productetiket' : '',
-    cream,
-  ].filter(Boolean)
-  const tip = fragranceFree
-    ? 'Kijk bij het kiezen van een ' +
-      (rich ? 'volle crème' : 'lichte gel') +
-      ' op het etiket of er parfum of geurstoffen in zitten.'
-    : rich
-      ? 'Je houdt van een volle textuur. Probeer je crème eens als enige verzorgende laag na het reinigen.'
-      : stay
-        ? 'Je huidige serum bevalt je. Houd het bij dat ene serum en breng daarna je crème aan.'
-        : basic
-          ? 'Begin met een crème die je graag gebruikt. Wil je later een serum toevoegen? Dat komt vóór je crème.'
-          : now === 'actives'
-            ? 'Probeer nieuwe producten één voor één. Volg voor retinol of vitamine C de aanwijzingen op je eigen verpakking.'
-            : feel === 'mixed'
-              ? 'Begin op je wangen. Voor je neus en voorhoofd kun je minder gebruiken of de gel overslaan.'
-              : now === 'serum'
-                ? 'Wil je wisselen? Gebruik de lichte gel op de plek van je huidige serum. Eén serum is genoeg.'
-                : feel === 'oily'
-                  ? 'Verdeel een klein beetje gel met je vingertoppen. Laat het laagje even zitten vóór je je crème aanbrengt.'
-                  : 'Breng de gel aan na je reiniger. Verdeel hem in een dunne laag en gebruik daarna je crème.'
+export function routineFor(answers: Preferences) {
+  const { morning, evening, tip } = serumChoice(answers)
   return { morning, evening, tip }
 }
 

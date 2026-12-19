@@ -120,3 +120,8 @@
 @media (max-width: 440px) {
   .price-packs button { flex: 1 0 auto; padding: 10px; font-size: 14px; }
 }
+.price-compare legend { font-weight: 600; margin-bottom: 12px; }
+.price-compare fieldset { min-width: 0; }
+.price-compare input[aria-invalid="true"] { border-color: #9c3d25; }
+.price-compare button { min-height: 44px; margin-top: 10px; }
+.sx-product .text-link { white-space: normal; }

@@ -19,7 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...shelves.map(s => s.path),
     ...paths.filter(p => p.startsWith('/shop/')),
     ...catalogPaths,
-    '/science', '/ingredients', '/routine',
+    '/science', '/ingredients', '/routine', '/serumtest',
+    ...paths.filter(p => p.startsWith('/alternatives/') || p.startsWith('/hyaluronzuur-serum/')),
     '/faq', '/press', '/philosophy', '/retourbeleid', '/waarom-mauyi', '/routine/ochtend', '/routine/serum-of-olie',
   ])
   return [

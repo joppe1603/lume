@@ -15,7 +15,7 @@ const nextConfig = {
     // The dynamic share cards read these assets from the server filesystem.
     outputFileTracingIncludes: {
       '/collectie/kaart/**': ['./lib/og/instrument-serif.ttf', './public/ontwerpen/*.webp'],
-      '/**/opengraph-image': ['./lib/og/instrument-serif.ttf', './lib/og/jelly.jpg'],
+      '/**/opengraph-image': ['./lib/og/instrument-serif.ttf', './public/editorial-texture.jpg'],
     },
   },
   images: {

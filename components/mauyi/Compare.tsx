@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { JELLY_URL, JELLY_PRICE, JELLY_DUO, JELLY_TRIO, jellyOffer, type JellyPack } from '@/lib/jelly'
 import type { Competitor } from '@/lib/seo-pages'
 
 type Choice = Pick<Competitor, 'slug' | 'brand' | 'product' | 'type' | 'fragrance'>
@@ -13,7 +12,7 @@ export function ProductTable({ products }: { products: Choice[] }) {
 
   return (
     <section id="vergelijken" className="compare-table">
-      <h2>Vergelijk de acht producten</h2>
+      <h2>Vergelijk de producten</h2>
       <div className="compare-tools">
         <label>
           <input type="checkbox" checked={clean} onChange={(event) => setClean(event.target.checked)} />
@@ -44,17 +43,8 @@ export function ProductTable({ products }: { products: Choice[] }) {
               <td>{p.type}</td>
               <td>{p.fragrance}</td>
               <td>
-                <Link
-                  className="text-link"
-                  href={p.slug === 'jelly-serum' ? JELLY_URL + '?via=hub-tabel' : '/alternatives/' + p.slug}
-                >
-                  {p.slug === 'jelly-serum' ? (
-                    'Bekijk het serum'
-                  ) : (
-                    <>
-                      Vergelijk<span className="sr-only"> {p.brand} met MAUYI</span>
-                    </>
-                  )}
+                <Link className="text-link" href={(p.brand === 'MAUYI' ? '/products/' : '/alternatives/') + p.slug}>
+                  {p.brand === 'MAUYI' ? 'Bekijk' : 'Vergelijk'}<span className="sr-only"> {p.brand} {p.product}</span>
                 </Link>
               </td>
             </tr>
@@ -62,8 +52,8 @@ export function ProductTable({ products }: { products: Choice[] }) {
         </tbody>
       </table>
       <p className="reference">
-        De productnamen verwijzen naar specifieke varianten. Je vindt de bron en het etiket bij elke
-        vergelijking. Controleer ook de verpakking die je zelf koopt.
+        De vergelijking geldt voor de genoemde uitvoeringen. ‘Controleer etiket’ betekent dat we geen
+        uitspraak doen over de geur. Kijk altijd op de verpakking die je zelf koopt.
       </p>
     </section>
   )
@@ -75,120 +65,64 @@ function amount(input: string) {
   return /^\d{1,5}([,.]\d{1,2})?$/.test(text) ? Number(text.replace(',', '.')) : NaN
 }
 
-export function PriceCompare({
-  label = 'het andere product',
-  via = 'hub-prijs',
-}: {
-  label?: string
-  via?: string
-}) {
-  const [pack, setPack] = useState<JellyPack>('single')
-  const offer = jellyOffer(pack)
-  const [price, setPrice] = useState('')
-  const [shipping, setShipping] = useState('')
-  const [volume, setVolume] = useState('')
-  const costs = shipping.trim() ? amount(shipping) : 0
-  const total = amount(price) + costs
-  const ml = amount(volume)
-  const perMl = ml > 0 ? total / ml : NaN
-  const ready = Number.isFinite(perMl) && amount(price) > 0
-  // Work in cents and hundredths of a ml. Round only the final absolute difference.
-  const volumeHundredths = Math.round(ml * 100)
-  const baseMl = offer.quantity * 30
-  const difference = Math.round(total * 100) * baseMl * 100 - offer.total * 100 * volumeHundredths
-  const denominator = volumeHundredths * baseMl
-  const diff = Math.sign(difference) * Math.floor((2 * Math.abs(difference) + denominator) / (2 * denominator))
+type Amounts = { price: string; size: string; delivery: string }
+
+const blank = { price: '', size: '', delivery: '' }
+
+function perHundred({ price, size, delivery }: Amounts) {
+  const product = amount(price)
+  const ml = amount(size)
+  const shipping = delivery.trim() ? amount(delivery) : 0
+  if (!(product > 0 && ml > 0 && shipping >= 0)) return null
+  return Math.round((product + shipping) * 10000 / ml) / 100
+}
+
+export function PriceCompare({ label }: { label?: string }) {
+  const [values, setValues] = useState<Amounts[]>([blank, blank])
+  const [first, second] = values.map(perHundred)
+  const names = [label || 'Product 1', label ? 'Andere flacon' : 'Product 2']
+  const fields = [['price', 'Prijs (€)'], ['size', 'Inhoud (ml)'], ['delivery', 'Bezorging (€)']] as const
+  const difference = first !== null && second !== null ? Math.round((first - second) * 100) / 100 : null
 
   return (
     <section className="price-compare" id="prijs">
-      <h2>Wat betaal je per ml?</h2>
-      <p>Vul de gegevens van {label} in. Reken met één flacon en de verzendkosten naar jouw adres.</p>
-      <fieldset data-private>
-        <legend className="sr-only">Prijs en inhoud van {label}</legend>
-        <label>
-          Prijs (€)
-          <input
-            type="text"
-            inputMode="decimal"
-            maxLength={10}
-            value={price}
-            onChange={(event) => setPrice(event.target.value)}
-            placeholder="Bijv. 25,95"
-          />
-        </label>
-        <label>
-          Inhoud (ml)
-          <input
-            type="text"
-            inputMode="decimal"
-            maxLength={8}
-            value={volume}
-            onChange={(event) => setVolume(event.target.value)}
-            placeholder="Bijv. 30"
-          />
-        </label>
-        <label>
-          Verzending (€)
-          <input
-            type="text"
-            inputMode="decimal"
-            maxLength={10}
-            value={shipping}
-            onChange={(event) => setShipping(event.target.value)}
-            placeholder="0,00"
-          />
-        </label>
-      </fieldset>
-      <div className="price-packs" role="group" aria-label="Vergelijk met MAUYI">
-        <button type="button" aria-pressed={pack === 'single'} onClick={() => setPack('single')}>
-          1 flacon · €{JELLY_PRICE}
-        </button>
-        <button type="button" aria-pressed={offer.duo} onClick={() => setPack('duo')}>
-          Duo · €{JELLY_DUO}
-        </button>
-        <button type="button" aria-pressed={offer.trio} onClick={() => setPack('trio')}>
-          Trio · €{JELLY_TRIO}
-        </button>
-      </div>
-      <div className="price-result" role="status" aria-atomic="true">
-        <p>
-          {offer.trio
-            ? 'Het trio van 3 × 30 ml'
-            : offer.duo
-              ? 'Het duo van 2 × 30 ml'
-              : 'Eén flacon MAUYI Jelly Serum van 30 ml'}{' '}
-          kost <strong>€{offer.perMl} per ml</strong> inclusief bezorging op één Nederlands adres.
-        </p>
-        {ready && (
-          <p>
-            Je vergelijking komt uit op <strong>€{decimals.format(perMl)} per ml</strong>.{' '}
-            {diff === 0
-              ? 'Dat is afgerond dezelfde prijs.'
-              : 'Dat is €' +
-                decimals.format(Math.abs(diff) / 100) +
-                (diff < 0 ? ' minder' : ' meer') +
-                ' per ml dan MAUYI.'}
-          </p>
-        )}
-        {!ready && price && volume && (
-          <p>
-            Gebruik voor de prijs en inhoud een getal groter dan nul, met maximaal twee decimalen. Laat
-            verzending leeg bij gratis bezorging.
-          </p>
+      <h2>Wat kost een milliliter?</h2>
+      <p>Vul de prijzen en inhoud van twee flacons in. Laat de bezorgkosten leeg als ze inbegrepen zijn.</p>
+      {values.map((row, i) => (
+        <fieldset key={i}>
+          <legend>{names[i]}</legend>
+          {fields.map(([name, text]) => (
+            <label key={name}>
+              {text}
+              <input
+                type="text"
+                inputMode="decimal"
+                maxLength={9}
+                autoComplete="off"
+                placeholder={name === 'delivery' ? '0,00' : undefined}
+                value={row[name]}
+                aria-invalid={Boolean(row[name].trim()) && !(name === 'delivery' ? amount(row[name]) >= 0 : amount(row[name]) > 0)}
+                onChange={(event) => {
+                  const value = event.currentTarget.value
+                  setValues((previous) => previous.map((item, index) => index === i ? { ...item, [name]: value } : item))
+                }}
+              />
+            </label>
+          ))}
+        </fieldset>
+      ))}
+      <div className="price-result" aria-live="polite" aria-atomic="true">
+        {[first, second].map((total, i) => total !== null ? (
+          <p key={i}><strong>{names[i]}</strong> €{decimals.format(total / 100)} per ml · €{decimals.format(total)} per 100 ml</p>
+        ) : null)}
+        {difference !== null ? (
+          <p>{difference === 0 ? 'Beide kosten afgerond evenveel per 100 ml.' :
+            names[difference < 0 ? 0 : 1] + ' kost €' + decimals.format(Math.abs(difference)) + ' minder per 100 ml.'}</p>
+        ) : (
+          <p>Gebruik voor prijs en inhoud een getal groter dan nul met maximaal twee decimalen.</p>
         )}
       </div>
-      {(ready || pack !== 'single') && (
-        <Link
-          className="text-link"
-          href={JELLY_URL + '?via=' + via + (pack !== 'single' ? '&set=' + pack : '')}
-        >
-          {offer.trio
-            ? 'Bekijk het trio van €99'
-            : offer.duo
-              ? 'Bekijk het duo van €70'
-              : 'Bekijk de flacon van €39'}
-        </Link>
-      )}
+      <button type="button" className="text-link" onClick={() => setValues([blank, blank])}>Wis bedragen en inhoud</button>
     </section>
   )
 }

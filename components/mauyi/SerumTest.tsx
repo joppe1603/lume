@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { JELLY_URL, JELLY_PRICE } from '@/lib/jelly'
+import { serumChoice } from '@/lib/serumkeuze'
 import { Check } from './icons'
 import RoutineCard from './RoutineCard'
 import { countStep } from '@/lib/jelly-flow'
@@ -13,7 +13,7 @@ const questions = [
   {
     id: 'feel',
     title: 'Hoe voelt je huid aan het einde van de dag?',
-    image: '/jelly/aanbrengen.webp',
+    image: '/editorial-skin.jpg',
     choices: [
       ['tight', 'Droog of trekkerig'],
       ['mixed', 'Droge wangen en een glimmende T-zone'],
@@ -24,7 +24,7 @@ const questions = [
   {
     id: 'scent',
     title: 'Wil je geur in je verzorging?',
-    image: '/jelly/druppel.webp',
+    image: '/editorial-ingredienten.jpg',
     choices: [
       ['ok', 'Ja, of het maakt me niet uit'],
       ['avoid', 'Ik gebruik graag parfumvrije producten'],
@@ -34,7 +34,7 @@ const questions = [
   {
     id: 'now',
     title: 'Wat gebruik je op dit moment?',
-    image: '/jelly/ritueel.webp',
+    image: '/journal-skincare-volgorde.jpg',
     choices: [
       ['basic', 'Alleen een reiniger, of helemaal niets'],
       ['cream', 'Een reiniger en een crème'],
@@ -45,7 +45,7 @@ const questions = [
   {
     id: 'texture',
     title: 'Welke textuur pak je het liefst?',
-    image: '/jelly/gel.webp',
+    image: '/editorial-texture.jpg',
     choices: [
       ['light', 'Een lichte gel onder mijn crème'],
       ['rich', 'Een volle, romige crème'],
@@ -56,74 +56,13 @@ const questions = [
 
 type Answers = Record<string, string>
 
-function advice({ feel, scent, now, texture }: Answers) {
-  const hint =
-    now === 'actives'
-      ? 'Gebruik je retinol of vitamine C? Houd de aanwijzingen op dat product aan en probeer de gel eerst op een ander moment van de dag.'
-      : now === 'serum'
-        ? 'Gebruik de gel op de plek van je huidige serum. Twee hydraterende serums over elkaar zijn meestal overbodig.'
-        : now === 'basic'
-          ? 'Begin met een gezichtscrème die je graag gebruikt. Als je vervolgens een extra laagje wilt, kan het serum daaronder.'
-          : 'Verdeel een dun laagje na je reiniger en breng daarna je eigen crème aan.'
-
-  if (scent !== 'ok')
-    return {
-      title: 'Kijk eerst naar parfumvrije opties',
-      intro:
-        'Het Jelly Serum bevat parfum en patchoeli-olie. Daarmee valt het buiten je voorkeur. In onze vergelijking zie je welke merken een parfumvrije optie hebben.',
-      tip:
-        texture === 'rich'
-          ? 'Kijk ook bij de parfumvrije crèmes als je een volle textuur wilt.'
-          : 'Controleer bij een gel of serum het etiket op Parfum of Fragrance. Verschillende versies van een product kunnen anders zijn samengesteld.',
-      fits: false,
-      link: '/hyaluronzuur-serum#vergelijken',
-      label: 'Vergelijk de ingrediënten',
-    }
-  if (texture === 'rich')
-    return {
-      title: 'Begin met een volle crème',
-      intro:
-        'Je houdt van een romige textuur. Jelly Serum is een lichte gel. Wil je één verzorgende laag na het reinigen, dan sluit een crème beter aan.',
-      tip: 'Kies een crème die je graag gebruikt. Je kunt later altijd nog een dun serum toevoegen vóór je crème.',
-      fits: false,
-      link: '/hyaluronzuur-serum/serum-of-creme',
-      label: 'Wat is het verschil?',
-    }
-  if (feel === 'fine' && now === 'serum')
-    return {
-      title: 'Je huidige serum bevalt je al',
-      intro:
-        'Je huid voelt prettig aan met de producten die je gebruikt. Je hebt weinig reden om een tweede serum toe te voegen.',
-      tip: 'Wil je alleen van textuur wisselen? Vergelijk je eigen serum met de gel en kijk of je het fijn vindt om parfum in je verzorging te hebben.',
-      fits: false,
-      link: '/alternatives',
-      label: 'Vergelijk je serum',
-    }
-  const intros: Record<string, string> = {
-    oily: 'Je zoekt een lichte laag die je dun kunt verdelen. De gel past daarbij. Hij is bedoeld voor hydratatie en geeft geen matterend effect.',
-    mixed:
-      'Probeer de gel eerst op je wangen. Voor je voorhoofd en neus kun je minder gebruiken of die plekken overslaan.',
-    tight:
-      'Je huid voelt aan het eind van de dag trekkerig. Glycerine, Sodium PCA en hyaluronzuur helpen vocht vast te houden. Je kunt je eigen crème over de gel aanbrengen.',
-    fine: 'Je huidige routine voelt prettig. Als je een lichte laag wilt toevoegen, kun je Jelly Serum vóór je crème gebruiken.',
-  }
-  return {
-    title: 'Een lichte gel past bij je',
-    intro: intros[feel],
-    tip: hint,
-    fits: true,
-    link: JELLY_URL + '?via=serumtest',
-    label: 'Bekijk het Jelly Serum',
-  }
-}
-
-export default function SerumTest({ sales }: { sales: boolean }) {
+export default function SerumTest() {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Answers>({})
   const heading = useRef<HTMLHeadingElement>(null)
   const focusNext = useRef(false)
   const question = questions[step]
-  const result = !question ? advice(answers) : null
+  const result = !question ? serumChoice(answers) : null
 
   useEffect(() => {
     if (!focusNext.current) return
@@ -146,7 +85,7 @@ export default function SerumTest({ sales }: { sales: boolean }) {
       <figure>
         <Image
           key={step}
-          src={question?.image || (result?.fits ? '/jelly/in-de-hand.webp' : '/jelly/gel.webp')}
+          src={question?.image || result?.image || '/editorial-texture.jpg'}
           alt=""
           fill
           sizes="(max-width: 760px) 100vw, 45vw"
@@ -203,16 +142,11 @@ export default function SerumTest({ sales }: { sales: boolean }) {
               <p>{result.intro}</p>
               <p>{result.tip}</p>
               <RoutineCard answers={answers} />
-              {result.fits && (
-                <p className="quiz-offer">
-                  Jelly Serum &nbsp; / &nbsp; €{JELLY_PRICE} voor 30 ml{' '}
-                  <span>Inclusief bezorging in Nederland</span>
-                </p>
-              )}
               <div className="action-row">
                 <Link className="action" href={result.link}>
                   {result.label}
                 </Link>
+                <Link className="text-link" href="/shop/gezicht/serums">Alle serums</Link>
               </div>
             </div>
           )}

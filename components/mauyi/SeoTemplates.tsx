@@ -1,16 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
-import { JELLY_URL, JELLY_PRICE } from '@/lib/jelly'
 import { SITE_URL } from '@/lib/site-metadata'
 import { HUB_URL, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
 import { Plus } from './icons'
 import { ProductTable, PriceCompare } from './Compare'
-import StickyBuy from './StickyBuy'
 import './seo.css'
 
 type Trail = [string, string][]
-type BuyProps = { sales: boolean; via: string }
 
 function TrailHead({
   crumbs,
@@ -81,36 +78,84 @@ function TrailHead({
   )
 }
 
-const guideIntro: Record<string, string> = {
-  'gids-ochtend-of-avond': 'Een lichte laag voor je crème. Bekijk de volgorde voor de ochtend en de avond.',
-  'gids-onder-make-up': 'Probeer een dun laagje onder je dagcrème en SPF. Je make-up komt als laatste.',
-  'gids-serum-of-creme':
-    'Deze lichte gel gebruik je vóór je crème. Wil je één rijkere laag? Dan past een crème beter.',
-  'gids-gel-serum': 'Bekijk hoe de gel aan de pipet blijft hangen en zich over je huid laat verdelen.',
-  'gids-vochtarme-huid': 'Glycerine, Sodium PCA en twee vormen van hyaluronzuur helpen vocht vast te houden.',
-  'gids-winter': 'Breng de gel aan vóór je vertrouwde wintercrème. Zo houd je de volgorde eenvoudig.',
-  'gids-vette-huid': 'Een dun laagje gel voor hydratatie. De formule geeft geen matterend effect.',
+const options = {
+  serum: {
+    slug: 'hydraterend-serum',
+    product: 'Hydraterend serum',
+    type: 'Vloeibaar serum met onder meer glycerine, betaïne en natriumhyaluronaat.',
+    fragrance: 'Controleer etiket',
+    routine: 'Neem het op in je routine vóór je crème als je graag een vloeibare textuur gebruikt.',
+    category: '/shop/gezicht/serums#vergelijken', label: 'Vergelijk serums',
+  },
+  gel: {
+    slug: 'hyaluron-gel',
+    product: 'Hyalurongel',
+    type: 'Dunne gel met natriumhyaluronaat, aloë vera en witte thee.',
+    fragrance: 'Controleer etiket',
+    routine: 'Verdeel een dun laagje na je toner en vóór je crème. Laat de gel even intrekken.',
+    category: '/shop/gezicht/serums#vergelijken', label: 'Vergelijk serums',
+  },
+  cream: {
+    slug: 'gezichtscreme-zonder-parfum',
+    product: 'Gezichtscrème zonder parfum',
+    type: 'Crème voor overdag met natriumhyaluronaat en glycerine.',
+    fragrance: 'Parfumvrij',
+    routine: 'Gebruik de crème na het reinigen of over een serum. Breng overdag daarna je zonbescherming aan.',
+    category: '/shop/gezicht/gezichtscremes#vergelijken', label: 'Vergelijk crèmes',
+  },
 }
 
-function ProductCard({ sales, via }: BuyProps) {
+const matchFor: Record<string, keyof typeof options> = {
+  'the-ordinary': 'serum', cerave: 'cream', 'la-roche-posay': 'cream', vichy: 'serum',
+  neutrogena: 'gel', 'paulas-choice': 'serum', 'indeed-labs': 'gel',
+  'ochtend-of-avond': 'serum', 'met-niacinamide': 'gel', 'met-retinol': 'cream',
+  'onder-make-up': 'gel', mannen: 'cream', 'serum-of-creme': 'cream',
+  'vochtarme-huid': 'serum', winter: 'cream', 'vette-huid': 'gel', 'gel-serum': 'gel',
+}
+
+const readNext: Record<string, string[]> = {
+  'ochtend-of-avond': ['onder-make-up', 'met-retinol'],
+  'met-niacinamide': ['vette-huid', 'met-retinol'],
+  'met-retinol': ['met-niacinamide', 'vochtarme-huid'],
+  'onder-make-up': ['gel-serum', 'ochtend-of-avond'],
+  mannen: ['ochtend-of-avond', 'serum-of-creme'],
+  'serum-of-creme': ['gel-serum', 'vochtarme-huid'],
+  'vochtarme-huid': ['winter', 'serum-of-creme'],
+  winter: ['vochtarme-huid', 'serum-of-creme'],
+  'vette-huid': ['met-niacinamide', 'onder-make-up'],
+  'gel-serum': ['serum-of-creme', 'onder-make-up'],
+}
+
+const nextStep: Record<string, [string, string]> = {
+  'ochtend-of-avond': ['/journal/vitamine-c-serum-gids', 'Wanneer gebruik je vitamine C?'],
+  'met-niacinamide': ['/journal/niacinamide-serum-gids', 'Wat doet niacinamide?'],
+  'met-retinol': ['/journal/retinol-beginners-gids', 'Hoe begin je met retinol?'],
+  'onder-make-up': ['/routine/tint-kiezen', 'Welke tint past bij je?'],
+  mannen: ['/routine/douche-en-baard', 'Verzorging voor je baard'],
+  'serum-of-creme': ['/routine/creme-kiezen', 'Welke crème past erbij?'],
+  'vochtarme-huid': ['/journal/huidbarriere-herstellen', 'Hoe verzorg je de huidbarrière?'],
+  winter: ['/journal/droge-huid-routine-verzorging', 'Je routine bij een droge huid'],
+  'vette-huid': ['/journal/porieen-verkleinen-tips', 'Wat kun je doen aan zichtbare poriën?'],
+  'gel-serum': ['/routine/serum-of-olie', 'Vergelijk serum en olie'],
+}
+
+function ProductCard({ topic }: { topic: string }) {
+  const match = options[matchFor[topic] || 'serum']
+  const path = '/products/' + match.slug
+  const next = nextStep[topic]
   return (
-    <aside className="sx-product" data-hide-sticky aria-label="Het MAUYI Jelly Serum">
-      <Link href={JELLY_URL + '?via=' + via} aria-label="Bekijk het Jelly Serum">
+    <aside className="sx-product" aria-label="Passend bij dit onderwerp">
+      <Link href={path} aria-label={'Bekijk ' + match.product}>
         <figure>
-          <Image src="/jelly/in-de-hand.webp" alt="" fill sizes="(max-width: 760px) 90vw, 29vw" />
+          <Image src={'/ontwerpen/' + match.slug + '.webp'} alt="" fill sizes="(max-width: 760px) 90vw, 29vw" />
         </figure>
       </Link>
       <div>
-        <h2>Jelly Serum</h2>
-        <p>
-          {guideIntro[via] ?? 'Een lichte gel met hyaluronzuur en glycerine, voor onder je crème.'} Bevat
-          parfum.
-        </p>
-        <strong>€{JELLY_PRICE} voor 30 ml</strong>
-        <small>Inclusief bezorging in Nederland</small>
-        <Link className="action" href={JELLY_URL + '?via=' + via}>
-          Bekijk het serum
-        </Link>
+        <h2>{match.product}</h2>
+        <p>{match.routine}</p>
+        <Link className="action" href={path}>Bekijk het product</Link>
+        <Link className="text-link" href={match.category}>{match.label}</Link>
+        {next && <Link className="text-link" href={next[0]}>{next[1]}</Link>}
       </div>
     </aside>
   )
@@ -136,13 +181,14 @@ function GuideFaq({ items }: { items: SeoFaq[] }) {
 }
 
 function Topics({ guide }: { guide: SeoGuide }) {
-  const current = guides.indexOf(guide)
+  const related = readNext[guide.slug] ?? []
   return (
     <nav className="sx-related" aria-label="Meer over hyaluronzuur">
       <h2>Verder lezen</h2>
       <ul>
-        {[1, 2].map((n) => {
-          const g = guides[(current + n) % guides.length]
+        {related.map((slug) => {
+          const g = guides.find((item) => item.slug === slug)
+          if (!g) return null
           return (
             <li key={g.slug}>
               <Link href={HUB_URL + '/' + g.slug}>
@@ -159,7 +205,7 @@ function Topics({ guide }: { guide: SeoGuide }) {
   )
 }
 
-export function GuidePage({ guide, sales }: { guide: SeoGuide; sales: boolean }) {
+export function GuidePage({ guide }: { guide: SeoGuide }) {
   const via = 'gids-' + guide.slug
   const title = guide.title + ' ' + guide.accent
   const crumbs: Trail = [
@@ -198,18 +244,18 @@ export function GuidePage({ guide, sales }: { guide: SeoGuide; sales: boolean })
               Meer informatie bij <a href={guide.source[1]}>{guide.source[0]}</a>.
             </p>
           </article>
-          <ProductCard sales={sales} via={via} />
+          <ProductCard topic={guide.slug} />
         </div>
         <Topics guide={guide} />
-        <StickyBuy sales={sales} via={via} />
       </main>
     </Frame>
   )
 }
 
-export function CompetitorPage({ c, sales }: { c: Competitor; sales: boolean }) {
+export function CompetitorPage({ c }: { c: Competitor }) {
   const via = 'vs-' + c.slug
   const title = c.brand + ' of MAUYI?'
+  const match = options[matchFor[c.slug] || 'serum']
   const crumbs: Trail = [
     ['Home', '/'],
     ['Serums vergelijken', '/alternatives'],
@@ -218,8 +264,8 @@ export function CompetitorPage({ c, sales }: { c: Competitor; sales: boolean }) 
   const faq = [
     { q: 'Waar moet ik op letten bij ' + c.brand + '?', a: c.note },
     {
-      q: 'Wat kost een flacon van MAUYI?',
-      a: 'Jelly Serum kost €39 voor 30 ml, inclusief btw en standaardbezorging in Nederland. Dat is afgerond €1,30 per ml.',
+      q: 'Waar past ' + match.product + ' in mijn routine?',
+      a: match.routine,
     },
   ]
   return (
@@ -230,7 +276,7 @@ export function CompetitorPage({ c, sales }: { c: Competitor; sales: boolean }) 
           <div>
             <h1>{title}</h1>
             <p className="lead">
-              We vergelijken {c.product} van {c.brand} met ons Jelly Serum.
+              Vergelijk {c.product} van {c.brand} met {match.product} van MAUYI. Bekijk de samenstelling en de plaats in je routine.
             </p>
             <nav aria-label="In deze vergelijking">
               <a className="text-link" href="#verschil">
@@ -264,26 +310,24 @@ export function CompetitorPage({ c, sales }: { c: Competitor; sales: boolean }) 
                 </section>
                 <section>
                   <h3>MAUYI</h3>
-                  <strong>Jelly Serum</strong>
-                  <p>Gel met glycerine, Sodium PCA en twee vormen van hyaluronzuur.</p>
-                  <p>Bevat parfum en patchoeli-olie</p>
-                  <Link className="text-link" href="/ingredients#inci">
-                    Etiket van MAUYI
-                  </Link>
+                  <strong>{match.product}</strong>
+                  <p>{match.type}</p>
+                  <p>{match.fragrance}</p>
+                  <Link className="text-link" href={'/products/' + match.slug}>Bekijk product en gebruik</Link>
                 </section>
               </div>
               <p>{c.tip}</p>
             </section>
-            <PriceCompare label={c.brand} via={via} />
+            <PriceCompare label={c.brand} />
             <GuideFaq items={faq} />
           </article>
-          <ProductCard sales={sales} via={via} />
+          <ProductCard topic={c.slug} />
         </div>
         <nav className="sx-related" aria-label="Andere vergelijkingen">
           <h2>Verder vergelijken</h2>
           <ul>
             <li>
-              <Link href={HUB_URL + '#vergelijken'}>Alle acht producten in één tabel</Link>
+              <Link href={HUB_URL + '#vergelijken'}>Alle producten in één tabel</Link>
             </li>
             <li>
               <Link href="/shop/gezicht/serums" prefetch={false}>MAUYI-serums per formule en formaat</Link>
@@ -300,7 +344,6 @@ export function CompetitorPage({ c, sales }: { c: Competitor; sales: boolean }) 
             </li>
           </ul>
         </nav>
-        <StickyBuy sales={sales} via={via} />
       </main>
     </Frame>
   )
@@ -313,38 +356,30 @@ const hubFaq = [
   },
   {
     q: 'Hoe herken ik hyaluronzuur op het etiket?',
-    a: 'Kijk onder meer naar Hyaluronic Acid, Sodium Hyaluronate en Hydrolyzed Hyaluronic Acid. In het Jelly Serum vind je de laatste twee.',
+    a: 'Kijk onder meer naar Hyaluronic Acid, Sodium Hyaluronate en Hydrolyzed Hyaluronic Acid.',
   },
   {
-    q: 'Is het Jelly Serum parfumvrij?',
-    a: 'Het Jelly Serum bevat parfum en patchoeli-olie. Gebruik het filter in de vergelijking voor de producten die door het merk als parfumvrij worden aangeduid.',
+    q: 'Hoe vind ik een serum zonder parfum?',
+    a: 'Gebruik het filter voor producten die het merk als parfumvrij beschrijft. Controleer ook het volledige etiket van je eigen uitvoering.',
   },
 ]
 
-export function HubPage({ sales }: { sales: boolean }) {
+export function HubPage() {
   const crumbs: Trail = [
     ['Home', '/'],
     ['Hyaluronzuur', HUB_URL],
   ]
   const title = 'Een serum met hyaluronzuur kiezen'
   const intro =
-    'Zoek je een lichte gel, een parfumvrije booster of een crème? Vergelijk acht producten op textuur, ingrediënten en geur.'
+    'Zoek je een lichte gel, een parfumvrije booster of een crème? Vergelijk tien producten op textuur, ingrediënten en geur.'
   const products = [
-    {
-      slug: 'jelly-serum',
-      brand: 'MAUYI',
-      product: 'Jelly Serum',
-      type: 'Gel met glycerine, Sodium PCA en twee vormen van hyaluronzuur.',
-      fragrance: 'Bevat parfum',
-    },
-    ...competitors.map(({ slug, brand, product, type, fragrance }) => ({
-      slug,
-      brand,
-      product,
-      type,
-      fragrance,
+    ...Object.values(options).map(({ slug, product, type, fragrance }) => ({
+      slug, brand: 'MAUYI', product, type, fragrance,
     })),
-  ]
+    ...competitors.map(({ slug, brand, product, type, fragrance }) => ({
+      slug, brand, product, type, fragrance,
+    })),
+  ].sort((a, b) => a.brand.localeCompare(b.brand, 'nl') || a.product.localeCompare(b.product, 'nl'))
   return (
     <Frame>
       <main className="sx">
@@ -364,8 +399,8 @@ export function HubPage({ sales }: { sales: boolean }) {
           </div>
           <figure>
             <Image
-              src="/jelly/druppel.webp"
-              alt="Druppel gel boven een vingertop"
+              src="/editorial-texture.jpg"
+              alt="Een druppel uit een pipet"
               fill
               sizes="(max-width:760px) 100vw, 40vw"
               priority
@@ -404,9 +439,8 @@ export function HubPage({ sales }: { sales: boolean }) {
             </section>
             <GuideFaq items={hubFaq} />
           </article>
-          <ProductCard sales={sales} via="hub" />
+          <ProductCard topic="hub" />
         </div>
-        <StickyBuy sales={sales} via="hub" />
       </main>
     </Frame>
   )

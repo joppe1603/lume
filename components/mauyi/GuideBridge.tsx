@@ -82,7 +82,7 @@ export default function GuideBridge({ slug }: { slug: string }) {
   return (
     <aside className="reading-bridge">
       <h2>{title}</h2>
-      <p>{guide ? guide.answer : 'Vergelijk acht producten op formule, textuur en geur.'}</p>
+      <p>{guide ? guide.answer : 'Vergelijk de producten op formule, textuur en geur.'}</p>
       <div className="action-row">
         <Link className="action action-outline" href={href}>
           Lees de gids

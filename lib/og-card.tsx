@@ -7,7 +7,7 @@ export const ogSize = { width: 1200, height: 630 }
 export async function ogCard(kicker: string, title: string, accent: string) {
   const [type, image] = await Promise.all([
     readFile(path.join(process.cwd(), 'lib/og/instrument-serif.ttf')),
-    readFile(path.join(process.cwd(), 'lib/og/jelly.jpg')),
+    readFile(path.join(process.cwd(), 'public/editorial-texture.jpg')),
   ])
   const label = [title, accent].filter(Boolean).join(' ')
   const size = label.length > 56 ? 63 : label.length > 39 ? 73 : label.length > 22 ? 83 : 108

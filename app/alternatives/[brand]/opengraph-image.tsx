@@ -7,5 +7,5 @@ export const alt = 'Productvergelijking door MAUYI'
 
 export default function Image({ params }: { params: { brand: string } }) {
   const c = competitorBySlug(params.brand)
-  return ogCard('Serums vergelijken', `${c?.brand ?? 'Serum'} ${c?.product ?? ''}`, 'of het Jelly Serum?')
+  return ogCard('Serums vergelijken', `${c?.brand ?? 'Serum'} ${c?.product ?? ''}`, 'of MAUYI?')
 }
