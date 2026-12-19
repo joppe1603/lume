@@ -12,7 +12,8 @@ const groups = {
   ],
   MAUYI: [
     ['Journal', '/journal'],
-    ['Stel je ochtendset samen', '/routine/ochtend#ochtendset'],
+    ['Routines', '/routine'],
+    ['Ingrediënten lezen', '/ingredients'],
     ...(shopLinks.length > 1 ? [['Verzorg je krullen','/routine/krullen'],['Je tint kiezen','/routine/tint-kiezen']] : []),
     ['Over het merk', '/waarom-mauyi'],
     ['Onze filosofie', '/philosophy'],

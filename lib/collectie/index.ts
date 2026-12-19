@@ -48,7 +48,7 @@ export const groups: Group[] = [
     title: 'Gezichtsverzorging',
     intro: 'Van reinigingsmelk tot nachtcrème. Kies een textuur die je graag op je huid voelt.',
     photo: 0,
-    picks: ['jelly-serum', 'reinigingsmelk', 'dagcreme', 'peptidenserum'],
+    picks: ['vitamine-c-serum', 'nachtcreme-zonder-parfum', 'reinigingsmelk', 'peptidenserum'],
   },
   {
     slug: 'haar',
@@ -78,7 +78,7 @@ export const groups: Group[] = [
     slug: 'sets',
     name: 'Cadeaus',
     title: 'Cadeaugids',
-    intro: 'Bekijk combinaties voor huid, haar en bad. Deze sets zijn nog niet als geheel te bestellen. Je kunt de losse producten per set bekijken.',
+    intro: 'Stel zelf een cadeau samen. Kies een combinatie voor huid, haar of bad en bekijk welke onderdelen je los kunt bestellen.',
     photo: 4,
     picks: ['krullen-set', 'hydratatie-set', 'bruisballen-trio', 'warm-spices-set'],
   },
@@ -105,8 +105,8 @@ export const groups: Group[] = [
 export const collectionPreview = process.env.MAUYI_COLLECTION_PREVIEW !== '0'
 export const installed: Record<string, { image: string; detail: string; price: string }> = {
   'jelly-serum': { image: 'flacon-en-doos', detail: '30 ml', price: '€39' },
-  dagcreme: { image: 'dagcreme-pomp', detail: '50 ml', price: '+ €36 bij je serum' },
-  reinigingsmelk: { image: 'reinigingsmelk', detail: '190 ml', price: '+ €32 bij je serum' },
+  dagcreme: { image: 'dagcreme-pomp', detail: '50 ml', price: '€36' },
+  reinigingsmelk: { image: 'reinigingsmelk', detail: '190 ml', price: '€32' },
 }
 export const isInstalled = (p: Product) => Object.hasOwn(installed, p.slug)
 export const products: Product[] = items.filter((p) => isInstalled(p) || collectionPreview)

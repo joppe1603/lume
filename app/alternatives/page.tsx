@@ -5,8 +5,8 @@ import Editorial from '@/components/jelly/Editorial'
 export const metadata = pageMetadata(
   '/alternatives',
   'Hydraterende serums vergelijken per merk',
-  'Vergelijk Jelly Serum met onder meer CeraVe, The Ordinary en Vichy. Bekijk het verschil in textuur, parfum en ingrediënten en bereken de prijs per ml.',
-  '/jelly/gel.webp',
+  'Vergelijk hydraterende serums van onder meer CeraVe, The Ordinary en Vichy. Bekijk het verschil in textuur, parfum en ingrediënten en bereken de prijs per ml.',
+  '/editorial-texture.jpg',
 )
 
 export default function Page() {
@@ -14,8 +14,8 @@ export default function Page() {
     <Editorial
       title="Hydraterende serums per merk"
       intro="Misschien wil je precies zo’n lichte gel als je nu gebruikt, maar dan zonder geur. Of je wilt weten wat twee flacons van verschillend formaat nu echt kosten."
-      image="/jelly/gel.webp"
-      alt="Een dunne streek gel in daglicht"
+      image="/editorial-texture.jpg"
+      alt="Een druppel uit een pipet"
       actions={
         <>
           <a className="action" href="#merken">
@@ -26,8 +26,7 @@ export default function Page() {
           </Link>
         </>
       }
-      product="alternatives"
-      next={{ href: '/serumtest?via=alternatives', label: 'Doe de serumtest' }}
+      next={{ href: '/shop/gezicht/serums', label: 'Vergelijk MAUYI-serums' }}
     >
       <section id="merken">
         <h2>Welke flacon gebruik je nu?</h2>
@@ -49,11 +48,11 @@ export default function Page() {
           vergelijking ook of het product een serum, een booster of een gelcrème is.
         </p>
         <p>
-          Gebruik je liever parfumvrij? Het Jelly Serum bevat parfum, alcohol en patchoeli-olie. Controleer
-          bij elk alternatief de ingrediëntenlijst op de verpakking.
+          Gebruik je liever iets zonder toegevoegd parfum? Controleer de hele ingrediëntenlijst van
+          de gekozen uitvoering op de verpakking.
         </p>
-        <Link className="text-link" href="/ingredients#inci">
-          Bekijk het etiket van MAUYI
+        <Link className="text-link" href="/ingredients#etiketcheck">
+          Controleer je eigen etiket
         </Link>
       </section>
       <section>
@@ -63,8 +62,8 @@ export default function Page() {
           Zo vergelijk je ook verschillende formaten.
         </p>
         <p>
-          Voor het Jelly Serum is dat €39 inclusief bezorging in Nederland, gedeeld door 30 ml. Dat komt uit
-          op €1,30 per ml.
+          Stel dat een flacon van 30 ml inclusief bezorgen €30 kost. Je betaalt €1 per ml. Een flacon
+          van 50 ml voor €40 kost €0,80 per ml. De tweede is per ml voordeliger als je hem ook opmaakt.
         </p>
         <Link className="text-link" href="/shop/gezicht/serums#vergelijken" prefetch={false}>
           Vergelijk twee MAUYI-serums per 100 ml

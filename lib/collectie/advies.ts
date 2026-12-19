@@ -4,7 +4,7 @@ import { categoryImage } from './themas'
 import face from './advies/gezicht.json'
 import care from './advies/verzorging.json'
 import sets from './advies/sets.json'
-import { bySlug, departments, previews, productUrl, shortSize, type Product } from './index'
+import { bySlug, departments, previews, products, isInstalled, productUrl, shortSize, type Product } from './index'
 import { pageMetadata } from '@/lib/site-metadata'
 
 export type Advice = {
@@ -38,8 +38,9 @@ export const editorialProducts = previews.filter(hasGuide)
 export const catalogueSections = departments
   .map((group) => ({
     title: group.title + ' · productgidsen',
-    pages: editorialProducts
-      .filter((p) => p.group === group.slug)
+    pages: products
+      .filter((p) => p.group === group.slug && (isInstalled(p) || hasGuide(p)))
+      .sort((a, b) => a.name.localeCompare(b.name, 'nl'))
       .map((p) => ({ label: p.name, path: productUrl(p) })),
   }))
   .filter((section) => section.pages.length)
@@ -91,7 +92,9 @@ export function productGuideMeta(p: Product) {
     : title
   const about = a ? [p.intro, a.question].join(' ') : p.intro
   const copy = profile?.description ?? about
-  const description = sale ? copy : 'Productgids. ' + p.intro + ' Nog niet te bestellen.'
+  const description = sale ? copy : p.group === 'sets'
+    ? 'Cadeau-idee. ' + p.intro + ' Bekijk de afzonderlijke producten in deze gids.'
+    : 'Productgids. ' + p.intro + ' Vergelijk met andere producten uit de collectie.'
   return {
     ...pageMetadata(productUrl(p), heading, description, sale ? categoryImage(p) : '/collectie/kaart/' + p.slug),
     robots: { index: hasGuide(p), follow: true },

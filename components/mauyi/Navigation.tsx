@@ -8,19 +8,18 @@ import { sheetControl } from './sheetControl'
 import { Favourites } from '@/components/collectie/Favourites'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { JELLY_URL } from '@/lib/jelly'
 import Breadcrumbs from '../Breadcrumbs'
 import Winkelmand from './Winkelmand'
 import { Close, Menu, Search } from './icons'
 
 const productLinks = [
-  [JELLY_URL, 'Jelly Serum'],
+  ['/shop/gezicht', 'Gezicht'],
   ['/ingredients', 'Ingrediënten'],
   ['/routine', 'Routine'],
 ]
 const extrasLinks = [
-  ['/products/reinigingsmelk', 'Reinigingsmelk'],
-  ['/products/dagcreme', 'Dagcrème'],
+  ['/keuzehulp', 'Keuzehulp'],
+  ['/science', 'Texturen vergelijken'],
 ]
 const brandLinks = [
   ['/serumtest', 'Serumtest'],
@@ -67,7 +66,7 @@ export default function Navigation({
   const [query, setQuery] = useState('')
   const words = searchTerms(query)
   const departments = allDepartments.filter(([url]) =>
-    ['/shop/gezicht', '/shop/haar', '/shop/lichaam', '/shop/huis', '/shop/minis'].includes(url))
+    ['/shop/gezicht', '/shop/haar', '/shop/lichaam', '/shop/make-up', '/shop/huis', '/shop/minis'].includes(url))
   const thumb = (url: string) => allDepartments.findIndex(([path]) => path === url)
   const catalog = departments.length > 1
   const matches = searchPages(pages, words)
@@ -77,7 +76,7 @@ export default function Navigation({
         ['/keuzehulp', 'Help me kiezen'],
         ...departments,
         ['/routine/krullen', 'Je krullen verzorgen'],
-        ['/routine/ochtend', 'Stel je ochtendset samen'],
+        ['/routine/tint-kiezen', 'Je tint kiezen'],
       ]
     : [['/shop', 'De collectie'], ...productLinks, ...extrasLinks, ...brandLinks.slice(0, 2), ...serviceLinks]
 
@@ -104,7 +103,7 @@ export default function Navigation({
         {sales ? (
           <Link href="/retourbeleid#bezorging">Gratis bezorging in Nederland</Link>
         ) : (
-          <Link href="/faq#bestellen">Bestellen kan nog niet · Meer informatie</Link>
+          <Link href="/faq#bestellen">Hulp bij bestellen en bezorgen</Link>
         )}
       </div>
       <header className="masthead">
@@ -145,7 +144,7 @@ export default function Navigation({
           </Link>
           <div className="site-tools">
             <nav className="main-links" aria-label="Ontdekken">
-              {links(catalog ? [...departments.filter(([url]) => ['/shop/huis', '/shop/minis'].includes(url)), ['/keuzehulp', 'Keuzehulp']] : brandLinks)}
+              {links(catalog ? [...departments.filter(([url]) => ['/shop/make-up', '/shop/minis'].includes(url)), ['/keuzehulp', 'Keuzehulp']] : brandLinks)}
             </nav>
             <button
               type="button"
@@ -206,12 +205,12 @@ export default function Navigation({
           {catalog && (
             <Link
               className="cn-build"
-              href="/routine/ochtend#ochtendset"
+              href="/routine"
               onClick={() => shop.current?.close()}
             >
-              <ProductThumb photo="routine-set" />
+              <CategoryThumb index={thumb('/shop/haar')} />
               <span>
-                Stel je ochtendset samen<small>Reinigen, serum en crème</small>
+                Kies je routine<small>Gezicht, haar, lichaam en make-up</small>
               </span>
             </Link>
           )}
@@ -294,12 +293,12 @@ export default function Navigation({
           {catalog && (
             <Link
               className="cn-build"
-              href="/routine/ochtend#ochtendset"
+              href="/routine"
               onClick={() => menu.current?.close()}
             >
-              <ProductThumb photo="routine-set" />
+              <CategoryThumb index={thumb('/shop/haar')} />
               <span>
-                Stel je ochtendset samen<small>Reinigen, serum en crème</small>
+                Kies je routine<small>Gezicht, haar, lichaam en make-up</small>
               </span>
             </Link>
           )}

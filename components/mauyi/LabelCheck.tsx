@@ -2,14 +2,12 @@
 
 import Link from 'next/link'
 import { useRef, useState } from 'react'
-import { JELLY_INCI } from '@/lib/jelly'
 import { companionInci } from '@/lib/companion-inci'
 import { readLabel } from '@/lib/read-label'
 import { countStep } from '@/lib/jelly-flow'
 import './label-check.css'
 
 const examples = [
-  ['Jelly Serum', JELLY_INCI],
   ['Dagcrème', companionInci.cream],
   ['Reinigingsmelk', companionInci.milk],
 ] as const
@@ -122,8 +120,8 @@ export default function LabelCheck() {
                 veiligheid of het ontbreken van geurstoffen. Controleer altijd de verpakking.
               </p>
               <div className="label-links">
-                <Link prefetch={false} className="text-link" href="/hyaluronzuur-serum#vergelijken">
-                  Vergelijk acht formules
+                <Link prefetch={false} className="text-link" href="/science">
+                  Vergelijk texturen
                 </Link>
                 {example === 'Dagcrème' ? (
                   <Link prefetch={false} className="text-link" href="/products/dagcreme#ingredienten">
@@ -134,8 +132,8 @@ export default function LabelCheck() {
                     Bekijk de reinigingsmelk
                   </Link>
                 ) : (
-                  <Link prefetch={false} className="text-link" href="/products/jelly-serum#formule">
-                    Bekijk het Jelly Serum
+                  <Link prefetch={false} className="text-link" href="/keuzehulp">
+                    Help me kiezen
                   </Link>
                 )}
               </div>

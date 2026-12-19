@@ -183,7 +183,7 @@ export function ProductOffer({ sales, reminders }: { sales: boolean; shared: boo
         </p>
         {!open && (
           <p className="ma-closed" role="status">
-            {sales ? 'Deze combinatie is niet beschikbaar' : 'Nog niet te bestellen'}
+            {sales ? 'Deze combinatie is niet beschikbaar' : 'Bestellen tijdelijk niet beschikbaar'}
           </p>
         )}
       </div>
@@ -229,7 +229,7 @@ export function OfferPaymentText({ sales }: { sales: boolean }) {
         ? 'Betaal in één keer met iDEAL of achteraf na akkoord van Klarna.'
         : sales
           ? 'Kies een andere combinatie om te bestellen.'
-          : 'Bestellen is nog niet mogelijk.'}
+          : 'Controleer de beschikbaarheid later opnieuw.'}
     </p>
   )
 }

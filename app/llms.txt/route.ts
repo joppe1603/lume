@@ -1,26 +1,29 @@
 import { groupItems, productUrl, departments, groupUrl, guideList, guideUrl, collectionPreview } from '@/lib/collectie'
-import { JELLY_URL, JELLY_PRICE, JELLY_DUO, JELLY_TRIO, jellyOffer, PRODUCTS } from '@/lib/jelly'
-import { jellySalesOpen } from '@/lib/jelly-service'
+import { hasOffer } from '@/lib/collectie/store'
+import { shelves } from '@/lib/collectie/themas'
 import { SITE_URL } from '@/lib/site-metadata'
 import { HUB_URL } from '@/lib/seo-pages'
 
 export const revalidate = 60
 
 // A short reading guide. The XML sitemap is the complete list of canonical URLs.
-export async function GET() {
-  const sales = await jellySalesOpen()
+export function GET() {
   const guideLinks = departments.map((group) =>
     [
       '## ' + group.title,
       '',
       '- [' + group.title + '](' + SITE_URL + groupUrl(group) + ')',
+      ...shelves.filter((shelf) => shelf.group === group.slug)
+        .map((shelf) => '- [' + shelf.heading + '](' + SITE_URL + shelf.path + ')'),
       ...guideList
         .filter((guide) => guide.group === group.slug)
         .map((guide) => '- [' + guide.query + '](' + SITE_URL + guideUrl(guide) + ')'),
       '',
-      ...groupItems(group).filter(p => p.group === group.slug).map(p =>
-        '- [' + p.name + '](' + SITE_URL + productUrl(p) + ') — ' + p.intro
-      ),
+      ...groupItems(group)
+        .filter((p) => p.group === group.slug && p.options.some((o) => !o.incomplete))
+        .sort((a, b) => Number(hasOffer(b)) - Number(hasOffer(a)) || a.name.localeCompare(b.name, 'nl'))
+        .map((p) => '- [' + p.name + '](' + SITE_URL + productUrl(p) + ')' +
+          (hasOffer(p) ? '' : ' (gids, geen los aanbod)') + ' — ' + p.intro),
     ].join('\n'),
   )
 
@@ -29,14 +32,9 @@ export async function GET() {
     '',
     '> MAUYI is een Nederlands verzorgingsmerk. De verkoper is Clamz.',
     '',
-    sales
-      ? 'De productpagina toont welke combinatie kan worden besteld. Controleer de beschikbaarheid bij de gekozen samenstelling.'
-      : 'De kassa is gesloten. Er kunnen nu geen bestellingen worden geplaatst.',
-    ...(collectionPreview
-      ? [
-          'Productgidsen met een verpakkingsontwerp zijn bedoeld om te vergelijken. Deze ontwerpen zijn niet te koop.',
-        ]
-      : []),
+    'De collectie omvat gezichtsverzorging, haarverzorging, make-up, lichaamsverzorging, huisgeuren en mini’s.',
+    'Controleer prijs, inhoud en beschikbaarheid op de productpagina bij de gekozen uitvoering. Prijzen zijn inclusief btw en standaardbezorging in Nederland.',
+    'Een cadeaugids beschrijft een combinatie. Volg de links naar de losse producten voor de actuele prijs en beschikbaarheid.',
     '',
     '## Wegwijs',
     '',
@@ -45,47 +43,11 @@ export async function GET() {
     '- [Alle productgidsen en artikelen](' + SITE_URL + '/sitemap)',
     '',
     ...guideLinks.map((block) => block + '\n'),
-    '## Prijs en samenstelling van de ochtendset',
-    '',
-    'Deze prijzen zijn inclusief btw en bezorging op één Nederlands adres. De reinigingsmelk en de dagcrème zijn alleen onderdeel van een combinatie met serum.',
-    '',
-    '- [Jelly Serum](' +
-      SITE_URL +
-      JELLY_URL +
-      ') van 30 ml voor €' +
-      JELLY_PRICE +
-      '. Twee flacons kosten €' +
-      JELLY_DUO +
-      ' en drie flacons €' +
-      JELLY_TRIO +
-      '.',
-    '- [Reinigingsmelk](' +
-      SITE_URL +
-      PRODUCTS.milk.path +
-      ') van ' +
-      PRODUCTS.milk.ml +
-      ' ml met één serum voor €' +
-      jellyOffer('single', 'milk').total +
-      ' samen.',
-    '- [Dagcrème](' +
-      SITE_URL +
-      PRODUCTS.cream.path +
-      ') van ' +
-      PRODUCTS.cream.ml +
-      ' ml met één serum voor €' +
-      jellyOffer('single', 'cream').total +
-      ' samen.',
-    '- [Volledige ochtendset](' +
-      SITE_URL +
-      '/routine/ochtend#ochtendset) met één serum, één reinigingsmelk en één dagcrème voor €' +
-      jellyOffer('single', 'both').total +
-      '.',
-    '',
     '## Ingrediënten en gebruik',
     '',
-    '- [Volledige ingrediëntenlijst van het Jelly Serum](' +
-      SITE_URL +
-      '/ingredients). Het serum bevat onder meer glycerine, hyaluronzuur, alcohol en parfum.',
+    '- [Ingrediënten en je etiket lezen](' + SITE_URL + '/ingredients)',
+    '- [Formules en texturen vergelijken](' + SITE_URL + '/science)',
+    '- [Routines voor gezicht, haar, lichaam en make-up](' + SITE_URL + '/routine)',
     '- [Hyaluronzuurserums vergelijken](' + SITE_URL + HUB_URL + ')',
     '- [Volgorde van je huidverzorging in de ochtend en avond](' +
       SITE_URL +

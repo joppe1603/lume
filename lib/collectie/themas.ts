@@ -39,9 +39,9 @@ const editorial: Shelf[] = [
     heading: 'Gezichtsserums',
     intro: 'Gel of vloeibaar serum? Vergelijk hyaluronzuur, vitamine C, niacinamide en peptiden op textuur, ingrediënten en prijs per 100 ml.',
     compare: 'Twee serums voor onder je crème',
-    choices: ['jelly-serum', 'vitamine-c-serum', 'niacinamide-exosomen-serum', 'peptidenserum', 'hydraterend-serum', 'hyaluron-gel', 'retinol-alternatief-serum', 'glow-serum', 'teintserum', 'centella-pdrn-serum', 'cafeine-gel', 'ginkgo-gel', 'olieserum-retinol-alternatief'],
+    choices: ['vitamine-c-serum', 'niacinamide-exosomen-serum', 'peptidenserum', 'hydraterend-serum', 'hyaluron-gel', 'retinol-alternatief-serum', 'glow-serum', 'jelly-serum', 'teintserum', 'centella-pdrn-serum', 'cafeine-gel', 'ginkgo-gel', 'olieserum-retinol-alternatief'],
     questions: [
-      ['Welk serum met hyaluronzuur past onder mijn dagcrème?', 'Het Jelly Serum heeft een geltextuur en bevat parfum. Het Hydraterend serum is vloeibaarder en bevat ook betaïne. Beide bevatten een vorm van hyaluronzuur. Kies eerst de textuur die je prettig vindt.'],
+      ['Welk serum met hyaluronzuur past onder mijn dagcrème?', 'Houd je van een gel, bekijk dan de Hyalurongel. Het Hydraterend serum is vloeibaarder en bevat ook betaïne. Breng een dunne laag aan en laat die even intrekken voordat je je crème verdeelt.'],
       ['Wat is het verschil tussen de retinolalternatieven?', 'Het serum met Bidens pilosa bevat ook jojobaolie en hyaluronzuur. Het olieserum bevat bakuchiol en rozenbottelolie en is bedoeld als laatste stap in de avond. Bekijk de ingrediënten van de flacon die je kiest.'],
       ['Wanneer kies ik een mini?', 'Wil je eerst weten hoe het serum aanvoelt onder je eigen crème of make-up? Van het vitamine C-serum en peptidenserum is er ook een kleine verpakking. Vergelijk voor dagelijks gebruik de prijs per 100 ml.'],
     ],

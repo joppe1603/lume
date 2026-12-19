@@ -186,3 +186,12 @@
  .mc-page .mc-depts a {overflow:hidden}
  .mc-page .mc-depts .mc-mood {clip-path:inset(16% 0);margin-block:-16%}
 }
+.mc-guide-cta {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 18px 0;
+  line-height: 1.5;
+}
+.mc-guide-cta p { margin: 0; max-width: 46ch; }
+.mc-guide-cta .action { width: 100%; }

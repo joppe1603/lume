@@ -9,7 +9,7 @@ export const metadata = pageMetadata(
   '/philosophy',
   'Hoe we producten vergelijken bij MAUYI',
   'Lees waar je op kunt letten bij een etiket, een make-uptint of je volgende wasdag. Vergelijk voorbeelden uit de productgidsen van MAUYI.',
-  '/jelly/aanbrengen.webp',
+  '/ontwerpen/foundation-peptiden.webp',
 )
 
 function ShadeExample({ slug, label }: { slug: string; label: string }) {
@@ -48,8 +48,8 @@ export default function Page() {
           </div>
           <figure>
             <Image
-              src="/jelly/aanbrengen.webp"
-              alt="Een vrouw verdeelt een dun laagje gel over haar wang"
+              src="/ontwerpen/foundation-peptiden.webp"
+              alt="MAUYI Foundation met peptiden"
               fill
               priority
               sizes="(max-width:760px) 100vw, 45vw"

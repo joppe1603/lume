@@ -7,12 +7,9 @@ import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
 import { Children, useEffect, useState, type ReactNode } from 'react'
 import type { MatchedChoice, MatchingLink } from '@/lib/collectie'
-import { jellyOffer, PRODUCTS, type JellyExtras } from '@/lib/jelly'
-import OrderButton from '@/components/jelly/OrderButton'
 import { PackShot } from './Pack'
 import { Kaartbeeld } from './Kaartbeeld'
 import { SaveFavourite } from './Favourites'
-import { canOrder, type Offers } from '@/lib/offer-state'
 import OntwerpGalerij from './OntwerpGalerij'
 import Tintkeuze from './Tintkeuze'
 import { Plus } from '@/components/mauyi/icons'
@@ -171,8 +168,26 @@ export function VariantSelection({
               {description}
             </p>
           )}
-          {offers.choices[v.id] ? <ProductChoice key={v.id} variant={v.id} offers={offers} /> :
-            <SaveFavourite name={name} path={chosenPath} />}
+          {option ? <ProductChoice key={v.id} variant={v.id} offers={offers} /> : (
+            <>
+              {v.inside.length ? (
+                <div className="mc-guide-cta">
+                  <p>Deze combinatie is een cadeau-idee. Kies zelf welke onderdelen je los wilt bestellen.</p>
+                  <a className="action" href="#gebruik">Bekijk de losse producten</a>
+                </div>
+              ) : (
+                <div className="mc-guide-cta" role="status">
+                  <p>{Object.hasOwn(priceMap, v.id)
+                    ? 'De actuele prijs of beschikbaarheid van deze uitvoering is niet bevestigd.'
+                    : multiple
+                      ? 'Deze uitvoering is niet los te koop. Kies een andere uitvoering of vergelijk de collectie.'
+                      : 'Dit is een productgids. Je kunt dit product niet los bestellen.'}</p>
+                  <Link className="text-link" href={sectionUrl}>Vergelijk {sectionName.toLocaleLowerCase('nl')}</Link>
+                </div>
+              )}
+              <SaveFavourite name={name} path={chosenPath} />
+            </>
+          )}
           <div className="mc-questions">
             {v.ingredients.length > 0 && (
               <details>
@@ -217,6 +232,7 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
   const [limit, more] = useState(12)
   const terms = searchTerms(query)
   useEffect(() => more(12), [type, query, sort])
+  const priced = rows.some((row) => row.cardPrice !== undefined)
   const cards = Children.toArray(children)
   const indices = cards.map((_, i) => i)
   if (sort) indices.sort((a,b) => {
@@ -293,7 +309,7 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
       )}
       {rows.length > 4 && (
         <div className="ma-sort"><p className="mc-count" role="status">
-          {filtered.length} {filtered.length === 1 ? 'product' : 'producten'}
+          {filtered.length} {priced ? (filtered.length === 1 ? 'product' : 'producten') : (filtered.length === 1 ? 'gids' : 'gidsen')}
           {(query || type || sort) && (
             <button
               type="button"
@@ -307,11 +323,11 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
             </button>
           )}
         </p>
-        <select value={sort} aria-label="Sorteer producten" onChange={event => sortBy(event.target.value)}>
+        {priced && <select value={sort} aria-label="Sorteer producten" onChange={event => sortBy(event.target.value)}>
           <option value="">Aanbevolen</option>
           <option value="low">Prijs laag naar hoog</option>
           <option value="high">Prijs hoog naar laag</option>
-        </select></div>
+        </select>}</div>
       )}
       {filtered.length ? (
         <>
@@ -331,88 +347,5 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
         <p>Probeer een andere naam of verwijder je filters.</p>
       )}
     </>
-  )
-}
-
-// Only additions explicitly chosen here reach the existing Woo form. The cart recalculates every amount.
-export function BuildRoutine({ sales, offers }: { sales: boolean; offers: Offers }) {
-  const [milk, setMilk] = useState(false),
-    [cream, setCream] = useState(false)
-  const extras: JellyExtras = milk && cream ? 'both' : milk ? 'milk' : cream ? 'cream' : 'none'
-  const { total, saving } = jellyOffer('single', extras)
-  const available = sales && canOrder(offers, 'single', extras)
-  return (
-    <div className="mc-builder" id="ochtendset">
-      <div className="mc-build-shot">
-        <img
-          src={
-            '/jelly/' +
-            (extras === 'both'
-              ? 'routine-set'
-              : milk
-                ? 'reinigingsmelk'
-                : cream
-                  ? 'dagcreme-pomp'
-                  : 'flacon-en-doos') +
-            '.webp'
-          }
-          loading="lazy"
-          width="600"
-          height="640"
-          alt={
-            extras === 'both'
-              ? 'Complete ochtendset'
-              : milk
-                ? 'Reinigingsmelk'
-                : cream
-                  ? 'Dagcrème'
-                  : 'Jelly Serum'
-          }
-        />
-      </div>
-      <div>
-        <h2>Stel je ochtendset samen</h2>
-        {!available && (
-          <small className="mc-unavailable">
-            {sales ? 'Deze combinatie is niet beschikbaar' : 'Nog niet te bestellen'}
-          </small>
-        )}
-        <div className="mc-line">
-          <strong>Jelly Serum · 30 ml</strong>
-          <span>€39</span>
-        </div>
-        <label className="mc-line">
-          <input type="checkbox" checked={milk} onChange={(e) => setMilk(e.target.checked)} />
-          Reinigingsmelk · 190 ml<span>+ €{PRODUCTS.milk.price}</span>
-        </label>
-        <label className="mc-line">
-          <input type="checkbox" checked={cream} onChange={(e) => setCream(e.target.checked)} />
-          Dagcrème · 50 ml<span>+ €{PRODUCTS.cream.price}</span>
-        </label>
-        {saving > 0 && (
-          <div className="mc-line">
-            <strong>Setvoordeel</strong>
-            <span>− €{saving}</span>
-          </div>
-        )}
-        <p role="status">
-          Totaal €{total} ·{' '}
-          {saving
-            ? 'Bezorging inbegrepen'
-            : milk
-              ? 'Met dagcrème erbij €' + jellyOffer('single', 'both').total + ' in totaal'
-              : cream
-                ? 'Met reinigingsmelk erbij €' + jellyOffer('single', 'both').total + ' in totaal'
-                : 'Bezorging inbegrepen'}
-        </p>
-        {available ? (
-          <OrderButton sales={sales} pack="single" extras={extras} />
-        ) : (
-          <Link className="action" href={'/products/jelly-serum?extra=' + extras + '#verkrijgbaar'}>
-            Bekijk en bewaar je set
-          </Link>
-        )}
-      </div>
-    </div>
   )
 }

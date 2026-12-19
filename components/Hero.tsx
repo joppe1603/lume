@@ -1,9 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import prices from '@/lib/collectie/keuzeprijzen.json'
 
 export default function Hero() {
-  const milk = prices['gentle-cleansing-milk']
   return (
     <section className="brand-cover" aria-labelledby="home-title">
       <picture>
@@ -19,13 +17,13 @@ export default function Hero() {
         />
       </picture>
       <div className="ma-intro">
-        <small>Het ochtendritueel</small>
-        <h1 id="home-title">Een zachte <span>start</span></h1>
+        <small>Verzorging en make-up</small>
+        <h1 id="home-title">Van huid <span>tot haar</span></h1>
         <div>
-          <Link className="action" href="/products/reinigingsmelk">
-            Shop reinigingsmelk · €{milk.price}
+          <Link className="action" href="/shop">
+            Shop de collectie
           </Link>
-          <Link className="text-link" href="/shop">Collectie</Link>
+          <Link className="text-link" href="/keuzehulp">Help me kiezen</Link>
         </div>
       </div>
     </section>

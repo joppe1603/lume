@@ -9,13 +9,13 @@
   "name": "Dagcrème",
   "price": 36,
   "size": "50 ml",
-  "extra": "bioactive-prebiotics-jelly-serum"
+  "extra": "gentle-cleansing-milk"
  },
  "gentle-cleansing-milk": {
   "name": "Reinigingsmelk",
   "price": 32,
   "size": "190 ml",
-  "extra": "bioactive-prebiotics-jelly-serum"
+  "extra": "moisturising-day-cream-2"
  },
  "leave-in-conditioner-spray": {
   "name": "Leave-in conditioner",
@@ -123,7 +123,7 @@
   "name": "Gezichtsmist met prebiotica",
   "price": 34,
   "size": "100 ml",
-  "extra": "bioactive-prebiotics-jelly-serum"
+  "extra": "light-moisturising-day-cream"
  },
  "keratin-hair-mask-170ml": {
   "name": "Haarmasker met keratine",
@@ -147,7 +147,7 @@
   "name": "Hydraterende toner",
   "price": 32,
   "size": "200 ml",
-  "extra": "bioactive-prebiotics-jelly-serum"
+  "extra": "moisturising-day-cream-2"
  },
  "hand-body-wash-grapefruit-6": {
   "name": "Hand- en douchegel · Grapefruit · groene fles",
@@ -453,7 +453,7 @@
   "name": "Dagcrème · witte verpakking",
   "price": 32,
   "size": "15 ml",
-  "extra": "bioactive-prebiotics-jelly-serum"
+  "extra": "gentle-cleansing-milk"
  },
  "3-in-1-eye-cream-for-men": {
   "name": "3-in-1 oogcrème",
@@ -645,7 +645,7 @@
   "name": "Lichte dagcrème",
   "price": 39,
   "size": "50 ml",
-  "extra": "bioactive-prebiotics-jelly-serum"
+  "extra": "microbiome-prebiotics-face-mist"
  },
  "oil-free-hydrating-gel": {
   "name": "Gezichtsgel met hyaluronaat · Zwarte verpakking",
@@ -867,19 +867,19 @@
   "name": "Verfrissende oogpatches",
   "price": 39,
   "size": "7 paar",
-  "extra": "bioactive-prebiotics-jelly-serum"
+  "extra": null
  },
  "anti-age-hydrogel-eye-patches-7-pcs": {
   "name": "Hydrogel oogpatches",
   "price": 39,
   "size": "7 paar",
-  "extra": "bioactive-prebiotics-jelly-serum"
+  "extra": null
  },
  "eye-patches-7-pcs-2AuDU": {
   "name": "Oogpatches met cafeïne en vitamine C",
   "price": 39,
   "size": "7 paar",
-  "extra": "bioactive-prebiotics-jelly-serum"
+  "extra": null
  },
  "Hyaluronic-Hydrogel-Lip-Mask": {
   "name": "Lipmasker met hyaluronzuur",

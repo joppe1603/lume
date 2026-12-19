@@ -6,17 +6,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import {
   PRODUCTS,
-  ROUTINE_DISCOUNT,
   companionPath,
   readSelection,
-  pairedWith,
-  jellyOffer,
   selectionPath,
   type Companion,
 } from '@/lib/jelly'
 import { companionInci } from '@/lib/companion-inci'
-import { canOrder } from '@/lib/offer-state'
-import { jellyStatus } from '@/lib/jelly-service'
 import { liveCatalog } from '@/lib/live-catalog'
 import { productData } from '@/lib/collectie/productdata'
 import { SITE_URL, pageMetadata } from '@/lib/site-metadata'
@@ -49,9 +44,9 @@ const detail = {
     answer:
       'Ja. Masseer de melk zachtjes over de huid om make-up los te maken. Spoel de melk daarna af, ook als je alleen een klein stukje van je gezicht hebt gereinigd.',
     pack: 'De melk zit in een witte pompflacon van 190 ml zonder apart doosje.',
-    extraTitle: 'Heb je al een fijne dagcrème?',
+    extraTitle: 'Na het reinigen',
     extraText:
-      'Gebruik die gerust na je serum. Wil je ook een crème van MAUYI, bekijk dan de dagcrème met hyaluronzuur.',
+      'Spoel de melk af en dep je gezicht droog. Gebruik je in de ochtend een crème? Vergelijk de flacons van onze dagcrème met hyaluronzuur.',
     photos: [
       {
         src: '/jelly/reinigingsmelk.webp',
@@ -87,9 +82,9 @@ const detail = {
     answer:
       'Voor deze crème is geen beschermingsfactor opgegeven. Gebruik overdag ook een apart product met SPF.',
     pack: 'De dagcrème zit in een witte pompflacon van 50 ml in een kartonnen doosje.',
-    extraTitle: 'Wat gebruik je vóór je serum?',
+    extraTitle: 'Vóór je dagcrème',
     extraText:
-      'Je kunt je eigen reiniger houden. Wil je make-up met een melk afspoelen, bekijk dan de reinigingsmelk.',
+      'Reinigingsmelk masseer je met je vingertoppen over je gezicht. Spoel af en dep droog voordat je de dagcrème aanbrengt.',
     photos: [
       {
         src: '/jelly/dagcreme.webp',
@@ -143,7 +138,6 @@ function bottles(): Bottle[] {
 
 function configuration(id: Companion, values: CompanionProps['searchParams']) {
   const { pack, extras } = readSelection(values.set, values.extra)
-  const offer = jellyOffer(pack, pairedWith(id, extras))
   const variants = id === 'cream' ? bottles() : []
   const selected = variants.find((variant) => variant.id === values.variant)
     ?? variants.find((variant) => variant.id === classic)
@@ -156,7 +150,6 @@ function configuration(id: Companion, values: CompanionProps['searchParams']) {
   return {
     pack,
     extras,
-    offer,
     variants,
     selected,
     url: url.href,
@@ -179,17 +172,13 @@ export function companionMetadata(id: Companion, { searchParams }: CompanionProp
 }
 
 export default async function CompanionPage({ id, searchParams }: { id: Companion } & CompanionProps) {
-  const { pack, extras, offer, variants, selected, description, price } = configuration(id, searchParams)
+  const { pack, extras, variants, selected, description, price } = configuration(id, searchParams)
   const other = id === 'milk' ? 'cream' : 'milk'
   const copy = detail[id]
   const product = PRODUCTS[id]
   const alternative = PRODUCTS[other]
-  const complete = offer.extras === 'both'
-  const addedCost = jellyOffer(pack, 'both').total - offer.total
-  const href = selectionPath(pack, offer.extras, copy.slug)
-  const previous = selectionPath(pack, extras, copy.slug)
-  const [status, listings] = await Promise.all([jellyStatus(), liveCatalog()])
-  const sales = status.sales && canOrder(status.offers, pack, offer.extras)
+  const previous = pack !== 'single' || extras !== 'none' ? selectionPath(pack, extras, copy.slug) : null
+  const listings = await liveCatalog()
   const item = bySlug.get(copy.slug)
   const advice = item && guidance(item)
   const model = selected && selected.id !== classic ? campaignViews(selected.image, product.name)[1] : undefined
@@ -230,7 +219,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
           <Link href="/retourbeleid">Bezorging en retourneren</Link>
         </details>
       </div>
-      <a className="text-link" href="#combinatie">Bekijk de combinatie met serum</a>
+      <a className="text-link" href="#combinatie">Wat past hierbij?</a>
     </>
   )
   return (
@@ -295,22 +284,20 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
           </div>
         </section>
 
-        <section className="companion-choice" id="combinatie" aria-labelledby="set-title">
+        <section className="companion-choice" id="combinatie" aria-labelledby="compare-title">
           <div className="companion-set-copy">
-            <h2 id="set-title">Samen met Jelly Serum</h2>
+            <h2 id="compare-title">{id === 'milk' ? 'Liever olie of melk?' : 'Licht of juist rijk?'}</h2>
             <p>
-              {offer.quantity > 1 ? offer.quantity + ' × ' : ''}Jelly Serum 30 ml
-              {offer.selected.includes('milk') && ' + Reinigingsmelk 190 ml'}
-              {offer.selected.includes('cream') && ' + Dagcrème 50 ml met witte pomp'}
+              {id === 'milk'
+                ? 'Vergelijk hoe je een melk, olie of schuim verdeelt en weer afspoelt.'
+                : 'Vergelijk textuur, parfum en verpakking voordat je een crème kiest.'}
             </p>
-            <p className="companion-delivery">Inclusief btw en bezorging in Nederland</p>
           </div>
           <div className="companion-set-action">
-            <strong><span className="sr-only">Setprijs </span>€{offer.total}</strong>
-            <Link className="action" href={href}>{sales ? 'Bekijk de set' : 'Bekijk en bewaar de set'}</Link>
-            {extras !== 'none' && offer.extras !== extras && (
-              <Link className="text-link" href={previous}>Terug naar je vorige keuze</Link>
-            )}
+            <Link className="action" href={id === 'milk' ? '/shop/gezicht/reiniging' : '/shop/gezicht/gezichtscremes'}>
+              {id === 'milk' ? 'Vergelijk reinigers' : 'Vergelijk crèmes'}
+            </Link>
+            {previous && <Link className="text-link" href={previous}>Terug naar je gekozen set</Link>}
           </div>
         </section>
 
@@ -324,19 +311,9 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
               sizes="(max-width:600px) 110px, 190px"
             />
             <div>
-              <h2>{complete ? 'Ook in deze set' : copy.extraTitle}</h2>
-              {complete ? (
-                <p>
-                  {alternative.name} van {alternative.ml} ml zit al in de set. Het setvoordeel van €
-                  {ROUTINE_DISCOUNT} is verrekend.
-                </p>
-              ) : (
-                <p>
-                  {copy.extraText} Met dit product erbij kost je set €{addedCost} meer, inclusief €
-                  {ROUTINE_DISCOUNT} setvoordeel.
-                </p>
-              )}
-              <Link className="text-link" href={companionPath(other, pack, offer.extras)}>
+              <h2>{copy.extraTitle}</h2>
+              <p>{copy.extraText}</p>
+              <Link className="text-link" href={companionPath(other, pack, extras)}>
                 Bekijk de {alternative.name.toLocaleLowerCase('nl')}
               </Link>
             </div>
@@ -362,17 +339,6 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
                 )}
               </details>
             )}
-            <details>
-              <summary>
-                Kan ik mijn set nog aanpassen?
-                <Plus size={19} />
-              </summary>
-              <p>
-                Je kunt het aantal serums wijzigen en de reinigingsmelk of de dagcrème van 50 ml met witte pomp toevoegen of weglaten.
-                Je ziet meteen de nieuwe setprijs.
-              </p>
-              <Link href={href}>Pas mijn set aan</Link>
-            </details>
             <Link className="text-link" href="/shop/gezicht">
               Alle gezichtsverzorging
             </Link>

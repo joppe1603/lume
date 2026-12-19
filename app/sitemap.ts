@@ -1,6 +1,5 @@
-import { editorialProducts } from '@/lib/collectie/advies'
+import { catalogueSections } from '@/lib/collectie/advies'
 import { shelves } from '@/lib/collectie/themas'
-import { productUrl } from '@/lib/collectie'
 import type { MetadataRoute } from 'next'
 import { directorySections, publishedArticleLinks } from '@/lib/site-directory'
 import { SITE_URL } from '@/lib/site-metadata'
@@ -11,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = directorySections.flatMap(({ pages }) =>
     pages.filter((page) => page.index !== false).map((page) => page.path),
   )
+  const catalogPaths = catalogueSections.flatMap(({ pages }) => pages.map((page) => page.path))
   const articles = await publishedArticleLinks()
   // A fixed publishing date for the revised cards, category links and comparisons.
   // Keep the Journal's editorial dates, and never advance dates during a rebuild.
@@ -18,11 +18,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/', '/shop', '/sitemap', '/journal', '/keuzehulp', '/hyaluronzuur-serum', '/alternatives',
     ...shelves.map(s => s.path),
     ...paths.filter(p => p.startsWith('/shop/')),
-    ...editorialProducts.map(productUrl),
-    '/products/jelly-serum', '/products/reinigingsmelk', '/products/dagcreme',
+    ...catalogPaths,
+    '/science', '/ingredients', '/routine',
+    '/faq', '/press', '/philosophy', '/retourbeleid', '/waarom-mauyi', '/routine/ochtend', '/routine/serum-of-olie',
   ])
   return [
-    ...Array.from(new Set([...paths, ...editorialProducts.map(productUrl), '/journal', '/sitemap'])).map((path) => ({
+    ...Array.from(new Set([...paths, ...catalogPaths, '/journal', '/sitemap'])).map((path) => ({
       url: new URL(path, SITE_URL).href,
       ...(updated.has(path) && { lastModified: '2026-12-19' }),
     })),

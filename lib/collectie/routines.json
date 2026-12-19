@@ -4,7 +4,7 @@
     "group": "gezicht",
     "title": "Een ochtendroutine in drie stappen",
     "query": "Wat komt eerst, serum of dagcrème?",
-    "lead": "Een lichte gel komt vóór een romige laag. Begin met een schone huid en gebruik daarna alleen wat je die ochtend nodig hebt.",
+    "lead": "Een dun, waterig serum komt vóór je dagcrème. Gebruik je alleen een crème? Dan kun je de middelste stap overslaan.",
     "steps": [
       {
         "title": "Reinig",
@@ -13,8 +13,8 @@
       },
       {
         "title": "Verdeel een dunne laag",
-        "copy": "Breng een kleine hoeveelheid Jelly Serum aan. Wacht tot het niet meer zichtbaar nat is. Zo schuift de gel minder snel als je er crème over aanbrengt.",
-        "product": "jelly-serum"
+        "copy": "Gebruik je een vitamine C-serum in de ochtend? Verdeel het volgens de aanwijzingen op je flacon en laat het even intrekken voordat je crème aanbrengt.",
+        "product": "vitamine-c-serum"
       },
       {
         "title": "Sluit af met crème",
@@ -320,8 +320,8 @@
     "steps": [
       {
         "title": "Gel onder je crème",
-        "copy": "Breng een dunne laag Jelly Serum aan. Zodra de gel niet meer nat aanvoelt, kun je er een crème over verdelen.",
-        "product": "jelly-serum"
+        "copy": "Verdeel een dun laagje hyalurongel. Als de gel niet meer nat aanvoelt, kun je er een crème over aanbrengen.",
+        "product": "hyaluron-gel"
       },
       {
         "title": "Een serum op oliebasis",

@@ -2,7 +2,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { Frame } from './Store'
-import { JELLY_URL, JELLY_PRICE } from '@/lib/jelly'
 import './editorial.css'
 
 type Story = {
@@ -13,10 +12,9 @@ type Story = {
   children: ReactNode
   actions?: ReactNode
   next?: { href: string; label: string }
-  product?: string
 }
 
-export default function Editorial({ title, intro, image, alt, children, actions, next, product }: Story) {
+export default function Editorial({ title, intro, image, alt, children, actions, next }: Story) {
   return (
     <Frame>
       <main className="story">
@@ -33,8 +31,7 @@ export default function Editorial({ title, intro, image, alt, children, actions,
           )}
         </header>
         <div className="story-body">{children}</div>
-        {product && <ProductLink via={product} next={next} />}
-        {next && !product && (
+        {next && (
           <div className="service-next">
             <Link className="action action-outline" href={next.href}>
               {next.label}
@@ -43,34 +40,5 @@ export default function Editorial({ title, intro, image, alt, children, actions,
         )}
       </main>
     </Frame>
-  )
-}
-
-function ProductLink({ via, next }: { via: string; next?: Story['next'] }) {
-  return (
-    <aside className="story-product" aria-label="Het serum">
-      <figure>
-        <Image
-          src="/jelly/flacon-en-doos.webp"
-          alt="Jelly Serum in de MAUYI-verpakking"
-          fill
-          sizes="(max-width: 720px) 100vw, 40vw"
-        />
-      </figure>
-      <div>
-        <h2 className="heading">Jelly Serum</h2>
-        <p className="lead">€{JELLY_PRICE} voor 30 ml, inclusief bezorging in Nederland</p>
-        <div className="action-row">
-          <Link className="action" href={JELLY_URL + '?via=' + via}>
-            Bekijk het serum
-          </Link>
-          {next && (
-            <Link className="text-link" href={next.href}>
-              {next.label}
-            </Link>
-          )}
-        </div>
-      </div>
-    </aside>
   )
 }

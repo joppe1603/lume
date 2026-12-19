@@ -3,6 +3,7 @@ import type { Offers } from '@/lib/offer-state'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from './Frame'
+import { SavedOnReturn } from './KeepChoice'
 import { MoreCare } from '@/components/collectie/Collection'
 export { Frame }
 import {
@@ -100,6 +101,7 @@ export function JellyStore({
           <ProductFaq slug="jelly-serum" back="verkrijgbaar" />
           <MoreCare item="jelly-serum" />
           <ProductReturn sales={sales} />
+          <SavedOnReturn />
         </main>
         <StickyBuy sales={sales} via="product" href="#verkrijgbaar" />
       </Frame>

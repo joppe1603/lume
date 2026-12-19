@@ -34,7 +34,7 @@ export default function RoutineShelf({ tabs, children }: { tabs: Moment[]; child
         <div key={guide} className="mc-wrap">
           {all[selected]}
         </div>
-        <Link href={'/routine/' + guide + (guide === 'ochtend' ? '#ochtendset' : '')} className="action">
+        <Link href={'/routine/' + guide} className="action">
           {label}
         </Link>
       </div>

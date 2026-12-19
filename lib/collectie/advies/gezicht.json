@@ -121,8 +121,8 @@
   "centella-pdrn-serum": {
     "question": "Hoe herken je de spicules in het Centella PDRN Serum?",
     "answer": "De kleine sponsnaaldjes in het Centella PDRN Serum staan op de ingrediëntenlijst als Hydrolyzed Sponge. De formule bevat ook glycerine.",
-    "alternative": "jelly-serum",
-    "difference": "Jelly Serum past als je een lichte gel met hyaluronzuur zonder spicules zoekt.",
+    "alternative": "hyaluron-gel",
+    "difference": "Wil je liever een dunne gel? Vergelijk de Hyalurongel met aloë vera en witte thee.",
     "tip": "Lees vóór het aanbrengen de instructies voor de spicules op de verpakking."
   },
   "peptidenserum": {
@@ -182,10 +182,10 @@
     "tip": "Breng de lagen apart aan zodat je de hoeveelheid serum en crème los kunt bepalen."
   },
   "hyaluron-gel": {
-    "question": "Wat is het verschil tussen Hyalurongel en Jelly Serum?",
-    "answer": "Beide gels bevatten hyaluronzuur. In Hyalurongel zitten ook aloë vera en witte thee, in Jelly Serum onder meer glycerine en patchoeli-olie.",
-    "alternative": "jelly-serum",
-    "difference": "Jelly Serum past als je onder je dagcrème een lichte gel met patchoeli-olie wilt.",
+    "question": "Kies je voor een hyalurongel of een vloeibaar serum?",
+    "answer": "Hyalurongel is een dunne gel met aloë vera, salie en witte thee. Verdeel een dun laagje na je toner en vóór je crème.",
+    "alternative": "hydraterend-serum",
+    "difference": "Het Hydraterend serum bevat ook betaïne en is vloeibaarder.",
     "tip": "Kies één gel voor de plek tussen je toner en je crème."
   },
   "vitamine-c-serum": {

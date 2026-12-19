@@ -2,7 +2,6 @@ import { storeDepartments } from '@/lib/collectie/store'
 import Image from 'next/image'
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
-import { SavedOnReturn } from '@/components/jelly/KeepChoice'
 import { Frame } from '@/components/jelly/Frame'
 import { shelves } from '@/lib/collectie/themas'
 import { Mood, ProductCard, ThemaLinks } from '@/components/collectie/Collection'
@@ -20,11 +19,11 @@ export const metadata = pageMetadata(
 
 const moments = [
   {
-    title: 'Je ochtend',
+    title: 'Gezicht',
     lead: 'Van reinigingsmelk tot dagcrème',
     guide: 'ochtend',
-    label: 'Stel je ochtendset samen',
-    slugs: ['reinigingsmelk', 'jelly-serum', 'dagcreme'],
+    label: 'Bekijk de ochtendroutine',
+    slugs: ['reinigingsmelk', 'vitamine-c-serum', 'dagcreme'],
   },
   {
     title: 'Krullen',
@@ -34,11 +33,18 @@ const moments = [
     slugs: ['krullenshampoo', 'krullenverzorging-3-in-1', 'krullenmist'],
   },
   {
-    title: 'Na het douchen',
+    title: 'Lichaam',
     lead: 'Kies tussen een serum, crème of olie',
     guide: 'lichaam',
     label: 'Vergelijk de texturen',
     slugs: ['lichaamsserum', 'bodycreme-ureum-panthenol', 'omega-lichaamsolie'],
+  },
+  {
+    title: 'Make-up',
+    lead: 'Van een vleugje kleur tot meer dekking',
+    guide: 'tint-kiezen',
+    label: 'Zo kies je je tint',
+    slugs: ['cc-stick-ceramiden', 'foundation-peptiden', 'concealer'],
   },
 ]
 export default function Home() {
@@ -47,7 +53,6 @@ export default function Home() {
     <Frame>
       <main className="ma-start">
         <Hero />
-        <SavedOnReturn />
         {collectionPreview && (
           <section aria-labelledby="genres" className="ma-groups">
             <div className="ma-home-heading">

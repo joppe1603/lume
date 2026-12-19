@@ -2,19 +2,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Frame'
 import { bySlug, collectionPreview } from '@/lib/collectie'
-import { jellySalesOpen } from '@/lib/jelly-service'
+import prices from '@/lib/collectie/keuzeprijzen.json'
 import { pageMetadata } from '@/lib/site-metadata'
 import './merk.css'
 
 export const metadata = pageMetadata(
   '/waarom-mauyi',
-  'Over MAUYI | Van ontwerp tot badkamerplank',
-  'Maak kennis met het Nederlandse merk MAUYI. Bekijk de productgidsen, herken een verpakkingsontwerp en lees wat Clamz en Selfnamed doen.',
-  '/jelly/routine-set.webp',
+  'Over MAUYI | Nederlands merk voor verzorging en make-up',
+  'Maak kennis met MAUYI, een Nederlands merk voor verzorging en make-up. Lees hoe je een uitvoering kiest en wie je pakket klaarmaakt.',
+  '/merk/geven.webp',
 )
 
-export default async function Page() {
-  const sales = await jellySalesOpen()
+export default function Page() {
   return (
     <Frame>
       <main className="brand-story">
@@ -33,8 +32,8 @@ export default async function Page() {
           </div>
           <figure>
             <Image
-              src="/jelly/routine-set.webp"
-              alt="Campagnebeeld van de MAUYI-reinigingsmelk, het gezichtsserum en de dagcrème"
+              src="/merk/geven.webp"
+              alt="MAUYI-cadeaudoos in de zon aan zee"
               fill
               priority
               sizes="(max-width:760px) 100vw, 52vw"
@@ -47,14 +46,13 @@ export default async function Page() {
               <h2>De geur van je douchegel</h2>
               <div>
                 <p>
-                  Houd je van grapefruit? Voor dezelfde geur kun je uit twee flessen kiezen. Hieronder zie je
-                  de kleuren van beide ontwerpen. Ook de douchegel met gember en kardemom heeft een groene en
-                  een amberkleurige uitvoering.
+                  Gember en kardemom vind je in twee flessen. Wil je amber naast je wastafel of liever groen?
+                  Vergelijk de twee uitvoeringen van de hand- en bodywash.
                 </p>
                 <div className="brand-swatches">
                   {bySlug
                     .get('hand-en-bodywash')
-                    ?.options.filter((o) => !o.incomplete && o.label.startsWith('Grapefruit · '))
+                    ?.options.filter((o) => !o.incomplete && Object.hasOwn(prices, o.id) && o.label.startsWith('Gember en kardemom · '))
                     .map((o) => (
                       <Link
                         key={o.id}
@@ -66,7 +64,7 @@ export default async function Page() {
                           aria-hidden="true"
                         />
                         <span>
-                          Grapefruit
+                          Gember en kardemom
                           <strong>{o.label.includes('groene') ? 'Groene fles' : 'Amberkleurige fles'}</strong>
                         </span>
                       </Link>
@@ -79,20 +77,16 @@ export default async function Page() {
             </section>
           )}
           <section>
-            <h2>Van ontwerp tot etiket</h2>
+            <h2>Van flacon tot etiket</h2>
             <div>
               <p>
-                Voor onze reinigingsmelk, het Jelly Serum en de dagcrème heeft Selfnamed de verpakkingen met
-                het MAUYI-etiket in beeld gebracht. Op de productpagina staan de naam en de inhoud bij de
-                foto. Kies in de galerij de achterkant voor het etiket of open de ingrediëntenlijst om die in
-                het groot te lezen.
+                Kies eerst de geur, tint of inhoud. Op de productpagina zie je bij de gekozen uitvoering
+                de prijs, de verpakking en het gebruik. Bewaar je favorieten om ze naast elkaar te leggen.
               </p>
-              {collectionPreview && (
-                <p>
-                  De andere productgidsen tonen onze ontwerpen. Je kunt uitvoeringen vergelijken en een
-                  favoriet bewaren. Deze producten zijn nog niet te bestellen.
-                </p>
-              )}
+              <p>
+                In de galerij vind je ook digitale ontwerpen en campagnebeelden. Controleer voor gebruik
+                de volledige ingrediëntenlijst op je eigen verpakking.
+              </p>
               <Link className="text-link" href="/philosophy">
                 Zo vergelijk je producten
               </Link>
@@ -106,7 +100,6 @@ export default async function Page() {
                 klachten en retouren. Onze partner Selfnamed verzorgt de productie, verpakking en verzending
                 vanuit Letland naar je adres in Nederland.
               </p>
-              {!sales && <p>De winkel is nog gesloten voor bestellingen.</p>}
               <Link className="text-link" href="/community#verkoper">
                 Contact en bedrijfsgegevens
               </Link>

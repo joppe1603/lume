@@ -40,8 +40,7 @@ import { guidance, productGuideMeta } from '@/lib/collectie/advies'
 import { Kaartbeeld } from './Kaartbeeld'
 import { Advice } from './Advice'
 import { Frame } from '@/components/jelly/Frame'
-import { BuildRoutine, Filter, VariantSelection } from './Controls'
-import { jellyStatus } from '@/lib/jelly-service'
+import { Filter, VariantSelection } from './Controls'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
 import { ProductFaq, ProductMethod, questions } from './ProductDetails'
 import { detailLabel } from '@/lib/collectie/advies'
@@ -122,9 +121,9 @@ export function Categories({ home = false }: { home?: boolean }) {
           </Link>
         ))}
         {!home && (
-          <Link className="mc-rail-start" href="#ochtendset">
-            <strong>Jouw ochtendset</strong>
-            <span>Zelf samenstellen</span>
+          <Link className="mc-rail-start" href="/routine">
+            <strong>Routines</strong>
+            <span>Stap voor stap</span>
           </Link>
         )}
       </nav>
@@ -222,25 +221,23 @@ function Page({ children }: { children: ReactNode }) {
     </Frame>
   )
 }
-export async function AllCollections() {
-  const { sales, offers } = await jellyStatus()
+export function AllCollections() {
   const byDept = storeDepartments.map(groupItems)
   const leading = [
-    'reinigingsmelk',
+    'vitamine-c-serum',
     'krullenshampoo',
-    'dagcreme',
-    'hand-en-bodywash',
-    'jelly-serum',
     'foundation-peptiden',
-    'krullen-set',
+    'omega-lichaamsolie',
+    'nachtcreme-zonder-parfum',
     'geurkaars-sojawas',
     'mini-keratine-shampoo',
-    'peptidenserum',
+    'concealer',
+    'reinigingsmelk',
+    'hand-en-bodywash',
     'krullenmist',
-    'lichaamsserum',
+    'peptidenserum',
   ]
   const all = productLinks([
-    ...(sales ? ['jelly-serum', 'reinigingsmelk', 'dagcreme'] : []),
     ...leading,
     ...Array.from({ length: Math.max(...byDept.map((x) => x.length)) }, (_, i) =>
       byDept.flatMap((items) => (items[i] ? [items[i].slug] : [])),
@@ -296,7 +293,6 @@ export async function AllCollections() {
           <ProductCard key={p.slug} item={p} leading={index < 2} />
         ))}
       </Filter>
-      <BuildRoutine sales={sales} offers={offers} />
       <Guides guides={catalogHighlights} title="Hulp bij het kiezen" />
     </Page>
   )
@@ -582,12 +578,12 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
     </Page>
   )
 }
-export async function RoutinePage({ guide }: { guide: Routine }) {
+export function RoutinePage({ guide }: { guide: Routine }) {
   const g = departments.find((z) => z.slug === guide.group)!
   const isMorning = guide.slug === 'ochtend'
-  const availability = isMorning ? await jellyStatus() : null
   const first = productLinks(guide.steps.map((s) => s.product))
   const alt = products.filter((p) => p.guide === guide.slug && !first.includes(p))
+    .sort((a, b) => Number(hasOffer(b)) - Number(hasOffer(a)) || a.name.localeCompare(b.name, 'nl'))
   const next = onwardGuides(guide)
   return (
     <Page>
@@ -637,11 +633,9 @@ export async function RoutinePage({ guide }: { guide: Routine }) {
           </Link>
         </article>
       </div>
-      {isMorning && availability ? (
-        <BuildRoutine sales={availability.sales} offers={availability.offers} />
-      ) : (
-        <Cards title="Uit deze gids" items={first} />
-      )}
+      <div id={isMorning ? 'ochtendset' : undefined}>
+        <Cards title={isMorning ? 'Kies per stap' : 'Uit deze gids'} items={first} />
+      </div>
       {alt.length > 0 && (
         <section className="mc-block mc-compare">
           <h2>Vergelijk ook</h2>

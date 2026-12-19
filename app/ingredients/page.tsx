@@ -1,113 +1,61 @@
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
-import LabelCheck from '@/components/mauyi/LabelCheck'
 import Editorial from '@/components/jelly/Editorial'
-import { JELLY_INCI } from '@/lib/jelly'
-import { Plus } from '@/components/mauyi/icons'
+import LabelCheck from '@/components/mauyi/LabelCheck'
 
 export const metadata = pageMetadata(
   '/ingredients',
-  'Ingrediënten Jelly Serum en INCI-check voor je etiket',
-  'Plak de INCI-lijst van je crème of serum en herken hyaluronzuur, parfum en glycerine. Bekijk ook de ingrediënten van MAUYI Jelly Serum.',
-  '/jelly/druppel.webp',
+  'Ingrediënten in cosmetica lezen en je INCI-lijst controleren',
+  'Herken parfum, glycerine en hyaluronzuur op een etiket. Plak je ingrediëntenlijst in de etiketcheck en vergelijk verzorging voor huid en haar.',
+  '/editorial-ingredienten.jpg',
 )
-
-const groups = [
-  [
-    'Glycerin en Sodium PCA',
-    'Glycerine en Sodium PCA zijn vochtbinders. Ze helpen de bovenste laag van je huid water vast te houden.',
-  ],
-  [
-    'Hydrolyzed Hyaluronic Acid en Sodium Hyaluronate',
-    'Twee vormen van hyaluronzuur. De eerste is opgesplitst in kleinere deeltjes, de tweede is het natriumzout van hyaluronzuur. Beide binden water.',
-  ],
-  [
-    'Cellulose Gum en Algin',
-    'Deze twee ingrediënten maken de waterige basis dikker. Daardoor blijft de gel even als een druppel op je vingertop liggen.',
-  ],
-  [
-    'Aqua/Water en Alcohol',
-    'Water vormt de basis van de gel. Alcohol staat als tweede op het etiket. Het kan in verzorgingsproducten onder meer als oplosmiddel dienen.',
-  ],
-  [
-    'Parfum/Fragrance en Pogostemon Cablin Oil',
-    'De gel bevat parfum en patchoeli-olie. Die laatste herken je aan de botanische naam Pogostemon Cablin Oil. Kies een parfumvrije optie als je geurstoffen wilt vermijden.',
-  ],
-  [
-    'Lactobacillus Ferment Lysate',
-    'Dit ingrediënt is afkomstig van een fermentatie met melkzuurbacteriën. De naam verwijst naar de bestanddelen van die bacteriën.',
-  ],
-  [
-    'Sodium Phytate, Potassium Sorbate en Sodium Benzoate',
-    'Sodium Phytate bindt metaalionen. Potassium Sorbate en Sodium Benzoate zijn conserveermiddelen die de formule helpen beschermen tegen bederf.',
-  ],
-]
 
 export default function Page() {
   return (
     <Editorial
-      title="Wat zit er in de flacon?"
-      intro="Veertien ingrediënten geven het Jelly Serum zijn textuur, geur en hydraterende werking. Hier lees je wat de namen op het doosje betekenen."
-      image="/jelly/druppel.webp"
-      alt="Een druppel gel aan het uiteinde van een pipet"
+      title="Je etiket lezen"
+      intro="Op een fles shampoo, crème of foundation staat de ingrediëntenlijst. Kijk verder dan de voorkant en zoek de namen die voor jou belangrijk zijn."
+      image="/editorial-ingredienten.jpg"
+      alt="Een pot crème en een flesje olie tussen bladeren en bessen"
       actions={
-        <nav className="story-nav" aria-label="Op deze pagina">
-          <a href="#etiketcheck">Check je eigen etiket</a>
-          <a href="#uitleg">Uitleg per ingrediënt</a>
-          <a href="#inci">Volledige INCI-lijst</a>
+        <nav className="story-nav" aria-label="Naar de etiketcheck of uitleg">
+          <a href="#etiketcheck">Check je etiket</a>
+          <a href="#inci">Wat is INCI?</a>
+          <a href="#geur">Parfum herkennen</a>
         </nav>
       }
-      product="ingredients"
-      next={{ href: '/science', label: 'Hoe ontstaat de gel?' }}
+      next={{ href: '/science', label: 'Vergelijk formules en texturen' }}
     >
       <LabelCheck />
-      <section id="uitleg">
-        <h2>Van glycerine tot patchoeli</h2>
-        <div className="accordions">
-          {groups.map(([name, text]) => (
-            <details key={name}>
-              <summary>
-                {name}
-                <Plus size={19} />
-              </summary>
-              <p>{text}</p>
-            </details>
-          ))}
-        </div>
-      </section>
       <section id="inci">
-        <h2>De volledige INCI-lijst</h2>
-        <p lang="en">{JELLY_INCI}.</p>
-        <p>
-          INCI is de internationale naamgeving voor cosmetica-ingrediënten. De volgorde hierboven volgt het
-          etiket van het Jelly Serum. Controleer bij ontvangst ook het doosje van je eigen flacon.
-        </p>
-        <Link className="text-link" href="/products/jelly-serum?via=ingredients#formule">
-          Bekijk de verpakking en de formule
-        </Link>
+        <h2>Wat betekent INCI?</h2>
+        <p>INCI is de internationale naamgeving voor cosmetica-ingrediënten. De namen achter ‘Ingredients’ maken het makkelijker om etiketten van verschillende merken naast elkaar te leggen.</p>
+        <p>De lijst begint met de ingrediënten waarvan bij het maken het meeste is toegevoegd. Onder 1% mag de volgorde afwijken. Je kunt uit de plek in de lijst dus geen exact percentage afleiden.</p>
+        <a className="text-link" href="https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX%3A02009R1223-20260518">Lees artikel 19 over etiketten in de Europese cosmeticaverordening</a>
       </section>
-      <section id="routine-ingredienten">
-        <h2>De andere twee formules</h2>
-        <p>
-          De reinigingsmelk bevat onder meer zonnebloemolie en sheaboter. De dagcrème bevat onder andere aloë
-          vera en bisabolol. Ook deze twee producten bevatten parfum.
-        </p>
-        <Link className="text-link" href="/products/reinigingsmelk#ingredienten">
-          Ingrediënten van de reinigingsmelk
-        </Link>
-        <Link className="text-link" href="/products/dagcreme#ingredienten">
-          Ingrediënten van de dagcrème
-        </Link>
+      <section id="uitleg">
+        <h2>Welke naam zoek je?</h2>
+        <ul className="story-list">
+          <li><Link href="/journal/hyaluronzuur-serum-gids">Hyaluronzuur<small>Zoek naar Hyaluronic Acid of het zout Sodium Hyaluronate.</small></Link></li>
+          <li><Link href="/journal/niacinamide-serum-gids">Niacinamide<small>Op de lijst staat Niacinamide, een vorm van vitamine B3.</small></Link></li>
+          <li><Link href="/journal/vitamine-c-serum-gids">Vitamine C<small>Ascorbic Acid is één van de namen. Afgeleide vormen hebben een andere naam.</small></Link></li>
+          <li><Link href="/journal/bakuchiol-vs-retinol">Bakuchiol of retinol<small>Kijk of je Bakuchiol of Retinol ziet. Het zijn verschillende ingrediënten.</small></Link></li>
+        </ul>
       </section>
       <section id="geur">
-        <h2>Gebruik je liever parfumvrij?</h2>
-        <p>
-          In dit serum zitten parfum en patchoeli-olie. In de vergelijking kun je per product zien wat er op
-          het etiket staat.
-        </p>
-        <Link className="text-link" href="/hyaluronzuur-serum#vergelijken">
-          Vergelijk serums op geur en textuur
-        </Link>
+        <h2>Hoe herken je parfum?</h2>
+        <p>Zoek naar Parfum of Fragrance. Geurstoffen zoals Limonene en Linalool kunnen ook apart op de lijst staan. Een korte ingrediëntenlijst bij een productfoto is geen volledig etiket.</p>
+        <p>Vermijd je een bepaalde stof? Controleer de hele lijst op de verpakking van de uitvoering die je gebruikt. De etiketcheck herkent een beperkt aantal namen.</p>
+        <Link className="text-link" href="/products/nachtcreme-zonder-parfum">Bekijk de nachtcrème zonder parfum</Link>
+      </section>
+      <section id="routine-ingredienten">
+        <h2>Zelf twee producten vergelijken</h2>
+        <p>Leg twee etiketten naast elkaar en begin met één vraag. Zoek je een andere textuur voor je gezicht of wil je weten welke shampoo bij je haar past?</p>
+        <ul className="story-list">
+          <li><Link href="/shop/gezicht/gezichtscremes">Gezichtscrèmes vergelijken<small>Textuur, geur en verpakking</small></Link></li>
+          <li><Link href="/shop/haar/shampoo">Shampoos vergelijken<small>Van krullen tot keratine</small></Link></li>
+          <li><Link href="/shop/lichaam/bodycreme-en-olie">Lichaamsverzorging vergelijken<small>Serum, crème en olie</small></Link></li>
+        </ul>
       </section>
     </Editorial>
   )

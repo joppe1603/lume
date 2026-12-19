@@ -32,7 +32,7 @@
         "ingredients": ["Melkzuur", "Tocoferol", "Glycerine"]
       }
     ],
-    "links": ["jelly-serum", "dagcreme"],
+    "links": ["dagcreme", "hydraterende-toner"],
     "guide": "ochtend"
   },
   {
@@ -62,7 +62,7 @@
         "ingredients": ["Natriumhyaluronaat", "Tocoferol", "Glycerine"]
       }
     ],
-    "links": ["jelly-serum", "reinigingsmelk"],
+    "links": ["reinigingsmelk", "vitamine-c-serum"],
     "guide": "ochtend"
   },
   {
@@ -80,7 +80,7 @@
         "ingredients": ["Melkzuur", "Glycerine"]
       }
     ],
-    "links": ["hydraterende-toner", "jelly-serum"],
+    "links": ["hydraterende-toner", "lichte-dagcreme"],
     "guide": "reinigen"
   },
   {
@@ -242,7 +242,7 @@
         "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Glycerine"]
       }
     ],
-    "links": ["jelly-serum", "dagcreme"],
+    "links": ["dagcreme", "hydraterend-serum"],
     "guide": "ochtend"
   },
   {
@@ -278,7 +278,7 @@
         "ingredients": ["Natriumhyaluronaat", "Glycerine"]
       }
     ],
-    "links": ["jelly-serum", "lichte-dagcreme"],
+    "links": ["lichte-dagcreme", "peptidenserum"],
     "guide": "ochtend"
   },
   {
@@ -501,7 +501,7 @@
   {
     "slug": "hyaluron-gel",
     "name": "Hyalurongel",
-    "intro": "Een gel met hyaluronzuur voor tussen toner en crème. Vergelijk met de textuur van Jelly Serum.",
+    "intro": "Een dunne gel met hyaluronzuur, aloë vera en witte thee. Verdeel de gel na je toner en vóór je crème.",
     "group": "gezicht",
     "section": "Serums",
     "photo": 29,
@@ -765,7 +765,7 @@
         "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"]
       }
     ],
-    "links": ["reinigingsmelk", "jelly-serum"],
+    "links": ["reinigingsmelk", "olie-naar-melk"],
     "guide": "avond"
   },
   {
@@ -843,7 +843,7 @@
         "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Squalaan", "Tocoferol"]
       }
     ],
-    "links": ["jelly-serum", "foundation-peptiden"],
+    "links": ["gezichtsmist-prebiotica", "foundation-peptiden"],
     "guide": "ochtend"
   },
   {
