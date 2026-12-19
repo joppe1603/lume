@@ -105,27 +105,6 @@ export const JELLY_PRICE_PER_ML = (JELLY_PRICE / 30).toFixed(2).replace('.', ','
 export const JELLY_INCI =
   'Aqua/Water, Alcohol, Glycerin, Sodium PCA, Cellulose Gum, Algin, Lactobacillus Ferment Lysate, Parfum/Fragrance, Sodium Phytate, Potassium Sorbate, Sodium Benzoate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Pogostemon Cablin Oil'
 
-export const jellyGuides = [
-  {
-    slug: 'hyaluronzuur-serum-gids',
-    name: 'Wat doet hyaluronzuur?',
-    image: '/jelly/gel.webp',
-    topic: 'Ingrediënten',
-  },
-  {
-    slug: 'huidverzorging-routine-ochtend-avond',
-    name: 'Wanneer gebruik je een serum?',
-    image: '/jelly/ritueel.webp',
-    topic: 'Routine',
-  },
-  {
-    slug: 'huidbarriere-herstellen',
-    name: 'Hoe verzorg je een droge huid?',
-    image: '/journal-barriere.jpg',
-    topic: 'Huidverzorging',
-  },
-]
-
 export function jellyFaq(sales: boolean) {
   return [
     {

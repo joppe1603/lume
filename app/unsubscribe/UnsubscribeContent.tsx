@@ -45,14 +45,14 @@ export default function UnsubscribeContent() {
     <main className="j-page">
       <h1>{state === 'done' ? 'Afmelding verwerkt' : 'Afmelden voor e-mail'}</h1>
       {state === 'done' ? (
-        <p role="status">We hebben je afmelding voor deze e-mails verwerkt.</p>
+        <p role="status">We hebben je afmelding voor deze aanmelding verwerkt.</p>
       ) : (
         <>
-          <p>Vul het e-mailadres van je aanmelding in.</p>
+          <p>Gebruik het e-mailadres van je eerdere aanmelding. Je blijft berichten over je bestellingen ontvangen.</p>
           <form className="j-form" onSubmit={handleSubmit}>
-            <label htmlFor="oude-lijst">E-mailadres</label>
+            <label htmlFor="aanmelding-email">E-mailadres</label>
             <input
-              id="oude-lijst"
+              id="aanmelding-email"
               type="email"
               autoComplete="email"
               value={email}
@@ -67,8 +67,8 @@ export default function UnsubscribeContent() {
         </>
       )}
       <p>
-        Voor Jelly Serum gebruik je de afmeldlink in je e-mail. Link kwijt? Mail{' '}
-        <a href="mailto:hallo@mauyi.nl?subject=Afmelden%20Jelly%20Serum">hallo@mauyi.nl</a>.
+        Voor een persoonlijke herinnering gebruik je de afmeldlink in dat bericht. Link kwijt? Mail{' '}
+        <a href="mailto:hallo@mauyi.nl?subject=Afmelden%20MAUYI">hallo@mauyi.nl</a>.
       </p>
       <Link href="/" className="text-link">
         Naar de homepage

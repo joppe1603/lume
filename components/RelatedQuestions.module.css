@@ -1,0 +1,6 @@
+.questions { margin-top: 24px; padding: 3px clamp(14px, 2.2vw, 26px); background: var(--wash, #f3f8fa); }
+.questions details + details { border-top: 1px solid var(--line); }
+.questions summary { min-height: 48px; padding: 15px 0; cursor: pointer; font: 530 17px/1.45 var(--sans); }
+.questions details a { display: block; min-height: 44px; padding-block: 10px; font: 400 16px/1.55 var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: .23em; text-decoration-thickness: 1px; }
+.questions details a:last-child { margin-bottom: 12px; }
+.questions details a:hover { text-decoration-thickness: 2px; }

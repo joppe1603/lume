@@ -8,7 +8,7 @@ const labels: Record<string, string> = {
   '/routine': 'Routine',
   '/serumtest': 'Serumtest',
   '/ingredients': 'Ingrediënten',
-  '/science': 'De formule',
+  '/science': 'Texturen vergelijken',
   '/alternatives': 'Serums vergelijken',
   '/journal': 'Journal',
   '/waarom-mauyi': 'Over MAUYI',
@@ -19,7 +19,6 @@ const labels: Record<string, string> = {
   '/privacy': 'Privacybeleid',
   '/voorwaarden': 'Algemene voorwaarden',
   '/press': 'Pers',
-  '/products/reset-serum': 'Reset Serum-archief',
   '/sitemap': 'Sitemap',
 }
 

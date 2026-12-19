@@ -8,6 +8,7 @@ import { Fragment } from 'react'
 import { Plus } from '@/components/mauyi/icons'
 import JournalArticle from '@/components/JournalArticle'
 import VraagAnker from '@/components/VraagAnker'
+import RelatedQuestions from '@/components/RelatedQuestions'
 import JournalChoice, { journalChoice } from '@/components/JournalChoice'
 import { notFound } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
@@ -474,6 +475,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
             </Fragment>
           ))}
         </div>
+        <RelatedQuestions slug={slug} />
         {post.sources?.length ? (
           <aside className="reading-source" aria-label="Bronnen">
             <h2>Bronnen</h2>

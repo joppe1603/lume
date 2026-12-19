@@ -22,28 +22,12 @@ function downloadCSV(entries: WaitlistEntry[]) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `mauyi-wachtlijst-${new Date().toISOString().slice(0, 10)}.csv`
+  a.download = `mauyi-aanmeldingen-${new Date().toISOString().slice(0, 10)}.csv`
   a.click()
   URL.revokeObjectURL(url)
 }
 
-const EMAIL_TASKS = [
-  {
-    id: 'launch',
-    label: 'Lancerings-e-mail',
-    desc: 'Verstuur de launch-aankondiging naar alle wachtlijst-inschrijvingen die hem nog niet hebben ontvangen.',
-    badge: 'Wachtlijst',
-    badgeClass: 'bg-[#FDF8F0] text-[#C9A96E] border-[#C9A96E]/20',
-    btnLabel: 'Verstuur nu',
-  },
-  {
-    id: 'tips',
-    label: 'Dag-2 gebruikstips',
-    desc: 'Verstuur 5 gebruikstips naar klanten met een betaalde bestelling van exact 2 dagen geleden.',
-    badge: 'Bestellingen',
-    badgeClass: 'bg-stone-50 text-stone-500 border-stone-200',
-    btnLabel: 'Verstuur nu',
-  },
+const ARCHIVE_TASKS = [
   {
     id: 'tracking',
     label: 'Track & Trace',
@@ -53,25 +37,9 @@ const EMAIL_TASKS = [
     btnLabel: 'Controleer nu',
   },
   {
-    id: 'reviews',
-    label: 'Review verzoek (dag 14)',
-    desc: 'Vraag een review aan klanten met een bestelling van precies 14 dagen geleden.',
-    badge: 'Bestellingen',
-    badgeClass: 'bg-stone-50 text-stone-500 border-stone-200',
-    btnLabel: 'Verstuur nu',
-  },
-  {
-    id: 'winback',
-    label: 'Nabestelling (dag 30)',
-    desc: 'Herinner klanten met een bestelling van 30 dagen geleden aan het nabestellen.',
-    badge: 'Bestellingen',
-    badgeClass: 'bg-stone-50 text-stone-500 border-stone-200',
-    btnLabel: 'Verstuur nu',
-  },
-  {
     id: 'lowstock',
-    label: 'Lage voorraad check',
-    desc: 'Controleer de voorraad van alle producten en stuur een interne melding bij lage stock.',
+    label: 'Voorraad controleren',
+    desc: 'Controleer de voorraad in het eerdere systeem en stuur een interne melding bij een tekort.',
     badge: 'Voorraad',
     badgeClass: 'bg-red-50 text-red-500 border-red-100',
     btnLabel: 'Controleer nu',
@@ -136,7 +104,7 @@ export default function AdminWaitlist() {
               <div className="w-5 h-px bg-[#C9A96E]" />
             </div>
             <h1 className="text-3xl font-semibold text-[#1A1A1A] leading-tight" style={{ fontFamily: 'var(--font-cormorant)' }}>
-              MAUYI Admin
+              MAUYI · Archief
             </h1>
             <p className="text-[13px] text-[#9A9590] mt-2 font-light">Voer het wachtwoord in om door te gaan.</p>
           </div>
@@ -173,13 +141,13 @@ export default function AdminWaitlist() {
               <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#C9A96E]">Admin</span>
             </div>
             <h1 className="text-xl font-semibold text-[#1A1A1A]" style={{ fontFamily: 'var(--font-cormorant)' }}>
-              MAUYI Admin
+              MAUYI · Archief
             </h1>
           </div>
           <div className="flex items-center gap-3">
             <div className="text-right">
               <p className="text-3xl font-semibold text-[#1A1A1A]" style={{ fontFamily: 'var(--font-cormorant)' }}>{total}</p>
-              <p className="text-[11px] text-[#9A9590] font-light">wachtlijst</p>
+              <p className="text-[11px] text-[#9A9590] font-light">aanmeldingen</p>
             </div>
             {entries.length > 0 && (
               <button
@@ -201,13 +169,13 @@ export default function AdminWaitlist() {
         {/* ── E-MAIL TAKEN ── */}
         <section>
           <div className="flex items-center gap-3 mb-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9A9590]">E-mail taken</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9A9590]">Eerdere bestellingen en voorraad</p>
             <div className="flex-1 h-px bg-stone-100" />
-            <p className="text-[11px] text-[#C8C4BF]">Dagelijks automatisch om 10:00 — of handmatig hieronder</p>
+            <p className="text-[11px] text-[#C8C4BF]">Voor actuele bestellingen open je WooCommerce.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {EMAIL_TASKS.map((task) => {
+            {ARCHIVE_TASKS.map((task) => {
               const state = taskStates[task.id] ?? { status: 'idle' }
               return (
                 <div key={task.id} className="bg-white rounded-2xl border border-stone-100 p-5 flex flex-col gap-4">
@@ -267,16 +235,16 @@ export default function AdminWaitlist() {
           </div>
         </section>
 
-        {/* ── WACHTLIJST ── */}
+        {/* ── ARCHIEF ── */}
         <section>
           <div className="flex items-center gap-3 mb-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9A9590]">Wachtlijst inschrijvingen</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9A9590]">Eerdere aanmeldingen</p>
             <div className="flex-1 h-px bg-stone-100" />
           </div>
 
           {entries.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-2xl border border-stone-100">
-              <p className="text-[#9A9590] font-light text-[15px]">Nog geen aanmeldingen.</p>
+              <p className="text-[#9A9590] font-light text-[15px]">Geen aanmeldingen in het archief.</p>
             </div>
           ) : (
             <div className="bg-white rounded-2xl border border-stone-100 overflow-hidden">
@@ -291,13 +259,10 @@ export default function AdminWaitlist() {
                     </tr>
                   </thead>
                   <tbody>
-                    {entries.map((entry, i) => (
-                      <tr key={entry.id} className={`border-b border-stone-50 last:border-0 hover:bg-[#FAF8F5] transition-colors ${i === 0 ? 'bg-[#FDF8F0]' : ''}`}>
+                    {entries.map((entry) => (
+                      <tr key={entry.id} className="border-b border-stone-50 last:border-0 hover:bg-[#FAF8F5] transition-colors">
                         <td className="px-5 py-3.5 font-medium text-[#1A1A1A] text-[13px]">
                           {entry.email}
-                          {i === 0 && (
-                            <span className="ml-2 text-[9px] font-bold uppercase tracking-wider text-[#C9A96E] bg-[#FDF8F0] border border-[#C9A96E]/15 px-1.5 py-0.5 rounded-full">Nieuw</span>
-                          )}
                         </td>
                         <td className="px-5 py-3.5 text-[#6B6560] text-[13px] font-light">{entry.source ?? '—'}</td>
                         <td className="px-5 py-3.5 text-[#6B6560] text-[13px] font-light">{entry.product_slug ?? '—'}</td>

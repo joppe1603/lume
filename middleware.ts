@@ -13,6 +13,7 @@ export function middleware(req: NextRequest) {
     '/admin/inventory': 'edit.php?post_type=product',
     '/admin/fulfilment': 'admin.php?page=mauyi-fulfilment',
     '/admin/herroepingen': 'admin.php?page=mauyi-withdrawals',
+    '/admin/verkooproutes': 'admin.php?page=mauyi-interest',
     '/admin/waitlist': 'admin.php?page=mauyi-interest',
     '/admin/jelly-interesse': 'admin.php?page=mauyi-interest',
   }

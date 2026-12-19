@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { findAnswers, jumpTo, topicTerms, type JournalQuestion, type SearchArticle } from '@/lib/journal-zoeken'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Search } from './mauyi/icons'
+import { Plus, Search } from './mauyi/icons'
 import './journal.css'
 
 export type JournalListing = {
@@ -16,6 +16,42 @@ export type JournalListing = {
   image: string
   imageAlt?: string
   questions: JournalQuestion[]
+}
+
+const subjects: [string, string[]][] = [
+  ['Dagelijkse routine en zonbescherming', ['huidverzorging-routine-ochtend-avond', 'skincare-routine-volgorde', 'zonnebescherming-skincare-routine', 'waarom-minder-beter-werkt']],
+  ['Droge huid en huidbarrière', ['huidbarriere-herstellen', 'droge-huid-routine-verzorging', 'vochtarme-huid']],
+  ['Serums en hyaluronzuur', ['hyaluronzuur-serum-gids', 'serum-of-creme', 'vette-huid', 'mannen', 'onder-make-up', 'met-niacinamide', 'met-retinol', 'ochtend-of-avond']],
+  ['Vitamine C en niacinamide', ['vitamine-c-serum-gids', 'niacinamide-serum-gids', 'niacinamide-gevoelige-huid']],
+  ['Retinol en gevoelige huid', ['retinol-beginners-gids', 'retinol-bijwerkingen-gevoelige-huid', 'retinol-niacinamide-samen-gebruiken']],
+  ['Bakuchiol, collageen en zwangerschap', ['wat-is-bakuchiol', 'bakuchiol-vs-retinol', 'collageen-stimuleren-huid', 'bakuchiol-zwangerschap']],
+  ['Poriën, puistjes en verkleuringen', ['acne-littekens-verminderen', 'pigmentvlekken-verminderen-serum', 'porieen-verkleinen-tips']],
+  ['Formules van andere merken', ['la-roche-posay', 'neutrogena', 'paulas-choice', 'the-ordinary']],
+]
+
+function SubjectIndex({ guides }: { guides: SearchArticle[] }) {
+  const bySlug = new Map(guides.map((guide) => [guide.slug, guide]))
+  return (
+    <nav id="alle-vragen" className="journal-subjects" aria-labelledby="vragen-per-onderwerp">
+      <h2 className="heading" id="vragen-per-onderwerp">Vragen per onderwerp</h2>
+      <div>
+        {subjects.map(([title, slugs]) => {
+          const links = slugs.flatMap((slug) => {
+            const post = bySlug.get(slug)
+            return post ? post.questions.map((item) => jumpTo(post.slug, item, post.path)) : []
+          })
+          return links.length ? (
+            <details key={title}>
+              <summary>{title}<Plus size={19} aria-hidden="true" /></summary>
+              <ul>
+                {links.map(({ path, q }) => <li key={path}><a href={path}>{q}</a></li>)}
+              </ul>
+            </details>
+          ) : null
+        })}
+      </div>
+    </nav>
+  )
 }
 
 const shortcuts = ['vraag-vitamine-c-hoe-vaak', 'vraag-retinol-creme', 'vraag-routine-droog', 'vraag-littekens-puistjes']
@@ -118,6 +154,11 @@ export default function JournalPageContent({ posts, comparisons }: { posts: Jour
             </ul>
           </nav>
         )}
+        {!query && !category && (
+          <div className="journal-jump-title">
+            <a href="#alle-vragen">Alle vragen per onderwerp</a>
+          </div>
+        )}
         {visible.length ? (
           <div className="journal-grid">
             {visible.map((post) => (
@@ -156,6 +197,7 @@ export default function JournalPageContent({ posts, comparisons }: { posts: Jour
           </div>
         )}
       </section>
+      <SubjectIndex guides={[...posts, ...comparisons]} />
       <aside className="skin-question">
         <h2 className="heading">Van advies naar je eigen routine</h2>
         <p>Begin met de stap die je zoekt. Voor je gezicht, je haar of je lichaam.</p>

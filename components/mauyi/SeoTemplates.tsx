@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
 import { SITE_URL } from '@/lib/site-metadata'
 import VraagAnker from '@/components/VraagAnker'
+import RelatedQuestions from '@/components/RelatedQuestions'
 import { HUB_URL, brandQuestions, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
 import { Plus } from './icons'
 import { ProductTable, PriceCompare } from './Compare'
@@ -249,6 +250,7 @@ export function GuidePage({ guide }: { guide: SeoGuide }) {
               </p>
             )}
             <GuideFaq items={guide.faq} />
+            <RelatedQuestions slug={guide.slug} />
             <p className="reference">
               Meer informatie bij <a href={guide.source[1]}>{guide.source[0]}</a>.
             </p>

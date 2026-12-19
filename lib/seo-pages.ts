@@ -60,6 +60,12 @@ export const guides: SeoGuide[] = [
         a: 'Een praktische verdeling is vitamine C in de ochtend, gevolgd door crème en zonnebrand, en je hydraterende serum in de avond. Zo draag je minder laagjes onder je make-up. Kijk ook naar de gebruiksaanwijzing op beide flacons.',
       },
       {
+        id: 'vraag-vitamine-c-hyaluron',
+        q: 'Wat komt eerst, vitamine C of hyaluronzuur?',
+        a: 'Gebruik je vitamine C in een serum en hyaluronzuur in een crème, begin dan met het serum. Heb je twee serums, dan kun je het vitamine C-serum in de ochtend gebruiken en het hydraterende serum in de avond. Kijk op het etiket van beide producten.',
+        link: ['Zo herken je de verschillende vormen van vitamine C', '/journal/vitamine-c-serum-gids#vraag-vitamine-c-etiket'],
+      },
+      {
         q: 'Moet ik de gel twee keer per dag gebruiken?',
         a: 'Dat hoeft niet. Kies eerst de ochtend of de avond en kijk hoe de gel aanvoelt met de rest van je routine.',
       },
@@ -105,6 +111,12 @@ export const guides: SeoGuide[] = [
       },
     ],
     faq: [
+      {
+        id: 'vraag-hyaluron-niacinamide',
+        q: 'Gebruik je eerst niacinamide of hyaluronzuur?',
+        a: 'Kijk naar het soort product. Bij een dun serum met hyaluronzuur en een crème met niacinamide komt het serum eerst. Zit niacinamide in een serum en hyaluronzuur in je crème, dan draai je de ingrediënten dus om. Gebruik je twee serums, volg dan beide etiketten of verdeel ze over de ochtend en avond.',
+        link: ['Controleer de samenstelling van je eigen crème', '/journal/niacinamide-gevoelige-huid#vraag-niacinamide-dubbel'],
+      },
       {
         q: 'Hoe herken ik niacinamide in een serum met hyaluronzuur?',
         a: 'Zoek op het volledige etiket naar Niacinamide en naar Hyaluronic Acid of Sodium Hyaluronate. Staan beide erop, dan zitten ze al in één formule.',
@@ -158,6 +170,12 @@ export const guides: SeoGuide[] = [
         a: 'Voor hydratatie past hyaluronzuur bij je vraag. Retinol is een vitamine A-derivaat dat je om andere redenen kiest, zoals fijne lijntjes. Het kan de huid irriteren. Kies dus eerst wat je met je routine wilt doen.',
       },
       {
+        id: 'vraag-retinol-hyaluron-volgorde',
+        q: 'Gebruik ik eerst retinol of hyaluronzuur?',
+        a: 'Je kunt de twee over de dag verdelen. Gebruik het hydraterende serum ’s ochtends onder je crème en zonnebrand. Bewaar retinol voor de avond en volg de aanwijzing op de verpakking. Een crème met hyaluronzuur kan ook al de hydraterende stap zijn.',
+        link: ['Wanneer breng je crème aan bij retinol?', '/journal/retinol-beginners-gids#vraag-retinol-creme'],
+      },
+      {
         q: 'Voorkomt hyaluronzuur irritatie van retinol?',
         a: 'Je kunt er niet op rekenen dat een hydraterend serum irritatie voorkomt. Blijf een product dat je huid irriteert niet gebruiken om aan de reactie te wennen. Bespreek aanhoudende klachten met een arts.',
       },
@@ -200,8 +218,10 @@ export const guides: SeoGuide[] = [
     ],
     faq: [
       {
-        q: 'Moet ik wachten met foundation?',
-        a: 'Wacht tot de producten eronder niet meer verschuiven als je ze zacht aanraakt. Hoe lang dat duurt, verschilt per combinatie.',
+        id: 'vraag-serum-makeup',
+        q: 'Hoe draag ik een serum onder make-up?',
+        a: 'Breng een dun serum aan na het reinigen en volg met je crème en zonnebrand. Begin met foundation als de producten eronder niet meer verschuiven bij een lichte aanraking. Blijven er rolletjes ontstaan, probeer het serum dan eens in de avond.',
+        link: ['De volgorde van dagcrème, SPF en make-up', '/journal/zonnebescherming-skincare-routine#vraag-spf-volgorde'],
       },
       {
         q: 'Kan ik het serum door mijn zonnebrand mengen?',
@@ -245,7 +265,9 @@ export const guides: SeoGuide[] = [
     ],
     faq: [
       {
-        q: 'Heb ik een apart mannenserum nodig?',
+        id: 'vraag-serum-mannen',
+        q: 'Hebben mannen een apart serum met hyaluronzuur nodig?',
+        link: ['Zo vergelijk je serums met hyaluronzuur', '/journal/hyaluronzuur-serum-gids#vraag-hyaluron-kiezen'],
         a: 'Kies vooral op geur, textuur en op wat al in je routine zit. De ingrediënten op het etiket vertellen je daar meer over dan de doelgroep op de doos.',
       },
       {
@@ -306,8 +328,10 @@ export const guides: SeoGuide[] = [
         a: 'Een gelserum breng je doorgaans vóór een crème aan. Wil je één verzorgende laag, vergelijk dan ook gelcrèmes en andere hydraterende gezichtscrèmes.',
       },
       {
-        q: 'Wat breng ik eerst aan?',
-        a: 'Breng het serum na het reinigen aan. Gebruik daarna je crème. Overdag komt je zonbescherming daar weer overheen.',
+        id: 'vraag-serum-eerst',
+        q: 'Breng je eerst serum of dagcrème aan?',
+        a: 'Breng een dun serum aan na het reinigen en gebruik daarna dagcrème. Overdag komt je zonbescherming daar weer overheen. Kijk bij een olie of balsem op het etiket, want die kan juist als laatste verzorgingsstap bedoeld zijn.',
+        link: ['Hoe draag ik zonnebrand onder make-up?', '/journal/zonnebescherming-skincare-routine#vraag-spf-volgorde'],
       },
     ],
   },
@@ -315,7 +339,7 @@ export const guides: SeoGuide[] = [
     slug: 'vochtarme-huid',
     title: 'Als je huid',
     accent: 'trekkerig aanvoelt',
-    metaTitle: 'Een trekkerige huid en een serum met hyaluronzuur',
+    metaTitle: 'Vochtarme huid herkennen en verzorgen na het wassen',
     description:
       'Een trekkerig gevoel na het wassen kan verschillende oorzaken hebben. Kijk eerst naar je reiniger en crème voordat je een nieuw serum toevoegt.',
     answer:
@@ -347,8 +371,16 @@ export const guides: SeoGuide[] = [
     ],
     faq: [
       {
-        q: 'Kan mijn huid glimmen en toch trekkerig voelen?',
-        a: 'Ja, je kunt bijvoorbeeld een glimmend voorhoofd en droge wangen hebben. Je hoeft op elk deel van je gezicht niet evenveel product aan te brengen.',
+        id: 'vraag-vochtarme-huid',
+        q: 'Hoe herken ik een vochtarme huid?',
+        a: 'Je huid kan na het wassen strak aanvoelen, ook als je voorhoofd later op de dag glimt. Dat gevoel alleen zegt weinig over de oorzaak. Let op wat je bij het wassen gebruikt en hoe je huid aanvoelt na je gewone crème. Bespreek aanhoudende klachten met je huisarts.',
+        link: ['Bekijk een eenvoudige routine voor een droge huid', '/journal/droge-huid-routine-verzorging#vraag-routine-droog'],
+      },
+      {
+        id: 'vraag-vochtarme-creme',
+        q: 'Welke crème kies ik als mijn huid na het wassen trekt?',
+        a: 'Kijk eerst of een parfumvrije crème de hele dag prettig blijft zitten. Droge wangen kunnen een wat vollere crème verdragen, terwijl je op je voorhoofd misschien liever minder aanbrengt. Je kunt beide uitproberen met dezelfde crème.',
+        link: ['Zet lichte en volle crèmes naast elkaar', '/shop/gezicht/gezichtscremes#vergelijken'],
       },
       {
         q: 'Wanneer kan ik beter advies vragen?',
@@ -441,8 +473,10 @@ export const guides: SeoGuide[] = [
         a: 'Een hydraterende gel is geen behandeling voor acne. Heb je veel last van puistjes of ontstaan er littekens, bespreek dat dan met je huisarts.',
       },
       {
-        q: 'Moet er gel op mijn hele gezicht?',
-        a: 'Je kunt beginnen op je wangen en je voorhoofd of neus overslaan als extra verzorging daar te zwaar aanvoelt.',
+        id: 'vraag-vette-huid-serum',
+        q: 'Welk serum past bij een vette huid?',
+        a: 'Zoek je lichte hydratatie, probeer dan een dun serum op de plekken die na het wassen strak aanvoelen. Je kunt je glimmende voorhoofd overslaan. Gebruik je liever één product, kijk dan of je eigen crème al prettig genoeg zit.',
+        link: ['Vergelijk een gel met een dun serum', '/hyaluronzuur-serum/gel-serum'],
       },
     ],
   },
@@ -596,6 +630,12 @@ export const competitors: Competitor[] = [
 ]
 
 export const brandQuestions: Record<string, SeoFaq> = {
+  neutrogena: {
+    id: 'vraag-neutrogena',
+    q: 'Is Neutrogena een goed merk voor mijn routine?',
+    a: 'Vergelijk het product dat je wilt vervangen. De Britse Hydro Boost Water Gel is een gelcrème met parfum. Zoek je juist een dun serum voor onder je crème, dan is dat een andere stap. Bekijk bij aankoop de ingrediënten van de versie die je voor je hebt.',
+    link: ['Wat is het verschil tussen een serum en een crème?', '/hyaluronzuur-serum/serum-of-creme#vraag-serum-dagcreme'],
+  },
   'la-roche-posay': {
     id: 'vraag-la-roche-posay',
     q: 'Is La Roche-Posay een goede keuze voor mijn huid?',

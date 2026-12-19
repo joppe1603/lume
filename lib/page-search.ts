@@ -1,5 +1,4 @@
 import { designFile } from './collectie/beeld'
-import { JELLY_URL } from './jelly'
 import type { Product } from './collectie'
 
 type Page = { path: string; label: string }
@@ -49,19 +48,12 @@ const topics: Record<string, string> = {
   '/products/geurkaars-sojawas': 'geurkaars kaars geurkaarsen sojakaars',
   '/products/olie-naar-melk': 'reinigingsolie cleanser cleansing oil',
   '/products/bruisbal': 'badbruisbal bath bomb badbom',
-  '/routine/ochtend': 'ochtendroutine ochtendset volgorde combineren jelly serum dagcreme reinigingsmelk',
+  '/routine/ochtend': 'ochtendroutine volgorde combineren reinigen serum dagcreme',
   '/routine/krullen': 'krullen haar wassen shampoo volgorde verzorgen',
   '/routine/toilettas': 'mini reis vakantie meenemen',
   '/routine/avond': 'makeup verwijderen afhalen',
   '/routine/tint-kiezen': 'kleuradvies ondertoon tint vinden',
-  [JELLY_URL]:
-    'mauyi gezichtsserum hyaluronzuur kopen bestellen prijs 39 euro kosten beschikbaarheid voorraad verkrijgbaar verpakking flacon etiket pipet doosje inhoud',
-  [JELLY_URL + '?set=duo']:
-    'duo samen pakket cadeau kado cadeaugeven delen 2 flacons voordeel bundel set prijs 70 euro 35',
-  [JELLY_URL + '?set=trio']:
-    'trio delen voordeliger voordeel 3 drie flacons samen pakket prijs per stuk 99 33',
-  [JELLY_URL + '?extra=both']:
-    'routine set bundel alles reiniger melk reinigingsmelk jelly serum dagcreme 99 cadeau',
+  '/products/jelly-serum': 'gelserum hyaluronzuur prebiotica flacon duo trio',
   '/products/reinigingsmelk':
     'reinigings melk cleanser cleansing milk gezichtsreiniger gezicht make up reinigen verwijderen ingredienten pompflacon 32',
   '/products/dagcreme':
@@ -69,7 +61,7 @@ const topics: Record<string, string> = {
   '/routine': 'aanbrengen volgorde gebruik gebruiken ochtend avond gezicht reinigen creme onder spf',
   '/ingredients':
     'ingredienten inci parfum geur geurstoffen patchoeli alcohol glycerine sodium pca samenstelling allergenen',
-  '/science': 'dikte textuur gel jelly viscositeit',
+  '/science': 'dikte textuur gel creme olie serum shampoo conditioner viscositeit',
   '/serumtest': 'huidtest advies huidtype keuzehulp quiz testen vragen routinekaart bewaren downloaden',
   '/hyaluronzuur-serum': 'hyaluronzuur vergelijken prijs per ml parfumvrij tabel merken goedkoper kosten',
   '/retourbeleid':

@@ -1,18 +1,14 @@
 import { ProductFaq } from '@/components/collectie/ProductDetails'
 import type { Offers } from '@/lib/offer-state'
-import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from './Frame'
 import { SavedOnReturn } from './KeepChoice'
 import { MoreCare } from '@/components/collectie/Collection'
 export { Frame }
 import {
-  JELLY_URL,
   JELLY_INCI,
-  JELLY_PRICE,
   type JellyPack,
   type JellyExtras,
-  jellyGuides,
 } from '@/lib/jelly'
 import { Plus } from '@/components/mauyi/icons'
 import StickyBuy from '@/components/mauyi/StickyBuy'
@@ -106,55 +102,5 @@ export function JellyStore({
         <StickyBuy sales={sales} via="product" href="#verkrijgbaar" />
       </Frame>
     </OfferProvider>
-  )
-}
-
-export function JournalShelf() {
-  return (
-    <section id="het-journal" className="journal-shelf" aria-labelledby="shelf-heading">
-      <div className="shelf-header">
-        <h2 className="heading" id="shelf-heading">
-          Uit het Journal
-        </h2>
-        <Link className="text-link" href="/journal">
-          Alle artikelen
-        </Link>
-      </div>
-      <div className="shelf-items">
-        {jellyGuides.map((guide) => (
-          <Link key={guide.slug} href={'/journal/' + guide.slug}>
-            <figure>
-              <Image src={guide.image} alt="" fill sizes="(max-width: 640px) 34vw, 30vw" />
-            </figure>
-            <div>
-              <small>{guide.topic}</small>
-              <h3>{guide.name}</h3>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-export function GuideCard({ slug }: { slug: string }) {
-  return (
-    <aside className="journal-serum">
-      <Link href={JELLY_URL + '?via=' + slug}>
-        <Image
-          src="/jelly/in-de-hand.webp"
-          alt=""
-          width={195}
-          height={195}
-          sizes="(max-width: 640px) 28vw, 195px"
-        />
-        <div>
-          <h2>Jelly Serum</h2>
-          <p>Hydraterende gel met hyaluronzuur en glycerine.</p>
-          <p>€{JELLY_PRICE} voor 30 ml, inclusief bezorging in Nederland</p>
-          <span className="text-link">Bekijk het serum</span>
-        </div>
-      </Link>
-    </aside>
   )
 }

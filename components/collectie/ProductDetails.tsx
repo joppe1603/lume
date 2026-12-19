@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { bySlug, guideUrl, primaryGuide, productUrl, readyChoices, type Product } from '@/lib/collectie'
 import { guidance } from '@/lib/collectie/advies'
+import { furtherReading } from '@/lib/collectie/verder-lezen'
 import { buyerQuestion } from '@/lib/collectie/vragen'
 import info from '@/lib/collectie/gebruik.json'
 import { PackShot } from './Pack'
@@ -58,6 +59,7 @@ export function questions(p: Product) {
 export function ProductFaq({ slug, back = 'product-heading' }: { slug: string; back?: string }) {
   const p = bySlug.get(slug)
   if (!p) return null
+  const reading = furtherReading(slug)
   return <section className={css.faq} id="productvragen" aria-labelledby="vragen-titel">
     <div>
       <span className={css.label}>{p.name}</span>
@@ -69,6 +71,7 @@ export function ProductFaq({ slug, back = 'product-heading' }: { slug: string; b
         <summary>{q}</summary>
         <p>{a}</p>
       </details>)}
+      {reading && <Link className={css.large} prefetch={false} href={reading[0]}>{reading[1]}</Link>}
     </div>
   </section>
 }

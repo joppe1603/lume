@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
   const { task } = (await req.json()) as { task: string }
 
   if (!['tracking', 'lowstock'].includes(task)) {
-    return NextResponse.json({ error: 'De eerdere campagnes voor Reset zijn afgesloten.' }, { status: 410 })
+    return NextResponse.json({ error: 'Deze taak is niet meer beschikbaar.' }, { status: 410 })
   }
 
   // All other tasks proxy through the cron with ?task= filter
