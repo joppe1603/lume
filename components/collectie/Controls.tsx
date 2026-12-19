@@ -2,8 +2,6 @@
 
 import { unitPriceText } from '@/lib/eenheidsprijs'
 import { Choice as ProductChoice, useOfferList } from './ProductChoice'
-import variantPhotos from '@/lib/collectie/keuzebeeld.json'
-import priceMap from '@/lib/collectie/keuzeprijzen.json'
 import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
 import { Children, useEffect, useState, type ReactNode } from 'react'
@@ -209,7 +207,7 @@ export function VariantSelection({
   )
 }
 
-type Row = SearchPage & { section: string }
+type Row = SearchPage & { section: string; cardPrice?: number }
 export function Filter({ rows, children, all = false }: { rows: Row[]; children: ReactNode; all?: boolean }) {
   const choices = Array.from(new Set(rows.map((i) => i.section)))
   const [type, select] = useSelection('soort', choices)
@@ -219,14 +217,9 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
   const terms = searchTerms(query)
   useEffect(() => more(12), [type, query, sort])
   const cards = Children.toArray(children)
-  const amounts = new Map<string, number>()
-  for (const [id, product] of Object.entries(priceMap)) {
-    const key = '/products/' + variantPhotos[id as keyof typeof variantPhotos]?.[0]
-    amounts.set(key, Math.min(amounts.get(key) ?? Infinity, product.price))
-  }
   const indices = cards.map((_, i) => i)
   if (sort) indices.sort((a,b) => {
-    const left = amounts.get(rows[a].path), right = amounts.get(rows[b].path)
+    const left = rows[a].cardPrice, right = rows[b].cardPrice
     if (!left || !right) return Number(!left) - Number(!right)
     return sort === 'low' ? left - right : right - left
   })
