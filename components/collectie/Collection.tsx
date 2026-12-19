@@ -3,6 +3,7 @@ import { unstable_noStore as noStore } from 'next/cache'
 import { shelves, selectionFor, formatComparison, type Selection } from '@/lib/collectie/themas'
 import benefits from '@/lib/collectie/pluspunten.json'
 import Vergelijk, { type ComparisonOption } from './Vergelijk'
+import Uitvoeringen, { categoryChoices } from './Uitvoeringen'
 import shelfStyle from './Themas.module.css'
 import { unitPriceText } from '@/lib/eenheidsprijs'
 import { storeDepartments, hasOffer } from '@/lib/collectie/store'
@@ -407,12 +408,13 @@ export async function SelectionPage({ page }: { page: Selection }) {
   )
 }
 
-export function Category({ group: g }: { group: Group }) {
+export async function Category({ group: g }: { group: Group }) {
   const guides = groupItems(g)
   const products = guides.filter(hasOffer)
   const list = products.length ? products : guides
   const editorial = forGroup(g)
   const topics = shelves.filter(s => s.group === g.slug)
+  const choices = await categoryChoices(g.slug, products)
   return (
     <Page>
       <Crumbs trail={[[groupUrl(g), g.name]]} />
@@ -427,6 +429,7 @@ export function Category({ group: g }: { group: Group }) {
               Help me kiezen
             </Link>
           )}
+          {choices && <a className="text-link" href="#uitvoeringen-blok">{choices.anchor}</a>}
           {editorial.slice(0, 2).map((x) => (
             <Link className="text-link" key={x.slug} href={guideUrl(x)}>
               {x.title}
@@ -451,6 +454,7 @@ export function Category({ group: g }: { group: Group }) {
           <ProductCard key={p.slug} item={p} leading={index < 2} />
         ))}
       </Filter>
+      {choices && <Uitvoeringen data={choices} />}
       <div id="keuzehulpen">
         {topics.length > 0 && (
           <section className={shelfStyle.overview}>
