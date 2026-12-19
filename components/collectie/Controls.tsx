@@ -14,6 +14,7 @@ import { Kaartbeeld } from './Kaartbeeld'
 import { SaveFavourite } from './Favourites'
 import { canOrder, type Offers } from '@/lib/offer-state'
 import OntwerpGalerij from './OntwerpGalerij'
+import Tintkeuze from './Tintkeuze'
 import { Plus } from '@/components/mauyi/icons'
 import { findPage, searchTerms, type SearchPage } from '@/lib/page-search'
 
@@ -97,7 +98,8 @@ export function VariantSelection({
     items.map((i) => i.id),
   )
   const offers = useOfferList()
-  const first = items.find((item) => offers.choices[item.id]) ?? items[0]
+  const canBuy = (key: string) => !!offers.choices[key] && offers.prices[key] === offers.choices[key].price
+  const first = items.find((item) => canBuy(item.id)) ?? items.find((item) => offers.choices[item.id]) ?? items[0]
   const v = items.find((i) => i.id === id) || first
   if (!v) return null
   const multiple = items.length > 1
@@ -134,10 +136,12 @@ export function VariantSelection({
         <p className="mc-open">{summaries[path.split('/').pop() || ''] || introduction.split(/(?<=[.!?]) /)[0]}</p>
         <Pluspunten slug={path.split('/').pop() || ''} />
         <div className="mc-variants">
-          {multiple && (
+          {swatches ? (
+            <Tintkeuze items={items} active={v} choose={choose} canBuy={canBuy} settled={offers.settled} />
+          ) : multiple && (
             <fieldset>
-              <legend>{swatches ? 'Kies je tint' : label}</legend>
-              <div className={swatches ? 'mc-swatches' : undefined}>
+              <legend>{label}</legend>
+              <div>
                 {items.map((x) => (
                   <label key={x.id} className={x === v ? 'picked' : ''}>
                     <input
@@ -145,7 +149,7 @@ export function VariantSelection({
                       name="variant"
                       value={x.id}
                       checked={x === v}
-                      onChange={() => choose(x === first ? '' : x.id)}
+                      onChange={() => choose(x.id)}
                     />
                     {x.swatch && (
                       <span aria-hidden="true" className="mc-dot" style={{ backgroundColor: x.swatch }} />
@@ -161,7 +165,6 @@ export function VariantSelection({
               {description}
             </p>
           )}
-          {swatches && <small>De tint op je scherm kan afwijken.</small>}
           {offers.choices[v.id] ? <ProductChoice key={v.id} variant={v.id} offers={offers} /> :
             <SaveFavourite name={name} path={chosenPath} />}
           <div className="mc-questions">

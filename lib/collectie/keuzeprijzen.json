@@ -802,5 +802,29 @@
   "price": 39,
   "size": "4 ml",
   "extra": "biphasic-make-up-remover"
+ },
+ "semi-matte-peptide-foundation": {
+  "name": "Foundation met peptiden · 50 Deep Cool",
+  "price": 39,
+  "size": "30 ml",
+  "extra": "biphasic-make-up-remover"
+ },
+ "semi-matte-peptide-foundation-phJhT-JyBTy-2ng87": {
+  "name": "Foundation met peptiden · 10 Light Warm",
+  "price": 39,
+  "size": "30 ml",
+  "extra": "biphasic-make-up-remover"
+ },
+ "semi-matte-peptide-foundation-phJhT-JyBTy": {
+  "name": "Foundation met peptiden · 15 Light Cool",
+  "price": 39,
+  "size": "30 ml",
+  "extra": "biphasic-make-up-remover"
+ },
+ "semi-matte-peptide-foundation-phJhT-JyBTy-OM8pA": {
+  "name": "Foundation met peptiden · 20 Medium Neutral",
+  "price": 39,
+  "size": "30 ml",
+  "extra": "biphasic-make-up-remover"
  }
 }

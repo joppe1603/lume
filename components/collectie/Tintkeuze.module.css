@@ -1,0 +1,129 @@
+.picker {
+  container-type: inline-size;
+  min-width: 0;
+  margin-bottom: 14px;
+}
+.picker .group { margin: 0; }
+.current {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.current strong { margin-left: 5px; font-weight: 600; }
+.status, .picker .note, .picker .key {
+  color: #485e61;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.status[data-ready="true"]::before {
+  content: '';
+  display: inline-block;
+  margin-right: 6px;
+  width: 7px;
+  height: 7px;
+  background: #30624f;
+  border-radius: 50%;
+}
+/* Keep the colour chips on a 44px touch target and wrap in balanced rows. */
+.picker .group .palette[data-count] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 44px);
+  gap: 5px 10px;
+  align-items: start;
+  max-width: 260px;
+  margin: 10px 0 6px;
+  padding: 0;
+}
+.picker .group .palette[data-count='7'] { max-width: 206px; }
+.picker .group .palette[data-count='2'] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (min-width: 440px) {
+  @container (min-width: 368px) {
+    .picker .group .palette[data-count='7'] { max-width: 368px; }
+  }
+}
+@container (min-width: 494px) {
+  .picker .group .palette[data-count='10'] { column-gap: 6px; max-width: 494px; }
+}
+.picker .group .palette label {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0 2px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: center;
+  min-width: 0;
+  min-height: 44px;
+}
+.picker .group .palette input { margin: 0; z-index: 1; }
+.colour {
+  display: block;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(18 49 57 / 13%);
+}
+.colour[data-unavailable="true"]::after, .key > span::after {
+  content: '';
+  position: absolute;
+  inset: 49% 0 auto;
+  height: 1px;
+  transform: rotate(-45deg);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 84%);
+}
+.number { font-size: 12px; line-height: 1.35; color: #475b5e; font-variant-numeric: tabular-nums; }
+.palette input:checked + .colour { outline: 2px solid var(--ink); outline-offset: 3px; }
+.palette input:checked ~ .number { color: var(--ink); font-weight: 700; }
+.picker .group label:has(input:focus-visible) { outline: 2px dashed var(--ink); outline-offset: 2px; }
+@media (hover: hover) {
+  .palette label:hover input:not(:checked) + .colour { outline: 1px solid var(--ink); outline-offset: 3px; }
+}
+@media (forced-colors: active) {
+  .colour { forced-color-adjust: none; }
+  .palette input:checked + .colour { outline-color: Highlight; }
+}
+.picker .key { display: flex; align-items: center; gap: 6px; margin: 5px 0 6px; }
+.key > span {
+  position: relative;
+  border-radius: 50%;
+  background: #e5dfd4;
+  width: 14px;
+  height: 14px;
+}
+.picker details.guide { border: 0; margin: 0; }
+.picker details.guide summary {
+  display: flex;
+  min-height: 44px;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.guide summary > span:last-child {
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+.guide dl { margin: 0 0 10px; font-size: 13px; line-height: 1.4; }
+.guide dl > div {
+  display: grid;
+  grid-template-columns: 64px minmax(0,1fr) auto;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--mc-rule);
+}
+.guide dt { font-weight: 600; }
+.guide dd { margin: 0; font-variant-numeric: tabular-nums; }
+.picker .note { display: block; }
