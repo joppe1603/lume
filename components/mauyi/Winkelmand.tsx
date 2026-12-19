@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Bag, Close } from './icons'
+import { countStep } from '@/lib/jelly-flow'
 import { cartEvent, showCart, type CartAction, type RequestItem } from './mand'
 import css from './Winkelmand.module.css'
 
@@ -78,6 +79,7 @@ export default function Winkelmand() {
         // With an empty cart the original checkout supports inline edits to the offer.
         try { sessionStorage.setItem(hint, '1') } catch {}
         action.direct.submit()
+        countStep('checkout')
         return
       }
       let next = current
@@ -172,7 +174,14 @@ export default function Winkelmand() {
           {cart && count > 0 && <div className={css.bottom}>
             <div><span>Bezorging in Nederland</span><strong>Gratis</strong></div>
             <div><span>Totaal <small>incl. btw</small></span><strong>{euro(cart.cents)}</strong></div>
-            <a href={!busy && !issue ? checkout : undefined} aria-disabled={!!issue || busy} className={css.pay}>Naar de kassa</a>
+            <a
+              href={!busy && !issue ? checkout : undefined}
+              onClick={() => { if (!busy && !issue) countStep('checkout') }}
+              aria-disabled={!!issue || busy}
+              className={css.pay}
+            >
+              Naar de kassa
+            </a>
             <button type="button" onClick={() => sheet.current?.close()}>Verder winkelen</button>
           </div>}
         </div>

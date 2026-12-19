@@ -78,11 +78,11 @@ function mauyi_order_desk_page() {
     <div class="wrap ma-report ma-orders">
         <header class="ma-report-head">
             <div>
-                <span>MAUYI &nbsp; / &nbsp; Jelly Serum</span>
+                <span>MAUYI &nbsp; / &nbsp; Winkel</span>
                 <h1>Orderverwerking</h1>
             </div>
             <a href="<?php echo esc_url(admin_url('admin.php?page=mauyi-withdrawals')); ?>">Herroepingen</a>
-            <a href="<?php echo esc_url(admin_url('admin.php?page=mauyi-interest')); ?>">Naar aanmeldingen</a>
+            <a href="<?php echo esc_url(admin_url('admin.php?page=mauyi-interest')); ?>">Verkooproutes</a>
         </header>
         <dl class="ma-report-counts">
             <div><dt>Kassa</dt><dd><?php echo $open ? 'Live' : 'Testmodus'; ?></dd></div>
@@ -109,7 +109,7 @@ function mauyi_order_desk_page() {
             <section>
                 <h2><?php echo esc_html(['open'=>'Geen open orders', 'geleverd'=>'Nog geen geleverde orders', 'proef'=>'Geen proeforders'][$selection]); ?></h2>
                 <?php if ($selection === 'open') : ?>
-                    <p><?php echo $open ? 'Een betaalde of deels betaalde bestelling van het Jelly Serum verschijnt hier zodra WooCommerce de betaling heeft verwerkt.' : 'De kassa staat in testmodus. Bekijk de proeforders om de stappen te doorlopen.'; ?></p>
+                    <p><?php echo $open ? 'Nieuwe bestellingen verschijnen hier zodra WooCommerce de betaling heeft bevestigd.' : 'De kassa staat in testmodus. Bekijk de proeforders om de stappen te doorlopen.'; ?></p>
                 <?php endif; ?>
             </section>
         <?php endif; ?>

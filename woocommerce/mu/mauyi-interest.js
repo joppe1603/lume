@@ -38,99 +38,55 @@
   const button = panel.querySelector('.ma-copy')
   const status = panel.querySelector('#ma-copy-state')
 
-  const routes = {
-    etiket: ['etiket','/ingredients#etiketcheck','Zit er al hyaluronzuur in je dagcrème? Plak de ingrediëntenlijst in onze etiketcheck. De tekst blijft op je eigen apparaat.'],
-    jelly: ['eerste-flacon','/products/jelly-serum','Zo ziet de gel eruit. Bekijk het Jelly Serum, de ingrediënten en de prijs van een flacon van 30 ml.'],
-    samen: ['samen', '/products/jelly-serum?set=duo', 'Met wie deel jij je badkamerplank? Twee flacons Jelly Serum voor €94, ieder €47. Eén pakket op één adres. Bekijk het duo.'],
-    trio: ['trio', '/products/jelly-serum?set=trio', 'Wie zijn de twee mensen met wie je dit serum zou delen? Drie flacons voor €132, één pakket. Ieder €44 per stuk.'],
-    set: ['ochtend', '/products/jelly-serum?extra=both', 'Eerst reinigingsmelk, dan serum en daarna dagcrème. Alle drie voor €110 op één adres. Bekijk de volgorde en wat erin zit.'],
-    wastafel: ['wastafel', '/keuzehulp', 'Op zoek naar een crème, iets voor je krullen of een cadeau? Met drie keuzes kom je bij het product dat je wilt bekijken.'],
-    milk: ['reinigen', '/products/reinigingsmelk', 'Reinigingsmelk laten zitten of afspoelen? Kijk mee hoe je deze melk vóór je serum gebruikt.'],
-    cream: ['dagcreme', '/products/dagcreme', 'Eerst dagcrème of eerst serum? Dit is de volgorde voor je ochtend, tot en met zonbescherming.'],
-    kaart: ['routinekaart', '/serumtest', 'Crème of serum eerst? Na vier vragen heb je de volgorde voor jouw ochtend en avond op je telefoon. Zonder e-mailadres.'],
-    makeup: ['onder-makeup', '/hyaluronzuur-serum/onder-make-up', 'Gaat je foundation rollen? Kijk wat je vóór je make-up aanbrengt en in welke volgorde.'],
-    prijs: ['prijscheck', '/hyaluronzuur-serum#prijs', 'Wat kost jouw serum per ml als je de bezorgkosten meetelt? Vul prijs, inhoud en bezorgkosten in en vergelijk één, twee of drie flacons.'],
-  }
-  // The six ad concepts each have a fixed destination and public campaign parameters.
-  const adPaths = new Map([
-    ['google-koop-gel', '/products/jelly-serum'],
-    ['google-koop-ochtend', '/products/jelly-serum?extra=both'],
-    ['meta-plek-gel', '/products/jelly-serum'],
-    ['meta-etiket', '/products/jelly-serum'],
-    ['meta-drie-stappen', '/products/jelly-serum?extra=both'],
-    ['meta-duo', '/products/jelly-serum?set=duo'],
-  ])
   const example = panel.querySelector('.ma-example')
   const labels = new Map(Array.from(channel.options, (option) => [
-    option.value, (option.dataset.names || '').split(',').filter(Boolean),
+    option.value, new Set((option.dataset.names || '').split(',').filter(Boolean)),
   ]))
   const paths = new Set(Array.from(path.options, (option) => option.value))
-  const presets = panel.querySelectorAll('[data-route]')
-  const ads = panel.querySelectorAll('[data-ad]')
-
-  // Video B already uses meta-etiket. Keep the ingredient check separate.
-  function presetName(tag) {
-    return channel.value === 'meta' && tag === 'etiket' ? 'etiketcheck' : tag
-  }
-
-  function options(preferred) {
-    const choices = labels.get(channel.value) || []
-    name.replaceChildren(...choices.map((tag) => new Option(tag, tag)))
-    name.value = choices.includes(preferred) ? preferred : 'ochtend'
-  }
-
-  presets.forEach((el) => {
-    el.addEventListener('click', () => {
-      const [tag, target] = routes[el.dataset.route]
-      name.value = presetName(tag)
-      path.value = target
-      update()
-    })
-  })
-  ads.forEach((el) => {
-    el.addEventListener('click', () => {
-      const tag = el.dataset.ad
-      channel.value = tag.split('-')[0]
-      options(tag.slice(channel.value.length + 1))
-      update()
-    })
-  })
+  const presets = new Map(Array.from(panel.querySelectorAll('[data-route]'), (el) => [el.dataset.route, el]))
 
   function update() {
-    const slug = name.value
-    const tag = channel.value + '-' + slug
-    const ad = adPaths.get(tag)
-    path.disabled = Boolean(ad)
-    if (ad) path.value = ad
-    const valid = labels.get(channel.value)?.includes(slug) && paths.has(path.value)
-    button.disabled = !valid
-    status.textContent = valid ? '' : 'Kies een campagnenaam en een landingspagina uit de lijst.'
+    const key = name.value
+    const route = presets.get(key)
     output.value = ''
-    const idea = Object.values(routes).find(([key, target]) => presetName(key) === slug && path.value === target)
+    button.disabled = true
     if (example) {
-      example.hidden = !valid || (!ad && !idea)
-      example.textContent = ad ? 'Deze advertentielink heeft een vaste bestemming. Controleer prijs, beschikbaarheid en kassa voor gebruik.' : (idea?.[2] || '')
+      example.textContent = ''
+      example.hidden = true
     }
-    presets.forEach((el) => el.setAttribute('aria-pressed', String(routes[el.dataset.route] === idea)))
-    ads.forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.ad === tag)))
-    if (!valid) return
-    const url = new URL(path.value, 'https://mauyi.nl')
-    url.searchParams.set('via', tag)
-    if (ad) {
+    const dest = path.value
+    const valid = route && labels.get(channel.value)?.has(key) && paths.has(dest) && /^\/(?!\/)/.test(dest)
+    const url = valid ? new URL(dest, 'https://mauyi.nl') : null
+    if (!url || url.origin !== 'https://mauyi.nl') {
+      status.textContent = 'Kies een kanaal, invalshoek en bestemming uit de lijst.'
+      return
+    }
+    status.textContent = ''
+    url.searchParams.set('via', channel.value + '-' + key)
+    if (channel.value === 'google' || channel.value === 'meta') {
       url.searchParams.set('utm_source', channel.value)
       url.searchParams.set('utm_medium', channel.value === 'google' ? 'cpc' : 'paid_social')
-      url.searchParams.set('utm_campaign', 'mauyi_ochtend_nl')
-      url.searchParams.set('utm_content', slug.replace(/-/g, '_'))
+      url.searchParams.set('utm_campaign', 'mauyi_' + key.replace(/-/g, '_') + '_nl')
+      url.searchParams.set('utm_content', url.pathname.split('/').pop() || 'home')
     }
     output.value = url.href
+    button.disabled = false
+    const selected = route.dataset.destination === dest ? route : null
+    for (const el of presets.values()) el.setAttribute('aria-pressed', String(el === selected))
+    if (example && selected) {
+      example.textContent = selected.dataset.example || ''
+      example.hidden = !example.textContent
+    }
   }
 
-  options(name.value)
-  channel.addEventListener('change', () => {
-    const preferred = name.value === 'etiketcheck' ? 'etiket' : presetName(name.value)
-    options(preferred)
-    update()
-  })
+  for (const [key, el] of presets) {
+    el.addEventListener('click', () => {
+      name.value = key
+      path.value = el.dataset.destination
+      update()
+    })
+  }
+  channel.addEventListener('change', update)
   name.addEventListener('change', update)
   path.addEventListener('change', update)
   button.addEventListener('click', async () => {

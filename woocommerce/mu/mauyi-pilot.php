@@ -1,5 +1,5 @@
 <?php
-/** Plugin Name: MAUYI Jelly Serum pilot */
+/** Plugin Name: MAUYI winkel en verkooproutes */
 defined('ABSPATH') || exit;
 
 function mauyi_is_open() {
@@ -186,7 +186,7 @@ add_action('rest_api_init', function () {
 });
 
 add_action('admin_menu', function () {
-    $screen = add_submenu_page('woocommerce', 'Jelly-interesse', 'Jelly-interesse', 'manage_woocommerce', 'mauyi-interest', 'mauyi_interest_report');
+    $screen = add_submenu_page('woocommerce', 'Verkooproutes', 'Verkooproutes', 'manage_woocommerce', 'mauyi-interest', 'mauyi_interest_report');
     if ($screen) {
         add_action('admin_enqueue_scripts', function ($hook) use ($screen) {
             if ($hook === $screen) mauyi_interest_assets();
@@ -216,6 +216,8 @@ function mauyi_entry_campaigns() {
     $base = [
         'eerste-flacon', 'samen', 'trio', 'ochtend', 'wastafel', 'reinigen', 'dagcreme',
         'routinekaart', 'onder-makeup', 'prijscheck',
+        'collectie', 'gezicht', 'haar', 'lichaam', 'makeup', 'geur',
+        'minis', 'cadeau', 'vitamine-c', 'krullen', 'tintkeuze', 'cremes',
     ];
     $standard = array_merge(['etiket'], $base);
     return [

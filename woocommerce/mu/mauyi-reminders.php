@@ -487,7 +487,7 @@ function mauyi_reminder_panel($filter) {
     <section class="ma-flow ma-reminders" id="ma-followups" aria-labelledby="ma-rt-title">
       <h2 id="ma-rt-title">Herinneringen op verzoek</h2>
       <p class="ma-launch-state"><b><?= $active ? 'Actief voor nieuwe verzoeken.' : 'Verzending staat uit.' ?></b>
-      Alleen na een aparte keuze van de klant. Een inschrijving voor de lancering of een ingevuld adres is hiervoor onvoldoende.</p>
+      Alleen na een aparte keuze van de klant. Een eerdere inschrijving of alleen een ingevuld adres is hiervoor onvoldoende.</p>
       <ol class="ma-timing">
         <li><b>Keuze</b>De volgende ochtend om 11.00 uur.</li>
         <li><b>Winkelmand</b>Na 3 uur, tussen 09.00 en 21.00 uur. Vervangt een eerdere aanvraag voor een bewaarde keuze.</li>

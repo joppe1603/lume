@@ -109,46 +109,15 @@ function mauyi_order_mail_header($doc, $xpath, $email) {
     $header = $xpath->query('//*[@id="header_wrapper"]')->item(0);
     $headline = $xpath->query('//*[@id="header_wrapper"]/h1')->item(0);
     if (!$header || !$headline) return;
-    $serum=false;
-    foreach ($email->object->get_items() as $item) {
-        if ($item instanceof WC_Order_Item_Product && ($product = $item->get_product()) && $product->get_sku()==='MAU-JELLY-30') {
-            $serum=true; break;
-        }
-    }
-    $isDispatch = $email->id==='customer_note' && str_starts_with((string)($email->customer_note ?? ''),'Je bestelling is verzonden.');
-    $photo = $serum && ($isDispatch || in_array($email->id,['awcdp_deposit_paid','customer_processing_order','customer_completed_order'],true)) && mauyi_order_mail_default($email,'heading');
     $number = sanitize_text_field($email->object->get_order_number());
     $strap = $doc->createElement('p');
     $strap->appendChild($doc->createTextNode('BESTELLING  #'.$number));
     $strap->setAttribute('style','margin:0 0 12px;font:600 11px/1.35 Arial,Helvetica,sans-serif;letter-spacing:1.55px;color:#213e4e;text-align:left;overflow-wrap:anywhere;');
     $header->insertBefore($strap,$headline);
-    if ($photo) {
-        $asset = 'https://mauyi.nl/mail/jelly-01/water.jpg';
-        $header->setAttribute('class',trim($header->getAttribute('class').' mauyi-water'));
-        $header->setAttribute('background',$asset);
-        $header->setAttribute('style',$header->getAttribute('style').';background-color:#dbe8f2;background-image:url('.$asset.');background-size:cover;background-position:center center;background-repeat:no-repeat;');
-        $headline->setAttribute('style',$headline->getAttribute('style').';max-width:52%;background-color:transparent;');
-    }
     $headline->removeAttribute('bgcolor');
 }
 
-// Instructions are part of the service message, only for products the customer bought.
-add_action('woocommerce_email_after_order_table', static function ($order,$admin,$plain,$email=null) {
-    if ($admin || !($email instanceof WC_Email) || $email->id!=='customer_completed_order' || !($order instanceof WC_Order) || !str_starts_with(get_locale(),'nl')) return;
-    $bought = [];
-    foreach ($order->get_items() as $item) {
-        if ($item instanceof WC_Order_Item_Product && ($product=$item->get_product())) $bought[$product->get_sku()]=true;
-    }
-    if (empty($bought['MAU-JELLY-30'])) return;
-    $tips = [];
-    if (!empty($bought['MAU-MILK-190'])) $tips[] = 'Masseer de reinigingsmelk in, spoel af en dep je gezicht droog.';
-    $tips[] = 'Verdeel een dun laagje Jelly Serum over je schone gezicht.';
-    $tips[] = !empty($bought['MAU-DAY-50']) ? 'Breng daarna de dagcrème aan. Gebruik overdag ook je eigen zonbescherming.' : 'Voelt de gel niet meer nat aan? Dan kan je eigen crème erover.';
-    $text=implode(' ',$tips);
-    if ($plain) { echo "\nZo gebruik je het serum\n".$text."\n\n"; return; }
-    echo '<div class="ma-order-tip" style="background-color:#e5eefc;padding:22px;margin:12px 0 26px"><h2>Zo gebruik je het serum</h2><p style="margin:0">'.esc_html($text).'</p></div>';
-}, 12, 4);
-
+// All products use the same editorial header and the native order table.
 // Limit language and date filters to the outer customer template, including its nested partials.
 function mauyi_order_mail_scope($template, $args) {
     $email = $args['email'] ?? null;

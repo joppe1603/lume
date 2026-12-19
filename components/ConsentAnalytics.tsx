@@ -15,13 +15,18 @@ export default function ConsentAnalytics() {
       }
       if (privatePage(location.pathname)) return
       entryVia()
-      if (location.pathname === '/products/jelly-serum') {
+      // Only flag a product page when WooCommerce provided a real offer.
+      // Keep the address, product, search terms and question answers out of the counter.
+      const offer = location.pathname.startsWith('/products/') &&
+        document.querySelector('[data-ma-offer="available"]')
+      if (offer && location.pathname === '/products/jelly-serum') {
         const query = new URLSearchParams(location.search)
         const { pack, extras } = readSelection(query.get('set'), query.get('extra'))
         if (pack !== 'single') countStep('visit', 'product', pack)
         else countStep('visit', 'product')
         if (extras !== 'none') countStep(extras)
-      } else countStep('visit')
+      } else if (offer) countStep('visit', 'product')
+      else countStep('visit')
     }
     sync()
     window.addEventListener('mauyi:consent-updated', sync)

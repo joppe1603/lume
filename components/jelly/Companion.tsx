@@ -224,7 +224,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
   )
   return (
     <Frame>
-      <main className={'companion-page companion-' + id}>
+      <main className={'companion-page companion-' + id} data-ma-offer={schema ? 'available' : undefined}>
         {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />}
         <section className="product-view" aria-labelledby="companion-title">
           <ProductTargets />

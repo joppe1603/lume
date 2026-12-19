@@ -1,15 +1,16 @@
 <?php
-/** Plugin Name: MAUYI Jelly Serum registrations */
+/** Plugin Name: MAUYI verkooproutes en eerdere toestemming */
 defined('ABSPATH') || exit;
 
 function mauyi_interest_assets() {
-    $version = '1.6.0';
+    $version = '1.7.0';
     wp_enqueue_style('mauyi-interest', plugins_url('mauyi-interest.css', __FILE__), [], $version);
     wp_enqueue_script('mauyi-interest', plugins_url('mauyi-interest.js', __FILE__), [], $version, true);
 }
 
 function mauyi_interest_url($range, $source = '', $page = 1, $filter = '') {
     $args = ['page' => 'mauyi-interest', 'periode' => (int) $range];
+    if (($_GET['archief'] ?? '') === '1') $args['archief'] = '1';
     if ($source !== '') $args['ingang'] = $source;
     if ($filter !== '') $args['keuze'] = $filter;
     if ($page > 1) $args['paged'] = (int) $page;
@@ -20,10 +21,15 @@ function mauyi_interest_report() {
     if (!current_user_can('manage_woocommerce')) {
         wp_die('Geen toegang.', '', ['response' => 403]);
     }
-    global $wpdb;
-    $table = $wpdb->prefix . 'mauyi_interest';
     $range = absint($_GET['periode'] ?? 0);
     if (!in_array($range, [0, 7, 30], true)) $range = 0;
+    // Loading the collection or building a link must not fetch the old address list.
+    if (($_GET['archief'] ?? '') !== '1') {
+        mauyi_interest_view(null, [], [], null, $range, '', 0, 1, 1);
+        return;
+    }
+    global $wpdb;
+    $table = $wpdb->prefix . 'mauyi_interest';
     $source = isset($_GET['ingang']) && is_string($_GET['ingang']) ? sanitize_key(wp_unslash($_GET['ingang'])) : '';
     $filter = is_string($_GET['keuze'] ?? null) ? sanitize_key(wp_unslash($_GET['keuze'])) : '';
     if (!isset(mauyi_launch_options()[$filter])) $filter = '';
@@ -73,8 +79,105 @@ function mauyi_interest_report() {
     mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $total, $page, $pages, $groups, $filter);
 }
 
+// The link builder only uses store routes and products in the fulfilment catalogue.
+// Keep historical consent records separate. This function has no send path.
+function mauyi_collection_links() {
+    return [
+        'collectie' => ['Alle producten', '/shop', 'Begin bij een categorie of zoek een product op naam.'],
+        'gezicht' => ['Gezicht', '/shop/gezicht', 'Van reiniger tot gezichtscrème. Kies de stap die je aan je verzorging wilt toevoegen.'],
+        'haar' => ['Haar', '/shop/haar', 'Vergelijk shampoo, verzorging en styling voor je haar.'],
+        'lichaam' => ['Lichaam', '/shop/lichaam', 'Kies een wasgel voor onder de douche of vergelijk texturen voor daarna.'],
+        'makeup' => ['Make-up', '/shop/make-up', 'Kijk naar de ondertoon en vergelijk tinten voor je gezicht en lippen.'],
+        'geur' => ['Huisgeuren', '/shop/huis', 'Bekijk geurkaarsen en vergelijk de geurnoten.'],
+        'minis' => ['Mini’s', '/shop/minis', 'Welke verzorging wil je in een klein formaat meenemen?'],
+        'cadeau' => ['Cadeaus', '/routine/cadeau', 'Vergelijk cadeau-ideeën en kies de producten die je wilt geven.'],
+        'vitamine-c' => ['Vitamine C', '/journal/vitamine-c-serum-gids#vraag-vitamine-c-hoe-vaak', 'Hoe vaak gebruik je vitamine C? Lees hoe je het serum combineert met crème en zonnebrand.'],
+        'krullen' => ['Krullen', '/routine/krullen', 'Van wassen tot styling. Kies de stap die bij je krullen past.'],
+        'tintkeuze' => ['Je tint kiezen', '/routine/tint-kiezen', 'Bekijk je ondertoon in daglicht en vergelijk verschillende tinten.'],
+        'cremes' => ['Crèmes', '/shop/gezicht/gezichtscremes#vergelijken', 'Vergelijk gezichtscrèmes op textuur, parfum en inhoud.'],
+        'wastafel' => ['Keuzehulp', '/keuzehulp', 'Zoek je verzorging voor je gezicht, haar of lichaam? Begin bij de keuzehulp.'],
+        'ochtend' => ['Ochtendroutine', '/routine/ochtend', 'Een reiniger, serum of crème. Kies zelf wat past bij je ochtend.'],
+        'routinekaart' => ['Serumtest', '/serumtest', 'Na vier vragen weet je of een serum bij je huidige routine past.'],
+        'prijscheck' => ['Prijs per ml', '/hyaluronzuur-serum#prijs', 'Vergelijk de prijs per ml van twee flacons en neem de bezorgkosten mee.'],
+        'reinigen' => ['Reiniging', '/shop/gezicht/reiniging#vergelijken', 'Hoe wil je ’s avonds je make-up verwijderen? Vergelijk gezichtsreinigers.'],
+        'onder-makeup' => ['Onder make-up', '/hyaluronzuur-serum/onder-make-up', 'Wat kun je doen als je verzorging gaat rollen onder je make-up?'],
+    ];
+}
+
+function mauyi_collection_products() {
+    $pages = [];
+    if (!function_exists('ma_catalog')) return $pages;
+    foreach (ma_catalog() as $row) {
+        $slug = $row['slug'] ?? '';
+        if (!is_string($slug) || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $slug)) continue;
+        $name = trim(explode(' · ', (string) ($row['name'] ?? ''), 2)[0]);
+        if ($name !== '') $pages['/products/' . $slug] ??= $name;
+    }
+    natcasesort($pages);
+    return $pages;
+}
+
+function mauyi_collection_builder() {
+    $links = mauyi_collection_links();
+    $channels = mauyi_entry_campaigns();
+    $products = mauyi_collection_products();
+    ?>
+    <section class="ma-route-builder" aria-labelledby="ma-creator">
+        <h2 id="ma-creator">Campagnelink maken</h2>
+        <p>Kies een pagina of een product. Controleer prijs en beschikbaarheid voordat je de link deelt. Hier kopieer je alleen een link.</p>
+        <div class="ma-builder">
+            <div class="ma-presets" role="group" aria-label="Kies een verkooproute">
+                <?php foreach ($links as $key => [$title, $dest, $idea]) : ?>
+                    <button type="button" data-route="<?= esc_attr($key) ?>" data-destination="<?= esc_attr($dest) ?>" data-example="<?= esc_attr($idea) ?>"><?= esc_html($title) ?></button>
+                <?php endforeach; ?>
+            </div>
+            <label>Kanaal
+                <select id="ma-channel">
+                    <?php foreach (['instagram' => 'Instagram','tiktok' => 'TikTok','meta' => 'Meta Ads','google' => 'Google Ads','ads' => 'Overige advertenties'] as $tag => $label) :
+                        $names = array_intersect(array_keys($links), $channels[$tag] ?? []); ?>
+                        <option value="<?= esc_attr($tag) ?>" data-names="<?= esc_attr(implode(',', $names)) ?>"><?= esc_html($label) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <label>Invalshoek
+                <select id="ma-name">
+                    <?php foreach ($links as $key => [$title]) : ?>
+                        <option value="<?= esc_attr($key) ?>"><?= esc_html($title) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <label>Bestemming
+                <select id="ma-path">
+                    <optgroup label="Collecties en advies">
+                        <?php foreach ($links as [$title, $dest]) : ?>
+                            <option value="<?= esc_attr($dest) ?>"><?= esc_html($title) ?></option>
+                        <?php endforeach; ?>
+                        <option value="/">Homepage</option>
+                        <option value="/journal">Journal</option>
+                        <option value="/routine">Alle routines</option>
+                        <option value="/ingredients#etiketcheck">Etiketcheck</option>
+                        <option value="/shop/gezicht/serums">Alle serums</option>
+                    </optgroup>
+                    <optgroup label="Producten">
+                        <?php foreach ($products as $dest => $label) : ?>
+                            <option value="<?= esc_attr($dest) ?>"><?= esc_html($label) ?></option>
+                        <?php endforeach; ?>
+                    </optgroup>
+                </select>
+            </label>
+            <label>Link<input id="ma-url" type="url" readonly></label>
+            <button type="button" class="ma-copy" disabled>Kopieer link</button>
+            <span id="ma-copy-state" role="status"></span>
+            <p class="ma-example" hidden></p>
+        </div>
+        <p>Alleen na toestemming telt een bezoek mee bij de statistieken. Een gedeelde link kan ook bezoeken van anderen opleveren.</p>
+        <noscript>Schakel JavaScript in om een link te maken.</noscript>
+    </section>
+    <?php
+}
+
 function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $total, $page, $pages, $groups = [], $filter = '') {
-    $ranges = [0 => 'Alle aanmeldingen', 30 => 'Laatste 30 dagen', 7 => 'Laatste 7 dagen'];
+    $ranges = [0 => 'Alle periodes', 30 => 'Laatste 30 dagen', 7 => 'Laatste 7 dagen'];
     $all = array_sum(array_column($sources, 'total'));
     $site = 'https://mauyi.nl';
     $shown = $source ? array_filter($sources, static fn($s)=>$s->source === $source) : $sources;
@@ -93,31 +196,30 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
     <div class="wrap ma-report">
         <header class="ma-report-head">
             <div>
-                <span>MAUYI &nbsp; / &nbsp; Jelly Serum</span>
-                <h1>Aanmeldingen</h1>
+                <span>MAUYI &nbsp; / &nbsp; Winkel</span>
+                <h1>Verkooproutes</h1>
             </div>
-            <a href="<?php echo esc_url($site . '/products/jelly-serum'); ?>" rel="noopener" target="_blank">Bekijk het serum</a>
+            <a href="<?php echo esc_url($site . '/shop'); ?>" rel="noopener" target="_blank">Bekijk de winkel</a>
         </header>
-        <p>Hier staan de e-mailadressen voor het eenmalige lanceringsbericht. Ieder adres telt één keer. Na afmelding verdwijnt het ook uit de telling.</p>
-        <dl class="ma-report-counts">
-            <?php foreach ([
-                'Actief in totaal' => $counts->active,
-                'Aangemeld in 30 dagen' => $counts->month_count,
-                'Aangemeld in 7 dagen' => $counts->week_count,
-            ] as $caption => $value) : ?>
-                <div><dt><?php echo esc_html($caption); ?></dt><dd><?php echo esc_html(number_format_i18n((int) $value)); ?></dd></div>
-            <?php endforeach; ?>
-        </dl>
-        <nav class="ma-period" aria-label="Periode van de aanmeldingen">
+        <nav class="ma-period" aria-label="Periode voor de tellingen">
             <?php foreach ($ranges as $days => $label) : ?>
                 <a href="<?php echo esc_url(mauyi_interest_url($days)); ?>" <?php echo $days === $range ? 'aria-current="page"' : ''; ?>><?php echo esc_html($label); ?></a>
             <?php endforeach; ?>
         </nav>
         <?php if (function_exists('mauyi_flow_report')) mauyi_flow_report($range); ?>
-        <?php if (function_exists('mauyi_pack_dashboard')) mauyi_pack_dashboard($range); ?>
-        <?php mauyi_launch_panel($groups,$filter,$range,$source); ?>
-        <?php if (function_exists('mauyi_reminder_panel')) mauyi_reminder_panel($filter); ?>
-        <div class="ma-report-columns">
+        <?php mauyi_collection_builder(); ?>
+        <details>
+            <summary>Verpakkingskeuzes en aangevraagde herinneringen</summary>
+            <?php if (function_exists('mauyi_pack_dashboard')) mauyi_pack_dashboard($range); ?>
+            <?php if (function_exists('mauyi_reminder_panel')) mauyi_reminder_panel($filter); ?>
+        </details>
+        <?php if ($counts === null) : ?>
+            <p><a href="<?= esc_url(add_query_arg('archief','1',mauyi_interest_url($range))) ?>#ma-registrations">Archief van eerdere aanmeldingen openen</a></p>
+        </div>
+        <?php return; endif; ?>
+        <details open>
+            <summary>Archief van eerdere aanmeldingen (<?= esc_html(number_format_i18n((int) $counts->active)) ?>)</summary>
+            <p>Deze toestemming gold alleen voor het oorspronkelijk aangevraagde eenmalige bericht over Jelly Serum. De adressen mogen niet worden gebruikt voor andere producten of een nieuwsbrief. Afmeldingen blijven van kracht.</p>
             <section aria-labelledby="ma-sources">
                 <h2 id="ma-sources">Waar kwamen ze binnen?</h2>
                 <?php if ($all) : ?>
@@ -137,62 +239,6 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
                     <p>Er zijn nog geen actieve aanmeldingen in deze periode. Zodra iemand zich aanmeldt, zie je hier via welke link dat gebeurde.</p>
                 <?php endif; ?>
             </section>
-            <section aria-labelledby="ma-creator">
-                <h2 id="ma-creator">Campagnelink maken</h2>
-                <p>Deze knoppen maken alleen een link. Een advertentie of mail blijft uit.</p>
-                <p>Kies een vaste campagnenaam. Alleen met toestemming voor statistieken bewaren we het eerste geldige label in het tabblad. Bij een bestelling kan dit ook in WooCommerce staan. Een gedeelde link kan meetellen.</p>
-                <div class="ma-builder">
-                    <div class="ma-presets" role="group" aria-label="Campagnevoorbeelden">
-                        <button type="button" data-route="etiket">Etiketcheck</button>
-                        <button type="button" data-route="jelly">Eerste flacon</button>
-                        <button type="button" data-route="samen">Samen bestellen</button>
-                        <button type="button" data-route="trio">Trio</button>
-                        <button type="button" data-route="set">Hele routine</button>
-                        <button type="button" data-route="wastafel">Keuzehulp</button>
-                        <button type="button" data-route="milk">Reinigingsmelk</button>
-                        <button type="button" data-route="cream">Dagcrème</button>
-                        <button type="button" data-route="kaart">Routinekaart</button>
-                        <button type="button" data-route="makeup">Onder make-up</button>
-                        <button type="button" data-route="prijs">Prijs per ml</button>
-                    </div>
-                    <div class="ma-presets" role="group" aria-label="Advertentieconcepten">
-                        <button type="button" data-ad="google-koop-gel">Zoeken 1 · gel</button>
-                        <button type="button" data-ad="google-koop-ochtend">Zoeken 2 · set</button>
-                        <button type="button" data-ad="meta-plek-gel">Video A · gel</button>
-                        <button type="button" data-ad="meta-etiket">Video B · etiket</button>
-                        <button type="button" data-ad="meta-drie-stappen">Video C · set</button>
-                        <button type="button" data-ad="meta-duo">Video D · duo</button>
-                    </div>
-                    <label>Kanaal
-                        <select id="ma-channel">
-                            <?php foreach (['instagram' => 'Instagram', 'tiktok' => 'TikTok', 'meta' => 'Meta Ads', 'google' => 'Google', 'ads' => 'Overige advertenties'] as $tag => $label) : ?>
-                                <option value="<?php echo esc_attr($tag); ?>" data-names="<?php echo esc_attr(implode(',', mauyi_entry_campaigns()[$tag])); ?>"><?php echo esc_html($label); ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </label>
-                    <label>Campagnenaam
-                        <select id="ma-name"><option value="ochtend">ochtend</option></select>
-                    </label>
-                    <label>Landingspagina
-                        <select id="ma-path">
-                            <?php foreach (['/' => 'Homepage', '/products/jelly-serum' => 'Jelly Serum', '/products/jelly-serum?set=duo' => 'Duo met twee flacons',
-                                '/products/jelly-serum?set=trio'=>'Trio met drie flacons',
-                                '/products/jelly-serum?extra=both'=>'Complete set', '/ingredients#etiketcheck'=>'Etiketcheck', '/keuzehulp'=>'Keuzehulp',
-                                '/journal/huidverzorging-routine-ochtend-avond'=>'Journal over de ochtendroutine', '/routine/ochtend#ochtendset'=>'Ochtendset samenstellen',
-                                '/products/reinigingsmelk'=>'Reinigingsmelk', '/products/dagcreme'=>'Dagcrème',
-                                '/products/jelly-serum?extra=milk'=>'Serum met reinigingsmelk', '/products/jelly-serum?extra=cream'=>'Serum met dagcrème', '/products/jelly-serum#verkrijgbaar' => 'Direct naar de keuze', '/products/jelly-serum#zo-gebruik-je-het' => 'Serum aanbrengen', '/products/jelly-serum#formule' => 'Etiket en geur', '/serumtest' => 'Serumtest', '/routine' => 'Routine', '/ingredients' => 'Ingrediënten', '/journal' => 'Journal', '/hyaluronzuur-serum/onder-make-up' => 'Serum onder make-up', '/hyaluronzuur-serum/ochtend-of-avond' => 'Ochtend of avond', '/hyaluronzuur-serum#prijs' => 'Prijsvergelijker', '/hyaluronzuur-serum' => 'Serums vergelijken'] as $path => $label) : ?>
-                                <option value="<?php echo esc_attr($path); ?>"><?php echo esc_html($label); ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </label>
-                    <label>Link<input id="ma-url" type="url" readonly value="<?php echo esc_attr($site . '/?via=instagram-ochtend'); ?>"></label>
-                    <button class="ma-copy" type="button" disabled>Kopieer link</button>
-                    <span id="ma-copy-state" role="status"></span>
-                    <p class="ma-example" hidden></p>
-                </div>
-                <noscript>Schakel JavaScript in om de link te personaliseren.</noscript>
-            </section>
-        </div>
         <section id="ma-registrations" aria-labelledby="ma-list-title">
             <h2 id="ma-list-title"><?php echo esc_html($source ? 'Bron ' . $source : $ranges[$range]); ?> <span>(<?php echo esc_html(number_format_i18n((int) $total)); ?>)</span></h2>
             <?php if ($source !== '') : ?>
@@ -209,12 +255,11 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
                     <span><b><?php echo (int)($total - $single - $duo - $trio); ?></b> zonder keuze</span>
                     <span><b><?php echo (int)$mixed; ?></b> met extra’s</span>
                 </div><?php endif; ?>
-                <p>Dit is de selectie bij de eerste aanmelding. Een aanmelding is vrijblijvend. Alleen adressen op deze lijst krijgen het eenmalige lanceringsbericht.</p>
-                <p>Iedere actieve aanmelding krijgt één willekeurig testvoorstel, A of B. De toewijzing blijft gelijk bij filteren. Bij een kleine lijst kun je ook één ontwerp voor iedereen gebruiken. Er is nog geen mail verstuurd vanuit dit overzicht.</p>
+                <p>Dit zijn de oorspronkelijke voorkeuren. Een aanmelding is geen bestelling.</p>
                 <p>De tijden hieronder zijn Nederlandse tijden. Periodes zijn inclusief vandaag.</p>
                 <div class="ma-report-scroll" tabindex="0" role="region" aria-label="Aanmeldingen per e-mailadres">
                     <table class="widefat striped">
-                        <thead><tr><th scope="col">E-mailadres</th><th scope="col">Bron</th><th scope="col">Formulier</th><th scope="col">Interesse</th><th scope="col">Ontwerp</th><th scope="col">Aangemeld</th></tr></thead>
+                        <thead><tr><th scope="col">E-mailadres</th><th scope="col">Bron</th><th scope="col">Formulier</th><th scope="col">Interesse</th><th scope="col">Aangemeld</th></tr></thead>
                         <tbody>
                         <?php foreach ($rows as $item) : ?>
                             <tr>
@@ -222,7 +267,6 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
                                 <td><?php echo esc_html($item->source); ?></td>
                                 <td><?php echo esc_html($labels[$item->placement ?? ''] ?? '—'); ?></td>
                                 <td><?php echo esc_html(($choices[$item->pack ?? ''] ?? 'Geen keuze') . ($options[$item->extras ?? ''] ?? '')); ?></td>
-                                <td><?= mauyi_draft_variant($item->id) === 'a' ? 'A · Product' : 'B · Gebruik' ?></td>
                                 <td><?php echo esc_html(wp_date('j M Y, H:i', strtotime($item->created_at . ' UTC'), $zone)); ?></td>
                             </tr>
                         <?php endforeach; ?>
@@ -240,6 +284,7 @@ function mauyi_interest_view($counts, $sources, $rows, $zone, $range, $source, $
                 <p>In deze periode staan er geen actieve adressen op de lijst.</p>
             <?php endif; ?>
         </section>
+        </details>
     </div>
     <?php
 }

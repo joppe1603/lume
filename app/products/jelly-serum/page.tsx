@@ -95,7 +95,7 @@ export default async function Product({ searchParams }: Props) {
   }
   return (
     <>
-      {available && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product).replace(/</g, '\\u003c') }} />}
+      {available && <script data-ma-offer="available" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product).replace(/</g, '\\u003c') }} />}
       <JellyStore
         sales={sales}
         offers={offers}

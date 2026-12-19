@@ -5,8 +5,8 @@ defined('ABSPATH') || exit;
 function mauyi_flow_channels() {
     return [
         'instagram'=>'Instagram', 'tiktok'=>'TikTok', 'meta'=>'Meta Ads', 'google'=>'Google-campagne',
-        'ads'=>'Overige advertenties', 'shared'=>'Gedeelde link', 'launch'=>'Lanceringsmail',
-        'launch-a'=>'Mail A · Product', 'launch-b'=>'Mail B · Gebruik',
+        'ads'=>'Overige advertenties', 'shared'=>'Gedeelde link', 'launch'=>'Oud mailkanaal',
+        'launch-a'=>'Archief · A', 'launch-b'=>'Archief · B',
         'saved'=>'Bewaard op apparaat','mail-keuze'=>'Bewaarde keuze','mail-mandje'=>'Winkelmandmail','mail-herhaal'=>'Herhaalmail',
         'guide'=>'Gids of Journal', 'quiz'=>'Serumtest', 'store'=>'Winkel en overig',
     ];
@@ -90,7 +90,7 @@ function mauyi_flow_report($range) {
         <?php if ($wpdb->last_error) : ?>
             <p>De tellingen konden niet worden geladen.</p>
         <?php elseif (!$totals) : ?>
-            <p>Zodra bezoekers statistieken toestaan, zie je hier per kanaal hoeveel mensen de test afronden, een set bekijken en de deellink gebruiken.</p>
+            <p>Hier verschijnen per kanaal de stappen die bezoekers met toestemming zetten, zoals een product bekijken en doorklikken naar de kassa.</p>
         <?php else : ?>
             <div class="ma-report-scroll" tabindex="0" role="region" aria-label="Acties per kanaal">
                 <table class="widefat striped">
@@ -105,7 +105,7 @@ function mauyi_flow_report($range) {
                 </table>
             </div>
         <?php endif; ?>
-        <p>Alleen met toestemming. Elke actie telt maximaal één keer per tabblad per dag en bezoekers kunnen stappen overslaan. Een gekopieerde link of geopend deelmenu zegt niets over ontvangst. Een bevestiging kan een herhaalde aanmelding zijn. Proefbetalingen tellen hier niet mee.</p>
+        <p>Alleen met toestemming. Elke stap telt per tabblad en per dag maximaal één keer. Een klik naar de kassa kan ook zonder betaling eindigen. De productteller omvat vanaf 19 december 2026 de hele verkoopcollectie. Eerdere tellingen gingen alleen over één artikel.</p>
     </section>
     <?php
 }
@@ -167,7 +167,7 @@ function mauyi_pack_dashboard($range) {
     $mixed = $numbers['milk'] + $numbers['cream'] + $numbers['both'];
     ?>
     <section class="ma-flow" aria-labelledby="ma-orders-title">
-        <h2 id="ma-orders-title">Wat kiezen klanten in de kassa?</h2>
+        <h2 id="ma-orders-title">Verpakkingskeuzes bij bestellingen</h2>
         <?php if (!$count) : ?>
             <p>Er zijn nog geen echte betaalde of deels betaalde orders met een flaconkeuze in deze selectie. Proeforders en aanmeldingen tellen hier niet mee.</p>
         <?php else : ?>

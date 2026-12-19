@@ -214,10 +214,10 @@ export function MoreCare({ item }: { item: string }) {
     </div>
   )
 }
-function Page({ children }: { children: ReactNode }) {
+function Page({ children, offer }: { children: ReactNode; offer?: boolean }) {
   return (
     <Frame>
-      <main className="mc-wrap mc-page">{children}</main>
+      <main className="mc-wrap mc-page" data-ma-offer={offer ? 'available' : undefined}>{children}</main>
     </Frame>
   )
 }
@@ -478,7 +478,7 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
   if (!schema && hasOffer(p) && process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD) noStore()
   const mainPhoto = designFile(p, initialId)
   return (
-    <Page>
+    <Page offer={!!schema}>
       <Crumbs
         trail={[
           [groupUrl(g), g.name],
