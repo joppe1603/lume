@@ -1,7 +1,8 @@
 import { JellyStore } from '@/components/jelly/Store'
-import { JELLY_URL, jellyOffer, readSelection, selectionPath, PRODUCTS } from '@/lib/jelly'
+import { JELLY_PRICE, JELLY_URL, jellyOffer, readSelection, selectionPath, PRODUCTS } from '@/lib/jelly'
 import { canOrder } from '@/lib/offer-state'
 import { jellyStatus } from '@/lib/jelly-service'
+import { liveCatalog } from '@/lib/live-catalog'
 import { pageMetadata, PRODUCT_IMAGE, SITE_URL } from '@/lib/site-metadata'
 
 type Props = { searchParams: { set?: string | string[]; extra?: string | string[]; via?: string | string[] } }
@@ -41,9 +42,15 @@ export function generateMetadata({ searchParams }: Props) {
 export default async function Product({ searchParams }: Props) {
   const { pack, extras } = readSelection(searchParams.set, searchParams.extra)
   const offer = jellyOffer(pack, extras)
-  const { sales, reminders, offers } = await jellyStatus()
+  const [{ sales, reminders, offers }, catalog] = await Promise.all([jellyStatus(), liveCatalog()])
+  const available = sales && canOrder(offers, pack, extras) && catalog.ok &&
+    catalog.prices['bioactive-prebiotics-jelly-serum'] === JELLY_PRICE &&
+    Number.isFinite(offer.total) && offer.total > 0
   const url = SITE_URL + selectionPath(pack, extras)
   const mixed = extras !== 'none'
+  const sku = !mixed
+    ? { single: 'MAU-JELLY-30', duo: 'MAU-JELLY-30-DUO', trio: 'MAU-JELLY-30-TRIO' }[pack]
+    : pack === 'single' && extras === 'both' ? 'MAU-JELLY-ROUTINE' : undefined
   const product = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -56,7 +63,7 @@ export default async function Product({ searchParams }: Props) {
       : 'Licht gelserum met hyaluronzuur, glycerine en Sodium PCA in een glazen flacon. ' +
         offer.volume +
         '.',
-    ...(!mixed && pack === 'single' ? { sku: 'MAU-JELLY-30' } : {}),
+    sku,
     size: [offer.volume, ...offer.selected.map((id) => PRODUCTS[id].ml + ' ml')].join(' + '),
     image: Array.from(
       new Set([
@@ -76,7 +83,7 @@ export default async function Product({ searchParams }: Props) {
       url,
       price: offer.total,
       priceCurrency: 'EUR',
-      availability: sales && canOrder(offers, pack, extras) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: 'Clamz', url: SITE_URL + '/voorwaarden' },
       shippingDetails: {
@@ -101,7 +108,7 @@ export default async function Product({ searchParams }: Props) {
   }
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product) }} />
+      {available && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product).replace(/</g, '\\u003c') }} />}
       <JellyStore
         sales={sales}
         offers={offers}

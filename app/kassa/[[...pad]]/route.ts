@@ -6,6 +6,7 @@ const publicBase = 'https://mauyi.nl/kassa'
 const shopCookie = /^(?:wp_woocommerce_session_[\w]+|woocommerce_[\w-]+|wc_cart_hash_[\w]+)$/
 const staticFile =
   /^(?:wp-includes|wp-content\/(?:plugins|themes|uploads))\/[\w./@+-]+\.(?:css|js|woff2?|ttf|svg|png|jpe?g|gif|webp|ico)$/i
+const publicCampaign = /^wp-content\/uploads\/mauyi-stories-19\/[a-z0-9-]+-[01]-[a-f0-9]{10}(?:-sm)?\.webp$/
 const commercePath =
   /^(?:winkelmand|afrekenen|checkout|cart|start|order-pay|order-received|bestelling-betalen|bestelling-ontvangen)(?:\/[\w-]+)*\/?$/
 type Context = { params: { pad?: string[] } }
@@ -70,7 +71,7 @@ async function proxy(request: NextRequest, { params }: Context) {
     if (value) headers.set(name, value)
   }
   const cookies = request.cookies.getAll().filter((cookie) => shopCookie.test(cookie.name))
-  if (cookies.length)
+  if (!asset && cookies.length)
     headers.set('Cookie', cookies.map((cookie) => cookie.name + '=' + cookie.value).join('; '))
   const response = await fetch(url, {
     method: request.method,
@@ -89,6 +90,9 @@ async function proxy(request: NextRequest, { params }: Context) {
     const value = response.headers.get(name)
     if (value) out.set(name, value)
   }
+  // Only successful public catalogue photographs may be indexed. No cart, order or AJAX route qualifies.
+  if (asset && !query.size && response.ok && publicCampaign.test(path) && out.get('content-type')?.split(';')[0] === 'image/webp')
+    out.delete('X-Robots-Tag')
   const location = response.headers.get('location')
   if (location) {
     const dest = new URL(location, url)

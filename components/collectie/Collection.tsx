@@ -1,4 +1,6 @@
 import { storeDepartments, hasOffer } from '@/lib/collectie/store'
+import { liveCatalog } from '@/lib/live-catalog'
+import { productData } from '@/lib/collectie/productdata'
 import searchProfiles from '@/lib/collectie/zoekprofielen.json'
 import { designFile } from '@/lib/collectie/beeld'
 import { studioViews } from '@/lib/collectie/atelier'
@@ -349,12 +351,13 @@ export function Category({ group: g }: { group: Group }) {
     </Page>
   )
 }
-export function FamilyPage({ product: p }: { product: Product }) {
+export async function FamilyPage({ product: p, requested }: { product: Product; requested?: string }) {
   const g = departments.find((z) => z.slug === p.group)!
   const guide = primaryGuide(p)
   const advice = guidance(p)
   const meta = productGuideMeta(p)
-  const mainPhoto = designFile(p, p.options.find(o => !o.incomplete && Object.hasOwn(priceMap,o.id))?.id)
+  const { initialId, schema } = productData(p, await liveCatalog(), requested)
+  const mainPhoto = designFile(p, initialId)
   return (
     <Page>
       <Crumbs
@@ -363,6 +366,7 @@ export function FamilyPage({ product: p }: { product: Product }) {
           [productUrl(p), p.name],
         ]}
       />
+      {schema && <Schema data={schema} />}
       <Schema
         data={{
           '@context': 'https://schema.org',
@@ -373,16 +377,17 @@ export function FamilyPage({ product: p }: { product: Product }) {
           name: p.name,
           description: meta.description,
           inLanguage: 'nl-NL',
-          about: {
-            '@type': 'Thing',
-            '@id': root + productUrl(p) + '#product',
-            url: root + productUrl(p),
-            additionalType: 'https://schema.org/Product',
-            description: p.intro,
-            image: root + (studioViews(mainPhoto, p.name)[0]?.src ?? mainPhoto),
-            name: p.name,
-            alternateName: searchProfiles[p.slug as keyof typeof searchProfiles]?.term,
-          },
+          ...(schema ? { mainEntity: { '@id': schema['@id'] } } : {
+            about: {
+              '@type': 'Thing',
+              '@id': root + productUrl(p) + '#product',
+              url: root + productUrl(p),
+              description: p.intro,
+              image: root + (studioViews(mainPhoto, p.name)[0]?.src ?? mainPhoto),
+              name: p.name,
+              alternateName: searchProfiles[p.slug as keyof typeof searchProfiles]?.term,
+            },
+          }),
           hasPart: [
             ...(advice ? [{
               '@type': 'WebPageElement',
@@ -407,6 +412,8 @@ export function FamilyPage({ product: p }: { product: Product }) {
         }}
       />
       <VariantSelection
+        key={initialId}
+        initialId={initialId}
         items={readyChoices(p).map((v) => ({ ...v, picture: designFile(p, v.id) }))}
         name={p.name}
         path={productUrl(p)}

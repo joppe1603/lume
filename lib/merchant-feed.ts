@@ -1,24 +1,108 @@
 import { jellyOffer, selectionPath, type JellyPack, type JellyExtras } from './jelly'
 import { canOrder, type Offers } from './offer-state'
 import { SITE_URL } from './site-metadata'
+import { type LiveCatalog, sellerSku } from './live-catalog'
+import { products, productUrl, groups, type Product, type Choice } from './collectie'
+import { designFile } from './collectie/beeld'
+import { studioViews } from './collectie/atelier'
 
-// Only selections with a matching photo of the complete set and a direct landing page.
-// Neither catalogue designs nor optional items sold only with a serum are individual offers.
+// Keep the existing IDs stable. These four combinations have a dedicated
+// landing selection, a photo of what is ordered, and an availability check.
 const listings: [string, JellyPack, JellyExtras][] = [
   ['MAU-JELLY-30', 'single', 'none'],
   ['MAU-JELLY-30-DUO', 'duo', 'none'],
   ['MAU-JELLY-30-TRIO', 'trio', 'none'],
   ['MAU-JELLY-ROUTINE', 'single', 'both'],
 ]
+const jellyKey = 'bioactive-prebiotics-jelly-serum'
 
 function xml(text: string) {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
+function field(key: string, value: string) {
+  return '<g:' + key + '>' + xml(value) + '</g:' + key + '>'
+}
+function copy(key: 'title' | 'description', value: string) {
+  const name = 'g:structured_' + key
+  return (
+    '<' +
+    name +
+    '>' +
+    field('digital_source_type', 'trained_algorithmic_media') +
+    field('content', value) +
+    '</' +
+    name +
+    '>'
+  )
+}
+function optionField(name: string, value: string) {
+  return '<g:variant_option>' + field('name', name) + field('value', value) + '</g:variant_option>'
+}
+function attributes(p: Product, o: Choice, size: string) {
+  if (p.options.filter((v) => !v.incomplete).length < 2) return ''
+  const group = field('item_group_id', p.slug) + field('item_group_title', 'MAUYI ' + p.name)
+  if (o.swatch) return group + field('color', o.label) + optionField('color', o.label)
+  // Scents and bottle finishes are different dimensions. A fragrance is
+  // never encoded as the colour of the cosmetic.
+  const parts = o.label.split(' · ')
+  const bottle = parts.find((v) => /fles|verpakking|pomp/i.test(v))
+  const scent = parts.find((v) => v !== bottle && !/^\d+\s*(ml|g)$/i.test(v))
+  const sized = new Set(p.options.filter((v) => !v.incomplete).map((v) => v.size)).size > 1
+  const names = /^(bruisballen-trio|forest-badset)$/.test(p.slug)
+  return (
+    group +
+    (sized ? field('size', size) + optionField('size', size) : '') +
+    (bottle ? optionField('Verpakking', bottle) : '') +
+    (scent ? optionField(names ? 'Uitvoering' : 'Geur', scent) : '')
+  )
+}
 
-export function merchantFeed(sales: boolean, offers: Offers) {
-  const available = sales && canOrder(offers, 'single', 'none')
+export function packPhotos(p: Product, o: Choice) {
+  if (o.incomplete || !sellerSku(o.id)) return []
+  return studioViews(designFile(p, o.id), p.name).map((view) => view.src)
+}
+
+function row(
+  id: string,
+  name: string,
+  description: string,
+  href: string,
+  images: string[],
+  price: number,
+  type: string,
+  details = '',
+) {
+  if (!images.length || !Number.isFinite(price) || price <= 0) return ''
+  const [main, ...rest] = images
+  return (
+    '<item>' +
+    field('id', id) +
+    copy('title', name) +
+    copy('description', description) +
+    '<link>' +
+    xml(SITE_URL + href) +
+    '</link>' +
+    field('image_link', SITE_URL + main) +
+    rest.map((src) => field('additional_image_link', SITE_URL + src)).join('') +
+    field('brand', 'MAUYI') +
+    field('product_type', type) +
+    field('price', price.toFixed(2) + ' EUR') +
+    details +
+    field('availability', 'in_stock') +
+    field('condition', 'new') +
+    '<g:shipping><g:country>NL</g:country><g:price>0.00 EUR</g:price></g:shipping></item>'
+  )
+}
+
+export function merchantFeed(sales: boolean, offers: Offers, catalog: LiveCatalog) {
+  const available = sales && catalog.ok && canOrder(offers, 'single', 'none')
   const rows = listings.flatMap(([id, pack, extras]) => {
-    if (!available || !canOrder(offers, pack, extras)) return []
+    if (
+      !available ||
+      !canOrder(offers, pack, extras) ||
+      catalog.prices[jellyKey] !== jellyOffer('single', 'none').total
+    )
+      return []
     const { quantity, total, image, volume } = jellyOffer(pack, extras)
     const mixed = extras === 'both'
     const title = mixed
@@ -28,37 +112,83 @@ export function merchantFeed(sales: boolean, offers: Offers) {
       ? 'Jelly Serum van 30 ml met Reinigingsmelk van 190 ml en Dagcrème van 50 ml.'
       : 'Licht gezichtsserum met hyaluronzuur, glycerine en Sodium PCA. Bevat parfum. ' + volume + '.'
     const grouping = mixed
-      ? '<g:is_bundle>yes</g:is_bundle>'
+      ? field('is_bundle', 'yes')
       : quantity > 1
-        ? '<g:multipack>' + quantity + '</g:multipack>'
+        ? field('multipack', String(quantity))
         : ''
     return [
-      '<item><g:id>' +
-        id +
-        '</g:id><title>' +
-        xml(title) +
-        '</title><description>' +
-        xml(description) +
-        '</description>' +
-        '<link>' +
-        xml(SITE_URL + selectionPath(pack, extras)) +
-        '</link><g:image_link>' +
-        xml(SITE_URL + image) +
-        '</g:image_link>' +
-        '<g:brand>MAUYI</g:brand><g:price>' +
-        total.toFixed(2) +
-        ' EUR</g:price>' +
-        grouping +
-        '<g:availability>in_stock</g:availability><g:condition>new</g:condition>' +
-        '<g:shipping><g:country>NL</g:country><g:price>0.00 EUR</g:price></g:shipping></item>',
+      row(
+        id,
+        title,
+        description,
+        selectionPath(pack, extras),
+        [image],
+        total,
+        'Gezichtsverzorging > Serums',
+        grouping,
+      ),
     ]
   })
+  if (available)
+    for (const product of products) {
+      if (product.slug === 'jelly-serum') continue
+      for (const opt of product.options) {
+        const id = sellerSku(opt.id)
+        const current = catalog.preview[opt.id]
+        const price = catalog.prices[opt.id]
+        if (!id || !current || !price || price !== current.price || opt.incomplete) continue
+        const { name, size } = current
+        const title = 'MAUYI ' + name + (name.includes(size) ? '' : ' · ' + size)
+        const target =
+          productUrl(product) + (product.options.length > 1 ? '?variant=' + encodeURIComponent(opt.id) : '')
+        const category =
+          (groups.find((g) => g.slug === product.group)?.title || product.group) + ' > ' + product.section
+        const multipack =
+          product.group === 'minis' && /^5 × \d+ ml$/.test(size) ? field('multipack', '5') : ''
+        rows.push(
+          row(
+            id,
+            title,
+            title + '. ' + product.intro,
+            target,
+            packPhotos(product, opt),
+            price,
+            category,
+            attributes(product, opt, size) + multipack,
+          ),
+        )
+      }
+    }
   return (
     '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">' +
     '<channel><title>MAUYI</title><link>' +
     SITE_URL +
-    '</link><description>Gezichtsverzorging</description>' +
+    '</link>' +
+    '<description>MAUYI verzorging, make-up en geuren voor thuis</description>' +
     rows.join('') +
     '</channel></rss>'
+  )
+}
+
+// Only original labelled pack photographs. No design proofs or concept images.
+export function productImageSitemap() {
+  const urls = products.flatMap((p) => {
+    const images = Array.from(new Set(p.options.flatMap((o) => packPhotos(p, o))))
+    if (!images.length) return []
+    return [
+      '<url><loc>' +
+        xml(SITE_URL + productUrl(p)) +
+        '</loc>' +
+        images
+          .map((src) => '<image:image><image:loc>' + xml(SITE_URL + src) + '</image:loc></image:image>')
+          .join('') +
+        '</url>',
+    ]
+  })
+  return (
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+    urls.join('\n') +
+    '\n</urlset>'
   )
 }

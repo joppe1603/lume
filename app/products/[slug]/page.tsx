@@ -71,10 +71,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProductPage({ params, searchParams }: {
+  params: Promise<{ slug: string }>
+  searchParams?: { variant?: string | string[] }
+}) {
   const { slug } = await params
   const family = previews.find((p) => p.slug === slug)
-  if (family) return <FamilyPage product={family} />
+  if (family) {
+    // Only configurable families need to read the query string.
+    const variant = family.options.length > 1 ? searchParams?.variant : undefined
+    return <FamilyPage product={family} requested={Array.isArray(variant) ? variant[0] : variant} />
+  }
   if (slug === 'reset-serum') return <ResetArchive />
   const product = getProduct(slug)
   if (!product || product.hidden) notFound()

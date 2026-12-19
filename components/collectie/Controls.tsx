@@ -65,6 +65,7 @@ function MatchLine({ item: x }: { item: MatchingLink }) {
 }
 type Item = MatchedChoice & { picture: string }
 type DetailProps = {
+  initialId?: string
   items: Item[]
   name: string
   path: string
@@ -85,6 +86,7 @@ const summaries: Record<string, string> = {
   'vitamine-c-serum': 'Breng het serum aan op een schoon gezicht, vóór je crème.',
 }
 export function VariantSelection({
+  initialId,
   items,
   name,
   path,
@@ -100,7 +102,9 @@ export function VariantSelection({
   const offers = useOfferList()
   const canBuy = (key: string) => !!offers.choices[key] && offers.prices[key] === offers.choices[key].price
   const first = items.find((item) => canBuy(item.id)) ?? items.find((item) => offers.choices[item.id]) ?? items[0]
-  const v = items.find((i) => i.id === id) || first
+  // Render the URL-selected variant on the server. Checkout still needs a fresh Woo check.
+  const selected = id || (offers.settled ? '' : initialId)
+  const v = items.find((i) => i.id === selected) || first
   if (!v) return null
   const multiple = items.length > 1
   const swatches = group === 'make-up' && multiple && items.every((i) => i.swatch)

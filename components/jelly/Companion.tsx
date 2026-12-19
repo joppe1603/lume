@@ -16,6 +16,8 @@ import {
 import { companionInci } from '@/lib/companion-inci'
 import { canOrder } from '@/lib/offer-state'
 import { jellyStatus } from '@/lib/jelly-service'
+import { liveCatalog } from '@/lib/live-catalog'
+import { productData } from '@/lib/collectie/productdata'
 import { SITE_URL, pageMetadata } from '@/lib/site-metadata'
 import { bySlug, collectionPreview, productUrl } from '@/lib/collectie'
 import { designFile } from '@/lib/collectie/beeld'
@@ -176,7 +178,7 @@ export function companionMetadata(id: Companion, { searchParams }: CompanionProp
 }
 
 export default async function CompanionPage({ id, searchParams }: { id: Companion } & CompanionProps) {
-  const { pack, extras, offer, url, variants, selected, description, price, photo } = configuration(id, searchParams)
+  const { pack, extras, offer, variants, selected, description, price } = configuration(id, searchParams)
   const other = id === 'milk' ? 'cream' : 'milk'
   const copy = detail[id]
   const product = PRODUCTS[id]
@@ -185,34 +187,14 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
   const addedCost = jellyOffer(pack, 'both').total - offer.total
   const href = selectionPath(pack, offer.extras, copy.slug)
   const previous = selectionPath(pack, extras, copy.slug)
-  const status = await jellyStatus()
+  const [status, listings] = await Promise.all([jellyStatus(), liveCatalog()])
   const sales = status.sales && canOrder(status.offers, pack, offer.extras)
   const item = bySlug.get(copy.slug)
   const advice = item && guidance(item)
   const model = selected && selected.id !== classic ? campaignViews(selected.image, product.name)[1] : undefined
   const methodPhoto = model ?? copy.photos[1]
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': url + '#product',
-    name: 'MAUYI ' + product.name + ' · ' + description,
-    description: copy.intro,
-    image: [SITE_URL + photo, ...(model ? [SITE_URL + model.src] : [])],
-    brand: { '@type': 'Brand', name: 'MAUYI' },
-    url,
-    offers: {
-      '@type': 'Offer',
-      seller: {
-        '@type': 'Organization',
-        name: 'Clamz',
-        url: SITE_URL + '/voorwaarden',
-      },
-      price,
-      priceCurrency: 'EUR',
-      url,
-      itemCondition: 'https://schema.org/NewCondition',
-    },
-  }
+  // The standalone bottle is sold independently of the optional Jelly routine.
+  const schema = item ? productData(item, listings, selected?.id).schema : null
   const details = (
     <>
       <a className="text-link" href="#productvragen">Veelgestelde vragen</a>
@@ -253,7 +235,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
   return (
     <Frame>
       <main className={'companion-page companion-' + id}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+        {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />}
         <section className="product-view" aria-labelledby="companion-title">
           <ProductTargets />
           {selected ? (
