@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/api/pack/', '/kassa/wp-content/uploads/mauyi-stories-19/*.webp$'],
+        // The product picker needs this exact public read-only URL when rendered.
+        allow: ['/', '/api/collection$', '/api/pack/', '/kassa/wp-content/uploads/mauyi-stories-19/*.webp$'],
         disallow: [
           '/admin',
           '/api/',
