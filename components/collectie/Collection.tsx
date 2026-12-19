@@ -144,7 +144,7 @@ function cardVariant(p: Product) {
   }
 }
 
-export function ProductCard({ item: p }: { item: Product }) {
+export function ProductCard({ item: p, leading = false }: { item: Product; leading?: boolean }) {
   const live = installed[p.slug]
   const { first, offer } = cardVariant(p)
   const perUnit = offer && unitPriceText(offer.price, offer.size)
@@ -152,6 +152,7 @@ export function ProductCard({ item: p }: { item: Product }) {
   const canChoose = p.options.filter(o => !o.incomplete && Object.hasOwn(prices, o.id)).length > 1
   return (
     <Kaartbeeld
+      leading={leading}
       href={productUrl(p)}
       photo={live?.image ?? designFile(p, first?.id)}
       label={[p.name, first?.label === 'Standaard' ? first.size : first?.label].filter(Boolean).join(' · ')}
@@ -266,7 +267,9 @@ export async function AllCollections() {
       <Schema data={{
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
+        '@id': root + '/shop#pagina',
         url: root + '/shop',
+        isPartOf: { '@id': root + '/#website' },
         inLanguage: 'nl-NL',
         name: 'Shop de collectie',
         mainEntity: {
@@ -286,8 +289,8 @@ export async function AllCollections() {
         }))}
         all
       >
-        {all.map((p) => (
-          <ProductCard key={p.slug} item={p} />
+        {all.map((p, index) => (
+          <ProductCard key={p.slug} item={p} leading={index < 2} />
         ))}
       </Filter>
       <BuildRoutine sales={sales} offers={offers} />
@@ -353,7 +356,11 @@ function CatalogueSchema({ path, name, description, list }: {
       '@id': url + '#pagina',
       name, description, url,
       inLanguage: 'nl-NL',
-      isPartOf: { '@type': 'WebSite', '@id': root + '/#website', url: root },
+      isPartOf: {
+        '@type': 'CollectionPage',
+        '@id': root + path.slice(0, path.lastIndexOf('/')) + '#pagina',
+        url: root + path.slice(0, path.lastIndexOf('/')),
+      },
       mainEntity: {
         '@type': 'ItemList', '@id': url + '#producten', name, numberOfItems: list.length,
         itemListElement: list.map((p, i) => ({
@@ -380,7 +387,7 @@ export async function SelectionPage({ page }: { page: Selection }) {
       </header>
       <Vergelijk title={originalPair ? page.compare : page.heading + ' vergelijken'} rows={rows} sizes={page.sizes} />
       <section aria-label={page.heading} className="mc-grid">
-        {page.items.map(p => <ProductCard key={p.slug} item={p} />)}
+        {page.items.map((p, index) => <ProductCard key={p.slug} item={p} leading={index < 2} />)}
       </section>
       <section className={shelfStyle.faq} aria-labelledby="vragen">
         <h2 id="vragen">Hulp bij je keuze</h2>
@@ -438,8 +445,8 @@ export function Category({ group: g }: { group: Group }) {
           section: p.section,
         }))}
       >
-        {list.map((p) => (
-          <ProductCard key={p.slug} item={p} />
+        {list.map((p, index) => (
+          <ProductCard key={p.slug} item={p} leading={index < 2} />
         ))}
       </Filter>
       <div id="keuzehulpen">
@@ -469,6 +476,7 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
       <Crumbs
         trail={[
           [groupUrl(g), g.name],
+          ...(shelf ? [[shelf.path, shelf.label]] : []),
           [productUrl(p), p.name],
         ]}
       />
@@ -510,7 +518,12 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
               })),
             },
           ],
-          isPartOf: { '@type': 'CollectionPage', name: shelf?.heading ?? g.title, url: root + (shelf?.path ?? groupUrl(g)) },
+          isPartOf: {
+            '@type': 'CollectionPage',
+            '@id': root + (shelf?.path ?? groupUrl(g)) + '#pagina',
+            name: shelf?.heading ?? g.title,
+            url: root + (shelf?.path ?? groupUrl(g)),
+          },
           relatedLink: [
             ...(guide ? [root + guideUrl(guide)] : []),
             ...(advice?.other ? [root + productUrl(advice.other)] : []),

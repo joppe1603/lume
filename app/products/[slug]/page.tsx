@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (slug === 'reset-serum')
     return {
       title: 'Reset Serum · Productarchief',
-      description: 'Informatie over het eerdere Reset Serum-concept en de huidige MAUYI-formule.',
+      description: 'Reset Serum is een eerder concept. Lees over retinol en niacinamide en bekijk welke gezichtsserums nu verkrijgbaar zijn bij MAUYI.',
       alternates: { canonical: BASE_URL + '/products/reset-serum' },
       robots: { index: false, follow: true },
     }

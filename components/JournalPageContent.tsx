@@ -134,11 +134,22 @@ export default function JournalPageContent({ posts }: { posts: JournalListing[] 
         )}
       </section>
       <aside className="skin-question">
-        <h2 className="heading">Welke gel past bij je?</h2>
-        <p>Beantwoord vier vragen over je routine en je voorkeur voor geur en textuur.</p>
-        <Link href="/serumtest?via=journal" className="action">
-          Doe de serumtest
-        </Link>
+        <h2 className="heading">Welk serum past bij je?</h2>
+        <p>Bekijk de verschillen in textuur, geur en ingrediënten. Of begin met vier vragen over je routine.</p>
+        <nav className="action-row" aria-label="Een serum kiezen" style={{ justifyContent: 'center' }}>
+          <Link href="/shop/gezicht/serums" className="action" prefetch={false}>
+            Bekijk de serums
+          </Link>
+          <Link href="/hyaluronzuur-serum" className="text-link" prefetch={false}>
+            Acht producten met hyaluronzuur
+          </Link>
+          <Link href="/alternatives" className="text-link" prefetch={false}>
+            Vergelijk per merk
+          </Link>
+          <Link href="/serumtest?via=journal" className="text-link" prefetch={false}>
+            Doe de serumtest
+          </Link>
+        </nav>
       </aside>
     </main>
   )

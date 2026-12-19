@@ -54,7 +54,14 @@ export default function Finder({ tree }: { tree: Tree }) {
   useEffect(() => {
     // This selection is local to the URL fragment. It is never a customer profile.
     function restore() {
-      setTrail(window.location.hash.slice(1).split('/').filter(Boolean).slice(0, 3))
+      const segments = window.location.hash.slice(1).split('/').filter(Boolean).slice(0, 3)
+      setTrail(segments)
+      if (segments.length === 1 && tree.some(item => item.slug === segments[0])) {
+        requestAnimationFrame(() => {
+          if ((panel.current?.getBoundingClientRect().top ?? 100) < 64)
+            panel.current?.scrollIntoView({ block: 'start' })
+        })
+      }
       setCopied('idle')
     }
     restore()
@@ -64,7 +71,7 @@ export default function Finder({ tree }: { tree: Tree }) {
       window.removeEventListener('hashchange', restore)
       window.removeEventListener('popstate', restore)
     }
-  }, [])
+  }, [tree])
   function go(next: string[]) {
     const fragment = next.length ? '#' + next.join('/') : ''
     window.history.pushState(window.history.state, '', location.pathname + location.search + fragment)
@@ -92,7 +99,7 @@ export default function Finder({ tree }: { tree: Tree }) {
   const question = picked ? picked.name : aim ? aim.question : group ? 'Wat zoek je?' : 'Waar begin je?'
   const context = [group?.label, aim?.label].filter(Boolean).join(' · ')
   return (
-    <div ref={panel} className={'mf-flow' + (picked ? ' mf-result' : '')}>
+    <div ref={panel} id={group?.slug} className={'mf-flow' + (picked ? ' mf-result' : '')}>
       <div className="mf-art" key={picked?.href || group?.slug || 'all'}>
         {picked ? (
           <PackShot photo={picked.image} name={picked.name} eager />
@@ -147,7 +154,7 @@ export default function Finder({ tree }: { tree: Tree }) {
             {!group && <p>Drie korte vragen. Eén product om van dichtbij te bekijken.</p>}
             <div key={context} className={'mf-options' + (options.length > 5 ? ' mf-pairs' : '')}>
               {options.map(([id, text], index) => (
-                <button type="button" key={id} onClick={() => go([...trail.slice(0, step), id])}>
+                <button type="button" key={id} id={group ? undefined : id} onClick={() => go([...trail.slice(0, step), id])}>
                   <span>
                     {text}
                     {!group && <small>{help[index]}</small>}

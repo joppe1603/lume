@@ -285,6 +285,9 @@ export function CompetitorPage({ c, sales }: { c: Competitor; sales: boolean }) 
             <li>
               <Link href={HUB_URL + '#vergelijken'}>Alle acht producten in één tabel</Link>
             </li>
+            <li>
+              <Link href="/shop/gezicht/serums" prefetch={false}>MAUYI-serums per formule en formaat</Link>
+            </li>
             {competitors
               .filter((x) => x.slug !== c.slug)
               .map((x) => (
@@ -375,6 +378,18 @@ export function HubPage({ sales }: { sales: boolean }) {
         <div className="sx-body">
           <article>
             <PriceCompare />
+            <section>
+              <h2>Verder met je eigen flacon</h2>
+              <p>
+                Staat er Sodium Hyaluronate op je etiket? In de{' '}
+                <Link className="text-link" href="/journal/hyaluronzuur-serum-gids#etiketcheck">etiketcheck</Link>{' '}
+                vind je ook de andere namen voor hyaluronzuur.
+              </p>
+              <div className="action-row">
+                <Link className="text-link" href="/alternatives" prefetch={false}>Vergelijk per merk</Link>
+                <Link className="text-link" href="/shop/gezicht/serums" prefetch={false}>Bekijk alle MAUYI-serums</Link>
+              </div>
+            </section>
             <section id="gidsen">
               <h2>Hyaluronzuur in je routine</h2>
               <ul className="guide-index">

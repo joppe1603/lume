@@ -15,7 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // A fixed publishing date for the revised cards, category links and comparisons.
   // Keep the Journal's editorial dates, and never advance dates during a rebuild.
   const updated = new Set([
-    '/', '/shop', '/sitemap', '/journal', ...shelves.map(s => s.path),
+    '/', '/shop', '/sitemap', '/journal', '/keuzehulp', '/hyaluronzuur-serum', '/alternatives',
+    ...shelves.map(s => s.path),
     ...paths.filter(p => p.startsWith('/shop/')),
     ...editorialProducts.map(productUrl),
     '/products/jelly-serum', '/products/reinigingsmelk', '/products/dagcreme',

@@ -99,6 +99,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
   const view = views[active] || views[0]
   const original = 'studio' in view && view.studio
   const number = active + 1 + ' / ' + views.length
+  const counter = (concept ? 'Concept · ' : studio.length ? view.title + ' · ' : '') + number
   const labelNow = view.title + ', ' + (active + 1) + ' van ' + views.length
   const src = 'src' in view ? view.src : photo
 
@@ -199,7 +200,7 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
         type="button"
         ref={stage}
         aria-haspopup="dialog"
-        aria-label={'Vergroot ' + (original ? 'de foto' : 'het ontwerp') + ' van ' + product + ' · ' + view.title}
+        aria-label={counter + '. Vergroot ' + (original ? 'de foto' : 'het ontwerp') + ' van ' + product}
         {...gestures}
         onClick={open}
       >
@@ -211,10 +212,10 @@ export default function OntwerpGalerij({ photo, name, label, inside, extra }: Pr
           {concept ? 'Concept · ' : studio.length > 0 && <span>{view.title} · </span>}
           {number}
         </span>
-        <span className="sr-only" aria-live="polite" aria-atomic="true">
-          {labelNow}
-        </span>
       </button>
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
+        {labelNow}
+      </span>
       <UsageToggle model={campaign[1]} views={views} active={active} select={select} />
       <div role="group" aria-label="Productbeeld" className="mg-film" ref={film}>
         {views.map((item, i) => (

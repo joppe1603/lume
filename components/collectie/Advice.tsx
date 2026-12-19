@@ -3,7 +3,8 @@ import { designFile } from '@/lib/collectie/beeld'
 import Link from 'next/link'
 import { type Product, productUrl, installed } from '@/lib/collectie'
 import { editorialImage, guidance, detailLabel } from '@/lib/collectie/advies'
-import { PackShot, Scene } from './Pack'
+import { PackShot } from './Pack'
+import { AdvicePhoto } from './AdvicePhoto'
 
 export function Advice({ item }: { item: Product }) {
   const copy = guidance(item)
@@ -11,9 +12,7 @@ export function Advice({ item }: { item: Product }) {
   const alt = copy.other
   return (
     <section className="mc-advice" id="keuzeadvies" aria-labelledby="mc-answer-title">
-      <div className="mc-scene-frame">
-        <Scene index={editorialImage(item)} />
-      </div>
+      <AdvicePhoto index={editorialImage(item)} />
       <div className="mc-response">
         <h2 id="mc-answer-title">{copy.question}</h2>
         <p>{copy.answer}</p>

@@ -14,7 +14,7 @@ const originals: Record<string, [string, string]> = {
   'dagcreme-pomp': ['dagcreme-textuur', 'met de textuur van de crème'],
 }
 
-type Props = { href: string; photo: string; label: string; children: ReactNode }
+type Props = { leading?: boolean; href: string; photo: string; label: string; children: ReactNode }
 
 function cardPhoto(src: string) {
   const smaller = src.replace(/\.webp$/, '-card.webp')
@@ -27,7 +27,7 @@ function cardPhoto(src: string) {
   }
 }
 
-export function Kaartbeeld({ href, photo, label, children }: Props) {
+export function Kaartbeeld({ href, photo, label, children, leading = false }: Props) {
   const design = photo.startsWith('/ontwerpen/')
   const [front, back] = studioViews(photo, label)
   const title = design ? 'Verpakkingsontwerp van MAUYI ' + label : 'MAUYI ' + label
@@ -98,7 +98,8 @@ export function Kaartbeeld({ href, photo, label, children }: Props) {
           })}
           onError={hero ? () => setUnavailable(hero.src) : undefined}
           alt={hero?.alt ?? front?.alt ?? title}
-          loading="lazy"
+          loading={leading ? 'eager' : 'lazy'}
+          fetchPriority={leading ? 'high' : undefined}
           decoding="async"
         />
         {alternate && (image === 'loading' || image === 'ready') && (

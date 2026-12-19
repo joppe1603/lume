@@ -4,15 +4,15 @@ import { competitors, HUB_URL } from '@/lib/seo-pages'
 import Editorial from '@/components/jelly/Editorial'
 export const metadata = pageMetadata(
   '/alternatives',
-  'Welk hydraterend serum past bij je routine?',
-  'Vergelijk MAUYI met zeven andere producten. Bekijk de ingrediënten, de textuur en de geur en leer hoe je de prijs per ml berekent.',
+  'Hydraterende serums vergelijken per merk',
+  'Vergelijk Jelly Serum met onder meer CeraVe, The Ordinary en Vichy. Bekijk het verschil in textuur, parfum en ingrediënten en bereken de prijs per ml.',
   '/jelly/gel.webp',
 )
 
 export default function Page() {
   return (
     <Editorial
-      title="Welk serum past bij je?"
+      title="Hydraterende serums per merk"
       intro="Misschien wil je precies zo’n lichte gel als je nu gebruikt, maar dan zonder geur. Of je wilt weten wat twee flacons van verschillend formaat nu echt kosten."
       image="/jelly/gel.webp"
       alt="Een dunne streek gel in daglicht"
@@ -30,7 +30,7 @@ export default function Page() {
       next={{ href: '/serumtest?via=alternatives', label: 'Doe de serumtest' }}
     >
       <section id="merken">
-        <h2>Vergelijk met MAUYI</h2>
+        <h2>Welke flacon gebruik je nu?</h2>
         <ul className="story-list">
           {competitors.map((c) => (
             <li key={c.slug}>
@@ -66,6 +66,9 @@ export default function Page() {
           Voor het Jelly Serum is dat €39 inclusief bezorging in Nederland, gedeeld door 30 ml. Dat komt uit
           op €1,30 per ml.
         </p>
+        <Link className="text-link" href="/shop/gezicht/serums#vergelijken" prefetch={false}>
+          Vergelijk twee MAUYI-serums per 100 ml
+        </Link>
       </section>
     </Editorial>
   )
