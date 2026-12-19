@@ -6,7 +6,7 @@ const labels: Record<string, string> = {
   '/products/reinigingsmelk': 'Reinigingsmelk',
   '/products/dagcreme': 'Dagcrème',
   '/routine': 'Routine',
-  '/serumtest': 'Serumtest',
+  '/serumtest': 'Kies je gezichtsserum',
   '/ingredients': 'Ingrediënten',
   '/science': 'Texturen vergelijken',
   '/alternatives': 'Serums vergelijken',

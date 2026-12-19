@@ -27,7 +27,7 @@ export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
       { path: '/ingredients', label: 'Ingrediënten en je etiket lezen' },
       { path: '/science', label: 'Formules en texturen vergelijken' },
       { path: '/alternatives', label: 'Een serum kiezen' },
-      { path: '/serumtest', label: 'Serumtest' },
+      { path: '/serumtest', label: 'Kies je gezichtsserum' },
     ],
   },
   {

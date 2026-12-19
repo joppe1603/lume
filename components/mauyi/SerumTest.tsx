@@ -81,7 +81,7 @@ export default function SerumTest() {
   }
 
   return (
-    <section className="quiz" aria-label="Serumtest">
+    <section className="quiz" aria-label="Keuzehulp voor gezichtsserums">
       <figure>
         <Image
           key={step}
@@ -94,7 +94,7 @@ export default function SerumTest() {
       </figure>
       <div className="quiz-panel">
         <div className="quiz-count">
-          <span>Serumtest</span>
+          <span>Kies je gezichtsserum</span>
           <span>{question ? 'Vraag ' + (step + 1) + ' van ' + questions.length : 'Jouw uitslag'}</span>
         </div>
         <div

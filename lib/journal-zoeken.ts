@@ -14,6 +14,7 @@ export function topicTerms(value: string) {
   const clean = value.toLocaleLowerCase('nl').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/\bvit(?:amine|amin)?\s*c\b/g, 'vitaminec')
+    .replace(/\bpaula s\b/g, 'paulas')
     .replace(/\bserums\b/g, 'serum')
     .replace(/\bhyaluronic(?: acid)?\b|\bhyaluron(?:zuur)?(?:serum)?\b/g, 'hyaluronzuur')
     .replace(/\bmoisturi[sz]er\b|\b(?:dag|nacht|gezichts|gezichtsdag)creme\b/g, 'creme')
@@ -110,6 +111,10 @@ const extra: Record<string, string> = {
   'restacne': 'bruine rode vlekjes puistjes littekens weghalen verwijderen',
   'littekens-puistjes': 'helpt doen natuurlijk behandelen',
   'niacinamide-porien': 'zichtbaar maken minder',
+  'niacinamide-werking': 'werking',
+  'niacinamide-combineren': 'andere producten gebruiken samen combineren',
+  'verstopte-porien': 'porie verstopt mee-eters',
+  'vitamine-c-volgorde': 'moment volgorde routine',
   'verzorging-evalueren': 'werkt werking',
   'ordinary-b5': 'alternatieve alternatives',
   'bakuchiol-werking': 'effect werkt geschikt',
@@ -123,10 +128,13 @@ const active = new Set(['vitaminec', 'niacinamide', 'bakuchiol', 'acne', 'littek
 function answerIntent(value: string, terms: string[]) {
   const has = (term: string) => terms.includes(term)
   const sequence = /\b(?:eerst|volgorde|combineren|samen|voor of na)\b/i.test(value)
+  if (has('paulas') && has('choice') && (has('retinol') || /\b1\s*%/.test(value))) return 'paulas-retinol'
   if (has('retinol') && has('hyaluronzuur')) return sequence ? 'retinol-hyaluron-volgorde' : 'retinol-hyaluronzuur'
   if (has('vitaminec') && has('niacinamide')) return 'vitamine-c-niacinamide'
   if (has('vitaminec') && has('combineren') && has('niet')) return 'vitamine-c-combineren'
   if (has('niacinamide') && has('hyaluronzuur')) return 'hyaluron-niacinamide'
+  if (has('niacinamide') && has('combineren') && terms.filter(t => active.has(t)).length === 1) return 'niacinamide-combineren'
+  if (has('vitaminec') && has('moment') && !has('vaak') && !has('avond') && !has('ochtend')) return 'vitamine-c-volgorde'
   if (has('vitaminec') && has('hyaluronzuur') && sequence) return 'vitamine-c-hyaluron'
   if (has('retinol') && has('acne') && !has('pigmentvlekken')) return 'retinol-acne'
   if (has('retinol') && has('pigmentvlekken')) return 'retinol-pigment'

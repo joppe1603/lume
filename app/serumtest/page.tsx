@@ -4,8 +4,8 @@ import SerumTest from '@/components/mauyi/SerumTest'
 
 export const metadata = pageMetadata(
   '/serumtest',
-  'Welk serum past bij je routine? Doe de serumtest',
-  'Beantwoord vier vragen over je routine, geur en textuur. Krijg direct advies en bewaar je persoonlijke routinekaart zonder e-mailadres.',
+  'Welk gezichtsserum past bij mijn huid? Keuzehulp',
+  'Kies een gezichtsserum op basis van je huid, textuur en parfumvoorkeur. Beantwoord vier vragen en bewaar je routinekaart zonder e-mailadres.',
   '/editorial-skin.jpg',
 )
 

@@ -88,7 +88,7 @@ export default function GuideBridge({ slug }: { slug: string }) {
           Lees de gids
         </Link>
         <Link className="text-link" href="/serumtest">
-          Doe de serumtest
+          Kies je gezichtsserum
         </Link>
       </div>
     </aside>

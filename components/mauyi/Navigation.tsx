@@ -23,7 +23,7 @@ const extrasLinks = [
   ['/science', 'Texturen vergelijken'],
 ]
 const brandLinks = [
-  ['/serumtest', 'Serumtest'],
+  ['/serumtest', 'Kies je gezichtsserum'],
   ['/journal', 'Journal'],
   ['/waarom-mauyi', 'Over MAUYI'],
 ]

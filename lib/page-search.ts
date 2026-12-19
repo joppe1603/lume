@@ -62,7 +62,7 @@ const topics: Record<string, string> = {
   '/ingredients':
     'ingredienten inci parfum geur geurstoffen patchoeli alcohol glycerine sodium pca samenstelling allergenen',
   '/science': 'dikte textuur gel creme olie serum shampoo conditioner viscositeit',
-  '/serumtest': 'huidtest advies huidtype keuzehulp quiz testen vragen routinekaart bewaren downloaden',
+  '/serumtest': 'serumtest serum keuzehulp gezichtsserum huidtype parfum geur textuur vragen routinekaart bewaren downloaden',
   '/hyaluronzuur-serum': 'hyaluronzuur vergelijken prijs per ml parfumvrij tabel merken goedkoper kosten',
   '/retourbeleid':
     'retourneren terugsturen annuleren terugbetaling garantie levertijd levering bezorgen bezorging bezorgkosten verzendkosten pakket nederland',

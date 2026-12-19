@@ -1,5 +1,5 @@
 export type SeoSection = { h: string; p: string[] }
-export type SeoFaq = { q: string; a: string; id?: string; link?: [string, string] }
+export type SeoFaq = { q: string; a: string; id?: string; link?: [string, string]; sources?: [string, string][] }
 export type SeoGuide = {
   slug: string
   title: string
@@ -629,7 +629,7 @@ export const competitors: Competitor[] = [
   },
 ]
 
-export const brandQuestions: Record<string, SeoFaq> = {
+const brandQuestions: Record<string, SeoFaq> = {
   neutrogena: {
     id: 'vraag-neutrogena',
     q: 'Is Neutrogena een goed merk voor mijn routine?',
@@ -656,6 +656,23 @@ export const brandQuestions: Record<string, SeoFaq> = {
   },
 }
 
+const retinolProducts: SeoFaq = {
+  id: 'vraag-paulas-retinol',
+  q: 'Is de Hyaluronic Acid Booster hetzelfde als Paula’s Choice 1% Retinol?',
+  a: 'Nee. Hier vergelijken we de Hyaluronic Acid Booster voor hydratatie. De namen 1% Retinol Booster en Clinical 1% Retinol Treatment horen bij twee andere producten van Paula’s Choice. Controleer de volledige naam op je verpakking als je de gebruiksaanwijzing opzoekt.',
+  link: ['Wat is het verschil tussen retinol en hyaluronzuur?', '/hyaluronzuur-serum/met-retinol#vraag-retinol-hyaluronzuur'],
+  sources: [
+    ['Paula’s Choice 1% Retinol Booster', 'https://www.paulaschoice.nl/nl/1-procent-retinol-booster/m7870.html'],
+    ['Paula’s Choice Clinical 1% Retinol Treatment', 'https://www.paulaschoice.nl/nl/clinical-retinol-treatment/m8010.html'],
+  ],
+}
+
+export function questionsForBrand(slug: string): SeoFaq[] {
+  const overview = brandQuestions[slug]
+  if (!overview) return []
+  return slug === 'paulas-choice' ? [overview, retinolProducts] : [overview]
+}
+
 export function comparisonQuestions() {
   const searchable = (faq: SeoFaq[]) => faq.flatMap(({ q, id }) => id ? [{ q, id }] : [])
   return [
@@ -663,7 +680,7 @@ export function comparisonQuestions() {
       slug, title: metaTitle, path: HUB_URL + '/' + slug, questions: searchable(faq),
     })),
     ...competitors.map(({ slug, brand }) => ({
-      slug, title: brand, path: '/alternatives/' + slug, questions: searchable(brandQuestions[slug] ? [brandQuestions[slug]] : []),
+      slug, title: brand, path: '/alternatives/' + slug, questions: searchable(questionsForBrand(slug)),
     })),
   ].filter((item) => item.questions.length)
 }

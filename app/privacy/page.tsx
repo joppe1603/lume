@@ -54,7 +54,7 @@ export default function Privacy() {
               bestelnummer, de besteldatum, artikelen, aantallen, bedragen, btw, valuta, gekozen verzend- en
               betaalwijze, naam, e-mail, telefoonnummer en factuur- en afleveradres door. De vervoerder
               gebruikt de bezorg- en contactgegevens om het pakket bij je af te leveren en de verzending te
-              volgen. Je antwoorden op de serumtest, je etiket en je winkelgedrag gaan niet mee.
+              volgen. Je antwoorden in de keuzehulp, je etiket en je winkelgedrag gaan niet mee.
             </p>
             <p>
               Voor het versturen van bestelberichten gebruikt Clamz Resend. Deze dienst verwerkt daarvoor je
@@ -73,7 +73,7 @@ export default function Privacy() {
               mee.
             </p>
             <p>
-              Je serumtest, routinekaart en ingeplakte ingrediënten blijven op je apparaat. Als je een
+              Je antwoorden in de keuzehulp, je routinekaart en ingeplakte ingrediënten blijven op je apparaat. Als je een
               favoriet of een set bewaart, onthoudt je browser de gekozen producten, uitvoeringen en
               vervaldatum op dit apparaat. Je kunt ze zelf verwijderen via het hartje. Na 30 dagen vervalt
               elke keuze en ruimen we die bij je volgende bezoek op. Hiervoor gebruiken we geen e-mailadres.

@@ -4,7 +4,7 @@ import { Frame } from '@/components/jelly/Store'
 import { SITE_URL } from '@/lib/site-metadata'
 import VraagAnker from '@/components/VraagAnker'
 import RelatedQuestions from '@/components/RelatedQuestions'
-import { HUB_URL, brandQuestions, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
+import { HUB_URL, questionsForBrand, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
 import { Plus } from './icons'
 import { ProductTable, PriceCompare } from './Compare'
 import './seo.css'
@@ -177,6 +177,9 @@ function GuideFaq({ items }: { items: SeoFaq[] }) {
             </summary>
             <p>{f.a}</p>
             {f.link && <p><a className="text-link" href={f.link[1]}>{f.link[0]}</a></p>}
+            {f.sources?.map(([label, url]) => (
+              <p className="reference" key={url}><a href={url}>{label}</a></p>
+            ))}
           </details>
         ))}
       </div>
@@ -226,7 +229,7 @@ export function GuidePage({ guide }: { guide: SeoGuide }) {
             <h1>{title}</h1>
             <p className="lead">{guide.answer}</p>
             <Link className="text-link" href={'/serumtest?via=' + via}>
-              Doe de serumtest en bewaar je routinekaart
+              Kies je serum en bewaar je routinekaart
             </Link>
           </div>
           <figure>
@@ -273,7 +276,7 @@ export function CompetitorPage({ c }: { c: Competitor }) {
     [c.brand, '/alternatives/' + c.slug],
   ]
   const faq = [
-    ...(brandQuestions[c.slug] ? [brandQuestions[c.slug]] : []),
+    ...questionsForBrand(c.slug),
     { q: 'Waar moet ik op letten bij ' + c.brand + '?', a: c.note },
     {
       q: 'Waar past ' + match.product + ' in mijn routine?',
@@ -352,7 +355,7 @@ export function CompetitorPage({ c }: { c: Competitor }) {
                 </li>
               ))}
             <li>
-              <Link href={'/serumtest?via=' + via}>Doe de serumtest</Link>
+              <Link href={'/serumtest?via=' + via}>Kies je gezichtsserum</Link>
             </li>
           </ul>
         </nav>

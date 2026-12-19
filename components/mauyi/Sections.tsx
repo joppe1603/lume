@@ -59,7 +59,7 @@ export function QuizBand() {
         e-mailadres in te vullen.
       </p>
       <Link href="/serumtest?via=home-quiz" className="action action-outline">
-        Doe de serumtest
+        Kies je gezichtsserum
       </Link>
     </section>
   )

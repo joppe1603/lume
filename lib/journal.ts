@@ -549,6 +549,13 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over niacinamide', 'https://health.clevelandclinic.org/niacinamide'],
           },
           {
+            id: 'vraag-niacinamide-combineren',
+            q: 'Waarmee kan ik mijn niacinamideserum combineren?',
+            a: 'Begin met wat je al hebt. Breng je serum na het reinigen aan, gebruik daarna je vertrouwde crème en sluit overdag af met zonnebrand. Hyaluronzuur of ceramiden kunnen al in je crème zitten. Je hoeft daarvoor geen extra serum te kopen. Probeer één nieuw product tegelijk.',
+            link: ['Wat als je ook hyaluronzuur gebruikt?', '/hyaluronzuur-serum/met-niacinamide#vraag-hyaluron-niacinamide'],
+            source: ['Cleveland Clinic over niacinamide', 'https://health.clevelandclinic.org/niacinamide'],
+          },
+          {
             id: 'vraag-vitamine-c-niacinamide',
             q: 'Kan ik niacinamide en vitamine C combineren?',
             a: 'Die ingrediënten kunnen samen in een routine. Gebruik bijvoorbeeld een vitamine C-serum en daarna een crème waar al niacinamide in zit. Zijn beide producten nieuw voor je, probeer ze dan een voor een. Volg de aanwijzingen op beide verpakkingen.',
@@ -673,8 +680,11 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over de volgorde van verzorging', 'https://health.clevelandclinic.org/proper-skin-care-product-order'],
           },
           {
-            q: 'Gebruik je vitamine C in de ochtend of avond?',
-            a: 'De ochtend is handig als je al een vast moment hebt voor crème en zonnebrand. Gebruik je het serum liever in de avond, kijk dan eerst of de gebruiksaanwijzing dat toelaat.',
+            id: 'vraag-vitamine-c-volgorde',
+            q: 'Wanneer gebruik je een vitamine C-serum in je routine?',
+            a: 'Een praktisch moment is ’s ochtends na het reinigen, vóór je crème en zonnebrand. Gebruik je het serum liever ’s avonds, kijk eerst of de gebruiksaanwijzing dat toelaat. Gebruik je al retinol, dan kun je dat voor de avond bewaren.',
+            link: ['Welke stap komt voor je make-up?', '/journal/zonnebescherming-skincare-routine#vraag-spf-volgorde'],
+            source: ['Cleveland Clinic over vitamine C', 'https://health.clevelandclinic.org/vitamin-c-serum'],
           },
           {
             q: 'Kan mijn zonnebrand daarna achterwege blijven?',
@@ -1361,6 +1371,13 @@ const POSTS: JournalPost[] = [
             a: 'Verdeel een zachte reiniger met je vingertoppen, spoel met lauw water en dep droog. Als je huid na het wassen strak aanvoelt, kijk dan eens hoeveel reiniger je gebruikt. Hard boenen kan je huid irriteren.',
             link: ['Welke reiniger past bij je?', '/shop/gezicht/reiniging#vergelijken'],
             source: ['Thuisarts over acne', 'https://www.thuisarts.nl/acne/ik-heb-puistjes-acne-wat-kan-ik-doen'],
+          },
+          {
+            id: 'vraag-verstopte-porien',
+            q: 'Wat kan ik doen aan verstopte poriën?',
+            a: 'Was je gezicht met lauw water en een zachte reiniger. Gebruik je vingertoppen, vermijd hard scrubben en knijp mee-eters niet uit. Kijk bij je crème en make-up of er ‘niet-comedogeen’ op de verpakking staat. Dat betekent dat de formule bedoeld is om de poriën zo min mogelijk te verstoppen.',
+            link: ['Waar let je op bij een reiniger?', '/shop/gezicht/reiniging#vergelijken'],
+            source: ['American Academy of Dermatology over verstopte poriën', 'https://www.aad.org/public/everyday-care/skin-care-secrets/face/treat-large-pores'],
           },
           {
             id: 'vraag-niacinamide-porien',

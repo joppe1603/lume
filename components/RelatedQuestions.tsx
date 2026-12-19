@@ -14,6 +14,7 @@ const related: Record<string, LinkGroup[]> = {
   'met-niacinamide': [
     [
       'Niacinamide, crème en gevoelige huid',
+      ['Waarmee combineer je een niacinamideserum?', '/journal/niacinamide-serum-gids#vraag-niacinamide-combineren'],
       ['Hoe vaak gebruik je niacinamide?', '/journal/niacinamide-gevoelige-huid#vraag-niacinamide-frequentie'],
       ['Hoe breng je een serum aan onder je crème?', '/journal/skincare-routine-volgorde#vraag-serum-gebruik'],
       ['Kan niacinamide poriën minder laten opvallen?', '/journal/porieen-verkleinen-tips#vraag-niacinamide-porien'],
