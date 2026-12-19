@@ -125,3 +125,7 @@
 .price-compare input[aria-invalid="true"] { border-color: #9c3d25; }
 .price-compare button { min-height: 44px; margin-top: 10px; }
 .sx-product .text-link { white-space: normal; }
+
+.sx-faq details[id] { scroll-margin-top: calc(var(--header,86px) + 22px); }
+.sx-faq details:target > summary { font-weight: 580; }
+.sx-faq details:target .text-link { white-space: normal; }

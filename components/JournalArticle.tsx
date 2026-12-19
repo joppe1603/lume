@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Frame } from './jelly/Frame'
-import type { JournalPick } from './JournalChoice'
 import LabelCheck from './mauyi/LabelCheck'
 import GuideBridge from './mauyi/GuideBridge'
 import type { getAllPosts } from '@/lib/journal'
@@ -16,10 +15,10 @@ type ArticleProps = {
   excerpt: string
   date: string
   readTime: string
-  pick?: JournalPick | null
   image: string
   imageAlt?: string
   headings?: { id: string; label: string }[]
+  questions?: { id: string; label: string }[]
   related: ReturnType<typeof getAllPosts>
   children: ReactNode
 }
@@ -48,7 +47,7 @@ function JournalLinks({ slug }: { slug: string }) {
     'vitamine-c-serum-gids': [guide('ochtend'), serums],
     'hyaluronzuur-serum-gids': [guide('creme-kiezen'), serums],
     'huidverzorging-routine-ochtend-avond': [
-      ['/routine/ochtend#ochtendset', 'Stel je eigen ochtendset samen'],
+      ['/routine/ochtend', 'Kies de stappen voor de ochtend'],
       guide('avond'),
       cleansers,
     ],
@@ -97,10 +96,10 @@ export default function JournalArticle({
   excerpt,
   date,
   readTime,
-  pick,
   image,
   imageAlt,
   headings,
+  questions,
   related,
   children,
 }: ArticleProps) {
@@ -141,15 +140,10 @@ export default function JournalArticle({
                   </Link>
                 </div>
               )}
-              {morning && pick && (
+              {morning && (
                 <div className="action-row reading-quick">
-                  <Link
-                    className="action"
-                    href={pick.href}
-                    prefetch={false}
-                  >
-                    {pick.action} · {pick.details}
-                  </Link>
+                  <a className="action" href="#ochtendstappen">Bekijk de vier stappen</a>
+                  <Link className="text-link" href="/routine/avond">Kies je avondroutine</Link>
                 </div>
               )}
               {barrier && (
@@ -186,6 +180,12 @@ export default function JournalArticle({
                       </li>
                     ))}
                   </ul>
+                  {!!questions?.length && (
+                    <div className="reading-questions">
+                      <p className="reading-label">Direct naar het antwoord</p>
+                      {questions.map(({ id, label }) => <a key={id} href={'#' + id}>{label}</a>)}
+                    </div>
+                  )}
                 </nav>
               ) : (
                 <Link className="text-link" href="/journal">

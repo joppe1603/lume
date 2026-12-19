@@ -1,28 +1,31 @@
 import { createClient } from '@supabase/supabase-js'
 import { Frame } from '@/components/jelly/Store'
 import JournalPageContent, { type JournalListing } from '@/components/JournalPageContent'
-import { getAllPosts } from '@/lib/journal'
+import { getAllPosts, journalQuestions } from '@/lib/journal'
+import { comparisonQuestions } from '@/lib/seo-pages'
 import { pageMetadata, SITE_URL } from '@/lib/site-metadata'
 
 export const revalidate = 60
 export const metadata = pageMetadata(
   '/journal',
   'Huidverzorging en ingrediënten uitgelegd in het Journal',
-  'Zoek in de gidsen over hyaluronzuur, de huidbarrière en de volgorde van je ochtend- en avondroutine.',
-  '/jelly/plank.webp',
+  'Zoek een huidvraag of lees hoe je vitamine C, hyaluronzuur en retinol gebruikt. Met de volgorde van crème en zonnebrand en advies voor de droge huid.',
+  '/journal-vitaminec.jpg',
 )
 
 async function getPublishedPosts(): Promise<JournalListing[]> {
-  const posts = getAllPosts()
+  const posts: JournalListing[] = getAllPosts()
     .slice()
     .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.dateISO.localeCompare(a.dateISO))
-    .map(({ slug, title, excerpt, category, readTime, image }) => ({
+    .map(({ slug, title, excerpt, category, readTime, image, imageAlt, body }) => ({
       slug,
       title,
       excerpt,
       category,
       readTime,
       image,
+      imageAlt,
+      questions: journalQuestions(body),
     }))
   const existing = new Set(posts.map((post) => post.slug))
   try {
@@ -42,6 +45,7 @@ async function getPublishedPosts(): Promise<JournalListing[]> {
         category: /^ingredi/i.test(row.category) ? 'Ingrediënten' : row.category || 'Huidverzorging',
         readTime: row.read_time,
         image: row.image_url ?? '/editorial-skin.jpg',
+        questions: [],
       })
       existing.add(row.slug)
     }
@@ -78,7 +82,7 @@ export default async function JournalPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(directory).replace(/</g, '\\u003c') }}
       />
-      <JournalPageContent posts={posts} />
+      <JournalPageContent posts={posts} comparisons={comparisonQuestions()} />
     </Frame>
   )
 }

@@ -67,6 +67,13 @@ const nextConfig = {
       })),
       { source: '/products/reset-serum', destination: '/shop/gezicht/serums', permanent: true },
       { source: '/packaging-mockup.html', destination: '/waarom-mauyi', permanent: true },
+      // Retire cached links to the old packaging too. Keep neutral editorial imagery at the destination.
+      ...[
+        'reset-serum.jpg', 'reset-serum-2.jpg', 'reset-serum-3.jpg', 'reset-serum-4.jpg',
+        'reset-serum-new.jpg', 'reset-serum-mockup.svg', 'editorial-serum-linen.jpg',
+        'journal-retinol-gids.jpg', 'journal-spf-routine.jpg', 'mauyi-vs-the-ordinary.jpg',
+        'the-glow-ritual.jpg', 'the-glow-ritual-2.jpg', 'journal-featured.jpg', 'editorial-verpakking.jpg',
+      ].map((asset) => ({ source: '/' + asset, destination: '/editorial-texture.jpg', permanent: true })),
       { source: '/instagram-ingredienten.html', destination: '/ingredients', permanent: true },
       ...['cards', 'concerns', 'myths', 'story', 'timeline'].map((topic) => ({
         source: '/instagram-' + topic + '.html', destination: '/journal', permanent: true,

@@ -45,7 +45,7 @@ const editorial: Shelf[] = [
       ['Wat is het verschil tussen de retinolalternatieven?', 'Het serum met Bidens pilosa bevat ook jojobaolie en hyaluronzuur. Het olieserum bevat bakuchiol en rozenbottelolie en is bedoeld als laatste stap in de avond. Bekijk de ingrediënten van de flacon die je kiest.'],
       ['Wanneer kies ik een mini?', 'Wil je eerst weten hoe het serum aanvoelt onder je eigen crème of make-up? Van het vitamine C-serum en peptidenserum is er ook een kleine verpakking. Vergelijk voor dagelijks gebruik de prijs per 100 ml.'],
     ],
-    links: [['/journal/hyaluronzuur-serum-gids', 'Hyaluronzuur op je etiket'], ['/hyaluronzuur-serum', 'Acht formules met hyaluronzuur'], ['/shop/minis', 'Serums in reisformaat'], ['/shop/gezicht/gezichtscremes', 'Gezichtscrèmes']],
+    links: [['/journal/hyaluronzuur-serum-gids', 'Hyaluronzuur op je etiket'], ['/hyaluronzuur-serum', 'Vergelijk producten met hyaluronzuur'], ['/shop/minis', 'Serums in reisformaat'], ['/shop/gezicht/gezichtscremes', 'Gezichtscrèmes']],
   },
   {
     group: 'gezicht', slug: 'gezichtscremes', label: 'Gezichtscrèmes',

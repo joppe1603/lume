@@ -7,6 +7,7 @@ import stringify from 'rehype-stringify'
 import { Fragment } from 'react'
 import { Plus } from '@/components/mauyi/icons'
 import JournalArticle from '@/components/JournalArticle'
+import VraagAnker from '@/components/VraagAnker'
 import JournalChoice, { journalChoice } from '@/components/JournalChoice'
 import { notFound } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
@@ -177,12 +178,22 @@ function renderSection(section: Section, i: number) {
           <h2 id={'sectie-' + i}>Veelgestelde vragen</h2>
           <div className="accordions">
             {(section.content as FaqItem[]).map((item, j) => (
-              <details key={j}>
+              <details key={item.id ?? j} id={item.id}>
                 <summary>
                   {item.q}
                   <Plus size={19} />
                 </summary>
                 <p>{item.a}</p>
+                {item.link && (
+                  <div className="reading-follow">
+                    <a href={item.link[1]}>{item.link[0]}</a>
+                  </div>
+                )}
+                {item.source && (
+                  <div className="reading-proof">
+                    <a href={item.source[1]}>{item.source[0]}</a>
+                  </div>
+                )}
               </details>
             ))}
           </div>
@@ -194,6 +205,14 @@ function renderSection(section: Section, i: number) {
 }
 
 // Curated reading order for the published guides. CMS articles can fall back to topic matching.
+const routineChoices = [
+  ['De volgorde van reinigen tot zonnebrand', '/journal/skincare-routine-volgorde#vraag-volgorde-basis'],
+  ['Liever zo min mogelijk producten', '/journal/waarom-minder-beter-werkt#vraag-korte-routine'],
+  ['Een droge, gevoelige huid', '/journal/droge-huid-routine-verzorging#vraag-routine-droog'],
+  ['Verzorging zonder parfum', '/journal/waarom-minder-beter-werkt#vraag-geur-ochtend'],
+  ['Voor het eerst retinol in de avond', '/journal/retinol-beginners-gids#vraag-retinol-avond'],
+]
+
 const nextReads: Record<string, string[]> = {
   'bakuchiol-vs-retinol': ['retinol-beginners-gids', 'retinol-niacinamide-samen-gebruiken', 'bakuchiol-zwangerschap'],
   'waarom-minder-beter-werkt': ['huidverzorging-routine-ochtend-avond', 'skincare-routine-volgorde', 'droge-huid-routine-verzorging'],
@@ -350,6 +369,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
           mainEntity: faqItems.map((item) => ({
+            ...(item.id ? { '@id': `${BASE_URL}/journal/${slug}#${item.id}` } : {}),
             '@type': 'Question',
             name: item.q,
             acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -407,10 +427,10 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
         />
       )}
+      <VraagAnker article={slug} />
       <JournalArticle
         slug={slug}
         title={post.title}
-        pick={pick}
         category={post.category}
         excerpt={post.excerpt}
         date={
@@ -425,6 +445,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
         image={post.image}
         imageAlt={post.imageAlt}
         related={related}
+        questions={faqItems.filter((q) => q.id).slice(0, 2).map((q) => ({ id: q.id!, label: q.q }))}
         headings={post.body.flatMap((section, i) =>
           section.type === 'h2' || section.type === 'faq'
             ? [
@@ -443,6 +464,12 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
           {post.body.map((section, i) => (
             <Fragment key={i}>
               {pick?.before === i && <JournalChoice pick={pick} />}
+              {slug === 'huidverzorging-routine-ochtend-avond' && section.type === 'faq' && (
+                <nav aria-label="Pas je routine aan" className="reading-note reading-adapt">
+                  <strong>Pas je routine aan</strong>
+                  {routineChoices.map(([label, url]) => <a key={url} href={url}>{label}</a>)}
+                </nav>
+              )}
               {renderSection(section, i)}
             </Fragment>
           ))}

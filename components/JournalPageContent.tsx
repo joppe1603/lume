@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { findAnswers, jumpTo, topicTerms, type JournalQuestion, type SearchArticle } from '@/lib/journal-zoeken'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Search } from './mauyi/icons'
@@ -13,26 +14,36 @@ export type JournalListing = {
   category: string
   readTime: string
   image: string
+  imageAlt?: string
+  questions: JournalQuestion[]
 }
-const normalize = (text: string) =>
-  text
-    .toLocaleLowerCase('nl')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
 
-export default function JournalPageContent({ posts }: { posts: JournalListing[] }) {
+const shortcuts = ['vraag-vitamine-c-hoe-vaak', 'vraag-retinol-creme', 'vraag-routine-droog', 'vraag-littekens-puistjes']
+
+export default function JournalPageContent({ posts, comparisons }: { posts: JournalListing[]; comparisons: SearchArticle[] }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
   const categories = Array.from(new Set(posts.map((post) => post.category))).sort()
-  const terms = normalize(query).trim().split(/\s+/).filter(Boolean)
-  const visible = posts.filter(
-    (post) =>
-      (!category || post.category === category) &&
-      terms.every((term) =>
-        normalize([post.title, post.excerpt, post.category, post.slug].join(' ')).includes(term),
-      ),
-  )
-  const featured = posts.find((post) => post.slug === 'hyaluronzuur-serum-gids') || posts[0]
+  const articles = useMemo(() => posts.filter((post) => !category || post.category === category), [category, posts])
+  const terms = topicTerms(query)
+  const answers = useMemo(() => {
+    if (query.trim()) return findAnswers(category ? articles : [...articles, ...comparisons], query)
+    return articles.flatMap(({ questions, slug }) => questions
+      .filter(({ id }) => category || shortcuts.includes(id))
+      .map((item) => jumpTo(slug, item)))
+      .sort((a, b) => category ? 0 : shortcuts.indexOf(a.id) - shortcuts.indexOf(b.id))
+      .slice(0, 4)
+  }, [articles, category, comparisons, query])
+  const order = (slug: string) => {
+    const pos = answers.findIndex((a) => a.slug === slug)
+    return pos === -1 ? answers.length : pos
+  }
+  const visible = query.trim() ? articles.filter((post) => {
+    if (answers.some((a) => a.slug === post.slug)) return true
+    const haystack = topicTerms([post.title, post.excerpt, post.category, post.slug, ...post.questions.map((q) => q.q)].join(' ')).join(' ')
+    return terms.length > 0 && terms.every((term) => haystack.includes(term))
+  }).sort((a, b) => order(a.slug) - order(b.slug)) : articles
+  const featured = posts.find((post) => post.slug === 'vitamine-c-serum-gids') || posts[0]
 
   return (
     <main className="journal">
@@ -56,8 +67,8 @@ export default function JournalPageContent({ posts }: { posts: JournalListing[] 
         </div>
         <figure>
           <Image
-            src="/jelly/plank.webp"
-            alt="Jelly Serum op de rand van een wastafel in ochtendlicht"
+            src={featured?.image || '/editorial-skin.jpg'}
+            alt={featured?.imageAlt || ''}
             fill
             priority
             sizes="(max-width: 760px) 100vw, 48vw"
@@ -76,7 +87,9 @@ export default function JournalPageContent({ posts }: { posts: JournalListing[] 
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Zoek een onderwerp"
+              placeholder="Zoek een huidvraag"
+              maxLength={240}
+              autoComplete="off"
             />
           </label>
         </div>
@@ -95,6 +108,16 @@ export default function JournalPageContent({ posts }: { posts: JournalListing[] 
           </div>
           <span role="status">{visible.length === 1 ? '1 artikel' : visible.length + ' artikelen'}</span>
         </div>
+        {answers.length > 0 && (
+          <nav className="journal-jumps" aria-labelledby="direct-antwoord">
+            <h3 id="direct-antwoord">Direct naar het antwoord</h3>
+            <ul>
+              {answers.map((answer) => (
+                <li key={answer.path}><a href={answer.path}>{answer.q}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
         {visible.length ? (
           <div className="journal-grid">
             {visible.map((post) => (
@@ -119,7 +142,7 @@ export default function JournalPageContent({ posts }: { posts: JournalListing[] 
           </div>
         ) : (
           <div className="journal-empty">
-            <p>Geen artikel gevonden. Probeer een ander zoekwoord of wis het filter.</p>
+            {!answers.length && <p>Geen artikel gevonden. Probeer een ander zoekwoord of wis het filter.</p>}
             <button
               type="button"
               className="action action-outline"
@@ -134,21 +157,12 @@ export default function JournalPageContent({ posts }: { posts: JournalListing[] 
         )}
       </section>
       <aside className="skin-question">
-        <h2 className="heading">Welk serum past bij je?</h2>
-        <p>Bekijk de verschillen in textuur, geur en ingrediënten. Of begin met vier vragen over je routine.</p>
-        <nav className="action-row" aria-label="Een serum kiezen" style={{ justifyContent: 'center' }}>
-          <Link href="/shop/gezicht/serums" className="action" prefetch={false}>
-            Bekijk de serums
-          </Link>
-          <Link href="/hyaluronzuur-serum" className="text-link" prefetch={false}>
-            Acht producten met hyaluronzuur
-          </Link>
-          <Link href="/alternatives" className="text-link" prefetch={false}>
-            Vergelijk per merk
-          </Link>
-          <Link href="/serumtest?via=journal" className="text-link" prefetch={false}>
-            Doe de serumtest
-          </Link>
+        <h2 className="heading">Van advies naar je eigen routine</h2>
+        <p>Begin met de stap die je zoekt. Voor je gezicht, je haar of je lichaam.</p>
+        <nav className="action-row" aria-label="Kies je verzorging" style={{ justifyContent: 'center' }}>
+          <Link href="/keuzehulp" className="action" prefetch={false}>Help me kiezen</Link>
+          <Link href="/routine" className="text-link" prefetch={false}>Bekijk alle routines</Link>
+          <Link href="/shop" className="text-link" prefetch={false}>Shop de collectie</Link>
         </nav>
       </aside>
     </main>

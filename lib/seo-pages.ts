@@ -1,5 +1,5 @@
 export type SeoSection = { h: string; p: string[] }
-export type SeoFaq = { q: string; a: string }
+export type SeoFaq = { q: string; a: string; id?: string; link?: [string, string] }
 export type SeoGuide = {
   slug: string
   title: string
@@ -53,6 +53,12 @@ export const guides: SeoGuide[] = [
       },
     ],
     faq: [
+      {
+        id: 'vraag-vitamine-c-moment',
+        q: 'Gebruik ik een vitamine C-serum in de ochtend of de avond naast hyaluronzuur?',
+        link: ['Hoe vaak gebruik je vitamine C?', '/journal/vitamine-c-serum-gids#vraag-vitamine-c-hoe-vaak'],
+        a: 'Een praktische verdeling is vitamine C in de ochtend, gevolgd door crème en zonnebrand, en je hydraterende serum in de avond. Zo draag je minder laagjes onder je make-up. Kijk ook naar de gebruiksaanwijzing op beide flacons.',
+      },
       {
         q: 'Moet ik de gel twee keer per dag gebruiken?',
         a: 'Dat hoeft niet. Kies eerst de ochtend of de avond en kijk hoe de gel aanvoelt met de rest van je routine.',
@@ -118,7 +124,7 @@ export const guides: SeoGuide[] = [
       'Gebruik je retinol in de avond? De eenvoudigste manier om er een hydraterend serum naast te gebruiken is om de gel naar de ochtend te verplaatsen.',
     answer:
       'Gebruik je retinol in de avond? De eenvoudigste manier om er een hydraterend serum naast te gebruiken is om de gel naar de ochtend te verplaatsen.',
-    image: '/journal-retinol-gids.jpg',
+    image: '/editorial-avond.jpg',
     source: [
       'American Academy of Dermatology over retinoïden',
       'https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol',
@@ -146,7 +152,9 @@ export const guides: SeoGuide[] = [
     ],
     faq: [
       {
+        id: 'vraag-retinol-hyaluronzuur',
         q: 'Wat is beter, retinol of hyaluronzuur?',
+        link: ['Lees hoe je met retinol begint', '/journal/retinol-beginners-gids#vraag-retinol-concentratie'],
         a: 'Voor hydratatie past hyaluronzuur bij je vraag. Retinol is een vitamine A-derivaat dat je om andere redenen kiest, zoals fijne lijntjes. Het kan de huid irriteren. Kies dus eerst wat je met je routine wilt doen.',
       },
       {
@@ -281,6 +289,18 @@ export const guides: SeoGuide[] = [
       },
     ],
     faq: [
+      {
+        id: 'vraag-serum-dagcreme',
+        q: 'Wat is het verschil tussen een serum en een dagcrème?',
+        a: 'Een serum is een extra verzorgingsstap, vaak een vloeistof of gel. Een dagcrème bevat meestal ook vetten die helpen vocht vast te houden. Je kunt alleen een crème gebruiken of er eerst een dun serum onder aanbrengen.',
+        link: ['Vergelijk lichte en volle dagcrèmes', '/shop/gezicht/gezichtscremes#vergelijken'],
+      },
+      {
+        id: 'vraag-serum-betekenis',
+        q: 'Wat is een serum voor je huid?',
+        a: 'Een serum is een verzorgingsproduct dat je meestal na het wassen aanbrengt. Wat het doet, hangt af van de formule. Een serum met hyaluronzuur bindt bijvoorbeeld water. Of je zo’n extra laag prettig vindt kun je beoordelen naast de crème die je gebruikt.',
+        link: ['Kies een textuur die bij je past', '/serumtest'],
+      },
       {
         q: 'Kan ik mijn crème vervangen door een gelserum?',
         a: 'Een gelserum breng je doorgaans vóór een crème aan. Wil je één verzorgende laag, vergelijk dan ook gelcrèmes en andere hydraterende gezichtscrèmes.',
@@ -574,6 +594,39 @@ export const competitors: Competitor[] = [
     source: 'https://indeedlabs.com/products/hydraluron-moisture-serum',
   },
 ]
+
+export const brandQuestions: Record<string, SeoFaq> = {
+  'la-roche-posay': {
+    id: 'vraag-la-roche-posay',
+    q: 'Is La Roche-Posay een goede keuze voor mijn huid?',
+    a: 'Kijk naar het product dat je wilt gebruiken. Hyalu B5 Suractivated bevat panthenol en parfum. Vermijd je parfum, controleer dan het etiket van een andere formule. Zoek je juist een serum met vitamine B5, kijk dan naar de naam Panthenol.',
+    link: ['Vergelijk formules en geur', '/hyaluronzuur-serum#vergelijken'],
+  },
+  'paulas-choice': {
+    id: 'vraag-paulas-choice',
+    q: 'Welk merk past beter bij mij dan Paula’s Choice?',
+    a: 'Dat hangt af van de stap die je zoekt. Wil je een parfumvrije booster die door je nachtcrème mag, dan ligt de Hyaluronic Acid Booster voor de hand. Liever één product voor overdag? Vergelijk dan eens een dagcrème waar hyaluronzuur al in zit.',
+    link: ['Hoe kies je tussen serum en crème?', '/hyaluronzuur-serum/serum-of-creme'],
+  },
+  'the-ordinary': {
+    id: 'vraag-ordinary-b5',
+    q: 'Welke versie van The Ordinary Hyaluronic Acid 2% + B5 vergelijk je?',
+    a: 'Hier staat de formule met ceramiden. Je herkent deze aan de vermelding “with Ceramides”. Voor de Original Formulation geldt een andere ingrediëntenlijst. Kijk op de voorkant van je eigen flesje voor de versie.',
+    link: ['Bekijk de andere formules', '/hyaluronzuur-serum#vergelijken'],
+  },
+}
+
+export function comparisonQuestions() {
+  const searchable = (faq: SeoFaq[]) => faq.flatMap(({ q, id }) => id ? [{ q, id }] : [])
+  return [
+    ...guides.map(({ slug, metaTitle, faq }) => ({
+      slug, title: metaTitle, path: HUB_URL + '/' + slug, questions: searchable(faq),
+    })),
+    ...competitors.map(({ slug, brand }) => ({
+      slug, title: brand, path: '/alternatives/' + slug, questions: searchable(brandQuestions[slug] ? [brandQuestions[slug]] : []),
+    })),
+  ].filter((item) => item.questions.length)
+}
 
 export const competitorBySlug = (slug: string) => competitors.find((c) => c.slug === slug)
 export const guideBySlug = (slug: string) => guides.find((g) => g.slug === slug)

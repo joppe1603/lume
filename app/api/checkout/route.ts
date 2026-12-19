@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server'
-// Old clients cannot submit their cached Reset basket to the Jelly Serum checkout.
+
+// Never replay a cached order against WooCommerce.
 export async function POST() {
-  return NextResponse.json({error:'Deze winkelmand hoort bij het eerdere assortiment. Ga via het Jelly Serum naar de WooCommerce-winkel.', productUrl:'/products/jelly-serum'}, {status:410})
+  return NextResponse.json(
+    { error: 'Deze winkelmand is verlopen. Kies je producten opnieuw in de winkel.', productUrl: '/shop' },
+    { status: 410, headers: { 'Cache-Control': 'private, no-store' } },
+  )
 }

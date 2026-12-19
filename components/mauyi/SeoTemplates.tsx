@@ -2,7 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
 import { SITE_URL } from '@/lib/site-metadata'
-import { HUB_URL, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
+import VraagAnker from '@/components/VraagAnker'
+import { HUB_URL, brandQuestions, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
 import { Plus } from './icons'
 import { ProductTable, PriceCompare } from './Compare'
 import './seo.css'
@@ -127,7 +128,7 @@ const readNext: Record<string, string[]> = {
 }
 
 const nextStep: Record<string, [string, string]> = {
-  'ochtend-of-avond': ['/journal/vitamine-c-serum-gids', 'Wanneer gebruik je vitamine C?'],
+  'ochtend-of-avond': ['/journal/vitamine-c-serum-gids#vraag-vitamine-c-hoe-vaak', 'Hoe vaak gebruik je vitamine C?'],
   'met-niacinamide': ['/journal/niacinamide-serum-gids', 'Wat doet niacinamide?'],
   'met-retinol': ['/journal/retinol-beginners-gids', 'Hoe begin je met retinol?'],
   'onder-make-up': ['/routine/tint-kiezen', 'Welke tint past bij je?'],
@@ -164,15 +165,17 @@ function ProductCard({ topic }: { topic: string }) {
 function GuideFaq({ items }: { items: SeoFaq[] }) {
   return (
     <section className="sx-faq">
+      <VraagAnker article={items[0]?.q ?? ''} />
       <h2>Veelgestelde vragen</h2>
       <div className="accordions">
         {items.map((f) => (
-          <details key={f.q}>
+          <details key={f.q} id={f.id}>
             <summary>
               {f.q}
               <Plus size={19} />
             </summary>
             <p>{f.a}</p>
+            {f.link && <p><a className="text-link" href={f.link[1]}>{f.link[0]}</a></p>}
           </details>
         ))}
       </div>
@@ -239,6 +242,12 @@ export function GuidePage({ guide }: { guide: SeoGuide }) {
                 ))}
               </section>
             ))}
+            {guide.slug === 'ochtend-of-avond' && (
+              <p>
+                Gebruik je Hyaluronic Acid 2% + B5?{' '}
+                <a className="text-link" href="/alternatives/the-ordinary#vraag-ordinary-b5">Herken je versie van The Ordinary</a>
+              </p>
+            )}
             <GuideFaq items={guide.faq} />
             <p className="reference">
               Meer informatie bij <a href={guide.source[1]}>{guide.source[0]}</a>.
@@ -262,6 +271,7 @@ export function CompetitorPage({ c }: { c: Competitor }) {
     [c.brand, '/alternatives/' + c.slug],
   ]
   const faq = [
+    ...(brandQuestions[c.slug] ? [brandQuestions[c.slug]] : []),
     { q: 'Waar moet ik op letten bij ' + c.brand + '?', a: c.note },
     {
       q: 'Waar past ' + match.product + ' in mijn routine?',

@@ -4,7 +4,6 @@ import { designFile } from '@/lib/collectie/beeld'
 import { studioViews } from '@/lib/collectie/atelier'
 import { productData } from '@/lib/collectie/productdata'
 import type { Section } from '@/lib/journal'
-import { JELLY_PRICE } from '@/lib/jelly'
 import { liveCatalog } from '@/lib/live-catalog'
 
 type Choice = {
@@ -18,10 +17,10 @@ type Choice = {
 // Leave optional makeup and comparisons after the full article, including sources.
 const choices: Record<string, Choice> = {
   'hyaluronzuur-serum-gids': {
-    slug: 'jelly-serum',
-    label: 'Op het etiket',
-    copy: 'In deze gel vind je Sodium Hyaluronate en Hydrolyzed Hyaluronic Acid. De formule bevat parfum.',
-    action: 'Bekijk Jelly Serum',
+    slug: 'hydraterend-serum',
+    label: 'Serum onder je crème',
+    copy: 'Dit vloeibare serum bevat glycerine en natriumhyaluronaat. Bekijk de samenstelling en kies tussen twee verpakkingen van 30 ml.',
+    action: 'Bekijk het hydraterende serum',
     before: 'Heb je ook een serum nodig als je crème al hyaluronzuur bevat?',
   },
   'huidbarriere-herstellen': {
@@ -39,14 +38,14 @@ const choices: Record<string, Choice> = {
   'retinol-beginners-gids': {
     slug: 'retinol-alternatief-serum',
     label: 'Een andere formule',
-    copy: 'Zoek je een alternatief voor retinol? Dit serum bevat een extract van de plant Bidens pilosa.',
+    copy: 'Dit serum bevat extract van Bidens pilosa. Het is een alternatief zonder retinol. Voor de gebruiksfrequentie volg je het eigen etiket.',
     action: 'Bekijk het alternatief',
   },
   'huidverzorging-routine-ochtend-avond': {
-    slug: 'jelly-serum',
-    label: 'Stap 2 · Na het reinigen',
-    copy: 'Een dunne laag onder je crème. Met hyaluronzuur en glycerine. Bevat parfum.',
-    action: 'Bekijk Jelly Serum',
+    slug: 'gezichtscreme-zonder-parfum',
+    label: 'Vóór je zonnebrand',
+    copy: 'Wil je ’s ochtends zo min mogelijk lagen? Deze dagcrème bevat al glycerine en natriumhyaluronaat.',
+    action: 'Bekijk de crème zonder parfum',
     before: 'Welke stap komt vóór je make-up?',
   },
   'pigmentvlekken-verminderen-serum': {
@@ -93,11 +92,9 @@ export async function journalChoice(slug: string, sections: Section[]) {
   const { initialId, schema } = productData(product, catalog)
   if (!schema || !initialId) return null
   const { price, size } = catalog.preview[initialId]
-  const jelly = choice.slug === 'jelly-serum'
-  if (jelly && price !== JELLY_PRICE) return null
-  const photo = jelly ? '/jelly/flacon-en-doos.webp' : studioViews(designFile(product, initialId), product.name)[0]?.src
+  const photo = studioViews(designFile(product, initialId), product.name)[0]?.src
   if (!photo) return null
-  const href = productUrl(product) + (jelly ? '?via=' + encodeURIComponent(slug) + '#verkrijgbaar' : '')
+  const href = productUrl(product)
   const before = choice.before ? sections.findIndex((s) => s.type === 'h2' && s.content === choice.before) : -1
   const amount = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 2 }).format(price)
   return { ...choice, title: product.name, photo, href, before, details: size + ' · €' + amount }

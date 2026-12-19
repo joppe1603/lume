@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { searchPages, searchTerms, type SearchPage } from '@/lib/page-search'
+import { searchPages, searchTerms, type SearchPage, type SearchResult } from '@/lib/page-search'
+import { findAnswers, wantsAnswer, type SearchArticle } from '@/lib/journal-zoeken'
 import './catalog-nav.css'
 import { pictureSrc } from '@/lib/collectie/beeld'
 import { sheetControl } from './sheetControl'
@@ -48,10 +49,12 @@ function CategoryThumb({ index }: { index: number }) {
 export default function Navigation({
   sales,
   pages,
+  guides,
   departments: allDepartments = [],
 }: {
   sales: boolean
   pages: SearchPage[]
+  guides: SearchArticle[]
   departments?: string[][]
 }) {
   const path = usePathname()
@@ -60,7 +63,7 @@ export default function Navigation({
   useEffect(() => {
     // Preserve typing in a search opened before hydration.
     const input = search.current?.querySelector('input')
-    if (input?.value) setQuery(input.value.slice(0, 70))
+    if (input?.value) setQuery(input.value.slice(0, 240))
   }, [])
   const shop = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
@@ -69,7 +72,14 @@ export default function Navigation({
     ['/shop/gezicht', '/shop/haar', '/shop/lichaam', '/shop/make-up', '/shop/huis', '/shop/minis'].includes(url))
   const thumb = (url: string) => allDepartments.findIndex(([path]) => path === url)
   const catalog = departments.length > 1
-  const matches = searchPages(pages, words)
+  const hits = searchPages(pages, words)
+  const ask = wantsAnswer(query)
+  const guideSearch = words.length >= 3 && !!hits[0] && /^\/(?:alternatives|hyaluronzuur-serum|journal)\//.test(hits[0].path)
+  const jumps = words.length && (ask || guideSearch || (!hits.length && words.length >= 2))
+    ? findAnswers(guides, query, 3).map(({ path, q }) => ({ path, label: q }))
+    : []
+  const answersFirst = !hits.length || ((ask || guideSearch) && !/\b(koop|kopen|bestel|bestellen|prijs|tint)\b/i.test(query))
+  const matches: SearchResult[] = answersFirst ? [...jumps, ...hits] : [...hits, ...jumps]
   const suggestions = catalog
     ? [
         ['/shop', 'Alle producten'],
@@ -346,8 +356,8 @@ export default function Navigation({
               value={query}
               id="search-site"
               autoComplete="off"
-              placeholder={catalog ? 'Product, tint of ingrediënt' : 'Zoek een product of onderwerp'}
-              maxLength={70}
+              placeholder={catalog ? 'Product, tint of vraag' : 'Zoek een product of onderwerp'}
+              maxLength={240}
               enterKeyHint="go"
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={(event) => {
@@ -376,6 +386,13 @@ export default function Navigation({
             {matches.length
               ? matches.map(({ label, path, photo, variant }) => {
                   const [name, detail] = label.split(' · ')
+                  if (path.includes('#vraag-')) {
+                    return (
+                      <a key={path} href={path} onClick={() => search.current?.close()}>
+                        <span>{name}<small>Direct naar het antwoord</small></span>
+                      </a>
+                    )
+                  }
                   const hint = path.startsWith('/routine/')
                     ? 'Keuzehulp'
                     : path.startsWith('/shop/')
