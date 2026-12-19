@@ -1,12 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { Frame, GuideCard } from './jelly/Store'
+import { Frame } from './jelly/Frame'
+import type { JournalPick } from './JournalChoice'
 import LabelCheck from './mauyi/LabelCheck'
 import GuideBridge from './mauyi/GuideBridge'
-import { jellyGuides } from '@/lib/jelly'
 import type { getAllPosts } from '@/lib/journal'
-import { bySlug, collectionPreview, guideList, guideUrl, isInstalled, productUrl } from '@/lib/collectie'
+import { guideList, guideUrl } from '@/lib/collectie'
 import './journal-article.css'
 
 type ArticleProps = {
@@ -16,6 +16,7 @@ type ArticleProps = {
   excerpt: string
   date: string
   readTime: string
+  pick?: JournalPick | null
   image: string
   imageAlt?: string
   headings?: { id: string; label: string }[]
@@ -29,11 +30,6 @@ function JournalLinks({ slug }: { slug: string }) {
     const item = guideList.find((g) => g.slug === key)
     if (item) return [guideUrl(item), item.cta]
   }
-  const product = (key: string): Route | undefined => {
-    const item = bySlug.get(key)
-    if (!item || !(isInstalled(item) || collectionPreview)) return
-    return [productUrl(item), item.name + (isInstalled(item) ? '' : ' · Concept')]
-  }
   const sequence: Route = ['/journal/skincare-routine-volgorde', 'De volgorde van je routine']
   const sun: Route = ['/journal/zonnebescherming-skincare-routine', 'Zonnebrand in je routine']
   const ingredients: Route = ['/ingredients#etiketcheck', 'Lees je etiket']
@@ -46,9 +42,9 @@ function JournalLinks({ slug }: { slug: string }) {
       guide('creme-kiezen'),
       ['/journal/droge-huid-routine-verzorging', 'Een routine voor de droge huid'],
     ],
-    'niacinamide-serum-gids': [guide('serum-of-olie') || sequence, product('niacinamide-exosomen-serum')],
-    'vitamine-c-serum-gids': [guide('ochtend'), product('vitamine-c-serum')],
-    'hyaluronzuur-serum-gids': [guide('creme-kiezen'), product('jelly-serum')],
+    'niacinamide-serum-gids': [guide('serum-of-olie') || sequence],
+    'vitamine-c-serum-gids': [guide('ochtend')],
+    'hyaluronzuur-serum-gids': [guide('creme-kiezen')],
     'huidverzorging-routine-ochtend-avond': [
       ['/routine/ochtend#ochtendset', 'Stel je eigen ochtendset samen'],
       guide('avond'),
@@ -98,6 +94,7 @@ export default function JournalArticle({
   excerpt,
   date,
   readTime,
+  pick,
   image,
   imageAlt,
   headings,
@@ -141,13 +138,14 @@ export default function JournalArticle({
                   </Link>
                 </div>
               )}
-              {morning && (
+              {morning && pick && (
                 <div className="action-row reading-quick">
                   <Link
                     className="action"
-                    href="/products/jelly-serum?via=huidverzorging-routine-ochtend-avond#verkrijgbaar"
+                    href={pick.href}
+                    prefetch={false}
                   >
-                    Bekijk Jelly Serum · 30 ml voor €39
+                    {pick.action} · {pick.details}
                   </Link>
                 </div>
               )}
@@ -208,9 +206,7 @@ export default function JournalArticle({
                     </Link>
                   </div>
                 </aside>
-              ) : morning ? null : jellyGuides.some((g) => g.slug === slug) ? (
-                <GuideCard slug={slug} />
-              ) : (
+              ) : morning || hyaluron ? null : (
                 <GuideBridge slug={slug} />
               )}
             </div>

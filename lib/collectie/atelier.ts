@@ -25,7 +25,7 @@ export function studioViews(photo: string, product: string) {
         : key === 'dagcreme-v3' ? ['Met doosje', 'Achterzijde', 'Pompflacon']
         : ['Voorzijde', 'Achterzijde', 'Verpakking']
     return (items[key] ?? []).map((_, index) => ({
-      src: '/api/pack/' + key + '/' + index,
+      src: '/productfotos/' + key + '/' + index + '.jpg',
       title: views[index],
       alt: product + ' met MAUYI-etiket · ' + views[index].toLowerCase(),
       studio: true as const,

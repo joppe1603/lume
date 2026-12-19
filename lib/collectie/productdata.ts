@@ -1,3 +1,4 @@
+import { dutchOfferPolicy } from '@/lib/offer-policy'
 import { sellerSku, type LiveCatalog } from '@/lib/live-catalog'
 import { SITE_URL } from '@/lib/site-metadata'
 import { productUrl, type Product } from './index'
@@ -38,6 +39,7 @@ export function productData(p: Product, sales: LiveCatalog, requested?: string) 
       '@id': url + '#product',
       url,
       sku,
+      mpn: sku,
       name,
       description: name + '. ' + p.intro,
       image,
@@ -56,6 +58,7 @@ export function productData(p: Product, sales: LiveCatalog, requested?: string) 
         availability: 'https://schema.org/InStock',
         itemCondition: 'https://schema.org/NewCondition',
         seller,
+        ...dutchOfferPolicy,
       },
     }
     return [{ id, product }]

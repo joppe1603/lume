@@ -85,6 +85,10 @@ function row(
     field('image_link', SITE_URL + main) +
     rest.map((src) => field('additional_image_link', SITE_URL + src)).join('') +
     field('brand', 'MAUYI') +
+    // MAUYI store-brand part numbers are the existing SKU. Merchant-made
+    // Jelly multipacks and the routine set use the main product's MPN.
+    field('mpn', id.startsWith('MAU-JELLY-') ? 'MAU-JELLY-30' : id) +
+    field('excluded_destination', 'Shopping_ads') +
     field('product_type', type) +
     field('price', price.toFixed(2) + ' EUR') +
     details +

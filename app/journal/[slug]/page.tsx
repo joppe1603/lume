@@ -7,6 +7,7 @@ import stringify from 'rehype-stringify'
 import { Fragment } from 'react'
 import { Plus } from '@/components/mauyi/icons'
 import JournalArticle from '@/components/JournalArticle'
+import JournalChoice, { journalChoice } from '@/components/JournalChoice'
 import { notFound } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
 
@@ -131,32 +132,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
-}
-
-function MorningChoice() {
-  return (
-    <aside className="reading-serum" aria-label="Een serum voor stap twee">
-      <img
-        src="/jelly/flacon-en-doos.webp"
-        width="144"
-        height="164"
-        loading="lazy"
-        alt="Jelly Serum in een pipetflacon van 30 ml"
-      />
-      <div>
-        <span>Stap 2 · Na het reinigen</span>
-        <strong>Jelly Serum</strong>
-        <p>Een dunne laag onder je crème. Met hyaluronzuur en glycerine. Bevat parfum.</p>
-        <p>30 ml · €39 inclusief bezorging in Nederland</p>
-        <Link
-          className="action"
-          href="/products/jelly-serum?via=huidverzorging-routine-ochtend-avond#verkrijgbaar"
-        >
-          Bekijk Jelly Serum
-        </Link>
-      </div>
-    </aside>
-  )
 }
 
 function renderSection(section: Section, i: number) {
@@ -339,6 +314,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
   }
 
   const related = getRelatedPosts(slug, post.category)
+  const pick = await journalChoice(slug, post.body)
 
   const faqItems = post.body.filter((s) => s.type === 'faq').flatMap((s) => s.content as FaqItem[])
   const faqSchema =
@@ -405,6 +381,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
       <JournalArticle
         slug={slug}
         title={post.title}
+        pick={pick}
         category={post.category}
         excerpt={post.excerpt}
         date={
@@ -435,10 +412,8 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
         >
           {post.body.map((section, i) => (
             <Fragment key={i}>
+              {pick?.before === i && <JournalChoice pick={pick} />}
               {renderSection(section, i)}
-              {slug === 'huidverzorging-routine-ochtend-avond' &&
-                section.type === 'ul' &&
-                post.body.findIndex((s) => s.type === 'ul') === i && <MorningChoice />}
             </Fragment>
           ))}
         </div>
@@ -454,6 +429,9 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
             </ul>
           </aside>
         ) : null}
+        {pick && pick.before < 0 && (
+          <div className="reading-prose"><JournalChoice pick={pick} /></div>
+        )}
       </JournalArticle>
     </>
   )

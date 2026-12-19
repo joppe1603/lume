@@ -1,3 +1,4 @@
+import { dutchOfferPolicy } from '@/lib/offer-policy'
 import { JellyStore } from '@/components/jelly/Store'
 import { JELLY_PRICE, JELLY_URL, jellyOffer, readSelection, selectionPath, PRODUCTS } from '@/lib/jelly'
 import { canOrder } from '@/lib/offer-state'
@@ -64,6 +65,7 @@ export default async function Product({ searchParams }: Props) {
         offer.volume +
         '.',
     sku,
+    mpn: 'MAU-JELLY-30',
     size: [offer.volume, ...offer.selected.map((id) => PRODUCTS[id].ml + ' ml')].join(' + '),
     image: Array.from(
       new Set([
@@ -86,24 +88,7 @@ export default async function Product({ searchParams }: Props) {
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: 'Clamz', url: SITE_URL + '/voorwaarden' },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'EUR' },
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'NL' },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 4, unitCode: 'DAY' },
-          transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 3, unitCode: 'DAY' },
-        },
-      },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'NL',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 14,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
-      },
+      ...dutchOfferPolicy,
     },
   }
   return (
