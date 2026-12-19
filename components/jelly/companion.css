@@ -92,7 +92,6 @@
   .companion-next { gap: 32px; }
 }
 @media (max-width:800px) {
-  body:has(.companion-page) .ma-breadcrumbs { display: none; }
   .companion-page .product-view { gap: 18px; padding-top: 12px; padding-bottom: 38px; }
   .companion-page .product-gallery { grid-template-columns: clamp(40px,6svh,55px) minmax(0,1fr); gap: 9px; }
   .companion-page .product-gallery > .product-thumbs { grid-area: 1/1; flex-direction: column; gap: 7px; }

@@ -1,4 +1,5 @@
 import { unitPriceText } from '@/lib/eenheidsprijs'
+import { ProductPath } from '@/components/collectie/Collection'
 import { ProductFaq } from '@/components/collectie/ProductDetails'
 import ProductChoice from '@/components/collectie/ProductChoice'
 import Pluspunten from '@/components/collectie/Pluspunten'
@@ -226,6 +227,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
     <Frame>
       <main className={'companion-page companion-' + id} data-ma-offer={schema ? 'available' : undefined}>
         {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />}
+        <ProductPath item={copy.slug} />
         <section className="product-view" aria-labelledby="companion-title">
           <ProductTargets />
           {selected ? (

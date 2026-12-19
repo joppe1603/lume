@@ -87,6 +87,25 @@ function Crumbs({ trail }: { trail: string[][] }) {
     </>
   )
 }
+function productTrail(p: Product, g: Group, shelf: Selection | undefined) {
+  return [
+    [groupUrl(g), g.name],
+    ...(shelf ? [[shelf.path, shelf.label]] : []),
+    [productUrl(p), p.name],
+  ]
+}
+
+export function ProductPath({ item }: { item: string }) {
+  const product = bySlug.get(item)
+  const group = departments.find(g => g.slug === product?.group)
+  if (!product || !group) return null
+  return (
+    <div className="product-path">
+      <Crumbs trail={productTrail(product, group, selectionFor(product))} />
+    </div>
+  )
+}
+
 export function Mood({ group }: { group: Group }) {
   const i = group.photo
   return (
@@ -479,13 +498,7 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
   const mainPhoto = designFile(p, initialId)
   return (
     <Page offer={!!schema}>
-      <Crumbs
-        trail={[
-          [groupUrl(g), g.name],
-          ...(shelf ? [[shelf.path, shelf.label]] : []),
-          [productUrl(p), p.name],
-        ]}
-      />
+      <Crumbs trail={productTrail(p, g, shelf)} />
       {schema && <Schema data={schema} />}
       <Schema
         data={{

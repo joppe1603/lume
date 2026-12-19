@@ -49,7 +49,7 @@ function Also({ result }: { result: Suggestion }) {
             ? 'Voor thuis'
             : match.style === 'scent'
               ? 'In dezelfde geurrichting'
-              : 'Ook in deze set'}
+              : 'Losse producten combineren'}
         </small>
         <strong>
           {match.name}
@@ -145,9 +145,11 @@ export default function Finder({ tree }: { tree: Tree }) {
           <>
             <p className="mf-detail">{picked.detail}</p>
             <p>{picked.note}</p>
-            {picked.concept && <p className="mf-detail">Ontwerpvoorbeeld · Nog niet te bestellen</p>}
+            {picked.guide && <p className="mf-detail">{picked.guide === 'advice'
+              ? 'In de gids vind je vergelijkbare producten.'
+              : 'Je kiest en bestelt de producten apart.'}</p>}
             <Link className="action" href={picked.href} prefetch={false}>
-              Bekijk {picked.name}
+              {picked.action}
             </Link>
             <Also result={picked} />
             <div className="mf-tools">
@@ -169,7 +171,7 @@ export default function Finder({ tree }: { tree: Tree }) {
           </>
         ) : (
           <>
-            {!group && <p>Drie korte vragen. Eén product om van dichtbij te bekijken.</p>}
+            {!group && <p>Kies in drie stappen een product of stel je routine samen.</p>}
             <div key={context} className={'mf-options' + (options.length > 5 ? ' mf-pairs' : '')}>
               {options.map(([id, text], index) => (
                 <button type="button" key={id} id={group ? undefined : id} onClick={() => go([...trail.slice(0, step), id])}>

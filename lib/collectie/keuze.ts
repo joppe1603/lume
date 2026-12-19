@@ -9,6 +9,9 @@ import {
   type MatchingLink,
 } from './index'
 import { detailLabel } from './advies'
+import priceMap from './keuzeprijzen.json'
+
+const prices: Record<string, { price: number; size: string }> = priceMap
 
 // The third value, when present, is an exact display label on the chosen product.
 // All recommendations lead to information. Selecting an answer never changes a cart.
@@ -56,10 +59,10 @@ const choices: Record<string, Branch[]> = {
       'Serum of gel',
       'Wat zoek je voor onder je crème?',
       [
-        ['jelly-serum', 'Een lichte gel met hyaluronzuur'],
         ['hydraterend-serum', 'Een vloeibaar hydraterend serum'],
         ['peptidenserum', 'Een serum met peptiden'],
         ['vitamine-c-serum', 'Een serum met vitamine C'],
+        ['jelly-serum', 'Een gel met hyaluronzuur en prebiotica'],
         ['niacinamide-exosomen-serum', 'Niacinamide als aparte stap'],
         ['glow-serum', 'Glow Serum'],
         ['teintserum', 'Een serum voor mijn teint'],
@@ -84,7 +87,7 @@ const choices: Record<string, Branch[]> = {
       'Voor overdag',
       'Wat wil je ’s ochtends aanbrengen?',
       [
-        ['dagcreme', 'Een crème na Jelly Serum'],
+        ['dagcreme', 'Een dagcrème met aloë vera en jojobaolie'],
         ['lichte-dagcreme', 'Een lichte laag onder mijn make-up'],
         ['lichte-gezichtscreme', 'Een crème voor een onzuivere huid'],
         ['rijke-dagverzorging', 'Dagverzorging voor de rijpere huid'],
@@ -416,7 +419,8 @@ export type Suggestion = {
   note: string
   detail: string
   match?: MatchingLink
-  concept: boolean
+  action: string
+  guide?: 'products' | 'advice'
 }
 function result([slug, label, variant]: Answer): Suggestion {
   const product = bySlug.get(slug)
@@ -424,19 +428,34 @@ function result([slug, label, variant]: Answer): Suggestion {
   const options = readyChoices(product)
   const selected = variant ? options.find((o) => o.label === variant) : undefined
   if (variant && !selected) throw new Error('Onbekende variant in keuzehulp ' + slug)
-  const choice = selected || (options.length === 1 ? options[0] : undefined)
+  // Match the exact shade or scent, or show the range of published options.
+  // A product-specific template says nothing about whether an item is for sale.
+  const offered = (selected ? [selected] : options).filter(o => Object.hasOwn(prices, o.id))
+  const amounts = offered.map(o => prices[o.id].price)
+  const low = Math.min(...amounts)
+  const high = Math.max(...amounts)
+  const guide = amounts.length ? undefined : product.group === 'sets' ? 'products' : 'advice'
+  const labelForAction = offered.length < 2 ? 'Bekijk product'
+    : product.group === 'make-up' ? 'Kies je tint'
+    : product.group === 'huis' ? 'Kies je geur'
+    : 'Kies uitvoering'
+  const action = guide
+    ? guide === 'products' ? 'Bekijk de losse producten' : 'Bekijk de gids'
+    : labelForAction + ' · ' + (low === high ? '€' + low : '€' + low + ' – €' + high)
+  const choice = selected ?? (offered.length === 1 ? offered[0] : undefined)
   const match = choice?.also.find(
     (link) => link.style === 'large' || link.style === 'box' || link.style === 'scent',
   )
   return {
     label,
     slug,
-    image: installed[slug]?.image ?? designFile(product, selected?.id),
+    image: installed[slug]?.image ?? designFile(product, selected?.id ?? offered[0]?.id),
     name: product.name,
     href: productUrl(product) + (selected ? '?variant=' + encodeURIComponent(selected.id) : ''),
-    detail: [selected?.label, selected?.size || detailLabel(product)].filter(Boolean).join(' · '),
+    detail: [selected?.label, (selected && prices[selected.id]?.size) || selected?.size || detailLabel(product)].filter(Boolean).join(' · '),
     note: product.intro,
-    concept: !installed[slug],
+    action,
+    guide,
     ...(match ? { match } : {}),
   }
 }

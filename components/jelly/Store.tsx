@@ -3,7 +3,7 @@ import type { Offers } from '@/lib/offer-state'
 import Link from 'next/link'
 import { Frame } from './Frame'
 import { SavedOnReturn } from './KeepChoice'
-import { MoreCare } from '@/components/collectie/Collection'
+import { MoreCare, ProductPath } from '@/components/collectie/Collection'
 export { Frame }
 import {
   JELLY_INCI,
@@ -37,6 +37,7 @@ export function JellyStore({
     <OfferProvider offers={offers} initial={initial} extras={extras}>
       <Frame>
         <main>
+          <ProductPath item="jelly-serum" />
           <section
             className="product-view"
             aria-labelledby="product-name"
