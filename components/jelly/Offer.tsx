@@ -1,5 +1,6 @@
 'use client'
 
+import { unitPriceText } from '@/lib/eenheidsprijs'
 import Pluspunten from '@/components/collectie/Pluspunten'
 import { canOrder, type Offers } from '@/lib/offer-state'
 import Image from 'next/image'
@@ -178,7 +179,7 @@ export function ProductOffer({ sales, reminders }: { sales: boolean; shared: boo
     <div className="ma-offer">
       <div className="ma-offer-meta">
         <p className="product-unit">
-          {volume} · €{perMl} per ml{extras !== 'none' ? ' serum' : ''}
+          {volume} · {extras === 'none' ? unitPriceText(total, volume) : '€' + perMl + ' per ml serum'}
         </p>
         {!open && (
           <p className="ma-closed" role="status">

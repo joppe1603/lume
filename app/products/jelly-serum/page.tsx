@@ -1,3 +1,4 @@
+import { unitPriceSchema } from '@/lib/eenheidsprijs'
 import { dutchOfferPolicy } from '@/lib/offer-policy'
 import { JellyStore } from '@/components/jelly/Store'
 import { JELLY_PRICE, JELLY_URL, jellyOffer, readSelection, selectionPath, PRODUCTS } from '@/lib/jelly'
@@ -89,6 +90,7 @@ export default async function Product({ searchParams }: Props) {
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: 'Clamz', url: SITE_URL + '/voorwaarden' },
       ...dutchOfferPolicy,
+      ...(!mixed && unitPriceSchema(offer.total, offer.volume)),
     },
   }
   return (

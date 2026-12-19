@@ -1,3 +1,4 @@
+import { unitPriceText } from '@/lib/eenheidsprijs'
 import { storeDepartments, hasOffer } from '@/lib/collectie/store'
 import { liveCatalog } from '@/lib/live-catalog'
 import { productData } from '@/lib/collectie/productdata'
@@ -131,8 +132,12 @@ export function Categories({ home = false }: { home?: boolean }) {
 export function ProductCard({ item: p }: { item: Product }) {
   const live = installed[p.slug]
   const first = p.options.find((option) => !option.incomplete && Object.hasOwn(priceMap, option.id)) ?? p.options.find((option) => !option.incomplete)
-  const prices: Record<string, {price:number}> = priceMap
-  const amounts = p.options.map(x=>prices[x.id]?.price).filter(Boolean)
+  const prices: Record<string, { price: number; size: string }> = priceMap
+  const plans = p.options.filter(o => !o.incomplete).map(o => prices[o.id]).filter(Boolean)
+  const amounts = plans.map(o => o.price)
+  const lowest = Math.min(...amounts)
+  const comparable = new Set(plans.filter(o => o.price === lowest).map(o => unitPriceText(o.price, o.size)))
+  const perUnit = comparable.size === 1 ? Array.from(comparable)[0] : ''
   const detail = detailLabel(p)
   return (
     <Kaartbeeld
@@ -145,7 +150,9 @@ export function ProductCard({ item: p }: { item: Product }) {
       </div>
       <small>{first && priceMap[first.id as keyof typeof priceMap]?.size?.startsWith('5 ×') ? priceMap[first.id as keyof typeof priceMap].size : detail}</small>
       <span className="mc-card-info">
-        {amounts.length > 0 && <span>{new Set(amounts).size > 1 ? 'Vanaf ' : ''}€{Math.min(...amounts)}</span>}
+        {amounts.length > 0 && <span>{new Set(amounts).size > 1 ? 'Vanaf ' : ''}€{lowest}
+          {perUnit && <small style={{ display: 'block', fontWeight: 400, fontSize: '0.83em', margin: '2px 0 0' }}>{perUnit}</small>}
+        </span>}
         <span className="mc-look-inside">{p.options.length > 1 ? 'Kies uitvoering' : 'Bekijk product'}</span>
       </span>
     </Kaartbeeld>

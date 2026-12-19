@@ -1,5 +1,6 @@
 'use client'
 
+import { unitPriceText } from '@/lib/eenheidsprijs'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import ProductChoice from '@/components/collectie/ProductChoice'
@@ -56,6 +57,7 @@ export default function CreamVariants({ variants, initialId, intro, benefits, ch
             <span className="sr-only">{description}, </span>€{selected.price}
           </strong>
         </div>
+        <small>{unitPriceText(selected.price, selected.size)}</small>
         <p className="companion-lead">{intro} Bevat parfum.</p>
         <fieldset className="ma-cream" id="uitvoeringen">
           <legend>Kies je flacon</legend>

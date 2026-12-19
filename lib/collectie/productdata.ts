@@ -1,3 +1,4 @@
+import { unitPriceSchema } from '@/lib/eenheidsprijs'
 import { dutchOfferPolicy } from '@/lib/offer-policy'
 import { sellerSku, type LiveCatalog } from '@/lib/live-catalog'
 import { SITE_URL } from '@/lib/site-metadata'
@@ -59,6 +60,7 @@ export function productData(p: Product, sales: LiveCatalog, requested?: string) 
         itemCondition: 'https://schema.org/NewCondition',
         seller,
         ...dutchOfferPolicy,
+        ...unitPriceSchema(price, listing.size),
       },
     }
     return [{ id, product }]

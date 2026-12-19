@@ -1,5 +1,6 @@
 'use client'
 
+import { unitPriceText } from '@/lib/eenheidsprijs'
 import { Choice as ProductChoice, useOfferList } from './ProductChoice'
 import variantPhotos from '@/lib/collectie/keuzebeeld.json'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
@@ -106,6 +107,8 @@ export function VariantSelection({
   const selected = id || (offers.settled ? '' : initialId)
   const v = items.find((i) => i.id === selected) || first
   if (!v) return null
+  const option = offers.choices[v.id]
+  const perUnit = option && unitPriceText(option.price, option.size)
   const multiple = items.length > 1
   const swatches = group === 'make-up' && multiple && items.every((i) => i.swatch)
   const chosenPath = path + (multiple ? '?variant=' + encodeURIComponent(v.id) : '')
@@ -132,10 +135,10 @@ export function VariantSelection({
       <div className="mc-sheet">
         <div className="mc-meta">
           <Link href={sectionUrl}>{sectionName}</Link>
-          <span>{offers.choices[v.id]?.size || v.size}</span>
+          <span>{option?.size || v.size}{perUnit && ' · ' + perUnit}</span>
         </div>
         <div className="ma-title-row"><h1 id="product-heading">{name}</h1>
-          {offers.choices[v.id] && <strong>€{offers.choices[v.id].price}</strong>}
+          {option && <strong>€{option.price}</strong>}
         </div>
         <p className="mc-open">{summaries[path.split('/').pop() || ''] || introduction.split(/(?<=[.!?]) /)[0]}</p>
         <Pluspunten slug={path.split('/').pop() || ''} />

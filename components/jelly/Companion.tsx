@@ -1,3 +1,4 @@
+import { unitPriceText } from '@/lib/eenheidsprijs'
 import { ProductFaq } from '@/components/collectie/ProductDetails'
 import ProductChoice from '@/components/collectie/ProductChoice'
 import Pluspunten from '@/components/collectie/Pluspunten'
@@ -258,6 +259,7 @@ export default async function CompanionPage({ id, searchParams }: { id: Companio
                   <h1 id="companion-title">{product.name}<span>{description}</span></h1>
                   <strong>€{price}</strong>
                 </div>
+                <small>{unitPriceText(price, description)}</small>
                 <p className="companion-lead">{copy.intro} Bevat parfum.</p>
                 <ProductChoice variant={id === 'milk' ? 'gentle-cleansing-milk' : classic} />
                 <Pluspunten slug={copy.slug} />

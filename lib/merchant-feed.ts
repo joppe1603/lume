@@ -1,3 +1,4 @@
+import { packageMeasure } from '@/lib/eenheidsprijs'
 import { jellyOffer, selectionPath, type JellyPack, type JellyExtras } from './jelly'
 import { canOrder, type Offers } from './offer-state'
 import { SITE_URL } from './site-metadata'
@@ -34,6 +35,12 @@ function copy(key: 'title' | 'description', value: string) {
     name +
     '>'
   )
+}
+function unitFields(size: string) {
+  const m = packageMeasure(size)
+  if (!m) return ''
+  return field('unit_pricing_measure', m.amount + ' ' + m.unit) +
+    field('unit_pricing_base_measure', m.base + ' ' + m.unit)
 }
 function optionField(name: string, value: string) {
   return '<g:variant_option>' + field('name', name) + field('value', value) + '</g:variant_option>'
@@ -129,7 +136,7 @@ export function merchantFeed(sales: boolean, offers: Offers, catalog: LiveCatalo
         [image],
         total,
         'Gezichtsverzorging > Serums',
-        grouping,
+        grouping + (mixed ? '' : unitFields(volume)),
       ),
     ]
   })
@@ -158,7 +165,7 @@ export function merchantFeed(sales: boolean, offers: Offers, catalog: LiveCatalo
             packPhotos(product, opt),
             price,
             category,
-            attributes(product, opt, size) + multipack,
+            attributes(product, opt, size) + multipack + unitFields(size),
           ),
         )
       }
