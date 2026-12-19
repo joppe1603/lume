@@ -336,11 +336,11 @@
     "tip": "Wil je je avond afsluiten met olie, verdeel die dan als laatste laag over je crème."
   },
   "oogpatches-cafeine-vitamine-c": {
-    "question": "Hoe zie je of oogpatches cafeïne én vitamine C bevatten?",
-    "answer": "Op deze hydrogelpatches staat cafeïne als Caffeine vermeld. De vorm van vitamine C vind je onder de naam Sodium Ascorbyl Phosphate.",
+    "question": "Welke vorm van vitamine C zit in deze oogpatches?",
+    "answer": "De formule bevat natriumascorbylfosfaat. Deze vorm van vitamine C staat op het etiket als Sodium Ascorbyl Phosphate. Cafeïne staat er als Caffeine.",
     "alternative": "hydrogel-oogpatches",
-    "difference": "De hydrogel oogpatches met niacinamide passen als je juist dat ingrediënt onder je ogen wilt gebruiken.",
-    "tip": "Lees de inwerktijd op het zakje voordat je de patches aanbrengt."
+    "difference": "De andere hydrogelpatches combineren niacinamide met hyaluronzuur.",
+    "tip": "Open het zakje pas als je de huid onder je ogen hebt gereinigd."
   },
   "oogcreme-peptiden": {
     "question": "Zit er hetzelfde peptide in de oogcrème en het peptidenserum?",
@@ -350,25 +350,25 @@
     "tip": "De oogcrème herken je aan het formaat van 15 ml en het gezichtsserum aan de 30 ml op het etiket."
   },
   "lipmasker-hyaluronzuur": {
-    "question": "Wanneer gebruik je een lipmasker als je ook lippenstift draagt?",
-    "answer": "Gebruik het hydrogelmasker met hyaluronzuur op schone lippen, vóór je lipkleur. Haal het masker weg na de tijd die op het zakje staat.",
+    "question": "Kan ik na het lipmasker lippenstift aanbrengen?",
+    "answer": "Ja. Gebruik het masker op schone, droge lippen en geef het serum daarna even de tijd om in te trekken.",
     "alternative": "matte-lippenstift",
-    "difference": "Wil je vooral kleur, dan kun je bij de matte lippenstift kiezen tussen Dusty Rose en Terracotta Nude.",
-    "tip": "Wacht met je lippenstift tot je lippen niet meer nat aanvoelen."
+    "difference": "Voor een matte kleur na je lipverzorging kun je kiezen uit Dusty Rose en Terracotta Nude.",
+    "tip": "Breng je lipkleur aan zodra je lippen niet meer nat aanvoelen."
   },
   "hydrogel-oogpatches": {
-    "question": "Welke oogpatches bevatten niacinamide en hyaluronzuur?",
-    "answer": "Deze hydrogel oogpatches combineren niacinamide met natriumhyaluronaat, een vorm van hyaluronzuur. Het zakje bevat een paar voor onder je ogen.",
+    "question": "Hoe herken ik hyaluronzuur op de ingrediëntenlijst?",
+    "answer": "Op deze oogpatches staat Sodium Hyaluronate. Dat is natriumhyaluronaat, een vorm van hyaluronzuur. Niacinamide vind je onder zijn eigen naam.",
     "alternative": "oogpatches-cafeine-vitamine-c",
-    "difference": "Kies de oogpatches met cafeïne en vitamine C als je juist die twee ingrediënten zoekt.",
-    "tip": "Stel een timer in op de inwerktijd die je op het zakje leest."
+    "difference": "Liever cafeïne in je oogverzorging? Kies dan de patches met cafeïne en vitamine C.",
+    "tip": "Zet een timer op 15 minuten zodra beide patches goed zitten."
   },
   "frisse-oogpatches": {
-    "question": "Hoe gebruik je verfrissende oogpatches onder je ogen?",
-    "answer": "Leg onder elk oog één van de twee verfrissende hydrogelpatches en laat de patches zitten zolang het zakje aangeeft.",
+    "question": "Welke kant van de oogpatch hoort bij mijn neus?",
+    "answer": "Leg het smalle uiteinde bij je binnenste ooghoek. Het brede deel volgt de ronding onder je oog naar buiten.",
     "alternative": "zachte-oogcreme",
-    "difference": "Met de zachte oogcrème bepaal je zelf hoeveel je per oog aanbrengt.",
-    "tip": "Gebruik de patches vóór je oogmake-up, zodat je ze kunt weghalen zonder je make-up te raken."
+    "difference": "Wil je liever zelf doseren? Van de zachte oogcrème kun je een klein beetje per oog aanbrengen.",
+    "tip": "Leg de patches op je huid voordat je oogmake-up aanbrengt."
   },
   "oogserum-retinol-alternatief": {
     "question": "Waarin verschilt het oogserum met retinolalternatief van het gezichtsserum?",

@@ -850,5 +850,41 @@
   "price": 39,
   "size": "30 ml",
   "extra": "biphasic-make-up-remover"
+ },
+ "pigment-perfecting-serum-2": {
+  "name": "Teintserum",
+  "price": 42,
+  "size": "30 ml",
+  "extra": "moisturising-day-cream-2"
+ },
+ "peptide-ageless-am-pm-cream-o7VB3": {
+  "name": "Peptidencrème voor dag en nacht",
+  "price": 36,
+  "size": "50 ml",
+  "extra": "gentle-cleansing-milk"
+ },
+ "Anti-Fatigue-eye-patches-7-pcs-2AuDU-BTCtq": {
+  "name": "Verfrissende oogpatches",
+  "price": 39,
+  "size": "7 paar",
+  "extra": "bioactive-prebiotics-jelly-serum"
+ },
+ "anti-age-hydrogel-eye-patches-7-pcs": {
+  "name": "Hydrogel oogpatches",
+  "price": 39,
+  "size": "7 paar",
+  "extra": "bioactive-prebiotics-jelly-serum"
+ },
+ "eye-patches-7-pcs-2AuDU": {
+  "name": "Oogpatches met cafeïne en vitamine C",
+  "price": 39,
+  "size": "7 paar",
+  "extra": "bioactive-prebiotics-jelly-serum"
+ },
+ "Hyaluronic-Hydrogel-Lip-Mask": {
+  "name": "Lipmasker met hyaluronzuur",
+  "price": 46,
+  "size": "7 maskers",
+  "extra": "gentle-cleansing-milk"
  }
 }

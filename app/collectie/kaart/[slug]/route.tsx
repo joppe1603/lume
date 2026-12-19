@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { bySlug, departments, previews } from '@/lib/collectie'
 import sharp from 'sharp'
+import { studioViews } from '@/lib/collectie/atelier'
 import { designFile } from '@/lib/collectie/beeld'
 import { detailLabel } from '@/lib/collectie/advies'
 
@@ -16,6 +17,9 @@ export async function GET(_request: Request, { params }: { params: { slug: strin
   const { slug } = await params
   const p = bySlug.get(slug)
   if (!p || !previews.includes(p)) return new Response(null, { status: 404 })
+  const printed = p.options.flatMap(o => o.incomplete ? [] : studioViews(designFile(p, o.id), p.name))[0]
+  if (printed && /^(frisse-oogpatches|hydrogel-oogpatches|oogpatches-cafeine-vitamine-c|lipmasker-hyaluronzuur)$/.test(slug))
+    return Response.redirect('https://mauyi.nl' + printed.src, 302)
   const [font, photo] = await Promise.all([
     readFile(path.join(process.cwd(), 'lib/og/instrument-serif.ttf')),
     sharp(path.join(process.cwd(), 'public', designFile(p)))

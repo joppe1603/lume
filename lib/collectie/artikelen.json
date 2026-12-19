@@ -927,16 +927,16 @@
   {
     "slug": "oogpatches-cafeine-vitamine-c",
     "name": "Oogpatches met cafeïne en vitamine C",
-    "intro": "Hydrogelpatches voor onder de ogen. Een losse stap voor een ochtend waarop je iets meer tijd hebt.",
+    "intro": "Leg de verkoelende patches met cafeïne en vitamine C onder je ogen voordat je make-up aanbrengt.",
     "group": "gezicht",
     "section": "Ogen en lippen",
     "photo": 31,
     "options": [
       {
         "id": "eye-patches-7-pcs-2AuDU",
-        "label": "7 g",
-        "size": "7 g",
-        "ingredients": ["Panthenol", "Cafeïne", "Melkzuur", "Glycerine"]
+        "label": "7 paar",
+        "size": "7 paar",
+        "ingredients": ["Cafeïne", "Natriumascorbylfosfaat", "Panthenol", "Glycerine"]
       }
     ],
     "links": ["reinigingsmelk", "lichte-dagcreme"],
@@ -963,16 +963,16 @@
   {
     "slug": "lipmasker-hyaluronzuur",
     "name": "Lipmasker met hyaluronzuur",
-    "intro": "Een hydrogelmasker voor de lippen. Kies het voor een apart verzorgingsmoment vóór je lipkleur.",
+    "intro": "Dit hydrogelmasker met hyaluronzuur en panthenol hydrateert droge lippen.",
     "group": "gezicht",
     "section": "Ogen en lippen",
     "photo": 9,
     "options": [
       {
         "id": "Hyaluronic-Hydrogel-Lip-Mask",
-        "label": "7 g",
-        "size": "7 g",
-        "ingredients": ["Natriumhyaluronaat", "Panthenol", "Melkzuur", "Glycerine"]
+        "label": "7 maskers",
+        "size": "7 maskers",
+        "ingredients": ["Natriumhyaluronaat", "Panthenol", "Glycerine", "Lychee-extract"]
       }
     ],
     "links": ["matte-lippenstift", "tweefasen-makeup-remover"],
@@ -981,16 +981,16 @@
   {
     "slug": "hydrogel-oogpatches",
     "name": "Hydrogel oogpatches",
-    "intro": "Oogverzorging in de vorm van twee patches, als alternatief voor een crème.",
+    "intro": "Deze parfumvrije oogpatches combineren niacinamide en hyaluronzuur voor de huid onder je ogen.",
     "group": "gezicht",
     "section": "Ogen en lippen",
     "photo": 31,
     "options": [
       {
         "id": "anti-age-hydrogel-eye-patches-7-pcs",
-        "label": "7 g",
-        "size": "7 g",
-        "ingredients": ["Niacinamide", "Natriumhyaluronaat", "Panthenol", "Melkzuur"]
+        "label": "7 paar",
+        "size": "7 paar",
+        "ingredients": ["Niacinamide", "Natriumhyaluronaat", "Aloë vera", "Panthenol"]
       }
     ],
     "links": ["reinigingsmelk", "dagcreme"],
@@ -999,16 +999,16 @@
   {
     "slug": "frisse-oogpatches",
     "name": "Verfrissende oogpatches",
-    "intro": "Een paar hydrogelpatches voor onder je ogen. Handig om los van je dagelijkse routine te gebruiken.",
+    "intro": "De koele hydrogel met rooibos en panthenol voelt fris aan onder je ogen.",
     "group": "gezicht",
     "section": "Ogen en lippen",
     "photo": 31,
     "options": [
       {
         "id": "Anti-Fatigue-eye-patches-7-pcs-2AuDU-BTCtq",
-        "label": "7 g",
-        "size": "7 g",
-        "ingredients": ["Natriumhyaluronaat", "Panthenol", "Glycerine"]
+        "label": "7 paar",
+        "size": "7 paar",
+        "ingredients": ["Rooibosblad", "Panthenol", "Glycerine"]
       }
     ],
     "links": ["reinigingsmelk", "lichte-dagcreme"],

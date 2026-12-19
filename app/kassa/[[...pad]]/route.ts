@@ -6,7 +6,7 @@ const publicBase = 'https://mauyi.nl/kassa'
 const shopCookie = /^(?:wp_woocommerce_session_[\w]+|woocommerce_[\w-]+|wc_cart_hash_[\w]+)$/
 const staticFile =
   /^(?:wp-includes|wp-content\/(?:plugins|themes|uploads))\/[\w./@+-]+\.(?:css|js|woff2?|ttf|svg|png|jpe?g|gif|webp|ico)$/i
-const publicCampaign = /^wp-content\/uploads\/mauyi-stories-19\/[a-z0-9-]+-[01]-[a-f0-9]{10}(?:-sm)?\.webp$/
+const publicCampaign = /^wp-content\/uploads\/mauyi-stories-19\/[a-z0-9-]+-[01]-[a-f0-9]{10}(?:-sm|-card)?\.webp$/
 const commercePath =
   /^(?:winkelmand|afrekenen|checkout|cart|start|order-pay|order-received|bestelling-betalen|bestelling-ontvangen)(?:\/[\w-]+)*\/?$/
 type Context = { params: { pad?: string[] } }
