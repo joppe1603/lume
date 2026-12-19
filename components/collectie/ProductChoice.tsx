@@ -54,20 +54,30 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   }, [variant])
   useEffect(() => {
     const button = mainBuy.current
-    if (!button || !window.IntersectionObserver) return
+    if (!button) return
     const footer = document.querySelector('footer')
-    let passed = false
-    let atFooter = false
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.target === button) passed = entry.boundingClientRect.bottom < 0
-        if (entry.target === footer) atFooter = entry.isIntersecting
-      }
-      setSticky(passed && !atFooter)
-    })
-    observer.observe(button)
-    if (footer) observer.observe(footer)
-    return () => observer.disconnect()
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const bounds = button.getBoundingClientRect()
+      const bottom = window.innerHeight
+      const above = bounds.bottom <= 58
+      const below = bounds.top >= bottom && window.innerWidth < 800
+      const atFooter = footer && footer.getBoundingClientRect().top < bottom
+      setSticky((above || below) && !atFooter && bounds.width > 0)
+    }
+    const queue = () => { if (!frame) frame = requestAnimationFrame(check) }
+    const observer = new ResizeObserver(queue)
+    observer.observe(document.body)
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    check()
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+    }
   }, [variant, prices])
   const p = choices[variant]
   if (!p || !visuals[variant]) return null
