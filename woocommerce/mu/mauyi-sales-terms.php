@@ -32,7 +32,7 @@ function ma_legal_current() {
     $terms=(string)file_get_contents($path);
     if(!hash_equals((string)($s['termsSha256']??''),hash('sha256',$terms)))return false;
     foreach (['returnAddress','location','owner','vat','phone','kvk','contact'] as $k) if (!str_contains($terms,$s[$k])) return false;
-    return str_contains($terms,'Modelformulier voor herroeping') && str_contains($terms,'iDEAL') && str_contains($terms,'Billink') && str_contains($terms,'in één keer') && str_contains($terms,'na ontvangst') && !str_contains($terms,'50% bij bestelling');
+    return str_contains($terms,'Modelformulier voor herroeping') && str_contains($terms,'iDEAL') && str_contains($terms,'Klarna') && str_contains($terms,'in één keer') && str_contains($terms,'na ontvangst') && !str_contains($terms,'50% bij bestelling');
 }
 function ma_shop_line(){
     $s=ma_legal_shop();
@@ -53,7 +53,7 @@ add_action('woocommerce_checkout_create_order', static function ($order) {
     $order->update_meta_data('_mauyi_sale_terms_hash',hash_file('sha256',ma_terms_path($version)));
     $line=mauyi_current_line();
     if ($line && !empty($line['awcdp_deposit']['enable'])) throw new Exception('Kies je serum opnieuw. Er is niets afgeschreven.');
-    if ($line) $order->update_meta_data('_mauyi_sale_plan','full');
+    if ($line || $order->get_meta('_ma_collection_ids')) $order->update_meta_data('_mauyi_sale_plan','full');
 }, 45);
 add_filter('pre_option_woocommerce_order_attribution_enabled',static fn()=>'no');
 add_filter('pre_option_woocommerce_feature_order_attribution_enabled',static fn()=>'no');
@@ -180,9 +180,10 @@ add_filter('woocommerce_get_order_item_totals',static function($rows,$order){
 
 function ma_invoice_purchase($order){
     return is_object($order) && method_exists($order,'get_payment_method')
-        && $order->get_payment_method()==='mollie_wc_gateway_billink' && $order->get_meta('_mauyi_sale_plan')==='full';
+        && in_array($order->get_payment_method(),['woocommerce_payments_klarna','mollie_wc_gateway_billink'],true) && $order->get_meta('_mauyi_sale_plan')==='full';
 }
 function ma_invoice_information($order){
+    if($order->get_payment_method()==='woocommerce_payments_klarna')return 'Je hebt voor Klarna gekozen. Volg de betaalinstructies en de termijn die Klarna je geeft.';
     return 'Je betaalt €'.number_format((float)$order->get_total(),2,',','.').' in één keer aan Billink. Na verzending krijg je de factuur van Billink. Betaal binnen 14 dagen volgens de factuur.';
 }
 add_action('woocommerce_email_before_order_table',static function($order,$admin,$plain=false,$email=null){

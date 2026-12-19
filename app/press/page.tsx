@@ -1,7 +1,5 @@
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Frame'
-import { collectionPreview } from '@/lib/collectie'
-import { jellySalesOpen } from '@/lib/jelly-service'
 import { merchant } from '@/lib/merchant'
 import { pageMetadata } from '@/lib/site-metadata'
 import '../waarom-mauyi/merk.css'
@@ -10,11 +8,10 @@ export const metadata = pageMetadata(
   '/press',
   'MAUYI | Perscontact, merkgegevens en beeldmateriaal',
   'Persinformatie voor redacties over MAUYI, de producten en de samenwerking met Selfnamed. Vraag merkbeeld, etiketvoorbeelden en gebruiksrechten aan.',
-  '/jelly/routine-set.webp',
+  '/collectie/sfeer.webp',
 )
 
-export default async function Page() {
-  const sales = await jellySalesOpen()
+export default function Page() {
   return (
     <Frame>
       <main className="brand-story brand-press">
@@ -32,8 +29,8 @@ export default async function Page() {
             <div>
               <p>
                 MAUYI is een Nederlands verzorgingsmerk van {merchant.trader}.
-                {collectionPreview &&
-                  ' De collectie omvat gidsen voor gezicht, haar, lichaam, make-up, cadeaus, geuren voor thuis en mini’s.'}{' '}
+                De collectie loopt van gezichtsverzorging, haarverzorging en make-up tot
+                lichaamsverzorging, huisgeuren en mini’s.
                 Selfnamed verzorgt de productie en verzending vanuit Letland.
               </p>
               <Link href="/waarom-mauyi" className="text-link">
@@ -45,27 +42,16 @@ export default async function Page() {
             <h2>Productnamen en inhoud</h2>
             <div>
               <p>
-                De drie producten met een etiketvoorbeeld van Selfnamed staan hieronder.
-                {sales
-                  ? ' De reinigingsmelk en dagcrème zijn alleen verkrijgbaar in combinatie met het serum.'
-                  : ' Bestellen is nog niet mogelijk.'}
+                Zoek je de naam van een tint, de inhoud van een verpakking of de prijs van een product?
+                Kies de uitvoering op de productpagina. Voor foto’s en bijschriften kun je ons de link meesturen.
               </p>
               <ul className="brand-index">
-                <li>
-                  <Link href="/products/reinigingsmelk">
-                    Reinigingsmelk <span>190 ml</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/products/jelly-serum">
-                    Jelly Serum <span>30 ml</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/products/dagcreme">
-                    Dagcrème <span>50 ml</span>
-                  </Link>
-                </li>
+                <li><Link href="/shop/gezicht">Gezicht <span>Reiniging, serums en crèmes</span></Link></li>
+                <li><Link href="/shop/haar">Haar <span>Van shampoo tot styling</span></Link></li>
+                <li><Link href="/shop/make-up">Make-up <span>Kleuren en texturen</span></Link></li>
+                <li><Link href="/shop/lichaam">Lichaam <span>Bad en verzorging</span></Link></li>
+                <li><Link href="/shop/huis">Thuis <span>Geuren en kaarsen</span></Link></li>
+                <li><Link href="/shop/minis">Mini’s <span>Kleine formaten</span></Link></li>
               </ul>
             </div>
           </section>

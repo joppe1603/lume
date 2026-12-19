@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { Frame } from '@/components/jelly/Store'
-import { JELLY_URL } from '@/lib/jelly'
 
 export const metadata: Metadata = {
   title: 'Pagina niet gevonden',
@@ -19,8 +18,8 @@ export default function NotFound() {
           antwoord op je vraag.
         </p>
         <div className="action-row">
-          <Link href={JELLY_URL} className="action">
-            Bekijk het Jelly Serum
+          <Link href="/shop" className="action">
+            Bekijk de collectie
           </Link>
           <Link href="/sitemap" className="text-link">
             Alle pagina’s

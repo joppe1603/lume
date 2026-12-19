@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Frame'
 import { Plus } from '@/components/mauyi/icons'
-import { jellySalesOpen } from '@/lib/jelly-service'
 import { merchant } from '@/lib/merchant'
 import { pageMetadata } from '@/lib/site-metadata'
 import { helpTopics } from './vragen'
@@ -14,9 +13,8 @@ export const metadata = pageMetadata(
   '/collectie/sfeer.webp',
 )
 
-export default async function FAQPage() {
-  const open = await jellySalesOpen()
-  const topics = helpTopics(open)
+export default function FAQPage() {
+  const topics = helpTopics()
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -55,7 +53,7 @@ export default async function FAQPage() {
               <section key={id} id={id} aria-labelledby={id + '-titel'}>
                 <h2 id={id + '-titel'}>{title}</h2>
                 {questions.map(({ q, a, href, label }, i) => (
-                  <details key={q} open={i === 0 && (index === 0 || (!open && id === 'bestellen'))}>
+                  <details key={q} open={i === 0 && index === 0}>
                     <summary>
                       {q}
                       <Plus size={19} />

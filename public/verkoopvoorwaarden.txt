@@ -1,7 +1,7 @@
-MAUYI · Clamz · 2026-12-15.3
+MAUYI · Clamz · 2026-12-19.1
 Verkoopvoorwaarden
 
-Versie van 15 december 2026 voor aankopen op mauyi.nl
+Versie van 19 december 2026 voor aankopen op mauyi.nl
 
 
 Bij wie koop je?
@@ -17,18 +17,18 @@ Deze voorwaarden gelden voor consumenten die bestellen via mauyi.nl. Je kunt de 
 
 Je bestelling
 
-Je kiest een aantal flacons en eventueel extra producten. Je kunt je selectie, bezorgadres en betaling controleren en wijzigen voordat je op ‘Bestellen en betalen’ klikt. Met die knop plaats je een bestelling met betalingsverplichting. We bevestigen de ontvangst per e-mail. De koop is gesloten zodra we de bestelling in de orderbevestiging aanvaarden. Een bewaarde keuze of proefbestelling is geen koop.
+Je kiest je producten, uitvoeringen en aantallen. Je kunt je selectie, bezorgadres en betaling controleren en wijzigen voordat je op ‘Bestellen en betalen’ klikt. Met die knop plaats je een bestelling met betalingsverplichting. We bevestigen de ontvangst per e-mail. De koop is gesloten zodra we de bestelling in de orderbevestiging aanvaarden. Een bewaarde keuze of proefbestelling is geen koop.
 
 Een product dat na het sluiten van de koop toch niet leverbaar is, melden wij direct. We leveren alleen een alternatief of spreken een nieuwe termijn af als je dat wilt. Bij beëindiging van de koop betalen we je onverwijld terug.
 
 
 Prijzen en betalen
 
-Alle prijzen zijn inclusief btw en standaardbezorging op één Nederlands adres. Eén Jelly Serum van 30 ml kost €52. Twee flacons kosten €94 en drie €132. Eén reinigingsmelk van 190 ml kost €26 extra en één dagcrème van 50 ml €36. Bij beide samen zie je €24 voor de melk en €34 voor de crème. Het totaal en alle artikelprijzen staan vóór betaling in de kassa.
+Alle prijzen zijn inclusief btw en standaardbezorging op één Nederlands adres. Op de productpagina zie je de prijs van de gekozen uitvoering of set. In de kassa zie je vóór betaling de artikelprijzen, eventuele korting en het totaalbedrag.
 
-Je betaalt het totaalbedrag in één keer. Je kunt direct betalen met iDEAL of achteraf via Billink. Vooruitbetalen is vrijwillig. Clamz rekent geen betaaltoeslag.
+Je betaalt het totaalbedrag in één keer. Je kunt direct betalen met iDEAL of achteraf via Klarna. Vooruitbetalen is vrijwillig. Clamz rekent geen betaaltoeslag.
 
-Billink beoordeelt of je achteraf kunt betalen. Na acceptatie krijg je bij verzending een factuur van Billink. Je betaalt het volledige bedrag binnen 14 dagen aan Billink. Houd de vervaldatum op de factuur aan. Bij te late betaling kunnen er kosten bijkomen. Zie de voorwaarden van Billink. Krijg je geen akkoord of is je pakket niet op tijd binnen? Neem contact op met Clamz. Je hoeft niet alsnog vooruit te betalen.
+Klarna beoordeelt of je achteraf kunt betalen. Je ziet vóór bevestiging welke opties en termijnen gelden. Volg de betaalinstructies van Klarna. Bij te late betaling kunnen er kosten bijkomen. Zie de voorwaarden van Klarna. Krijg je geen akkoord of is je pakket niet op tijd binnen? Neem contact op met Clamz. Je hoeft niet alsnog vooruit te betalen.
 
 
 Bezorging
@@ -91,6 +91,6 @@ Haal door wat niet van toepassing is.
 
 Online herroepen via https://mauyi.nl/herroepen
 Privacyverklaring op https://mauyi.nl/privacy
-Voorwaarden voor achteraf betalen op https://www.billink.nl/gebruikersvoorwaarden
-Privacy bij achteraf betalen op https://www.billink.nl/privacy-statement
+Voorwaarden voor achteraf betalen op https://www.klarna.com/nl/voorwaarden/
+Privacy bij achteraf betalen op https://www.klarna.com/nl/privacy/
 Retourinformatie op https://mauyi.nl/retourbeleid

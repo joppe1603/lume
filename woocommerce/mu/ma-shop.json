@@ -7,11 +7,11 @@
   "kvk": "42225744",
   "vat": "NL005599839B06",
   "returnAddress": "Augustijnenlaan 55, 2408 DV Alphen aan den Rijn",
-  "version": "2026-12-15.3",
+  "version": "2026-12-19.1",
   "contact": "hallo@mauyi.nl",
   "locationVerified": "2026-12-15",
   "street": "Augustijnenlaan 55",
   "postal": "2408 DV",
   "city": "Alphen aan den Rijn",
-  "termsSha256": "092fb0842decc92447f7259615a9e05febf16f03eb241772eee4f8254a51fbde"
+  "termsSha256": "137df17cfdf6182a86c9a2f91ec4c514f6e971246fee0af7135836d06c92175d"
 }

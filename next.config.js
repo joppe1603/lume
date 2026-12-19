@@ -52,13 +52,24 @@ const nextConfig = {
         'voor-hyperpigmentatie': 'pigmentvlekken-verminderen-serum',
         'voor-grote-porieen': 'porieen-verkleinen-tips',
         'voor-droge-huid': 'droge-huid-routine-verzorging',
+        'voor-rimpels': 'bakuchiol-vs-retinol',
+        'voor-ongelijke-huidtextuur': 'porieen-verkleinen-tips',
+        'voor-30-plus': 'skincare-routine-volgorde',
+        'voor-40-plus': 'collageen-stimuleren-huid',
+        'voor-50-plus': 'droge-huid-routine-verzorging',
+        'voor-combinatiehuid': 'niacinamide-serum-gids',
+        'voor-vette-huid': 'porieen-verkleinen-tips',
+        'voor-mannen': 'huidverzorging-routine-ochtend-avond',
+        'voor-dofheid': 'vitamine-c-serum-gids',
         'voor-zonschade': 'zonnebescherming-skincare-routine',
       }).map(([topic, slug]) => ({
         source: `/products/reset-serum/${topic}`, destination: `/journal/${slug}`, permanent: true,
       })),
-      ...['voor-rimpels', 'voor-ongelijke-huidtextuur', 'voor-30-plus', 'voor-40-plus', 'voor-50-plus',
-        'voor-combinatiehuid', 'voor-vette-huid', 'voor-mannen', 'voor-dofheid'].map(topic => ({
-        source: `/products/reset-serum/${topic}`, destination: '/products/reset-serum', permanent: true,
+      { source: '/products/reset-serum', destination: '/shop/gezicht/serums', permanent: true },
+      { source: '/packaging-mockup.html', destination: '/waarom-mauyi', permanent: true },
+      { source: '/instagram-ingredienten.html', destination: '/ingredients', permanent: true },
+      ...['cards', 'concerns', 'myths', 'story', 'timeline'].map((topic) => ({
+        source: '/instagram-' + topic + '.html', destination: '/journal', permanent: true,
       })),
       {
         source: '/journal/niacinamide-bijwerkingen-gevoelige-huid-rustig-gebruik',
@@ -82,7 +93,6 @@ const nextConfig = {
         '/journal/hyaluronzuur-serum-hoge-concentratie-gevoelige-huid': '/hyaluronzuur-serum',
         '/journal/hyaluronzuur-vette-huid-rustige-hydratatie': '/hyaluronzuur-serum/vette-huid',
       }).map(([source, destination]) => ({ source, destination, permanent: true })),
-      { source:'/launch',destination:'/products/jelly-serum#verkrijgbaar',permanent:true },
       {
         source: '/why-lume',
         destination: '/waarom-mauyi',

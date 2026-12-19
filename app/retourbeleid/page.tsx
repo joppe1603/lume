@@ -1,4 +1,3 @@
-import { jellySalesOpen } from '@/lib/jelly-service'
 import Link from 'next/link'
 import Editorial from '@/components/jelly/Editorial'
 import { pageMetadata } from '@/lib/site-metadata'
@@ -8,18 +7,13 @@ export const metadata = pageMetadata(
   '/retourbeleid',
   'Verzending en retourneren',
   'Waar MAUYI bezorgt en hoe je je aankoop kunt herroepen of een klacht meldt.',
-  '/jelly/flacon-en-doos.webp',
+  '/collectie/ritueel.webp',
 )
-export default async function ReturnPolicy() {
-  const sales = await jellySalesOpen()
+export default function ReturnPolicy() {
   return (
     <Editorial
       title="Verzending en retour"
-      intro={
-        sales
-          ? 'Je bestelt bij Clamz. Bezorging in Nederland zit in de prijs. Na ontvangst heb je 14 dagen bedenktijd.'
-          : 'Je kunt nog niet bestellen. De bezorginformatie hieronder geldt bij de start van de verkoop van Jelly Serum en de bijbehorende sets.'
-      }
+      intro="Je bestelt bij Clamz. Bezorging in Nederland zit in de prijs. Na ontvangst heb je 14 dagen bedenktijd."
       actions={
         <>
           <Link className="action" href="/herroepen">
@@ -36,7 +30,7 @@ export default async function ReturnPolicy() {
       next={{ href: '/community', label: 'Contact met Clamz' }}
     >
       <section id="bezorging">
-        <h2>{sales ? 'Bezorging in Nederland' : 'Bezorging bij de start van de serumverkoop'}</h2>
+        <h2>Bezorging in Nederland</h2>
         <p>
           {shippingText} Wij sturen je de verzendgegevens. Wij blijven verantwoordelijk voor je pakket totdat
           jij of de door jou aangewezen ontvanger het in handen heeft.

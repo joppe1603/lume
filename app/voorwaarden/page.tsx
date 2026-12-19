@@ -1,4 +1,3 @@
-import { jellySalesOpen } from '@/lib/jelly-service'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
@@ -10,21 +9,13 @@ export const metadata: Metadata = {
   description: 'Verkoopvoorwaarden voor de producten van MAUYI.',
   robots: { index: false, follow: true },
 }
-export default async function Terms() {
-  const sales = await jellySalesOpen()
+export default function Terms() {
   return (
     <Frame>
       <main className="legal-page">
         <header>
           <h1>Verkoopvoorwaarden</h1>
-          {!sales && (
-            <p>
-              <strong>Je kunt nog niet bestellen.</strong> De informatie over betalen en bezorgen geldt bij de
-              start van de verkoop van Jelly Serum en de bijbehorende sets. De overige collectie bestaat uit
-              voorbeelden en is geen aanbod.
-            </p>
-          )}
-          <p>Versie van 18 december 2026 voor aankopen op mauyi.nl</p>
+          <p>Versie van 19 december 2026 voor aankopen op mauyi.nl</p>
         </header>
         <div>
           <section>
@@ -41,7 +32,7 @@ export default async function Terms() {
           <section>
             <h2>Je bestelling</h2>
             <p>
-              Je kiest een aantal flacons en eventueel extra producten. Je kunt je selectie, bezorgadres en
+              Je kiest je producten, uitvoeringen en aantallen. Je kunt je selectie, bezorgadres en
               betaling controleren en wijzigen voordat je op ‘Bestellen en betalen’ klikt. Met die knop plaats
               je een bestelling met betalingsverplichting. We bevestigen de ontvangst per e-mail. De koop is
               gesloten zodra we de bestelling in de orderbevestiging aanvaarden. Een bewaarde keuze of
@@ -56,10 +47,9 @@ export default async function Terms() {
           <section>
             <h2>Prijzen en betalen</h2>
             <p>
-              Alle prijzen zijn inclusief btw en standaardbezorging op één Nederlands adres. Eén Jelly Serum
-              van 30 ml kost €39. Twee flacons kosten €70 en drie €99. Eén reinigingsmelk van 190 ml kost €32
-              extra en één dagcrème van 50 ml €36. Bij beide samen zie je €28 voor de melk en €32 voor de
-              crème. Het totaal en alle artikelprijzen staan vóór betaling in de kassa.
+              Alle prijzen zijn inclusief btw en standaardbezorging op één Nederlands adres.
+              Op de productpagina zie je de prijs van de gekozen uitvoering of set. In de kassa zie je
+              vóór betaling de artikelprijzen, eventuele korting en het totaalbedrag.
             </p>
             <p>
               Je betaalt het totaalbedrag in één keer. Je kunt direct betalen met iDEAL of achteraf via

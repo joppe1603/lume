@@ -1,4 +1,3 @@
-import { jellySalesOpen } from '@/lib/jelly-service'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
@@ -11,14 +10,13 @@ export const metadata: Metadata = {
     'Waarom Clamz gegevens verwerkt als je de winkel van MAUYI gebruikt en hoe je je rechten uitoefent.',
   robots: { index: false, follow: true },
 }
-export default async function Privacy() {
-  const sales = await jellySalesOpen()
+export default function Privacy() {
   return (
     <Frame>
       <main className="legal-page">
         <header>
           <h1>Privacy en cookies</h1>
-          <p>Versie van 18 december 2026 voor mauyi.nl</p>
+          <p>Versie van 19 december 2026 voor mauyi.nl</p>
         </header>
         <div>
           <section>
@@ -26,16 +24,9 @@ export default async function Privacy() {
             <Seller privacy />
           </section>
           <section>
-            <h2>{sales ? 'Als je bestelt' : 'Gegevens bij een toekomstige bestelling'}</h2>
-            {!sales && (
-              <p>
-                <strong>De kassa is gesloten.</strong> Je kunt nu geen bestelling plaatsen. Via de kassa
-                verzamelen we daarom geen nieuwe bestel- of betaalgegevens. Hieronder lees je hoe we bij de
-                start van de serumverkoop met deze gegevens willen omgaan.
-              </p>
-            )}
+            <h2>Als je bestelt</h2>
             <p>
-              {sales ? 'Je kunt zonder account bestellen.' : 'Bij de start kun je zonder account bestellen.'}{' '}
+              Je kunt zonder account bestellen.
               Wij gebruiken je naam, adres, e-mailadres, telefoonnummer, gekozen artikelen, ordernummer,
               bedragen, betaalstatus en verzendgegevens om de koop uit te voeren. Je factuuradres is ook je
               afleveradres. Zonder de benodigde aflever- en contactgegevens kunnen wij de bestelling niet

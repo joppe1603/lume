@@ -79,7 +79,7 @@ export function Unsubscribe() {
             <p>
               {reminder
                 ? 'Wil je deze herinnering van MAUYI stopzetten? Je ontvangt nog wel de berichten over je bestelling.'
-                : 'Wil je geen e-mail meer ontvangen zodra het Jelly Serum verkrijgbaar is?'}
+                : 'Wil je je afmelden voor dit bericht van MAUYI?'}
             </p>
             <button className="j-button" type="button" disabled={!token || busy} onClick={remove}>
               {busy ? 'Bezig met afmelden…' : 'Meld me af'}

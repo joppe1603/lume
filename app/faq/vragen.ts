@@ -1,5 +1,4 @@
 import { collectionPreview } from '@/lib/collectie'
-import { jellyOffer } from '@/lib/jelly'
 import { merchant, returnNotice, shippingText } from '@/lib/merchant'
 
 type Question = { q: string; a: string; href: string; label: string }
@@ -57,10 +56,7 @@ const ingredients: Question = {
   label: 'Vraag naar de ingrediënten',
 }
 
-export function helpTopics(sales: boolean): Topic[] {
-  const withMilk = jellyOffer('single', 'milk').total
-  const withCream = jellyOffer('single', 'cream').total
-  const together = jellyOffer('single', 'both').total
+export function helpTopics(): Topic[] {
   return [
     {
       id: 'producten',
@@ -73,47 +69,33 @@ export function helpTopics(sales: boolean): Topic[] {
       title: 'Bestellen en betalen',
       nav: 'Bestellen',
       questions: [
-        sales
-          ? {
-              q: 'Hoe kan ik betalen?',
-              a: 'Je kunt het hele bedrag direct met iDEAL betalen of achteraf via Klarna. Klarna beoordeelt je aanvraag en toont de betaaltermijn vóór bevestiging.',
-              href: '/voorwaarden',
-              label: 'Lees de betaalvoorwaarden',
-            }
-          : {
-              q: 'Kan ik al bestellen?',
-              a: 'De kassa is nog gesloten. Je kunt de collectie bekijken en je keuze bewaren. Je betaalt niets en er wordt niets verzonden.',
-              href: '/shop',
-              label: 'Bekijk de collectie',
-            },
+        {
+          q: 'Hoe kan ik betalen?',
+          a: 'Je kunt het hele bedrag direct met iDEAL betalen of achteraf via Klarna. Klarna beoordeelt je aanvraag en toont de betaaltermijn vóór bevestiging.',
+          href: '/voorwaarden',
+          label: 'Lees de betaalvoorwaarden',
+        },
         ...(collectionPreview
           ? [
               {
                 q: 'Waarom zie ik bij sommige producten geen prijs?',
-                a: 'Een productgids zonder prijs laat een ontwerp zien. Je kunt de varianten en het gebruik vergelijken. Dit product is nog niet te bestellen en de verpakking kan nog veranderen.',
+                a: 'Een gids helpt je producten, kleuren of combinaties te vergelijken. Bij producten die je kunt bestellen zie je de prijs van de gekozen uitvoering en een knop om die in je winkelmand te leggen.',
                 href: '/keuzehulp',
                 label: 'Vind een product',
               },
             ]
           : []),
         {
-          q: 'Kan ik de reinigingsmelk of dagcrème los kiezen?',
-          a:
-            'Beide zijn alleen onderdeel van een set. Met één Jelly Serum kost de set met reinigingsmelk €' +
-            withMilk +
-            ', die met dagcrème €' +
-            withCream +
-            '. Alle drie samen kosten €' +
-            together +
-            ', inclusief btw en standaardbezorging in Nederland.',
-          href: '/routine/ochtend#ochtendset',
-          label: 'Stel je set samen',
+          q: 'Kan ik de reinigingsmelk en de dagcrème ook los kopen?',
+          a: 'Ja. Je kiest zelf welke producten je in je winkelmand legt. Op de productpagina zie je wat één verpakking kost en welke andere uitvoeringen er zijn.',
+          href: '/shop/gezicht#uitvoeringen-blok',
+          label: 'Bekijk gezichtsverzorging per verpakking',
         },
         {
-          q: 'Waar vind ik mijn bewaarde set terug?',
-          a: 'Open de homepage in dezelfde browser op hetzelfde apparaat. Je keuze voor het serum en eventuele extra’s blijft daar 30 dagen staan, tenzij je die eerder verwijdert of je browsergegevens wist. Bewaren verplicht je nergens toe.',
-          href: '/',
-          label: 'Ga naar de homepage',
+          q: 'Hoe kies ik tussen een mini en een groot formaat?',
+          a: 'Kies een mini als je weinig ruimte hebt of de textuur eerst wilt leren kennen. Gebruik je het product vaak? Vergelijk de inhoud en de prijs per 10 ml om te zien wat voor jou voordeliger is.',
+          href: '/shop/minis',
+          label: 'Vergelijk de formaten',
         },
       ],
     },
@@ -123,7 +105,7 @@ export function helpTopics(sales: boolean): Topic[] {
       nav: 'Bezorging',
       questions: [
         {
-          q: sales ? 'Wanneer komt mijn pakket?' : 'Hoe werkt bezorgen zodra ik kan bestellen?',
+          q: 'Wanneer komt mijn pakket?',
           a: 'Standaardbezorging is inbegrepen. ' + shippingText,
           href: '/retourbeleid#bezorging',
           label: 'Lees over bezorging',

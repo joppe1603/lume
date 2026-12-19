@@ -1,3 +1,9 @@
-import ResetArchive from '@/components/jelly/ResetArchive'
-export const metadata={title:'Reset Serum · Eerder productconcept',description:'Informatie over het oorspronkelijke Reset Serum en de nieuwe MAUYI Jelly Serum-pilot.',alternates:{canonical:'https://mauyi.nl/launch'}}
-export default ResetArchive
+import { permanentRedirect } from 'next/navigation'
+
+// Send a real Location header even when Next would prerender a redirect as HTML.
+export const dynamic = 'force-dynamic'
+
+// Gebruik een schone bestemming zonder oude e-mailadressen of campagnetokens.
+export default function Launch() {
+  permanentRedirect('/shop')
+}

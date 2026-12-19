@@ -43,9 +43,9 @@ export default function UnsubscribeContent() {
 
   return (
     <main className="j-page">
-      <h1>{state === 'done' ? 'Afmelding verwerkt' : 'Afmelden voor Reset Serum'}</h1>
+      <h1>{state === 'done' ? 'Afmelding verwerkt' : 'Afmelden voor e-mail'}</h1>
       {state === 'done' ? (
-        <p role="status">Je afmelding voor Reset Serum is verwerkt.</p>
+        <p role="status">We hebben je afmelding voor deze e-mails verwerkt.</p>
       ) : (
         <>
           <p>Vul het e-mailadres van je aanmelding in.</p>

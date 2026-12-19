@@ -1,8 +1,9 @@
-import { redirect } from 'next/navigation'
-import { JELLY_URL } from '@/lib/jelly'
+import { permanentRedirect } from 'next/navigation'
 
-// The former signup confirmation must never suggest that a purchase went through.
-// Discard old email and campaign parameters.
+// Send a real Location header even when Next would prerender a redirect as HTML.
+export const dynamic = 'force-dynamic'
+
+// Gebruik een schone bestemming zonder oude e-mailadressen of campagnetokens.
 export default function ThanksPage() {
-  redirect(JELLY_URL)
+  permanentRedirect('/shop')
 }
