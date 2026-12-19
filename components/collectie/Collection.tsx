@@ -1,3 +1,5 @@
+import { PHASE_PRODUCTION_BUILD } from 'next/constants'
+import { unstable_noStore as noStore } from 'next/cache'
 import { shelves, selectionFor, formatComparison, type Selection } from '@/lib/collectie/themas'
 import benefits from '@/lib/collectie/pluspunten.json'
 import Vergelijk, { type ComparisonOption } from './Vergelijk'
@@ -470,6 +472,10 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
   const shelf = selectionFor(p)
   const formats = formatComparison(p)
   const { initialId, schema } = productData(p, await liveCatalog(), requested)
+  // Never bake a missing Woo offer into the first public response after a deploy.
+  // Leave this path for request-time rendering. Only a verified Woo snapshot
+  // can supply its price and availability. Guides without offers stay static.
+  if (!schema && hasOffer(p) && process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD) noStore()
   const mainPhoto = designFile(p, initialId)
   return (
     <Page>
