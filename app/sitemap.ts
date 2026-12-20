@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...Array.from(new Set([...paths, ...catalogPaths, '/journal', '/sitemap'])).map((path) => ({
       url: new URL(path, SITE_URL).href,
-      ...(updated.has(path) && { lastModified: '2026-12-19' }),
+      ...(updated.has(path) && { lastModified: path === '/journal' ? '2026-12-20' : '2026-12-19' }),
     })),
     ...articles.map((post) => ({
       url: `${SITE_URL}/journal/${encodeURIComponent(post.slug)}`,

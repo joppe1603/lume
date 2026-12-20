@@ -991,7 +991,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Witte pompflacon en pipetflesje naast elkaar op travertijn',
     excerpt:
       'Je kunt de producten over de dag verdelen. Gebruik bijvoorbeeld niacinamide in de ochtend en retinol in de avond. Lees eerst de aanwijzingen van beide producten.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -1053,6 +1053,13 @@ const POSTS: JournalPost[] = [
       {
         type: 'faq',
         content: [
+          {
+            id: 'vraag-niacinamide-of-retinol',
+            q: 'Retinol of niacinamide, wat kies je bij een ongelijkmatige huidtint?',
+            a: 'Wil je je routine eenvoudig houden? Kijk dan eerst of er al niacinamide in je crème zit. Voor sommige formules met niacinamide is een effect op donkere vlekjes onderzocht. Retinol kan ook helpen bij een ongelijkmatige teint, maar kan je huid uitdrogen en irriteren. Bouw het gebruik ’s avonds rustig op en gebruik overdag zonbescherming. Gebruik geen retinol tijdens de zwangerschap.',
+            link: ['Bekijk de ingrediënten van de gelcrème met niacinamide', '/products/gelcreme-niacinamide#ingredienten'],
+            source: ['Cleveland Clinic over niacinamide en donkere vlekjes', 'https://health.clevelandclinic.org/niacinamide'],
+          },
           {
             id: 'vraag-niacinamide-moment',
             q: 'Kan ik ’s ochtends niacinamide en ’s avonds retinol gebruiken?',
@@ -1915,7 +1922,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Wang, neus en lippen in zijaanzicht',
     excerpt:
       'Een vlak vlekje na een puistje kan geleidelijk vervagen. Bij een putje of een verdikking is ook het huidoppervlak veranderd. Bespreek nieuwe littekens met je huisarts, zeker als je nog puistjes krijgt.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -1985,10 +1992,10 @@ const POSTS: JournalPost[] = [
           },
           {
             id: 'vraag-restacne',
-            q: 'Wat wordt bedoeld met restacne?',
-            a: 'Mensen gebruiken die term voor wat zichtbaar blijft na puistjes. Kijk in daglicht of je vooral een kleurverschil ziet of ook een putje of verdikking. Een vlak plekje kan geleidelijk vervagen. Bij een verandering van de huidstructuur kun je met je huisarts bespreken welke hulp passend is.',
+            q: 'Wat is restacne en waarom blijft er een rode vlek na een puistje?',
+            a: 'Het puistje kan al weg zijn terwijl je nog een vlak roze, rood of bruin plekje ziet. Mensen noemen dit ook wel restacne. Zo’n verkleuring kan langzaam vervagen. Kijk in daglicht of je ook een putje of verdikking ziet. Blijft de plek je zorgen geven, verandert die of komen er littekens bij? Laat je huisarts meekijken.',
             link: ['Lees over vlakke plekjes na een puistje', '/journal/pigmentvlekken-verminderen-serum'],
-            source: ['American Academy of Dermatology over acnelittekens', 'https://www.aad.org/public/diseases/acne/derm-treat/scars'],
+            source: ['American Academy of Dermatology over acnelittekens', 'https://www.aad.org/public/diseases/acne/derm-treat/scars/symptoms'],
           },
           {
             id: 'vraag-littekens-verdwijnen',

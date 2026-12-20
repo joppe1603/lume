@@ -365,6 +365,12 @@
   margin-top: 15px;
   border-top: 1px solid var(--mc-rule);
 }
+.mc-focus #ingredienten {
+  scroll-margin-top: clamp(182px, 23svh, 225px);
+}
+.mc-focus #ingredienten > summary:focus-visible {
+  outline-offset: -2px;
+}
 .mc-focus .mc-questions details > summary {
   min-height: 56px;
   padding-block: 17px;

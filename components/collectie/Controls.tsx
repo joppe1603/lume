@@ -96,6 +96,19 @@ export function VariantSelection({
     'variant',
     items.map((i) => i.id),
   )
+  useEffect(() => {
+    function showIngredients() {
+      if (window.location.hash !== '#ingredienten') return
+      const section = document.getElementById('ingredienten')
+      if (!(section instanceof HTMLDetailsElement)) return
+      section.open = true
+      section.scrollIntoView({ block: 'start', behavior: 'instant' })
+      section.querySelector('summary')?.focus({ preventScroll: true })
+    }
+    showIngredients()
+    window.addEventListener('hashchange', showIngredients)
+    return () => window.removeEventListener('hashchange', showIngredients)
+  }, [path])
   const offers = useOfferList()
   const canBuy = (key: string) => !!offers.choices[key] && offers.prices[key] === offers.choices[key].price
   const first = items.find((item) => canBuy(item.id)) ?? items.find((item) => offers.choices[item.id]) ?? items[0]
@@ -190,7 +203,7 @@ export function VariantSelection({
           )}
           <div className="mc-questions">
             {v.ingredients.length > 0 && (
-              <details>
+              <details id="ingredienten">
                 <summary>
                   {group === 'huis' ? 'Geurstoffen' : 'Welke ingrediënten zitten erin?'}
                   <Plus size={18} />
