@@ -16,7 +16,7 @@ hooks.deregister()
 const productsIndex = products.map((p) => productSearchPage(p))
 const pages = [
   ...routines.map((r) => ({ label: r.title, path: '/routine/' + r.slug })),
-  { label: 'De complete routine · €110', path: '/products/jelly-serum?extra=both' },
+  { label: 'Verzorgingsduo’s voor gezicht, haar en lichaam', path: '/routine/duos' },
   ...productsIndex,
 ]
 const search = (q) => searchPages(pages, searchTerms(q))
@@ -53,7 +53,7 @@ test('All product names and individual variants resolve to the right product and
     const options = p.options.filter((o) => !o.incomplete)
     if (options.length < 2) continue
     for (const option of options) {
-      const expected = p.slug === 'dagcreme' ? '#uitvoeringen' : '?variant=' + encodeURIComponent(option.id)
+      const expected = '?variant=' + encodeURIComponent(option.id)
       assert.equal(search(p.name + ' ' + option.label)[0]?.path, path + expected, option.label)
     }
   }

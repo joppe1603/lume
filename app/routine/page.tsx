@@ -47,6 +47,7 @@ export default function Page() {
           <a href="#haar">Haar</a>
           <a href="#producten">Lichaam</a>
           <a href="#make-up">Make-up</a>
+          <Link href="/routine/duos">Bekijk duo’s</Link>
         </nav>
       }
       next={{ href: '/keuzehulp', label: 'Vind een product dat bij je past' }}

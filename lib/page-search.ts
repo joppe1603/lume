@@ -12,6 +12,14 @@ export type SearchResult = SearchPage & { variant?: string }
 
 const topics: Record<string, string> = {
   '/shop': 'producten assortiment winkel',
+  '/shop/gezicht/zonder-parfum': 'parfumvrij parfumvrije creme zonder parfum gezichtscreme dagcreme nachtcreme vergelijken',
+  '/shop/gezicht/niacinamide': 'niacinamide kopen serums serum gelcreme creme oogpatches vergelijken',
+  '/shop/gezicht/retinol-alternatieven': 'retinol alternatief alternatieven bakuchiol bidens pilosa vergelijken',
+  '/shop/gezicht/peptiden': 'peptide peptiden serum dagcreme oogcreme vergelijken',
+  '/shop/haar/krullen': 'krullenproducten krullen shampoo verzorging krullenmist conditioner vergelijken',
+  '/shop/haar/keratine': 'keratine producten haar shampoo masker conditioner leavein vergelijken',
+  '/shop/make-up/teint': 'teint basis foundation concealer cc stick makeup vergelijken',
+  '/shop/lichaam/bad-en-douche': 'bad badzout bruisballen bruisbal douchegel vergelijken',
   '/shop/gezicht/serums': 'serum gezichtsserum hyaluronzuur vitamine c peptiden niacinamide vergelijken',
   '/shop/gezicht/gezichtscremes': 'dagcreme gezichtscreme nachtcreme zonder parfum vergelijken',
   '/shop/gezicht/reiniging': 'reiniger gezicht make up verwijderen cleanser reinigen reinigingsolie',
@@ -48,6 +56,7 @@ const topics: Record<string, string> = {
   '/products/geurkaars-sojawas': 'geurkaars kaars geurkaarsen sojakaars',
   '/products/olie-naar-melk': 'reinigingsolie cleanser cleansing oil',
   '/products/bruisbal': 'badbruisbal bath bomb badbom',
+  '/routine/duos': 'duo duos combinaties samen set verzorging haar gezicht lichaam 2 stappen kopen',
   '/routine/ochtend': 'ochtendroutine volgorde combineren reinigen serum dagcreme',
   '/routine/krullen': 'krullen haar wassen shampoo volgorde verzorgen',
   '/routine/toilettas': 'mini reis vakantie meenemen',

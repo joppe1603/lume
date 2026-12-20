@@ -285,7 +285,7 @@
   "name": "Mini Glow Serum",
   "price": 25,
   "size": "5 × 2 ml",
-  "extra": "collagen-boost-serum"
+  "extra": "moisturising-day-cream-2"
  },
  "hand-body-wash-ginger-smoky-cardamom-3": {
   "name": "Hand- en douchegel · Gember en kardemom · amberkleurige fles",
@@ -333,7 +333,7 @@
   "name": "Glow Serum",
   "price": 38,
   "size": "30 ml",
-  "extra": "cleansing-foam"
+  "extra": "moisturising-day-cream-2"
  },
  "double-hydration-boost-gel": {
   "name": "Hyalurongel",
@@ -351,13 +351,13 @@
   "name": "Serum met niacinamide en exosomen",
   "price": 38,
   "size": "30 ml",
-  "extra": "gentle-cleansing-milk"
+  "extra": "light-moisturising-day-cream"
  },
  "retinol-alternative-serum": {
   "name": "Serum met retinolalternatief",
   "price": 38,
   "size": "30 ml",
-  "extra": "gentle-cleansing-milk"
+  "extra": "sensitive-skin-moisturiser"
  },
  "targeted-dark-spot-care-with-kojic-acid": {
   "name": "Plaatselijke verzorging met kojinezuur",
@@ -375,7 +375,7 @@
   "name": "Vitamine C-serum",
   "price": 38,
   "size": "30 ml",
-  "extra": "gentle-cleansing-milk"
+  "extra": "moisturising-day-cream-2"
  },
  "ceramide-hydrating-night-cream": {
   "name": "Nachtcrème met ceramiden",
@@ -399,7 +399,7 @@
   "name": "Gezichtscrème met hyaluronzuur",
   "price": 38,
   "size": "50 ml",
-  "extra": "2-in-1-hair-body-wash-for-men"
+  "extra": "3-in-1-eye-cream-for-men"
  },
  "sensitive-skin-moisturiser": {
   "name": "Gezichtscrème zonder parfum",
@@ -411,7 +411,7 @@
   "name": "Gezichtsgel met zink",
   "price": 37,
   "size": "50 ml",
-  "extra": "2-in-1-hair-body-wash-for-men"
+  "extra": "gentle-cleansing-milk"
  },
  "collagen-anti-age-night-cream": {
   "name": "Nachtverzorging voor de rijpere huid",
@@ -591,13 +591,13 @@
   "name": "Dagverzorging voor de rijpere huid · zwarte verpakking",
   "price": 38,
   "size": "50 ml",
-  "extra": "gentle-cleansing-milk"
+  "extra": "collagen-anti-age-night-cream"
  },
  "anti-age-day-cream-2": {
   "name": "Dagverzorging voor de rijpere huid · witte verpakking",
   "price": 38,
   "size": "50 ml",
-  "extra": "gentle-cleansing-milk"
+  "extra": "collagen-anti-age-night-cream"
  },
  "brightening-eye-cream": {
   "name": "Glow oogcrème",
@@ -609,37 +609,37 @@
   "name": "Mini nachtcrème met ceramiden",
   "price": 25,
   "size": "5 × 2 ml",
-  "extra": "ceramide-hydrating-night-cream"
+  "extra": "gentle-cleansing-milk"
  },
  "hydrating-serum-2": {
   "name": "Hydraterend serum · Zwarte verpakking",
   "price": 39,
   "size": "30 ml",
-  "extra": "gentle-cleansing-milk"
+  "extra": "moisturising-day-cream-2"
  },
  "hydrating-serum": {
   "name": "Hydraterend serum · Witte verpakking",
   "price": 39,
   "size": "30 ml",
-  "extra": "gentle-cleansing-milk"
+  "extra": "moisturising-day-cream-2"
  },
  "of-keratin-hair-mask-170ml-y2qbL": {
   "name": "Mini keratinemasker",
   "price": 25,
   "size": "5 × 5 ml",
-  "extra": "keratin-hair-mask-170ml"
+  "extra": "keratin-volume-boost-shampoo"
  },
  "of-keratin-volume-boost-conditioner-rmp8Q": {
   "name": "Mini keratineconditioner",
   "price": 25,
   "size": "5 × 5 ml",
-  "extra": "keratin-volume-boost-conditioner"
+  "extra": "of-keratin-volume-boost-shampoo-BG5y6"
  },
  "of-keratin-volume-boost-shampoo-BG5y6": {
   "name": "Mini keratineshampoo",
   "price": 25,
   "size": "5 × 5 ml",
-  "extra": "keratin-volume-boost-shampoo"
+  "extra": "of-keratin-volume-boost-conditioner-rmp8Q"
  },
  "light-moisturising-day-cream": {
   "name": "Lichte dagcrème",
@@ -669,7 +669,7 @@
   "name": "Mini peptidenserum",
   "price": 25,
   "size": "5 × 2 ml",
-  "extra": "peptide-serum"
+  "extra": null
  },
  "of-pigment-perfecting-serum-2-P16Tu": {
   "name": "Mini teintserum",
@@ -681,13 +681,13 @@
   "name": "Mini olie-naar-melk reiniger",
   "price": 25,
   "size": "5 × 2 ml",
-  "extra": "sensitive-skin-oil-to-milk-cleanser"
+  "extra": "sensitive-skin-moisturiser"
  },
  "of-vitamin-c-serum-vg10y": {
   "name": "Mini vitamine C-serum",
   "price": 25,
   "size": "5 × 2 ml",
-  "extra": "vitamin-c-serum"
+  "extra": "moisturising-day-cream-2"
  },
  "0-3-spicule-pdrn-centella-asiatica-serum": {
   "name": "Centella PDRN Serum",

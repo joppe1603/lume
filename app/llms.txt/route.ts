@@ -40,6 +40,7 @@ export function GET() {
     '',
     '- [De collectie](' + SITE_URL + '/shop)',
     ...(collectionPreview ? ['- [Kies op gebruik, formaat, tint of geur](' + SITE_URL + '/keuzehulp)'] : []),
+    ...(collectionPreview ? ['- [Verzorgingsduo’s met prijzen per product](' + SITE_URL + '/routine/duos)'] : []),
     '- [Alle productgidsen en artikelen](' + SITE_URL + '/sitemap)',
     '',
     ...guideLinks.map((block) => block + '\n'),

@@ -32,6 +32,122 @@ const formats = [
   { shelf: 'conditioners', regular: 'keratine-haarmasker', mini: 'mini-keratine-masker', label: 'Haarmasker' },
 ]
 
+const additions: Shelf[] = [
+  {
+    group: 'gezicht', slug: 'zonder-parfum', label: 'Zonder parfum',
+    title: 'Gezichtscrème zonder parfum voor dag en nacht',
+    heading: 'Gezichtscrèmes zonder parfum',
+    intro: 'Van een lichte dagcrème met aloë vera tot een rijke crème met sheaboter. Vergelijk drie parfumvrije crèmes van 50 ml op textuur, ingrediënten en prijs.',
+    compare: 'Lichte dagcrème of rijke crème?',
+    choices: ['gezichtscreme-zonder-parfum', 'rijke-creme-zonder-parfum', 'nachtcreme-zonder-parfum'],
+    questions: [
+      ['Welke crème voelt rijker aan op een droge huid?', 'De rijke crème combineert sheaboter en cacaoboter met arganolie en olijfolie. Liever een lichtere laag onder je zonnebrand? Bekijk de dagcrème met aloë vera en jojobaolie.'],
+      ['Wat zit er in de nachtcrème?', 'De nachtcrème bevat onder meer mangoboter, jojobaolie en rode algen. Je kunt haar als laatste stap over je serum verdelen, ook op je hals en decolleté.'],
+      ['Ruikt een parfumvrije crème nergens naar?', 'De grondstoffen kunnen van zichzelf een geur hebben. Vermijd je een bepaalde stof? Vergelijk de volledige ingrediëntenlijst op de verpakking met de naam van die stof.'],
+    ],
+    links: [['/journal/droge-huid-routine-verzorging', 'Een korte routine voor een droge huid'], ['/ingredients#geur', 'Parfum op een etiket herkennen'], ['/shop/gezicht/niacinamide', 'Een serum zonder parfum erbij kiezen']],
+  },
+  {
+    group: 'gezicht', slug: 'niacinamide', label: 'Niacinamide',
+    title: 'Niacinamide kopen als serum, gelcrème of oogpatches',
+    heading: 'Verzorging met niacinamide',
+    intro: 'Wil je je eigen dagcrème houden? Kies een los niacinamideserum. Vergelijk het met een lichte gelcrème en met patches voor onder de ogen.',
+    compare: 'Niacinamide als serum of crème?',
+    choices: ['niacinamide-exosomen-serum', 'gelcreme-niacinamide', 'hydrogel-oogpatches'],
+    questions: [
+      ['Hoe gebruik ik niacinamide met mijn eigen dagcrème?', 'Verdeel het serum na het reinigen en vóór je vertrouwde crème. Wil je één laag minder? De gelcrème bevat zelf niacinamide en neemt de plaats van een crème in.'],
+      ['Welke van deze producten zijn parfumvrij?', 'Het niacinamideserum en de hydrogel-oogpatches zijn parfumvrij. De gelcrème heeft een bloemige geur. Controleer bij een specifieke gevoeligheid altijd het volledige etiket.'],
+      ['Wat als mijn crème al niacinamide bevat?', 'Zoek naar Niacinamide in de ingrediëntenlijst. Komt die naam al voor en bevalt je crème, dan hoef je voor dit ingrediënt geen apart serum toe te voegen.'],
+    ],
+    links: [['/journal/niacinamide-serum-gids', 'Wat zegt het percentage op een serum?'], ['/journal/retinol-niacinamide-samen-gebruiken#vraag-niacinamide-moment', 'Niacinamide en retinol verdelen over de dag'], ['/shop/gezicht/zonder-parfum', 'Gezichtscrèmes zonder parfum']],
+  },
+  {
+    group: 'gezicht', slug: 'retinol-alternatieven', label: 'Alternatieven voor retinol',
+    title: 'Alternatieven voor retinol met bakuchiol of Bidens pilosa',
+    heading: 'Alternatieven voor retinol',
+    intro: 'Zoek je bakuchiol? Dat vind je hier in het olieserum. Het gewone serum, de crème en het oogserum bevatten extract van Bidens pilosa.',
+    compare: 'Bakuchiol in olie of Bidens pilosa in serum?',
+    choices: ['olieserum-retinol-alternatief', 'retinol-alternatief-serum', 'retinol-alternatief-creme', 'oogserum-retinol-alternatief'],
+    questions: [
+      ['Welk serum bevat bakuchiol?', 'Het olieserum bevat bakuchiol en rozenbottelolie. Verdeel het als laatste stap van je avondverzorging. Op de ingrediëntenlijst staat de naam Bakuchiol.'],
+      ['Kan ik het serum overslaan als ik de crème kies?', 'Ja. Zowel het serum als de crème met Bidens pilosa bevat dit plantenextract. Kies het serum als je al een fijne crème hebt. De crème kun je ’s ochtends en ’s avonds gebruiken.'],
+      ['Hoeveel procent retinol zit er in deze producten?', 'Deze vier producten bevatten geen retinol. Bakuchiol en Bidens pilosa zijn andere ingrediënten. Je kunt de hoeveelheid daarvan niet omrekenen naar een percentage retinol.'],
+    ],
+    links: [['/journal/bakuchiol-vs-retinol', 'Wat is onderzocht bij bakuchiol?'], ['/journal/wat-is-bakuchiol', 'Bakuchiol herkennen op je etiket'], ['/shop/gezicht/gezichtsolie', 'Gezichtsoliën vergelijken']],
+  },
+  {
+    group: 'gezicht', slug: 'peptiden', label: 'Peptiden',
+    title: 'Peptidenserum, dag- en nachtcrème of oogcrème kiezen',
+    heading: 'Gezichtsverzorging met peptiden',
+    intro: 'Vergelijk een serum met hexapeptide-11, een crème voor dag en nacht en een oogcrème. Van de eerste twee kun je ook vijf zakjes van 2 ml kiezen.',
+    compare: 'Peptiden in een serum of in je crème?',
+    choices: ['peptidenserum', 'peptidencreme', 'oogcreme-peptiden'],
+    questions: [
+      ['Wanneer kies ik het peptidenserum?', 'Kies het serum als je al een dagcrème gebruikt die goed bevalt. Het flesje van 30 ml bevat onder meer hexapeptide-11 en aardbeizaadolie. Gebruik het vóór je crème.'],
+      ['Kan ik met één crème de ochtend en avond afdekken?', 'De peptidencrème van 50 ml is bedoeld voor beide momenten. De oogcrème van 15 ml is voor de huid langs de oogcontour.'],
+      ['Hoeveel zit er in de kleine verpakking?', 'Zowel bij het serum als bij de gezichtscrème koop je vijf afzonderlijke zakjes van 2 ml. Dat is samen 10 ml per verpakking. In de vergelijking zie je de prijs per 100 ml.'],
+    ],
+    links: [['/shop/gezicht/serums#vergelijk-mini-peptidenserum', 'Prijzen van de twee serumformaten'], ['/shop/gezicht/gezichtscremes#vergelijk-mini-peptidencreme', 'Prijzen van de twee crèmeformaten'], ['/shop/gezicht/oogverzorging', 'Andere oogcrèmes vergelijken']],
+  },
+  {
+    group: 'haar', slug: 'krullen', label: 'Voor krullen',
+    title: 'Krullenproducten voor je wasdag en de dagen ertussen',
+    heading: 'Verzorging voor krullen',
+    intro: 'Was je haar met krullenshampoo, kies hoe je de 3-in-1 gebruikt of fris droge krullen op met een mist. Je kunt elke stap los kiezen.',
+    compare: 'Uitspoelen of laten zitten?',
+    choices: ['krullenverzorging-3-in-1', 'krullenmist', 'krullenshampoo'],
+    questions: [
+      ['Kan de 3-in-1 als conditioner én als leave-in?', 'Ja. Gebruik na je shampoo een beetje door de lengtes en spoel uit als conditioner. Kies je voor styling, verdeel dan een kleine hoeveelheid door schoon, vochtig haar en laat die zitten.'],
+      ['Wat gebruik ik als mijn punten droog aanvoelen?', 'De 3-in-1 heeft ook een maskertoepassing. Verdeel wat meer over lengtes en punten, laat minstens tien minuten intrekken en spoel goed uit.'],
+      ['Moet ik mijn krullen eerst wassen voor de mist?', 'Je kunt de mist ook tussen wasdagen op droge of vochtige krullen aanbrengen. Begin met een kleine hoeveelheid op de plekken die je opnieuw in model wilt brengen.'],
+    ],
+    links: [['/routine/krullen', 'Je wasdag stap voor stap'], ['/shop/haar/styling', 'Mist, gel en spray vergelijken'], ['/shop/haar/conditioners', 'Alle conditioners en maskers']],
+  },
+  {
+    group: 'haar', slug: 'keratine', label: 'Met keratine',
+    title: 'Keratineshampoo, conditioner, haarmasker en leave-in',
+    heading: 'Haarproducten met keratine',
+    intro: 'Een conditioner voor onder de douche of een mist die in je haar blijft? Vergelijk de vier stappen met keratine en de kleinere verpakkingen voor op reis.',
+    compare: 'Conditioner of leave-in mist?',
+    choices: ['keratine-conditioner', 'keratine-leave-in', 'keratine-shampoo', 'keratine-haarmasker'],
+    questions: [
+      ['Welke stap spoel ik uit?', 'Spoel de shampoo uit. De conditioner verdeel je door lengtes en punten en spoel je na één tot twee minuten uit. Ook het haarmasker spoel je uit. De leave-in mist blijft in vochtig haar.'],
+      ['Heb ik naast de conditioner een masker nodig?', 'Je kunt per wasbeurt kiezen. De conditioner kost weinig tijd. Wil je extra aandacht besteden aan droge punten, gebruik dan op die wasdag het masker volgens de aanwijzingen op de verpakking.'],
+      ['Wat neem ik mee op reis?', 'Van de shampoo, conditioner en het masker zijn er verpakkingen met vijf zakjes van 5 ml. Dat is 25 ml in totaal per product. Bekijk in de vergelijking de prijs per 100 ml.'],
+    ],
+    links: [['/routine/keratine', 'De volgorde op een wasdag'], ['/shop/haar/shampoo#vergelijk-mini-keratine-shampoo', 'Keratineshampoo in twee formaten'], ['/shop/haar/conditioners', 'Andere verzorging voor de punten']],
+  },
+  {
+    group: 'make-up', slug: 'teint', label: 'Foundation, concealer en CC',
+    title: 'Foundation, concealer of CC-stick voor je teint',
+    heading: 'Foundation, concealer of CC-stick?',
+    intro: 'Kies een vloeibare basis, dek plaatselijk met concealer of werk je teint onderweg bij met een stick. Vergelijk de tinten per product.',
+    compare: 'Vloeibare foundation of een stick?',
+    choices: ['foundation-peptiden', 'cc-stick-ceramiden', 'concealer'],
+    questions: [
+      ['Heb ik foundation nodig onder concealer?', 'Je kunt concealer ook los gebruiken. Stip een beetje aan waar je dekking wilt en vervaag de rand. Voor een basis over je hele gezicht kun je met een dunne laag foundation beginnen.'],
+      ['Is hetzelfde kleurnummer bij elk product gelijk?', 'Kijk naar de hele kleurnaam. Nummer 05 is bij de foundation Fair Neutral en bij de concealer Light Cool. Vergelijk de ondertoon bij daglicht met de overgang van je kaak naar je hals.'],
+      ['Welke basis kan ik zonder kwast aanbrengen?', 'De CC-stick kun je met je vingers verdelen. Begin met weinig en bouw de dekking plaatselijk op. De stick bevat onder meer ceramiden en cacaoboter.'],
+    ],
+    links: [['/routine/tint-kiezen', 'Vergelijk tinten op ondertoon'], ['/products/tweefasen-makeup-remover', 'Make-up aan het einde van de dag verwijderen'], ['/shop/gezicht/reiniging', 'Gezichtsreiniging vergelijken']],
+  },
+  {
+    group: 'lichaam', slug: 'bad-en-douche', label: 'Bad en douche',
+    title: 'Badzout, bruisballen en douchegel op geur kiezen',
+    heading: 'Voor in bad en onder de douche',
+    intro: 'Zin in eucalyptus en munt of liever lavendel? Kies een bruisbal voor één bad, doseer zelf met badzout of vergelijk de douchegels.',
+    compare: 'Badzout of een bruisbal?',
+    choices: ['badzout', 'bruisbal', 'hand-en-bodywash', 'haar-en-bodywash', 'gezicht-lichaam-reiniger'],
+    questions: [
+      ['Wat kan ik voor meerdere baden gebruiken?', 'De pot met 500 g badzout kun je per bad doseren. Eén bruisbal van 125 g is bedoeld voor één bad. Bij de bruisbal kun je bijvoorbeeld kiezen voor neroli en sinaasappel of bergamot en den.'],
+      ['Welke douchegel kan mee naar de sportschool?', 'De haar- en douchegel met vetiver en amber kun je ook als shampoo gebruiken. Wil je liever je gezicht en lichaam met één product wassen? Kies dan de gezichts- en lichaamsreiniger van 390 ml.'],
+      ['Welke geur past bij een cadeau?', 'Voor iemand die van een warme, houtachtige geur houdt, is er badzout met sandelhout en patchoeli. Voor een frisse geur kun je een bruisbal met eucalyptus en munt kiezen.'],
+    ],
+    links: [['/routine/bad', 'Een bad voorbereiden'], ['/routine/geur', 'Kies op geurfamilie'], ['/shop/lichaam/bodycreme-en-olie', 'Lichaamsverzorging voor na het douchen']],
+  },
+]
+export const collectionDecember = additions.map(s => '/shop/' + s.group + '/' + s.slug)
+
 const editorial: Shelf[] = [
   {
     group: 'gezicht', slug: 'serums', label: 'Serums',
@@ -205,9 +321,9 @@ const editorial: Shelf[] = [
   },
 ]
 
-export const shelves = editorial.flatMap((s) => {
+export const shelves = [...editorial, ...additions].flatMap((s) => {
   const parent = departments.find(g => g.slug === s.group)
-  const pairs = formats.filter(f => f.shelf === s.slug && s.choices.includes(f.regular))
+  const pairs = formats.filter(f => (f.shelf === s.slug || ['peptiden', 'keratine'].includes(s.slug)) && s.choices.includes(f.regular))
   const items = productLinks([...s.choices, ...pairs.map(f => f.mini)]).filter(hasOffer)
   const sizes = pairs.filter(f => [f.mini, f.regular].every(slug => items.some(item => item.slug === slug)))
   return parent && collectionPreview && items.length >= 2

@@ -1,5 +1,8 @@
 import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { unstable_noStore as noStore } from 'next/cache'
+import { pairs, pairFor } from '@/lib/collectie/duos'
+import { DuoCard } from './DuoCard'
+import duoStyle from './Duo.module.css'
 import { shelves, selectionFor, formatComparison, type Selection } from '@/lib/collectie/themas'
 import benefits from '@/lib/collectie/pluspunten.json'
 import Vergelijk, { type ComparisonOption } from './Vergelijk'
@@ -298,7 +301,8 @@ export function AllCollections() {
           })),
         },
       }} />
-      <ThemaLinks items={shelves.filter(s => ['serums','gezichtscremes','reiniging','shampoo','conditioners','bodycreme-en-olie'].includes(s.slug))} name="Kies een productsoort" />
+      <ThemaLinks items={shelves.filter(s => ['serums','gezichtscremes','reiniging','shampoo','conditioners','bodycreme-en-olie','zonder-parfum','teint','krullen'].includes(s.slug))} name="Kies een productsoort" />
+      {collectionPreview && <Link href="/routine/duos" className={'text-link ' + shelfStyle.formatLink} prefetch={false}>Twee stappen combineren? Bekijk de duo’s</Link>}
       <h2 className="sr-only">Alle producten</h2>
       <Filter
         rows={all.map((p) => ({
@@ -391,7 +395,12 @@ function CatalogueSchema({ path, name, description, list }: {
 
 export async function SelectionPage({ page }: { page: Selection }) {
   const g = page.parent
-  const rows = optionsFor(page, await liveCatalog())
+  const stock = await liveCatalog()
+  const rows = optionsFor(page, stock)
+  const routine = pairs.find(d => d.compare === page.path ||
+    (d.slug === 'hyaluronzuur' && page.slug === 'toners') ||
+    (d.slug === 'avond' && page.slug === 'gezichtscremes'))
+  const duo = routine && pairFor(routine, stock)
   const originalPair = page.items.slice(0, 2).every((p, index) =>
     p.options.some(o => o.id === rows[index]?.key),
   )
@@ -407,6 +416,7 @@ export async function SelectionPage({ page }: { page: Selection }) {
       <section aria-label={page.heading} className="mc-grid">
         {page.items.map((p, index) => <ProductCard key={p.slug} item={p} leading={index < 2} />)}
       </section>
+      {duo && <div className={duoStyle.solo}><DuoCard duo={duo} compact /></div>}
       <section className={shelfStyle.faq} aria-labelledby="vragen">
         <h2 id="vragen">Hulp bij je keuze</h2>
         <div>

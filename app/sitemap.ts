@@ -1,5 +1,5 @@
 import { catalogueSections } from '@/lib/collectie/advies'
-import { shelves } from '@/lib/collectie/themas'
+import { shelves, collectionDecember } from '@/lib/collectie/themas'
 import type { MetadataRoute } from 'next'
 import { directorySections, publishedArticleLinks } from '@/lib/site-directory'
 import { SITE_URL } from '@/lib/site-metadata'
@@ -23,10 +23,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...paths.filter(p => p.startsWith('/alternatives/') || p.startsWith('/hyaluronzuur-serum/')),
     '/faq', '/press', '/philosophy', '/retourbeleid', '/waarom-mauyi', '/routine/ochtend', '/routine/serum-of-olie',
   ])
+  const revised = new Set(['/shop/gezicht/toners', '/shop/gezicht/gezichtscremes', '/shop/lichaam/bodycreme-en-olie', '/routine/duos', '/routine', '/shop', '/journal', '/sitemap', ...collectionDecember, '/shop/gezicht', '/shop/haar', '/shop/make-up', '/shop/lichaam'])
   return [
     ...Array.from(new Set([...paths, ...catalogPaths, '/journal', '/sitemap'])).map((path) => ({
       url: new URL(path, SITE_URL).href,
-      ...(updated.has(path) && { lastModified: path === '/journal' ? '2026-12-20' : '2026-12-19' }),
+      ...((updated.has(path) || revised.has(path)) && { lastModified: revised.has(path) ? '2026-12-20' : '2026-12-19' }),
     })),
     ...articles.map((post) => ({
       url: `${SITE_URL}/journal/${encodeURIComponent(post.slug)}`,

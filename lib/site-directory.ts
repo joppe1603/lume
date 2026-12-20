@@ -24,6 +24,7 @@ export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
     title: 'Gebruik en ingrediënten',
     pages: [
       { path: '/routine', label: 'Routines voor huid, haar en make-up' },
+      ...(collectionPreview ? [{ path: '/routine/duos', label: 'Verzorgingsduo’s voor gezicht, haar en lichaam' }] : []),
       { path: '/ingredients', label: 'Ingrediënten en je etiket lezen' },
       { path: '/science', label: 'Formules en texturen vergelijken' },
       { path: '/alternatives', label: 'Een serum kiezen' },
