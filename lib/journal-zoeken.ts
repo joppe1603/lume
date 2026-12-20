@@ -142,6 +142,10 @@ function answerIntent(value: string, terms: string[]) {
   if ((has('rode') || has('bruine')) && has('acne')) return 'restacne'
   if (has('huidbarriere') && has('lijntjes')) return 'barriere-serum'
   if (has('retinol') && has('bijwerkingen')) return 'retinol-jeuk'
+  if (has('retinol') && has('niacinamide')) {
+    const compare = /\b(?:of|or|vs|kiezen|kies|verschil|huidtint|compare|versus)\b/i.test(value)
+    return sequence || !compare ? 'niacinamide-moment' : 'niacinamide-of-retinol'
+  }
   if (has('huidbarriere') && has('versterken')) return 'barriere-versterken'
   if (has('huid') && has('herstellen') && !has('litteken')) return 'barriere-herstel'
   if (has('retinol') && terms.length === 1) return 'retinol-werking'
