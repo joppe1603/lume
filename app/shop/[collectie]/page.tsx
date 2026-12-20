@@ -23,7 +23,7 @@ const categories: Record<string, [string, string]> = {
   'make-up': ['Make-up voor teint, ogen en lippen', 'Vergelijk de tinten van foundation, concealer, CC-stick en matte lippenstift. Bekijk bij elke kleur de ondertoon, verpakking en prijs.'],
   sets: ['Cadeaugids voor huid, haar en bad', 'Bekijk welke losse producten bij elkaar passen en in welke volgorde je ze gebruikt. De combinaties zijn productgidsen en zijn nog niet als set te bestellen.'],
   huis: ['Geurkaarsen van sojawas voor thuis', 'Welke geur past in je kamer? Vergelijk mos, veldbloemen, lavendel en heide en bekijk de vier geurkaarsen in glas met een katoenen lont.'],
-  minis: ['Huid- en haarverzorging in reisformaat', 'Mini’s voor je toilettas, van vitamine C-serum tot keratineshampoo. Vergelijk vijf losse sachets per verpakking met de flacon voor thuis.'],
+  minis: ['Reisformaat of grote verpakking? Vergelijk de mini’s', 'Van vitamine C-serum tot keratineshampoo. Vergelijk bij elke mini de prijs en de totale inhoud van vijf zakjes met de grote verpakking.'],
 }
 
 export async function generateMetadata(props: Params) {

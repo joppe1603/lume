@@ -244,25 +244,33 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
   const [query, search] = useState('')
   const [limit, more] = useState(12)
   const terms = searchTerms(query)
-  useEffect(() => more(12), [type, query, sort])
+  // A budget applies to the actual card shown, including an exact search variant.
+  const ranges = [25, 30, 35, 40].filter((max, i, all) =>
+    rows.some(r => r.cardPrice && r.cardPrice > (all[i-1] ?? 0) && r.cardPrice <= max) &&
+    rows.some(r => r.cardPrice && r.cardPrice > max)
+  ).map(String)
+  const [cap, setCap] = useSelection('tot', ranges)
+  useEffect(() => more(12), [type, query, sort, cap])
   const priced = rows.some((row) => row.cardPrice !== undefined)
   const cards = Children.toArray(children)
-  const indices = cards.map((_, i) => i)
-  if (sort) indices.sort((a,b) => {
-    const left = rows[a].cardPrice, right = rows[b].cardPrice
+  const matches = rows.flatMap((row, i) => {
+    if (type && row.section !== type) return []
+    const result = terms.length ? findPage(row, terms) : row
+    if (!result) return []
+    const custom = result.path !== row.path && result.photo?.startsWith('/ontwerpen/')
+    const exact = custom ? row.options?.find(o => row.path + '?variant=' + encodeURIComponent(o.id) === result.path) : undefined
+    const offer = exact && Object.hasOwn(priceMap, exact.id) ? priceMap[exact.id as keyof typeof priceMap] : undefined
+    const amount = custom ? offer?.price : row.cardPrice
+    if (cap && (!amount || amount > Number(cap))) return []
+    return [{ card: cards[i], row, result, exact, offer, amount }]
+  })
+  if (sort) matches.sort(({ amount: left }, { amount: right }) => {
     if (!left || !right) return Number(!left) - Number(!right)
     return sort === 'low' ? left - right : right - left
   })
-  const filtered = indices.flatMap<ReactNode>((i) => {
-    const card = cards[i]
-    const row = rows[i]
-    if (!row || (type && row.section !== type)) return []
-    const result = terms.length ? findPage(row, terms) : row
-    if (!result) return []
+  const filtered = matches.flatMap<ReactNode>(({ card, row, result, exact, offer }) => {
     // A precise colour, scent or size goes straight to the matching package.
     if (result.path !== row.path && result.photo?.startsWith('/ontwerpen/')) {
-      const exact = row.options?.find(o => row.path + '?variant=' + encodeURIComponent(o.id) === result.path)
-      const offer = exact && Object.hasOwn(priceMap, exact.id) ? priceMap[exact.id as keyof typeof priceMap] : undefined
       const variant = exact?.label ?? ''
       const photo = result.photo
       return [
@@ -323,24 +331,30 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
       {rows.length > 4 && (
         <div className="ma-sort"><p className="mc-count" role="status">
           {filtered.length} {priced ? (filtered.length === 1 ? 'product' : 'producten') : (filtered.length === 1 ? 'gids' : 'gidsen')}
-          {(query || type || sort) && (
+          {(query || type || sort || cap) && (
             <button
               type="button"
               onClick={() => {
                 select('')
                 search('')
                 sortBy('')
+                setCap('')
               }}
             >
               Wis filters
             </button>
           )}
         </p>
-        {priced && <select value={sort} aria-label="Sorteer producten" onChange={event => sortBy(event.target.value)}>
+        {priced && <div className="ma-prices">
+        {ranges.length > 0 && <select value={cap} aria-label="Maximale prijs per product" onChange={event => setCap(event.target.value)}>
+          <option value="">Alle prijzen</option>
+          {ranges.map(value => <option key={value} value={value}>Max. €{value}</option>)}
+        </select>}
+        <select value={sort} aria-label="Sorteer producten" onChange={event => sortBy(event.target.value)}>
           <option value="">Aanbevolen</option>
           <option value="low">Prijs laag naar hoog</option>
           <option value="high">Prijs hoog naar laag</option>
-        </select>}</div>
+        </select></div>}</div>
       )}
       {filtered.length ? (
         <>
@@ -357,7 +371,7 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
           )}
         </>
       ) : (
-        <p>Probeer een andere naam of verwijder je filters.</p>
+        <p>{cap ? <>Geen match binnen je budget. <button className="text-link" type="button" onClick={() => setCap('')}>Bekijk alle prijzen</button></> : 'Probeer een andere naam of verwijder je filters.'}</p>
       )}
     </>
   )

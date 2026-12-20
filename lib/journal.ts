@@ -438,6 +438,13 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over de huidbarrière', 'https://health.clevelandclinic.org/skin-barrier'],
           },
           {
+            id: 'vraag-ceramiden',
+            q: 'Wat doen ceramiden voor de huidbarrière?',
+            a: 'Ceramiden zijn vetten in het buitenste laagje van je huid. Ze helpen daar om vocht vast te houden. Op een crème kun je namen als Ceramide NP of Ceramide AP tegenkomen. Bekijk de hele ingrediëntenlijst als je ook parfum wilt vermijden.',
+            link: ['Lees het etiket van de nachtcrème met ceramiden', '/products/ceramiden-nachtcreme#ingredienten'],
+            source: ['Cleveland Clinic over ceramiden in de huid', 'https://health.clevelandclinic.org/ceramides'],
+          },
+          {
             id: 'vraag-barriere-douche',
             q: 'Hoe voorkom ik een trekkende huid na het douchen?',
             a: 'Douche vijf tot tien minuten met lauw water. Gebruik een milde, parfumvrije wasemulsie waar je die nodig hebt en dep je huid droog. Smeer meteen daarna een crème op de nog iets vochtige huid.',
@@ -805,6 +812,12 @@ const POSTS: JournalPost[] = [
             source: ['American Academy of Dermatology over een droge huid', 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin'],
           },
           {
+            id: 'vraag-gel-of-serum',
+            q: 'Wat is het verschil tussen hyaluronzuur in een gel en in een serum?',
+            a: 'De naam zegt vooral iets over de textuur. In de hyalurongel van MAUYI vind je naast natriumhyaluronaat ook aloë vera en witte thee. Het hydraterende serum is vloeibaarder en bevat onder meer betaïne en jojobaolie. Beide flacons bevatten 30 ml. Kies één textuur die prettig aanvoelt onder je eigen crème.',
+            link: ['Leg de hyalurongel en het serum naast elkaar', '/shop/gezicht/serums#vergelijk-hyaluronzuur'],
+          },
+          {
             id: 'vraag-hyaluron-kiezen',
             q: 'Hoe kies ik een serum met hyaluronzuur?',
             a: 'Kijk eerst naar de stap erna. Onder een volle crème kun je een dun serum prettig vinden. Draag je foundation, probeer dan hoe de lagen over elkaar vallen. Vergelijk bij twee passende formules het parfum, de inhoud en de prijs per ml.',
@@ -1103,7 +1116,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Zonlicht valt schuin over een wang en de neusbrug',
     excerpt:
       'De huid kan na een ontsteking donkerder blijven. Let op de kleur én op het oppervlak van de plek. Bij twijfel kan je huisarts meekijken.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -1117,6 +1130,10 @@ const POSTS: JournalPost[] = [
       {
         url: 'https://www.thuisarts.nl/plekje-op-huid/ik-wil-mijn-huid-zelf-controleren-op-vlekjes-en-plekjes',
         label: 'Thuisarts over het controleren van vlekjes en plekjes',
+      },
+      {
+        url: 'https://www.thuisarts.nl/plekje-op-huid/ik-heb-plekje-op-mijn-huid-en-wil-weten-wat-is',
+        label: 'Thuisarts over een nieuw of veranderend plekje',
       },
     ],
     body: [
@@ -1175,6 +1192,13 @@ const POSTS: JournalPost[] = [
             a: 'Vitamine C kan bij sommige oppervlakkige, donkere verkleuringen helpen om de kleur geleidelijk te laten vervagen. Het resultaat hangt af van de oorzaak en de formule. Bescherm de huid tegen de zon en laat een nieuwe of veranderende plek beoordelen door je huisarts.',
             link: ['Hoe vaak past vitamine C in een routine?', '/journal/vitamine-c-serum-gids#vraag-vitamine-c-hoe-vaak'],
             source: ['American Academy of Dermatology over pigmentvlekken', 'https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots'],
+          },
+          {
+            id: 'vraag-niacinamide-pigment',
+            q: 'Wat doet niacinamide bij pigmentvlekken?',
+            a: 'In onderzoek met bepaalde formules met 5% niacinamide werden sommige donkere vlekjes lichter. Dat resultaat kun je niet voorspellen op basis van de ingrediëntnaam op een flacon. Laat een nieuwe of veranderende plek beoordelen door je huisarts.',
+            link: ['Wat vertelt het etiket over niacinamide?', '/journal/niacinamide-serum-gids#vraag-niacinamide-werking'],
+            source: ['Cleveland Clinic over niacinamide en donkere vlekjes', 'https://health.clevelandclinic.org/niacinamide'],
           },
           {
             id: 'vraag-retinol-pigment',
@@ -1641,7 +1665,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Bruin pipetflesje tussen plooien van een beige doek',
     excerpt:
       'Pak eerst de crème die je al goed verdraagt. Staat er Niacinamide tussen de ingrediënten? Dan gebruik je deze vorm van vitamine B3 misschien al langer dan je denkt.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -1699,6 +1723,13 @@ const POSTS: JournalPost[] = [
             q: 'Heb ik een serum nodig als er al niacinamide in mijn crème zit?',
             a: 'Als je crème prettig aanvoelt en je tevreden bent met je routine, kun je het daarbij laten. Kijk eerst of je hetzelfde ingrediënt ook in je toner of andere producten tegenkomt. Zo weet je wat je al gebruikt voordat je een nieuw serum probeert.',
             link: ['Lees de namen op je etiket', '/ingredients#etiketcheck'],
+          },
+          {
+            id: 'vraag-niacinamide-reactie',
+            q: 'Kan een serum met niacinamide ook bijwerkingen geven?',
+            a: 'Een serum kan roodheid of jeuk geven. Aan de reactie alleen kun je niet zien welk bestanddeel de oorzaak is. Spoel het product voorzichtig af en gebruik het niet opnieuw als je huid reageert. Neem bij een hevige of aanhoudende reactie contact op met een arts.',
+            link: ['Hoe houd je de rest van je routine eenvoudig?', '/journal/waarom-minder-beter-werkt#vraag-korte-routine'],
+            source: ['American Academy of Dermatology over reacties op verzorging', 'https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products'],
           },
           {
             id: 'vraag-niacinamide-frequentie',

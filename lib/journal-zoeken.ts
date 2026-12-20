@@ -16,6 +16,9 @@ export function topicTerms(value: string) {
     .replace(/\bvit(?:amine|amin)?\s*c\b/g, 'vitaminec')
     .replace(/\bpaula s\b/g, 'paulas')
     .replace(/\bserums\b/g, 'serum')
+    .replace(/\bhyaluron\s+zuur\b/g, 'hyaluronzuur')
+    .replace(/\bpuisten\b/g, 'acne')
+    .replace(/\b(?:gezichtsverzorgingsroutine|gezichts routine)\b/g, 'gezicht routine')
     .replace(/\bhyaluronic(?: acid)?\b|\bhyaluron(?:zuur)?(?:serum)?\b/g, 'hyaluronzuur')
     .replace(/\bmoisturi[sz]er\b|\b(?:dag|nacht|gezichts|gezichtsdag)creme\b/g, 'creme')
     .replace(/\b(retinol|niacinamide|bakuchiol|vitaminec|hyaluronzuur)serum\b/g, '$1 serum')
@@ -61,6 +64,10 @@ export function topicTerms(value: string) {
 }
 
 const extra: Record<string, string> = {
+  'gel-of-serum': 'hyaluronzuur gel serum hyalurongel verschil vergelijken textuur',
+  'ceramiden': 'ceramide ceramiden huidbarriere vocht vetten',
+  'niacinamide-reactie': 'niacinamide bijwerkingen reactie roodheid jeuk',
+  'niacinamide-pigment': 'niacinamide pigment pigmentvlekken donkere vlekjes',
   'porien-wangen': 'wang grove wijde grote',
   'parfumvrij-geurloos': 'parfumvrij parfumvrije geur parfum geurloos fragrance free unscented ruikt',
   'creme-zonder-parfum': 'parfumvrij parfumvrije make up foundation dagcreme',
@@ -90,7 +97,7 @@ const extra: Record<string, string> = {
   'volgorde-hydratatie': 'huidverzorging skincare',
   'barriere-douche': 'huidbarriere producten ingredienten',
   'vochtverlies': 'huidbarriere vocht verliest',
-  'collageen-aanmaak': 'collageenproductie collageenaanmaak stimuleren huidverzorging ondersteunen',
+  'collageen-aanmaak': 'aanmaken productie collageenproductie collageenaanmaak stimuleren huidverzorging ondersteunen',
   'zon-routine': 'huidverzorging routine zonbescherming spf beschermt beschermen',
   'zwangerschap-gevoelig': 'veilig veiligste alternatieven',
   'bakuchiol-rimpels': 'werking effectief',
@@ -118,7 +125,7 @@ const extra: Record<string, string> = {
   'barriere-serum': 'huidbarriere combineren lijntjes',
   'restacne': 'bruine rode vlekjes puistjes littekens weghalen verwijderen',
   'littekens-puistjes': 'helpt doen natuurlijk behandelen',
-  'niacinamide-porien': 'zichtbaar maken minder',
+  'niacinamide-porien': 'zichtbaar maken minder verfijnen verkleinen serum',
   'niacinamide-werking': 'werking',
   'niacinamide-combineren': 'andere producten gebruiken samen combineren',
   'verstopte-porien': 'porie verstopt mee-eters',
@@ -135,6 +142,11 @@ export const jumpTo = (slug: string, { q, id }: JournalQuestion, path = '/journa
 const active = new Set(['vitaminec', 'niacinamide', 'bakuchiol', 'acne', 'litteken', 'retinol', 'hyaluronzuur', 'huidbarriere', 'collageen', 'geur', 'zon', 'zwangerschap', 'panthenol', 'salicylzuur'])
 function answerIntent(value: string, terms: string[]) {
   const has = (term: string) => terms.includes(term)
+  if (has('huidbarriere') && terms.every(t => t === 'huidbarriere' || t === 'gezicht')) return 'barriere-herstel'
+  if (has('gezicht') && has('routine') && terms.length === 2) return 'volgorde-basis'
+  if (has('niacinamide') && has('pigmentvlekken') && !has('retinol')) return 'niacinamide-pigment'
+  if (has('niacinamide') && !has('retinol') && (has('bijwerkingen') || has('reactie') || has('jeuk'))) return 'niacinamide-reactie'
+  if ((has('gel') && (has('serum') || has('hyaluronzuur'))) || has('hyalurongel')) return 'gel-of-serum'
   if (has('porien') && (has('wangen') || has('wang'))) return 'porien-wangen'
   if (/\b(pilling|rult|rullen|rolletjes|vlokjes|rollen)\b/i.test(value)) return 'serum-rolletjes'
   if (has('conditioner') && (has('verdunnen') || (has('uitspoelen') && !has('leave')) || has('zitten'))) return 'conditioner-uitspoelen'

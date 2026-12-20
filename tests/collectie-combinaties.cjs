@@ -14,13 +14,13 @@ try {
     alias:{react:cache},
     absWorkingDir: root,
     stdin: {
-      contents: "export {pairs,pairFor} from './lib/collectie/duos';export {shelves} from './lib/collectie/themas';export {searchPages,searchTerms} from './lib/page-search';",
+      contents: "export {sizeChoices} from './lib/collectie/formaten';export {products as loaded} from './lib/collectie';export {pairs,pairFor} from './lib/collectie/duos';export {shelves} from './lib/collectie/themas';export {searchPages,searchTerms} from './lib/page-search';",
       resolveDir: root,
     },
     bundle: true, format: 'cjs', platform: 'node', outfile: output,
     define: { 'process.env.MAUYI_COLLECTION_PREVIEW': '"1"' },
   })
-  const { pairs, pairFor, shelves, searchPages, searchTerms } = require(output)
+  const { pairs, pairFor, shelves, searchPages, searchTerms, loaded, sizeChoices } = require(output)
   const preview = require('../lib/collectie/keuzeprijzen.json')
   const prices = Object.fromEntries(Object.entries(preview).map(([id,row])=>[id,row.price]))
   const live = {ok:true,preview,prices}
@@ -72,6 +72,24 @@ try {
       assert.ok(x&&y&&prices[p.extra],id)
       assert.notEqual(x.larger,y.slug,id)
       if(x.group==='gezicht')assert.notEqual(y.slug,'haar-en-bodywash',id)
+    }
+  })
+  test('Ten real size pairs, only with matching volume and current prices', () => {
+    const choices = sizeChoices(loaded,live)
+    assert.equal(choices.length, 10)
+    assert.equal(new Set(choices.map(c => c.comparison)).size, 10)
+    assert.equal(sizeChoices(loaded,{...live,ok:false}).length, 0)
+    for (const {slug, small, large} of choices) {
+      const mini = products.find(p=>p.slug===slug)
+      assert.equal(small.href, path(slug))
+      assert.equal(large.href, path(mini.larger))
+      assert.equal(small.ml, mini.section==='Haar' ? 25 : 10)
+      assert.ok(large.ml > small.ml)
+      for (const product of [mini, products.find(p=>p.slug===mini.larger)]) {
+        const {id} = product.options.find(o=>prices[o.id])
+        assert.equal(sizeChoices(loaded,{...live,prices:{...prices,[id]:prices[id]+1}}).length,9)
+        assert.equal(sizeChoices(loaded,{...live,preview:{...preview,[id]:{...preview[id],size:'1 ml'}}}).length,9)
+      }
     }
   })
 } finally { rmSync(tmp,{recursive:true,force:true}) }

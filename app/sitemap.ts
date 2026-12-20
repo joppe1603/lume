@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
   const extraComparisons = shelves.flatMap(s => s.items.filter(p => selectionFor(p) !== s).map(productUrl))
   const revised = new Set([
-    ...extraComparisons, ...collectionDecember,
+    ...extraComparisons, ...collectionDecember, '/shop/minis', '/routine/toilettas', '/routine/cadeau',
     '/ingredients', '/shop/gezicht/serums', '/hyaluronzuur-serum/onder-make-up', '/hyaluronzuur-serum',
     '/shop/gezicht/toners', '/shop/gezicht/gezichtscremes', '/shop/lichaam/bodycreme-en-olie',
     '/routine/duos', '/routine', '/shop', '/journal', '/sitemap',

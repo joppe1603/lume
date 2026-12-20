@@ -2,6 +2,8 @@ import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { unstable_noStore as noStore } from 'next/cache'
 import { pairs, pairFor } from '@/lib/collectie/duos'
 import { DuoCard } from './DuoCard'
+import Formaatkeuze from './Formaatkeuze'
+import { sizeChoices } from '@/lib/collectie/formaten'
 import duoStyle from './Duo.module.css'
 import { shelves, selectionFor, formatComparison, type Selection } from '@/lib/collectie/themas'
 import benefits from '@/lib/collectie/pluspunten.json'
@@ -304,6 +306,7 @@ export function AllCollections() {
       <ThemaLinks items={shelves.filter(s => ['serums','gezichtscremes','reiniging','shampoo','conditioners','bodycreme-en-olie','zonder-parfum','teint','krullen'].includes(s.slug))} name="Kies een productsoort" />
       {collectionPreview && <Link href="/routine/duos" className={'text-link ' + shelfStyle.formatLink} prefetch={false}>Twee stappen combineren? Bekijk de duo’s</Link>}
       <h2 className="sr-only">Alle producten</h2>
+      <div id="producten" className="ma-start" />
       <Filter
         rows={all.map((p) => ({
           ...productSearchPage(p),
@@ -440,6 +443,7 @@ export async function Category({ group: g }: { group: Group }) {
   const editorial = forGroup(g)
   const topics = shelves.filter(s => s.group === g.slug)
   const choices = await categoryChoices(g.slug, products)
+  const sizes = g.slug === 'minis' ? sizeChoices(products, await liveCatalog()) : []
   return (
     <Page>
       <Crumbs trail={[[groupUrl(g), g.name]]} />
@@ -454,6 +458,7 @@ export async function Category({ group: g }: { group: Group }) {
               Help me kiezen
             </Link>
           )}
+          {sizes.length > 0 && <a className="text-link" href="#mini-of-groot">Mini of groot?</a>}
           {choices && <a className="text-link" href="#uitvoeringen-blok">{choices.anchor}</a>}
           {editorial.slice(0, 2).map((x) => (
             <Link className="text-link" key={x.slug} href={guideUrl(x)}>
@@ -479,6 +484,7 @@ export async function Category({ group: g }: { group: Group }) {
           <ProductCard key={p.slug} item={p} leading={index < 2} />
         ))}
       </Filter>
+      {sizes.length > 0 && <Formaatkeuze items={sizes} />}
       {choices && <Uitvoeringen data={choices} />}
       <div id="keuzehulpen">
         {topics.length > 0 && (
@@ -655,6 +661,12 @@ export function RoutinePage({ guide }: { guide: Routine }) {
           <Link href={isMorning ? '#ochtendset' : groupUrl(g)} className="action">
             {isMorning ? 'Kies je producten' : 'Bekijk ' + g.name.toLowerCase()}
           </Link>
+          {guide.slug === 'toilettas' && (
+            <p><Link className="text-link" href="/shop/minis#mini-of-groot" prefetch={false}>Wat kost een mini naast het grote formaat?</Link></p>
+          )}
+          {guide.slug === 'cadeau' && (
+            <p><Link className="text-link" href="/shop?tot=35#producten" prefetch={false}>Bekijk losse cadeaus tot en met €35</Link></p>
+          )}
         </article>
       </div>
       <div id={isMorning ? 'ochtendset' : undefined}>
