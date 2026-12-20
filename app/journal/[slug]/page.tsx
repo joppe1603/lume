@@ -215,6 +215,8 @@ const routineChoices = [
 ]
 
 const nextReads: Record<string, string[]> = {
+  'parfumvrij-of-geurloos': ['droge-huid-routine-verzorging', 'huidbarriere-herstellen', 'huidverzorging-routine-ochtend-avond'],
+  'leave-in-of-conditioner': ['parfumvrij-of-geurloos'],
   'bakuchiol-vs-retinol': ['retinol-beginners-gids', 'retinol-niacinamide-samen-gebruiken', 'bakuchiol-zwangerschap'],
   'waarom-minder-beter-werkt': ['huidverzorging-routine-ochtend-avond', 'skincare-routine-volgorde', 'droge-huid-routine-verzorging'],
   'retinol-beginners-gids': ['retinol-bijwerkingen-gevoelige-huid', 'retinol-niacinamide-samen-gebruiken', 'bakuchiol-vs-retinol'],
@@ -234,13 +236,13 @@ const nextReads: Record<string, string[]> = {
   'wat-is-bakuchiol': ['bakuchiol-zwangerschap', 'retinol-beginners-gids', 'collageen-stimuleren-huid'],
   'acne-littekens-verminderen': ['porieen-verkleinen-tips', 'huidbarriere-herstellen', 'waarom-minder-beter-werkt'],
   'zonnebescherming-skincare-routine': ['vitamine-c-serum-gids', 'huidverzorging-routine-ochtend-avond', 'pigmentvlekken-verminderen-serum'],
-  'droge-huid-routine-verzorging': ['huidbarriere-herstellen', 'hyaluronzuur-serum-gids', 'huidverzorging-routine-ochtend-avond'],
+  'droge-huid-routine-verzorging': ['huidbarriere-herstellen', 'parfumvrij-of-geurloos', 'hyaluronzuur-serum-gids'],
 }
 
 function getRelatedPosts(currentSlug: string, currentCategory: string) {
   const links = Object.hasOwn(nextReads, currentSlug) ? nextReads[currentSlug] : []
   const curated = links.map(getPost).filter((post) => post !== undefined).filter((post) => post.slug !== currentSlug)
-  if (curated.length === 3) return curated
+  if (curated.length && (curated.length === 3 || currentCategory === 'Haar')) return curated
   const all = getAllPosts()
   // Same category first, then others, exclude current
   const sameCategory = all.filter((p) => p.slug !== currentSlug && p.category === currentCategory)

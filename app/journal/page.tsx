@@ -8,8 +8,8 @@ import { pageMetadata, SITE_URL } from '@/lib/site-metadata'
 export const revalidate = 60
 export const metadata = pageMetadata(
   '/journal',
-  'Huidverzorging en ingrediënten uitgelegd in het Journal',
-  'Zoek een huidvraag of lees hoe je vitamine C, hyaluronzuur en retinol gebruikt. Met de volgorde van crème en zonnebrand en advies voor de droge huid.',
+  'Huid- en haarverzorging uitgelegd in het Journal',
+  'Zoek je vraag over huid of haar. Lees in welke volgorde je serum en zonnebrand gebruikt, hoe je parfum herkent en wat je na shampoo aanbrengt.',
   '/journal-vitaminec.jpg',
 )
 

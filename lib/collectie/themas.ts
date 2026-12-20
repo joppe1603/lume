@@ -45,7 +45,7 @@ const additions: Shelf[] = [
       ['Wat zit er in de nachtcrème?', 'De nachtcrème bevat onder meer mangoboter, jojobaolie en rode algen. Je kunt haar als laatste stap over je serum verdelen, ook op je hals en decolleté.'],
       ['Ruikt een parfumvrije crème nergens naar?', 'De grondstoffen kunnen van zichzelf een geur hebben. Vermijd je een bepaalde stof? Vergelijk de volledige ingrediëntenlijst op de verpakking met de naam van die stof.'],
     ],
-    links: [['/journal/droge-huid-routine-verzorging', 'Een korte routine voor een droge huid'], ['/ingredients#geur', 'Parfum op een etiket herkennen'], ['/shop/gezicht/niacinamide', 'Een serum zonder parfum erbij kiezen']],
+    links: [['/journal/droge-huid-routine-verzorging', 'Een korte routine voor een droge huid'], ['/journal/parfumvrij-of-geurloos', 'Geurloos of zonder parfum?'], ['/shop/gezicht/niacinamide', 'Een serum zonder parfum erbij kiezen']],
   },
   {
     group: 'gezicht', slug: 'niacinamide', label: 'Niacinamide',
@@ -101,7 +101,7 @@ const additions: Shelf[] = [
       ['Wat gebruik ik als mijn punten droog aanvoelen?', 'De 3-in-1 heeft ook een maskertoepassing. Verdeel wat meer over lengtes en punten, laat minstens tien minuten intrekken en spoel goed uit.'],
       ['Moet ik mijn krullen eerst wassen voor de mist?', 'Je kunt de mist ook tussen wasdagen op droge of vochtige krullen aanbrengen. Begin met een kleine hoeveelheid op de plekken die je opnieuw in model wilt brengen.'],
     ],
-    links: [['/routine/krullen', 'Je wasdag stap voor stap'], ['/shop/haar/styling', 'Mist, gel en spray vergelijken'], ['/shop/haar/conditioners', 'Alle conditioners en maskers']],
+    links: [['/routine/krullen', 'Je wasdag stap voor stap'], ['/shop/haar/styling', 'Mist, gel en spray vergelijken'], ['/journal/leave-in-of-conditioner#vraag-krullen-masker', 'Een masker voor krullen gebruiken']],
   },
   {
     group: 'haar', slug: 'keratine', label: 'Met keratine',
@@ -115,7 +115,7 @@ const additions: Shelf[] = [
       ['Heb ik naast de conditioner een masker nodig?', 'Je kunt per wasbeurt kiezen. De conditioner kost weinig tijd. Wil je extra aandacht besteden aan droge punten, gebruik dan op die wasdag het masker volgens de aanwijzingen op de verpakking.'],
       ['Wat neem ik mee op reis?', 'Van de shampoo, conditioner en het masker zijn er verpakkingen met vijf zakjes van 5 ml. Dat is 25 ml in totaal per product. Bekijk in de vergelijking de prijs per 100 ml.'],
     ],
-    links: [['/routine/keratine', 'De volgorde op een wasdag'], ['/shop/haar/shampoo#vergelijk-mini-keratine-shampoo', 'Keratineshampoo in twee formaten'], ['/shop/haar/conditioners', 'Andere verzorging voor de punten']],
+    links: [['/routine/keratine', 'De volgorde op een wasdag'], ['/shop/haar/shampoo#vergelijk-mini-keratine-shampoo', 'Keratineshampoo in twee formaten'], ['/journal/leave-in-of-conditioner', 'Wat spoel je uit?']],
   },
   {
     group: 'make-up', slug: 'teint', label: 'Foundation, concealer en CC',
@@ -129,7 +129,7 @@ const additions: Shelf[] = [
       ['Is hetzelfde kleurnummer bij elk product gelijk?', 'Kijk naar de hele kleurnaam. Nummer 05 is bij de foundation Fair Neutral en bij de concealer Light Cool. Vergelijk de ondertoon bij daglicht met de overgang van je kaak naar je hals.'],
       ['Welke basis kan ik zonder kwast aanbrengen?', 'De CC-stick kun je met je vingers verdelen. Begin met weinig en bouw de dekking plaatselijk op. De stick bevat onder meer ceramiden en cacaoboter.'],
     ],
-    links: [['/routine/tint-kiezen', 'Vergelijk tinten op ondertoon'], ['/products/tweefasen-makeup-remover', 'Make-up aan het einde van de dag verwijderen'], ['/shop/gezicht/reiniging', 'Gezichtsreiniging vergelijken']],
+    links: [['/routine/tint-kiezen', 'Vergelijk tinten op ondertoon'], ['/hyaluronzuur-serum/onder-make-up#vraag-serum-rolletjes', 'Waarom gaat mijn serum rollen onder make-up?'], ['/products/tweefasen-makeup-remover', 'Make-up aan het einde van de dag verwijderen'], ['/shop/gezicht/reiniging', 'Gezichtsreiniging vergelijken']],
   },
   {
     group: 'lichaam', slug: 'bad-en-douche', label: 'Bad en douche',

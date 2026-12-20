@@ -3,6 +3,16 @@ import { HUB_URL, guides } from '@/lib/seo-pages'
 
 type Step = [string, string, string, string]
 const nextStep: Record<string, Step> = {
+  'parfumvrij-of-geurloos': [
+    'Welke crème past bij je avondroutine?',
+    'Vergelijk de textuur en ingrediënten van de drie crèmes als je een andere crème voor de nacht zoekt.',
+    '/shop/gezicht/zonder-parfum', 'Bekijk de drie crèmes',
+  ],
+  'leave-in-of-conditioner': [
+    'Liever alleen de twee stappen onder de douche?',
+    'Bekijk wat je voor de keratineshampoo en de uitspoelbare conditioner samen betaalt.',
+    '/routine/duos#keratine', 'Bekijk het keratineduo',
+  ],
   'bakuchiol-vs-retinol': [
     'Waar staat bakuchiol op het etiket?',
     'Vergelijk een olie met jojoba en een olieserum met bakuchiol. Bij iedere flacon zie je welke ingrediënten erin zitten.',
@@ -10,8 +20,8 @@ const nextStep: Record<string, Step> = {
   ],
   'wat-is-bakuchiol': [
     'Van de plant naar de flacon',
-    'Vergelijk het olieserum met bakuchiol met de andere gezichtsoliën en bekijk welke je door een crème kunt mengen.',
-    '/shop/gezicht/gezichtsolie', 'Bekijk de gezichtsoliën',
+    'Bekijk het olieserum met bakuchiol naast het serum met Bidens pilosa. Zo zie je welk plantenextract in welke flacon zit.',
+    '/shop/gezicht/retinol-alternatieven#vergelijken', 'Vergelijk olie en serum',
   ],
   'vitamine-c-serum-gids': [
     'Losse zakjes of een flacon?',

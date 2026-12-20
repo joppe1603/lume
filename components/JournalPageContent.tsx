@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { findAnswers, jumpTo, topicTerms, type JournalQuestion, type SearchArticle } from '@/lib/journal-zoeken'
 import Image from 'next/image'
+import { campaignThumb } from '@/lib/collectie/campaign'
 import Link from 'next/link'
 import { Plus, Search } from './mauyi/icons'
 import './journal.css'
@@ -20,7 +21,8 @@ export type JournalListing = {
 
 const subjects: [string, string[]][] = [
   ['Dagelijkse routine en zonbescherming', ['huidverzorging-routine-ochtend-avond', 'skincare-routine-volgorde', 'zonnebescherming-skincare-routine', 'waarom-minder-beter-werkt']],
-  ['Droge huid en huidbarrière', ['huidbarriere-herstellen', 'droge-huid-routine-verzorging', 'vochtarme-huid']],
+  ['Haar en krullen', ['leave-in-of-conditioner']],
+  ['Droge huid en huidbarrière', ['parfumvrij-of-geurloos', 'huidbarriere-herstellen', 'droge-huid-routine-verzorging', 'vochtarme-huid']],
   ['Serums en hyaluronzuur', ['hyaluronzuur-serum-gids', 'serum-of-creme', 'vette-huid', 'mannen', 'onder-make-up', 'met-niacinamide', 'met-retinol', 'ochtend-of-avond']],
   ['Vitamine C en niacinamide', ['vitamine-c-serum-gids', 'niacinamide-serum-gids', 'niacinamide-gevoelige-huid']],
   ['Retinol en gevoelige huid', ['retinol-beginners-gids', 'retinol-bijwerkingen-gevoelige-huid', 'retinol-niacinamide-samen-gebruiken']],
@@ -123,7 +125,7 @@ export default function JournalPageContent({ posts, comparisons }: { posts: Jour
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Zoek een huidvraag"
+              placeholder="Zoek op huid of haar"
               maxLength={240}
               autoComplete="off"
             />
@@ -165,11 +167,11 @@ export default function JournalPageContent({ posts, comparisons }: { posts: Jour
               <Link key={post.slug} href={'/journal/' + post.slug}>
                 <figure>
                   <Image
-                    src={post.image}
+                    src={campaignThumb(post.image)}
                     alt=""
                     fill
                     sizes="(max-width:660px) 90vw, (max-width:960px) 45vw, 30vw"
-                    unoptimized={post.image.startsWith('http')}
+                    unoptimized={post.image.startsWith('http') || post.image.startsWith('/kassa/')}
                   />
                 </figure>
                 <small>

@@ -87,7 +87,7 @@ const options = {
     type: 'Vloeibaar serum met onder meer glycerine, betaïne en natriumhyaluronaat.',
     fragrance: 'Controleer etiket',
     routine: 'Neem het op in je routine vóór je crème als je graag een vloeibare textuur gebruikt.',
-    category: '/shop/gezicht/serums#vergelijken', label: 'Vergelijk serums',
+    category: '/shop/gezicht/serums#vergelijk-hyaluronzuur', label: 'Vergelijk gel en serum',
   },
   gel: {
     slug: 'hyaluron-gel',
@@ -95,7 +95,7 @@ const options = {
     type: 'Dunne gel met natriumhyaluronaat, aloë vera en witte thee.',
     fragrance: 'Controleer etiket',
     routine: 'Verdeel een dun laagje na je toner en vóór je crème. Laat de gel even intrekken.',
-    category: '/shop/gezicht/serums#vergelijken', label: 'Vergelijk serums',
+    category: '/shop/gezicht/serums#vergelijk-hyaluronzuur', label: 'Vergelijk gel en serum',
   },
   cream: {
     slug: 'gezichtscreme-zonder-parfum',

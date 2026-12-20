@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { campaignThumb } from '@/lib/collectie/campaign'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Frame } from './jelly/Frame'
@@ -36,6 +37,8 @@ function JournalLinks({ slug }: { slug: string }) {
   const cleansers: Route = ['/shop/gezicht/reiniging', 'Gezichtsreinigers vergelijken']
   const serums: Route = ['/shop/gezicht/serums', 'Serums vergelijken']
   const links: Record<string, (Route | undefined)[]> = {
+    'parfumvrij-of-geurloos': [guide('creme-kiezen'), ['/shop/gezicht/zonder-parfum', 'Alle crèmes zonder parfum']],
+    'leave-in-of-conditioner': [['/shop/haar/krullen', 'Verzorging voor krullen'], ['/routine/keratine', 'Keratine op je wasdag']],
     'bakuchiol-vs-retinol': [guide('serum-of-olie'), ['/journal/wat-is-bakuchiol', 'Wat is bakuchiol?']],
     'waarom-minder-beter-werkt': [guide('ochtend'), cleansers],
     'retinol-beginners-gids': [guide('avond'), sun],
@@ -43,9 +46,9 @@ function JournalLinks({ slug }: { slug: string }) {
       guide('creme-kiezen'),
       ['/journal/droge-huid-routine-verzorging', 'Een routine voor de droge huid'],
     ],
-    'niacinamide-serum-gids': [guide('serum-of-olie') || sequence, serums],
+    'niacinamide-serum-gids': [guide('serum-of-olie') || sequence, ['/routine/duos#niacinamide', 'Serum en crème als duo']],
     'vitamine-c-serum-gids': [guide('ochtend'), serums],
-    'hyaluronzuur-serum-gids': [guide('creme-kiezen'), serums],
+    'hyaluronzuur-serum-gids': [guide('creme-kiezen'), ['/routine/duos#hyaluronzuur', 'Een duo met hyaluronzuur']],
     'huidverzorging-routine-ochtend-avond': [
       ['/routine/ochtend', 'Kies de stappen voor de ochtend'],
       guide('avond'),
@@ -59,7 +62,7 @@ function JournalLinks({ slug }: { slug: string }) {
     ],
     'porieen-verkleinen-tips': [guide('reinigen'), cleansers],
     'skincare-routine-volgorde': [guide('ochtend'), guide('avond'), creams],
-    'collageen-stimuleren-huid': [guide('creme-kiezen'), creams],
+    'collageen-stimuleren-huid': [guide('creme-kiezen'), ['/shop/gezicht/peptiden', 'Producten met peptiden']],
     'niacinamide-gevoelige-huid': [ingredients, ['/journal/niacinamide-serum-gids', 'Lees over niacinamide']],
     'bakuchiol-zwangerschap': [['/journal/wat-is-bakuchiol', 'Wat is bakuchiol?'], ingredients],
     'wat-is-bakuchiol': [
@@ -103,6 +106,16 @@ export default function JournalArticle({
   related,
   children,
 }: ArticleProps) {
+  const quickCompare: Record<string, Route> = {
+    'hyaluronzuur-serum-gids': ['/shop/gezicht/serums#vergelijk-hyaluronzuur', 'Vergelijk gel en serum'],
+    'niacinamide-serum-gids': ['/shop/gezicht/niacinamide#vergelijken', 'Vergelijk de formules'],
+    'bakuchiol-vs-retinol': ['/shop/gezicht/retinol-alternatieven#vergelijken', 'Vergelijk twee alternatieven'],
+    'huidbarriere-herstellen': ['/shop/gezicht/zonder-parfum#vergelijken', 'Crèmes zonder parfum'],
+    'parfumvrij-of-geurloos': ['/shop/gezicht/zonder-parfum#vergelijken', 'Vergelijk de crèmes'],
+    'leave-in-of-conditioner': ['/shop/haar/keratine#vergelijken', 'Vergelijk conditioner en mist'],
+    'vitamine-c-serum-gids': ['/shop/gezicht/serums#vergelijk-mini-vitamine-c', 'Vergelijk mini en flacon'],
+  }
+  const quick = Object.hasOwn(quickCompare, slug) ? quickCompare[slug] : undefined
   const hyaluron = slug === 'hyaluronzuur-serum-gids'
   const morning = slug === 'huidverzorging-routine-ochtend-avond'
   const barrier = slug === 'huidbarriere-herstellen'
@@ -130,27 +143,17 @@ export default function JournalArticle({
               <p className="reading-label">{category}</p>
               <h1>{title}</h1>
               <p className="lead">{excerpt}</p>
-              {hyaluron && (
+              {quick && (
                 <div className="action-row reading-quick">
-                  <a href="#etiketcheck" className="action">
-                    Check mijn etiket
-                  </a>
-                  <Link className="text-link" href="/hyaluronzuur-serum#vergelijken">
-                    Vergelijk de formules
-                  </Link>
+                  <Link className="action" href={quick[0]} prefetch={false}>{quick[1]}</Link>
+                  {hyaluron && <a href="#etiketcheck" className="text-link">Check mijn etiket</a>}
+                  {barrier && <Link className="text-link" href="/ingredients#etiketcheck">Herken parfum op je etiket</Link>}
                 </div>
               )}
               {morning && (
                 <div className="action-row reading-quick">
                   <a className="action" href="#ochtendstappen">Bekijk de vier stappen</a>
                   <Link className="text-link" href="/routine/avond">Kies je avondroutine</Link>
-                </div>
-              )}
-              {barrier && (
-                <div className="action-row reading-quick">
-                  <Link className="text-link" href="/ingredients#etiketcheck">
-                    Herken parfum op je etiket
-                  </Link>
                 </div>
               )}
               <p className="reading-meta">
@@ -164,7 +167,7 @@ export default function JournalArticle({
                 fill
                 priority
                 sizes="(max-width: 760px) 100vw, 45vw"
-                unoptimized={image.startsWith('http')}
+                unoptimized={image.startsWith('http') || image.startsWith('/kassa/')}
               />
             </figure>
           </header>
@@ -200,11 +203,11 @@ export default function JournalArticle({
                 <aside className="reading-bridge">
                   <h2>Welke crème is er zonder parfum?</h2>
                   <p>
-                    Zet de dagcrème en nachtcrème zonder parfum naast elkaar en bekijk de ingrediënten,
+                    Zet een lichte en een rijke crème zonder parfum naast elkaar. Vergelijk de ingrediënten,
                     de inhoud en de prijs per 100 ml.
                   </p>
                   <div className="action-row">
-                    <Link className="action action-outline" href="/shop/gezicht/gezichtscremes#vergelijken">
+                    <Link className="action action-outline" href="/shop/gezicht/zonder-parfum#vergelijken">
                       Vergelijk de crèmes
                     </Link>
                   </div>
@@ -230,7 +233,7 @@ export default function JournalArticle({
               {related.map((item) => (
                 <Link key={item.slug} href={'/journal/' + item.slug}>
                   <figure>
-                    <Image src={item.image} alt="" fill sizes="(max-width: 640px) 28vw, 30vw" />
+                    <Image src={campaignThumb(item.image)} unoptimized={item.image.startsWith('/kassa/')} alt="" fill sizes="(max-width: 640px) 28vw, 30vw" />
                   </figure>
                   <div>
                     <small>

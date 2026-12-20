@@ -61,6 +61,14 @@ export function topicTerms(value: string) {
 }
 
 const extra: Record<string, string> = {
+  'porien-wangen': 'wang grove wijde grote',
+  'parfumvrij-geurloos': 'parfumvrij parfumvrije geur parfum geurloos fragrance free unscented ruikt',
+  'creme-zonder-parfum': 'parfumvrij parfumvrije make up foundation dagcreme',
+  'parfumvrije-nachtcreme': 'nachtcreme rijke textuur parfumvrij verschil',
+  'leave-in': 'leave in leavein conditioner mist na shampoo droog haar',
+  'conditioner-uitspoelen': 'conditioner uitspoelen verdunnen laten zitten',
+  'krullen-masker': 'masker haarmasker krullen krullenmasker inwerken intrekken',
+  'serum-rolletjes': 'pilling rollen rolletjes rullen rult vlokjes make up foundation zonnebrand spf huid serum',
   'retinol-avond': 'ingekapseld elke dag dagelijks schema introduceren veilig opbouw gebruik vaak moment',
   'retinol-werking': 'veilig werkt echt effect',
   'retinol-hyaluronzuur': 'verschil',
@@ -127,6 +135,13 @@ export const jumpTo = (slug: string, { q, id }: JournalQuestion, path = '/journa
 const active = new Set(['vitaminec', 'niacinamide', 'bakuchiol', 'acne', 'litteken', 'retinol', 'hyaluronzuur', 'huidbarriere', 'collageen', 'geur', 'zon', 'zwangerschap', 'panthenol', 'salicylzuur'])
 function answerIntent(value: string, terms: string[]) {
   const has = (term: string) => terms.includes(term)
+  if (has('porien') && (has('wangen') || has('wang'))) return 'porien-wangen'
+  if (/\b(pilling|rult|rullen|rolletjes|vlokjes|rollen)\b/i.test(value)) return 'serum-rolletjes'
+  if (has('conditioner') && (has('verdunnen') || (has('uitspoelen') && !has('leave')) || has('zitten'))) return 'conditioner-uitspoelen'
+  if ((has('leave') || has('leavein')) && !has('masker')) return 'leave-in'
+  if (has('krullenmasker') || (has('krullen') && (has('haarmasker') || has('masker')))) return 'krullen-masker'
+  if (/\bnachtcr[eè]me\b/i.test(value) && /\b(?:zonder parfum|parfumvrij|parfumvrije)\b/i.test(value)) return 'parfumvrije-nachtcreme'
+  if (has('geurloos') || has('unscented') || has('fragrance') || (has('ruikt') && (has('parfumvrij') || has('parfumvrije')))) return 'parfumvrij-geurloos'
   const sequence = /\b(?:eerst|volgorde|combineren|samen|voor of na)\b/i.test(value)
   if (has('paulas') && has('choice') && (has('retinol') || /\b1\s*%/.test(value))) return 'paulas-retinol'
   if (has('retinol') && has('hyaluronzuur')) return sequence ? 'retinol-hyaluron-volgorde' : 'retinol-hyaluronzuur'
@@ -199,5 +214,5 @@ export function findAnswers(posts: SearchArticle[], query: string, limit = 4) {
 }
 
 export function wantsAnswer(query: string) {
-  return /\b(hoe|wat|waar|waarom|welk|welke|moet|kan|kunnen|wanneer|mag|volgorde|eerst|combineren|verschil|herstellen|ondersteunen|which|does)\b|\?/i.test(query)
+  return /\b(hoe|wat|waar|waarom|welk|welke|moet|kan|kunnen|wanneer|mag|volgorde|eerst|combineren|verschil|herstellen|ondersteunen|pilling|rult|rolletjes|vlokjes|geurloos|which|does)\b|\?/i.test(query)
 }

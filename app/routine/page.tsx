@@ -21,7 +21,8 @@ const routes = [
   ['haar', 'Wat gebruik je na shampoo?', 'Verdeel een uitspoelbare conditioner vooral door de lengtes en punten. Spoel uit. Een leave-in of een mist blijft juist in je haar. Kijk per product of je het op droog of vochtig haar gebruikt.', [
     ['/routine/krullen', 'Krullen wassen en stylen', 'Shampoo, verzorging en mist'],
     ['/routine/hoofdhuid', 'Aandacht voor je hoofdhuid', 'Kies tussen een shampoo en aanvullende verzorging'],
-    ['/routine/haar-wassen', 'Kies je wasroutine', 'Wat je uitspoelt en wat in je haar blijft'],
+    ['/routine/haar-wassen', 'Kies je wasroutine', 'Van shampoo tot styling'],
+    ['/journal/leave-in-of-conditioner', 'Conditioner of leave-in?', 'Wat je uitspoelt en wat in je haar blijft'],
   ]],
   ['producten', 'Na het douchen', 'Kies de textuur die je graag gebruikt. Een crème verdeel je makkelijk over droge plekken. Een paar druppels olie geven juist glans. Je hoeft ze niet allebei te gebruiken.', [
     ['/routine/lichaam', 'Serum, crème of olie?', 'Vergelijk de texturen voor je lichaam'],

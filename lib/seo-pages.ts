@@ -218,6 +218,13 @@ export const guides: SeoGuide[] = [
     ],
     faq: [
       {
+        id: 'vraag-serum-rolletjes',
+        q: 'Waarom gaat mijn serum rollen onder make-up?',
+        a: 'Bij het wrijven kunnen laagjes verzorging, zonnebrand en foundation samen loskomen. Dat heet pilling. Dep je foundation eens voorzichtig op de huid. Blijft het gebeuren? Probeer het serum ’s avonds. Gebruik overdag steeds de aanbevolen hoeveelheid zonnebrand en breng die apart aan.',
+        link: ['Foundation, concealer en CC-stick vergelijken', '/shop/make-up/teint#vergelijken'],
+        sources: [['Onderzoek naar rolletjes bij het aanbrengen van verzorging en make-up', 'https://pubmed.ncbi.nlm.nih.gov/39092468/']],
+      },
+      {
         id: 'vraag-serum-makeup',
         q: 'Hoe draag ik een serum onder make-up?',
         a: 'Breng een dun serum aan na het reinigen en volg met je crème en zonnebrand. Begin met foundation als de producten eronder niet meer verschuiven bij een lichte aanraking. Blijven er rolletjes ontstaan, probeer het serum dan eens in de avond.',

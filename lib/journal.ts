@@ -1,3 +1,5 @@
+import { shoppingGuides } from './journal-shopping'
+
 export type JournalPost = {
   slug: string
   title: string
@@ -40,7 +42,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Bruin pipetflesje op een vierkant blok natuursteen naast een gedroogde grasspriet',
     excerpt:
       'Bakuchiol is een plantaardig ingrediënt. Retinol is een vorm van vitamine A. Wat weten we van het effect op fijne lijntjes en hoe kies je tussen de twee?',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -361,7 +363,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Detail van een wang in zacht zijlicht',
     excerpt:
       'Begin bij het wassen. Gebruik lauw water, dep je gezicht droog en smeer een crème zonder parfum die je goed verdraagt. Ook de tijd die je onder de douche staat telt mee.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -481,8 +483,8 @@ const POSTS: JournalPost[] = [
     image: '/journal-niacinamide.jpg',
     imageAlt: 'Doorzichtige pipetflacon in koelblauw licht',
     excerpt:
-      'Een hoog percentage valt op aan de voorkant van een flesje. Op de achterkant van je dagcrème kun je ontdekken dat je niacinamide al elke ochtend gebruikt.',
-    updatedISO: '2026-12-19',
+      'Niacinamide is een vorm van vitamine B3. Je vindt het in serums en crèmes. Kijk eerst op de achterkant van je dagcrème. Staat daar al Niacinamide, dan heb je misschien genoeg aan die ene stap.',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -571,7 +573,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Wat zegt het percentage niacinamide in een serum?',
+      title: 'Welk percentage niacinamide kies je in een serum?',
       description:
         'Niacinamide staat ook wel bekend als vitamine B3. Bekijk wat het in je serum doet, wat een percentage zegt en of het al in je crème zit.',
     },
@@ -587,7 +589,7 @@ const POSTS: JournalPost[] = [
     excerpt:
       'Een vitamine C-serum kan helpen bij donkere vlekjes. Let bij de keuze op de vorm van vitamine C in het flesje. Op het etiket kun je bijvoorbeeld Ascorbic Acid of Ascorbyl Glucoside tegenkomen.',
     featured: true,
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -709,7 +711,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Transparante pipetflacon met belletjes in een blauw serum',
     excerpt:
       'Hyaluronzuur bindt water. Een dun serum gebruik je meestal vóór je crème. Staat er al Sodium Hyaluronate op je potje? Dan kun je die extra stap vaak overslaan.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -743,7 +745,7 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content:
-          'Ook Sodium PCA en Glycerin staan op het doosje. Als je een flacon vergelijkt met een andere, loont het dus om de hele lijst te lezen.',
+          'Sodium PCA en Glycerin zijn ook vochtbinders. Zie je die namen op je etiket, dan vertellen ze je iets over de formule. Kijk voor hyaluronzuur zelf naar de drie namen hierboven.',
       },
       {
         type: 'h2',
@@ -823,22 +825,22 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Wat doet hyaluronzuur? Serum en crème vergeleken',
+      title: 'Hyaluronzuur in een serum of crème? Zo kies je',
       description:
         'Een serum met hyaluronzuur bindt vocht. Herken drie namen op het etiket en ontdek wanneer een losse gel iets toevoegt aan je gezichtscrème.',
     },
   },
   {
     slug: 'huidverzorging-routine-ochtend-avond',
-    title: 'Je skincare routine in de ochtend en avond',
+    title: 'In welke volgorde gebruik je skincare ’s ochtends en ’s avonds?',
     date: 'Juni 2026',
     dateISO: '2026-06-10',
     category: 'Routine',
     image: '/editorial-skin.jpg',
     imageAlt: 'Detail van een wang in warm daglicht',
     excerpt:
-      'Gebruik ’s ochtends je crème en zonbescherming. Verwijder ’s avonds zonnebrand en make-up en smeer opnieuw crème. Wil je ook een serum gebruiken? Het type serum bepaalt op welk moment het past.',
-    updatedISO: '2026-12-19',
+      'Begin ’s ochtends met reinigen, gebruik eventueel een dun serum en breng daarna je crème en zonnebrand aan. Make-up komt als laatste. Haal ’s avonds je make-up en zonnebrand weg en sluit af met crème.',
+    updatedISO: '2026-12-20',
     readTime: '3 min',
     sources: [
       {
@@ -976,7 +978,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Skincare routine voor ochtend en avond in stappen',
+      title: 'Volgorde van je skincare in de ochtend en avond',
       description:
         'Welke stappen horen bij de ochtend en wat doe je ’s avonds anders? Twee korte routines met reiniging, serum, crème, zonnebrand en make-up.',
     },
@@ -1320,7 +1322,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'De huid van neus en wang van dichtbij, naast de bovenlip',
     excerpt:
       'Hoe zichtbaar je poriën zijn, kan per dag verschillen. Een glimmende neus onder een felle badkamerlamp valt bijvoorbeeld extra op. Hard scrubben kan je huid irriteren.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -1385,6 +1387,13 @@ const POSTS: JournalPost[] = [
             a: 'Was je gezicht met lauw water en een zachte reiniger. Gebruik je vingertoppen, vermijd hard scrubben en knijp mee-eters niet uit. Kijk bij je crème en make-up of er ‘niet-comedogeen’ op de verpakking staat. Dat betekent dat de formule bedoeld is om de poriën zo min mogelijk te verstoppen.',
             link: ['Waar let je op bij een reiniger?', '/shop/gezicht/reiniging#vergelijken'],
             source: ['American Academy of Dermatology over verstopte poriën', 'https://www.aad.org/public/everyday-care/skin-care-secrets/face/treat-large-pores'],
+          },
+          {
+            id: 'vraag-porien-wangen',
+            q: 'Wat kan ik doen aan grove poriën op mijn wangen?',
+            a: 'Was je wangen met lauw water en een milde reiniger. Masseer met je vingertoppen, zonder te schrobben. Laat mee-eters met rust. Knijpen en hard scrubben kunnen je huid irriteren, waardoor poriën juist meer opvallen. Gebruik overdag zonbescherming.',
+            link: ['Hoe kies ik een milde reiniger?', '/shop/gezicht/reiniging#vergelijken'],
+            source: ['Advies over zichtbare poriën van de American Academy of Dermatology', 'https://www.aad.org/public/everyday-care/skin-care-secrets/face/treat-large-pores'],
           },
           {
             id: 'vraag-niacinamide-porien',
@@ -1543,7 +1552,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Weerkaatsing van daglicht op een jukbeen',
     excerpt:
       'Een crème kan je huid soepel laten aanvoelen. Of je huid meer collageen aanmaakt, kun je in de spiegel niet zien. Daarvoor maakt het uit wat onderzoekers precies hebben gemeten.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -1829,7 +1838,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Crème en goudkleurige vloeistof naast rode bessen en blaadjes',
     excerpt:
       'Bakuchiol is een plantaardig ingrediënt dat je in serums en crèmes tegenkomt. Je herkent het aan de naam Bakuchiol in de ingrediëntenlijst.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -2121,7 +2130,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Een veeg witte crème op de huid',
     excerpt:
       'Was kort met lauw water. Smeer meteen daarna een crème op je nog licht vochtige huid. Voor je gezicht en voor droge plekken op je lichaam kun je een andere textuur kiezen.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-20',
     readTime: '2 min',
     sources: [
       {
@@ -2236,6 +2245,7 @@ const POSTS: JournalPost[] = [
         'Een routine voor een droge, gevoelige huid. Zo kies je tussen lotion, crème en zalf en weet je wat je direct na het douchen kunt doen.',
     },
   },
+  ...shoppingGuides,
 ]
 
 export function journalQuestions(body: Section[]) {

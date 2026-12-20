@@ -578,6 +578,7 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
       <ProductMethod item={p} />
       <Advice item={p} />
       <ProductFaq slug={p.slug} />
+      <ThemaLinks items={shelves.filter(s => s !== shelf && s.items.includes(p))} name="Ook te vergelijken in" />
       <Cards
         items={related(p).filter((x) => x !== advice?.other)}
         title={

@@ -34,11 +34,16 @@ type Formats = { regular: string; mini: string; label: string }
 export default function Vergelijk({ rows, title, sizes }: {
   rows: ComparisonOption[]; title: string; sizes: Formats[]
 }) {
-  const pairs = useMemo(() => sizes.flatMap(f => {
-    const indices = [f.regular, f.mini].map(slug => rows.findIndex(row => row.product === slug))
-    if (indices.includes(-1)) return []
-    return [{ id: 'vergelijk-' + f.mini, label: f.label, indices }]
-  }), [sizes, rows])
+  const pairs = useMemo(() => {
+    const formats = sizes.flatMap(f => {
+      const indices = [f.regular, f.mini].map(slug => rows.findIndex(row => row.product === slug))
+      if (indices.includes(-1)) return []
+      return [{ id: 'vergelijk-' + f.mini, label: f.label, indices }]
+    })
+    const indices = ['hyaluron-gel', 'hydraterend-serum'].map(slug => rows.findIndex(row => row.product === slug))
+    if (indices.includes(-1)) return formats
+    return [{ id: 'vergelijk-hyaluronzuur', label: 'Hyalurongel en serum', indices }, ...formats]
+  }, [sizes, rows])
   const [picked, set] = useState([0, 1])
   const element = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
@@ -63,8 +68,8 @@ export default function Vergelijk({ rows, title, sizes }: {
       <div className={styles.body}>
         <h2>{picked[0] === 0 && picked[1] === 1 ? title : 'Jouw vergelijking'}</h2>
         {pairs.length > 0 && (
-          <div className={styles.quick} role="group" aria-label="Mini met het gewone formaat vergelijken">
-            <span>Mini of groot?</span>
+          <div className={styles.quick} role="group" aria-label="Kies een vergelijking">
+            <span>{pairs.some(p => p.id === 'vergelijk-hyaluronzuur') ? 'Snel vergelijken' : 'Mini of groot?'}</span>
             {pairs.map(pair => (
               <button key={pair.id} id={pair.id} type="button"
                 aria-pressed={pair.indices.every((n, i) => n === picked[i])}

@@ -46,7 +46,8 @@ export default function Page() {
         <h2>Hoe herken je parfum?</h2>
         <p>Zoek naar Parfum of Fragrance. Geurstoffen zoals Limonene en Linalool kunnen ook apart op de lijst staan. Een korte ingrediëntenlijst bij een productfoto is geen volledig etiket.</p>
         <p>Vermijd je een bepaalde stof? Controleer de hele lijst op de verpakking van de uitvoering die je gebruikt. De etiketcheck herkent een beperkt aantal namen.</p>
-        <Link className="text-link" href="/products/nachtcreme-zonder-parfum">Bekijk de nachtcrème zonder parfum</Link>
+        <p><Link className="text-link" href="/journal/parfumvrij-of-geurloos">Waarom ruikt een parfumvrije crème toch?</Link></p>
+        <Link className="text-link" href="/shop/gezicht/zonder-parfum#vergelijken">Vergelijk drie gezichtscrèmes zonder parfum</Link>
       </section>
       <section id="routine-ingredienten">
         <h2>Zelf twee producten vergelijken</h2>
