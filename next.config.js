@@ -7,6 +7,84 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ]
 
+// Only retired articles reported in Search Console. Unknown slugs must still return 404.
+const retiredArticles = {
+  '/journal/acne-littekens-verminderen': [
+    'restacne-rustige-huidvriendelijke-aanpak-gevoelige-huid',
+  ],
+  '/journal/bakuchiol-zwangerschap': [
+    'bakuchiol-zwangerschap-rustige-huidverzorging',
+  ],
+  '/journal/bakuchiol-zwangerschap#vraag-zwangerschap-gevoelig': [
+    'niacinamide-zwanger-veilige-huidvriendelijke-aanpak',
+  ],
+  '/journal/bakuchiol-zwangerschap#vraag-zwangerschap-retinol': [
+    'retinol-zwangerschap-rustige-huidvriendelijke-benadering',
+  ],
+  '/journal/huidbarriere-herstellen': [
+    'beschadigde-huidbarriere-rustige-gids-gevoelige-huid',
+    'gevoelige-huid-beschermen-externe-stress',
+    'gevoelige-huid-herstellen-zonder-irritatie',
+    'herkennen-schade-huidbarriere-effectieve-zorg',
+    'hoe-herken-je-een-beschadigde-huidbarriere-en-wat-kun-je-eraan-doen',
+    'hoe-herstel-je-de-huidbarriere-voor-een-gezonde-stralende-huid',
+    'hoe-huidbarriere-versterken-bijdraagt-aan-een-stralende-huid',
+    'hoe-je-een-beschadigde-huidbarriere-voorzichtig-herstelt',
+    'hoe-je-een-gevoelige-huid-beschermt-tegen-omgevingsstress',
+    'huidbarriere-anti-aging-serum-combinatie-rustig-huidvriendelijk',
+    'huidbarriere-herstellen-ervaringen-en-tips',
+    'impact-omgevingsfactoren-huidbarriere-beschermen',
+    'rol-huidbarriere-natuurlijke-glow',
+    'rustig-huidbarriere-herstel-gevoelige-huid',
+    'rustige-huidvriendelijke-creme-voor-ondersteuning-huidbarriere',
+    'verborgen-oorzaken-verstoorde-huidbarriere-herstellen',
+    'waarom-verstoorde-huidbarriere-vaak-over-het-hoofd-wordt-gezien-en-zacht-herstellen',
+  ],
+  '/journal/huidverzorging-routine-ochtend-avond': [
+    'huidverzorgingsroutine-opbouwen-rustig-huidvriendelijk',
+    'rustige-huidvriendelijke-aanpak-ochtend-huidverzorgingsroutine',
+  ],
+  '/journal/hyaluronzuur-serum-gids': [
+    'hyaluronic-acid-serum-rustige-hydratatie-gevoelige-huid',
+    'hyaluronic-moisturizing-serum-rustige-huidvriendelijke-hydratatie',
+    'hyaluronic-serum-rustige-huidvriendelijke-hydratatie',
+    'hyaluronik-asit-serum-rustige-huidvriendelijke-hydratatie-gevoelige-huid',
+    'hyaluronzuur-rustige-huidvriendelijke-introductie',
+    'hyaluronzuur-serum-gevoelige-huid-hydratatie',
+    'hyaluronzuur-serums-rustige-huidvriendelijke-hydratatie',
+    'hydraluron-serum-rustige-luxe-hydratatie-gevoelige-huid',
+    'puur-hyaluronzuur-serum-minimal-luxury-gevoelige-huid',
+  ],
+  '/journal/niacinamide-serum-gids': [
+    'niacinamide-serum-rustige-huidvriendelijke-aanpak',
+    'wat-doet-niacinamide-rustige-huidvriendelijke-uitleg',
+    'wat-is-niacinamide-rustige-huidvriendelijke-introductie',
+  ],
+  '/journal/retinol-beginners-gids': [
+    'retinol-voor-beginners-huidvriendelijk-introductie',
+  ],
+  '/journal/skincare-routine-volgorde': [
+    'eerst-serum-of-dagcreme-rustige-huidvriendelijke-volgorde',
+    'huidverzorging-opbouwen-stap-voor-stap-rustig-huidvriendelijk',
+    'skincare-routine-stappen-rustig-huidvriendelijk',
+  ],
+  '/journal/vitamine-c-serum-gids': [
+    'vitamine-c-serum-ochtend-of-avond',
+    'wat-doet-vitamine-c-serum-rustige-huidvriendelijke-uitleg',
+  ],
+  '/journal/waarom-minder-beter-werkt': [
+    'rustige-huidverzorgingsroutine-gevoelige-huid',
+    'waarom-werkt-skincare-niet-rustige-huidvriendelijke-uitleg',
+  ],
+  '/journal/wat-is-bakuchiol': [
+    'bakuchiol-naturel-rustige-huidvriendelijke-aanpak',
+    'bakuchiol-wat-is-dat',
+  ],
+  '/shop/gezicht/serums': [
+    'serum-reset-huidvriendelijke-aanpak',
+  ],
+}
+
 const nextConfig = {
   experimental: {
     // Limit simultaneous availability checks against our small WooCommerce host
@@ -82,6 +160,9 @@ const nextConfig = {
         source: '/journal/niacinamide-bijwerkingen-gevoelige-huid-rustig-gebruik',
         destination: '/journal/niacinamide-gevoelige-huid', permanent: true,
       },
+      ...Object.entries(retiredArticles).flatMap(([destination, slugs]) =>
+        slugs.map(slug => ({ source: '/journal/' + slug, destination, permanent: true })),
+      ),
       { source: '/winkel', destination: '/shop', permanent: true },
       { source:'/jelly/bestellen',destination:'/products/jelly-serum#verkrijgbaar',permanent:true },
       // Brand comparisons live on /alternatives/[brand]; the older /vs/ URLs point there.
