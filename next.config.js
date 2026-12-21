@@ -10,7 +10,12 @@ const securityHeaders = [
 // Only retired articles reported in Search Console. Unknown slugs must still return 404.
 const retiredArticles = {
   '/journal/acne-littekens-verminderen': [
+    'kunnen-acne-littekens-verdwijnen-rustige-huidvriendelijke-kijk',
+    'rustige-huidvriendelijke-aanpak-verzorging-acne-littekens',
     'restacne-rustige-huidvriendelijke-aanpak-gevoelige-huid',
+  ],
+  '/journal/bakuchiol-vs-retinol': [
+    'bakuchiol-vs-retinol-gevoelige-huid',
   ],
   '/journal/bakuchiol-zwangerschap': [
     'bakuchiol-zwangerschap-rustige-huidverzorging',
@@ -22,6 +27,8 @@ const retiredArticles = {
     'retinol-zwangerschap-rustige-huidvriendelijke-benadering',
   ],
   '/journal/huidbarriere-herstellen': [
+    'hoe-herken-je-een-verstoorde-huidbarriere-en-wat-kun-je-doen',
+    'huidbarriere-bescherming-en-herstel',
     'beschadigde-huidbarriere-rustige-gids-gevoelige-huid',
     'gevoelige-huid-beschermen-externe-stress',
     'gevoelige-huid-herstellen-zonder-irritatie',
@@ -45,6 +52,7 @@ const retiredArticles = {
     'rustige-huidvriendelijke-aanpak-ochtend-huidverzorgingsroutine',
   ],
   '/journal/hyaluronzuur-serum-gids': [
+    'hyaluronic-hydrating-serum-rustige-luxe-hydratatie-gevoelige-huid',
     'hyaluronic-acid-serum-rustige-hydratatie-gevoelige-huid',
     'hyaluronic-moisturizing-serum-rustige-huidvriendelijke-hydratatie',
     'hyaluronic-serum-rustige-huidvriendelijke-hydratatie',
@@ -64,6 +72,7 @@ const retiredArticles = {
     'retinol-voor-beginners-huidvriendelijk-introductie',
   ],
   '/journal/skincare-routine-volgorde': [
+    'rustige-huidvriendelijke-volgorde-skincare-avondroutine',
     'eerst-serum-of-dagcreme-rustige-huidvriendelijke-volgorde',
     'huidverzorging-opbouwen-stap-voor-stap-rustig-huidvriendelijk',
     'skincare-routine-stappen-rustig-huidvriendelijk',
@@ -166,6 +175,7 @@ const nextConfig = {
       { source: '/winkel', destination: '/shop', permanent: true },
       { source:'/jelly/bestellen',destination:'/products/jelly-serum#verkrijgbaar',permanent:true },
       // Brand comparisons live on /alternatives/[brand]; the older /vs/ URLs point there.
+      { source: '/vs', destination: '/alternatives', permanent: true },
       ...['the-ordinary','cerave','la-roche-posay','neutrogena','vichy','paulas-choice','indeed-labs'].map(brand=>
         ({source:'/vs/'+brand,destination:'/alternatives/'+brand,permanent:true})
       ),
