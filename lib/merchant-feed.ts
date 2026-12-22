@@ -6,6 +6,7 @@ import { SITE_URL } from './site-metadata'
 import { type LiveCatalog, sellerSku } from './live-catalog'
 import { products, productUrl, groups, type Product, type Choice } from './collectie'
 import { designFile } from './collectie/beeld'
+import { campaignViews } from './collectie/campaign'
 import { studioViews } from './collectie/atelier'
 
 // Keep the existing IDs stable. These four combinations have a dedicated
@@ -187,7 +188,13 @@ export function merchantFeed(sales: boolean, offers: Offers, catalog: LiveCatalo
 // Only original labelled pack photographs. No design proofs or concept images.
 export function productImageSitemap() {
   const urls = products.flatMap((p) => {
-    const images = Array.from(new Set(p.options.flatMap((o) => packPhotos(p, o))))
+    // Match the exact option shown by the gallery. Shopping retains its pack-only feed.
+    const images = Array.from(new Set(p.options.flatMap((o) => {
+      const pack = packPhotos(p, o)
+      if (!pack.length) return []
+      const scenes = campaignViews(designFile(p, o.id), p.name, false)
+      return [...pack, ...scenes.map(scene => scene.src)]
+    })))
     if (!images.length) return []
     return [
       '<url><loc>' +
