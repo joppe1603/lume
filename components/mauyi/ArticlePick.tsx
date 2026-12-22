@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { liveCatalog } from '@/lib/live-catalog'
 import { bySlug } from '@/lib/collectie'
+import { studioViews } from '@/lib/collectie/atelier'
 import { designFile } from '@/lib/collectie/beeld'
 import RoutineSwitch from './RoutineSwitch'
 import css from './ArticlePick.module.css'
@@ -27,10 +28,12 @@ export default async function ArticlePick({ kind }: { kind: keyof typeof picks }
   const details = item && prices[variant] === item.price
     ? ' · ' + item.size + ' · €' + item.price.toLocaleString('nl-NL')
     : ''
+  const design = designFile(product, variant)
+  const front = studioViews(design, product.name)[0]
   const href = '/products/' + slug + (product.options.length > 1 ? '?variant=' + encodeURIComponent(variant) : '')
   return (
     <Link className={css.pick} prefetch={false} href={href}>
-      <Image src={designFile(product, variant)} width={72} height={92} alt="" unoptimized />
+      <Image src={front?.src ?? design} width={72} height={92} sizes="(max-width: 415px) 54px, (max-width: 554px) 13vw, 72px" alt="" />
       <span>
         <strong>{name}</strong>
         <small>{note}</small>

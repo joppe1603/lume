@@ -71,7 +71,7 @@ function TrailHead({
             <li key={href}>
               {i > 0 && <span aria-hidden="true">/</span>}
               {i < crumbs.length - 1 ? (
-                <Link href={href}>{label}</Link>
+                <Link prefetch={false} href={href}>{label}</Link>
               ) : (
                 <span aria-current="page">{label}</span>
               )}

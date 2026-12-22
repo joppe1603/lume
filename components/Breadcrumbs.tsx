@@ -47,7 +47,7 @@ export default function Breadcrumbs({ path }: { path: string }) {
           {trail.map(({ href, label }, index) => (
             <li key={href}>
               {index > 0 && <span aria-hidden="true">/</span>}
-              {href === path ? <span aria-current="page">{label}</span> : <Link href={href}>{label}</Link>}
+              {href === path ? <span aria-current="page">{label}</span> : <Link prefetch={false} href={href}>{label}</Link>}
             </li>
           ))}
         </ol>

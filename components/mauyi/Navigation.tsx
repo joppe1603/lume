@@ -111,9 +111,9 @@ export default function Navigation({
       </a>
       <div className="store-note">
         {sales ? (
-          <Link href="/retourbeleid#bezorging">Gratis bezorging in Nederland</Link>
+          <Link prefetch={false} href="/retourbeleid#bezorging">Gratis bezorging in Nederland</Link>
         ) : (
-          <Link href="/faq#bestellen">Hulp bij bestellen en bezorgen</Link>
+          <Link prefetch={false} href="/faq#bestellen">Hulp bij bestellen en bezorgen</Link>
         )}
       </div>
       <header className="masthead">
@@ -148,7 +148,7 @@ export default function Navigation({
             </button>
             {links(catalog ? departments.slice(0, 3) : productLinks)}
           </nav>
-          <Link href="/" className="wordmark" aria-label="MAUYI, home">
+          <Link prefetch={false} href="/" className="wordmark" aria-label="MAUYI, home">
             <img src="/icon.svg" width="31" height="31" alt="" />
             MAUYI
           </Link>

@@ -127,11 +127,11 @@ export default function JournalArticle({
         <nav className="ma-breadcrumbs" aria-label="Kruimelpad">
           <ol>
             <li>
-              <Link href="/">Home</Link>
+              <Link prefetch={false} href="/">Home</Link>
             </li>
             <li>
               <span aria-hidden="true">/</span>
-              <Link href="/journal">Journal</Link>
+              <Link prefetch={false} href="/journal">Journal</Link>
             </li>
             <li>
               <span aria-hidden="true">/</span>
@@ -202,7 +202,7 @@ export default function JournalArticle({
                   )}
                 </nav>
               ) : (
-                <Link className="text-link" href="/journal">
+                <Link className="text-link" prefetch={false} href="/journal">
                   Alle gidsen
                 </Link>
               )}
@@ -237,7 +237,7 @@ export default function JournalArticle({
               <h2 className="heading" id="meer-lezen">
                 Verder lezen
               </h2>
-              <Link className="text-link" href="/journal">
+              <Link className="text-link" prefetch={false} href="/journal">
                 Alle artikelen
               </Link>
             </div>

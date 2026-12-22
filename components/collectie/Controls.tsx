@@ -186,7 +186,7 @@ export function VariantSelection({
       />
       <div className="mc-sheet">
         <div className="mc-meta">
-          <Link href={sectionUrl}>{sectionName}</Link>
+          <Link prefetch={false} href={sectionUrl}>{sectionName}</Link>
           <span>{option?.size || v.size}{perUnit && ' · ' + perUnit}</span>
           {option && <ProductShare key={chosenPath} path={chosenPath} name={name} />}
         </div>
@@ -239,7 +239,7 @@ export function VariantSelection({
                     : multiple
                       ? 'Deze uitvoering is niet los te koop. Kies een andere uitvoering of vergelijk de collectie.'
                       : 'Dit is een productgids. Je kunt dit product niet los bestellen.'}</p>
-                  <Link className="text-link" href={sectionUrl}>Vergelijk {sectionName.toLocaleLowerCase('nl')}</Link>
+                  <Link className="text-link" prefetch={false} href={sectionUrl}>Vergelijk {sectionName.toLocaleLowerCase('nl')}</Link>
                 </div>
               )}
               <SaveFavourite name={name} path={chosenPath} />

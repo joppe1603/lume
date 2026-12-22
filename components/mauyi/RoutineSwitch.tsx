@@ -32,7 +32,7 @@ export default function RoutineSwitch({ morningCard, eveningCard }: { morningCar
       <a className="action" href={evening ? '#avondstappen' : '#ochtendstappen'}>
         {evening ? 'Bekijk de 3 avondstappen' : 'Bekijk de 4 ochtendstappen'}
       </a>
-      <Link className="text-link" href={evening ? '/routine/avond' : '/routine/ochtend'}>
+      <Link className="text-link" prefetch={false} href={evening ? '/routine/avond' : '/routine/ochtend'}>
         {evening ? 'Kies je avondroutine' : 'Kies je ochtendroutine'}
       </Link>
     </div>

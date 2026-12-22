@@ -85,7 +85,7 @@ function Crumbs({ trail }: { trail: string[][] }) {
               {name}
             </span>
           ) : (
-            <Link href={path} key={path}>
+            <Link prefetch={false} href={path} key={path}>
               {name}
             </Link>
           ),
