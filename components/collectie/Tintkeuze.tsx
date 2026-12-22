@@ -8,6 +8,7 @@ type Props = {
   choose: (id: string) => void
   canBuy: (id: string) => boolean
   settled: boolean
+  failed: boolean
 }
 
 // Derive the groups from the shade names in this formula. Numbers differ between formulas.
@@ -19,11 +20,11 @@ const tones = [
 const toneOf = (item: Tint) => tones.find((tone) => item.label.endsWith(' ' + tone.suffix))
 const numberOf = (item: Tint) => item.label.match(/^\d+\b/)?.[0]
 
-export default function Tintkeuze({ items, active, choose, canBuy, settled }: Props) {
+export default function Tintkeuze({ items, active, choose, canBuy, settled, failed }: Props) {
   const tone = toneOf(active)
   const unavailable = (item: Tint) => settled && !canBuy(item.id)
   const status = (item: Tint) =>
-    canBuy(item.id) ? 'Bestelbaar' : settled ? 'Niet bestelbaar' : 'Controleren…'
+    failed ? 'Onbekend' : canBuy(item.id) ? 'Bestelbaar' : settled ? 'Niet bestelbaar' : 'Controleren…'
   return (
     <div className={css.picker}>
       <fieldset className={css.group}>

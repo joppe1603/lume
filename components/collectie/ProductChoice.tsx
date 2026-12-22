@@ -21,17 +21,50 @@ export function useOfferList() {
   const [choices, setChoices] = useState<Choices>(initial)
   const [settled, setSettled] = useState(false)
   const [prices, setPrices] = useState<Record<string, number>>({})
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   useEffect(() => {
-    const controller = new AbortController()
-    fetch('/api/collection', { signal: controller.signal, cache: 'no-store' })
-      .then(async (r): Promise<{preview?: Choices; prices?: Record<string, number>}> => r.ok ? await r.json() : {})
-      .then(({ preview, prices }) => {
-        if (preview && Object.keys(preview).length) setChoices(preview)
-        if (prices) setPrices(prices)
-      }).catch(() => {}).finally(() => { if (!controller.signal.aborted) setSettled(true) })
-    return () => controller.abort()
-  }, [])
-  return {choices, prices, settled}
+    let disposed = false
+    let current: AbortController | undefined
+    let retryTimer: ReturnType<typeof setTimeout> | undefined
+    async function read(retry: boolean) {
+      const controller = new AbortController()
+      current = controller
+      const timer = setTimeout(() => controller.abort(), 8000)
+      try {
+        const response = await fetch('/api/collection', { signal: controller.signal, cache: 'no-store' })
+        if (!response.ok) {
+          if (response.status < 500) retry = false
+          throw new Error('Catalogus niet bereikbaar')
+        }
+        const data = await response.json()
+        if (disposed) return
+        if (!data?.preview || !Object.keys(data.preview).length || !data.prices) throw new Error('Catalogus ontbreekt')
+        setChoices(data.preview)
+        setPrices(data.prices)
+        setSettled(true)
+      } catch {
+        if (disposed) return
+        if (retry) retryTimer = setTimeout(() => read(false), 600)
+        else setFailed(true)
+      } finally {
+        clearTimeout(timer)
+      }
+    }
+    void read(true)
+    return () => {
+      disposed = true
+      clearTimeout(retryTimer)
+      current?.abort()
+    }
+  }, [attempt])
+  function retry() {
+    setFailed(false)
+    setSettled(false)
+    setPrices({})
+    setAttempt(n => n + 1)
+  }
+  return { choices, prices, settled, failed, retry }
 }
 export default function ProductChoice({ variant }: { variant: string }) {
   const offers = useOfferList()
@@ -81,7 +114,7 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   }, [variant, prices])
   const p = choices[variant]
   if (!p || !visuals[variant]) return null
-  const live = prices[variant] === p.price
+  const live = settled && Number.isFinite(p.price) && p.price > 0 && prices[variant] === p.price
   const id = p.extra || ''
   const extra = choices[id]
   const show = extra && visuals[id] && (!live || prices[id] === extra.price)
@@ -134,6 +167,9 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
               <button type="button" form={formId} disabled={leaving} onClick={add}><Bag size={18} /> {leaving ? 'Kassa openen…' : 'In winkelmand'}</button>
             </div>
           </aside>, document.body)}
+      </> : offers.failed ? <>
+        <span className={css.wait} role="status">De prijs en voorraad konden niet worden geladen.</span>
+        <button type="button" onClick={offers.retry}>Opnieuw controleren</button>
       </> : !settled ? <span className={css.wait} role="status">Beschikbaarheid controleren…</span> :
         <SaveSelection paths={selected ? [link(variant), link(id)] : [link(variant)]} total={total}/>}
     </form>

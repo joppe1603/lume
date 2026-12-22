@@ -197,7 +197,7 @@ export function VariantSelection({
         <Pluspunten slug={path.split('/').pop() || ''} />
         <div className="mc-variants">
           {swatches ? (
-            <Tintkeuze items={items} active={v} choose={choose} canBuy={canBuy} settled={offers.settled} />
+            <Tintkeuze items={items} active={v} choose={choose} canBuy={canBuy} settled={offers.settled} failed={offers.failed} />
           ) : multiple && (
             <fieldset>
               <legend>{label}</legend>
