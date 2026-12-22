@@ -446,6 +446,12 @@ export function HubPage() {
             <section id="gidsen">
               <h2>Hyaluronzuur in je routine</h2>
               <ul className="guide-index">
+                <li>
+                  <a href="/journal/hyaluronzuur-serum-gids#vraag-hyaluronic-acid">Wat doet Hyaluronic Acid voor je huid?</a>
+                </li>
+                <li>
+                  <a href="/journal/hyaluronzuur-serum-gids#vraag-hyaluron-concentratie">Is een hogere concentratie hyaluronzuur beter?</a>
+                </li>
                 {guides.map((g) => (
                   <li key={g.slug}>
                     <Link href={HUB_URL + '/' + g.slug}>

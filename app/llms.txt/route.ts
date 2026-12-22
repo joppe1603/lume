@@ -2,6 +2,7 @@ import { groupItems, productUrl, departments, groupUrl, guideList, guideUrl, col
 import { hasOffer } from '@/lib/collectie/store'
 import { shelves } from '@/lib/collectie/themas'
 import { SITE_URL } from '@/lib/site-metadata'
+import { getAllPosts, type FaqItem } from '@/lib/journal'
 import { HUB_URL } from '@/lib/seo-pages'
 
 export const revalidate = 60
@@ -25,6 +26,20 @@ export function GET() {
         .map((p) => '- [' + p.name + '](' + SITE_URL + productUrl(p) + ')' +
           (hasOffer(p) ? '' : ' (gids, geen los aanbod)') + ' — ' + p.intro),
     ].join('\n'),
+  )
+
+  // Keep the index tied to published answers and their real fragment identifiers.
+  const selected = new Set([
+    'vraag-hyaluronic-acid', 'vraag-hyaluron-concentratie', 'vraag-hyaluron-serum-creme',
+    'vraag-bakuchiol-rimpels', 'vraag-alternatief', 'vraag-niacinamide-werking',
+    'vraag-vitamine-c-werking', 'vraag-vitamine-c-hoe-vaak', 'vraag-retinol-creme',
+    'vraag-retinol-concentratie', 'vraag-barriere-herstel',
+  ])
+  const answers = getAllPosts().flatMap((post) =>
+    post.body.flatMap((part) => part.type === 'faq'
+      ? (part.content as FaqItem[]).filter((q) => q.id && selected.has(q.id))
+          .map((q) => `- [${q.q}](${SITE_URL}/journal/${post.slug}#${q.id})`)
+      : []),
   )
 
   const content = [
@@ -54,6 +69,10 @@ export function GET() {
       SITE_URL +
       '/journal/huidverzorging-routine-ochtend-avond)',
     '- [Alle artikelen in het Journal](' + SITE_URL + '/journal)',
+    '',
+    '## Vragen over ingrediënten en gebruik',
+    '',
+    ...answers,
     '',
     '## Service',
     '',

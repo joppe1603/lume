@@ -580,7 +580,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Welk percentage niacinamide kies je in een serum?',
+      title: 'Niacinamide serum: wat doet het en welk percentage kies je?',
       description:
         'Niacinamide staat ook wel bekend als vitamine B3. Bekijk wat het in je serum doet, wat een percentage zegt en of het al in je crème zit.',
     },
@@ -838,9 +838,9 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Hyaluronzuur in een serum of crème? Zo kies je',
+      title: 'Hyaluronzuur serum: wat doet het en wanneer gebruik je het?',
       description:
-        'Een serum met hyaluronzuur bindt vocht. Herken drie namen op het etiket en ontdek wanneer een losse gel iets toevoegt aan je gezichtscrème.',
+        'Een serum met hyaluronzuur helpt vocht vast te houden. Lees wanneer je het vóór je crème aanbrengt en hoe je herkent of je crème al hyaluronzuur bevat.',
     },
   },
   {

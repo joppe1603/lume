@@ -375,6 +375,8 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
             ...(item.id ? { '@id': `${BASE_URL}/journal/${slug}#${item.id}` } : {}),
             '@type': 'Question',
             name: item.q,
+            ...(item.id && { url: `${BASE_URL}/journal/${slug}#${item.id}` }),
+            ...(item.source && { citation: { '@type': 'CreativeWork', name: item.source[0], url: item.source[1] } }),
             acceptedAnswer: { '@type': 'Answer', text: item.a },
           })),
         }
@@ -385,6 +387,9 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
     '@type': 'Article',
     '@id': `${BASE_URL}/journal/${slug}#artikel`,
     headline: post.title,
+    ...(post.sources?.length && {
+      citation: post.sources.map(({ label, url }) => ({ '@type': 'CreativeWork', name: label, url })),
+    }),
     description: post.seo.description,
     image: `${BASE_URL}${post.image}`,
     url: `${BASE_URL}/journal/${slug}`,
