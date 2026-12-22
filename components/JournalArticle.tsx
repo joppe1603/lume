@@ -145,7 +145,7 @@ export default function JournalArticle({
             <div className="reading-title">
               <p className="reading-label">{category}</p>
               <h1>{title}</h1>
-              <p className="lead">{morning ? 'Serum komt vóór je crème. Kies een moment voor de volgorde van alle stappen.' : excerpt}</p>
+              <p className="lead">{excerpt}</p>
               {['bidens-pilosa-of-bakuchiol', 'retinol-beginners-gids', 'retinol-niacinamide-samen-gebruiken'].includes(slug) && <ArticlePick kind="evening" />}
               {featuredProduct}
               {hyaluron && <ArticlePick kind="hydration" />}
@@ -161,12 +161,6 @@ export default function JournalArticle({
                   <Link className="action" href={quick[0]} prefetch={false}>{quick[1]}</Link>
                   {hyaluron && <a href="#etiketcheck" className="text-link">Check mijn etiket</a>}
                   {barrier && <Link className="text-link" href="/ingredients#etiketcheck">Herken parfum op je etiket</Link>}
-                </div>
-              )}
-              {morning && (
-                <div className="action-row reading-quick">
-                  <a className="action" href="#ochtendstappen">Lees de uitleg per stap</a>
-                  <Link className="text-link" href="/routine/avond">Kies je avondroutine</Link>
                 </div>
               )}
               <p className="reading-meta">

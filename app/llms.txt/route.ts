@@ -33,6 +33,7 @@ export function GET() {
     'vraag-hyaluronic-acid', 'vraag-hyaluron-concentratie', 'vraag-hyaluron-serum-creme',
     'vraag-bakuchiol-rimpels', 'vraag-bakuchiol-serum-gebruik', 'vraag-alternatief', 'vraag-niacinamide-werking',
     'vraag-vitamine-c-werking', 'vraag-vitamine-c-hoe-vaak', 'vraag-retinol-creme',
+    'vraag-ochtend-hydratatie', 'vraag-volgorde-avond', 'vraag-serum-moment',
     'vraag-retinol-concentratie', 'vraag-barriere-herstel',
   ])
   const answers = getAllPosts().flatMap((post) =>

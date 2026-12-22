@@ -95,7 +95,7 @@
 .reading-questions { margin-top: 21px; }
 .reading-questions .reading-label { margin-bottom: 4px; }
 .reading-questions a { color: var(--ink); text-decoration: underline; text-underline-offset: .23em; text-decoration-color: var(--muted); }
-.reading-faq [id], #ochtendstappen { scroll-margin-top: calc(var(--header,90px) + 32px); }
+.reading-faq [id], #ochtendstappen, #avondstappen { scroll-margin-top: calc(var(--header,90px) + 32px); }
 .reading-faq details:target > summary { font-weight: 580; }
 .reading-faq .reading-follow a, .reading-faq .reading-proof a {
   display: inline-block; line-height: 1.5; text-decoration: underline; text-underline-offset: .22em; padding: 8px 0;

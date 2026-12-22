@@ -497,6 +497,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
                   {routineChoices.map(([label, url]) => <a key={url} href={url}>{label}</a>)}
                 </nav>
               )}
+              {section.anchor === 'avondstappen' && <span id="sectie-5" aria-hidden="true" />}
               {renderSection(section, i)}
               {slug === 'bakuchiol-vs-retinol' && section.anchor === 'onderzoek' && (
                 <table className="reading-study">

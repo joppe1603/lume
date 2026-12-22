@@ -851,7 +851,7 @@ const POSTS: JournalPost[] = [
   },
   {
     slug: 'huidverzorging-routine-ochtend-avond',
-    title: 'In welke volgorde gebruik je skincare?',
+    title: 'Skincare in de ochtend en avond: wat komt eerst?',
     date: 'Juni 2026',
     dateISO: '2026-06-10',
     category: 'Routine',
@@ -877,7 +877,7 @@ const POSTS: JournalPost[] = [
         content: 'De volgorde van je skincare in de ochtend',
       },
       {
-        type: 'ul',
+        type: 'ol',
         content: [
           'Was je gezicht met lauw water en een milde reiniger die je prettig vindt.',
           'Verdeel als je wilt een dun laagje hydraterend serum met je vingertoppen.',
@@ -904,12 +904,16 @@ const POSTS: JournalPost[] = [
       },
       {
         type: 'h2',
+        anchor: 'avondstappen',
         content: 'De volgorde van je skincare in de avond',
       },
       {
-        type: 'p',
-        content:
-          'Haal je make-up eraf en verwijder de zonnebrand van die dag. Na het reinigen kun je dezelfde gel gebruiken als in de ochtend. Breng je crème aan op de plekken die dat nodig hebben.',
+        type: 'ol',
+        content: [
+          'Verwijder make-up en zonnebrand en reinig je gezicht.',
+          'Gebruik eventueel een dun serum op waterbasis. Een hydraterende gel uit je ochtendroutine kun je ook hier gebruiken als het etiket dat aangeeft.',
+          'Breng je gezichtscrème aan. Gebruik je een olieserum dat bedoeld is als laatste stap? Breng dat dan na je crème aan.',
+        ],
       },
       {
         type: 'comparison',
@@ -953,6 +957,12 @@ const POSTS: JournalPost[] = [
             a: 'Begin ’s ochtends met reinigen, crème en zonbescherming. Verwijder ’s avonds make-up en zonnebrand, reinig je gezicht en breng crème aan. Bevalt dat, voeg dan alleen iets toe als je weet wat je mist. Probeer één nieuw product tegelijk.',
             link: ['Kies voor elke stap een product of sla de extra’s over', '/routine/ochtend'],
             source: ['American Academy of Dermatology over de volgorde', 'https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order'],
+          },
+          {
+            id: 'vraag-volgorde-avond',
+            q: 'Welke volgorde gebruik je ’s avonds voor een serum, crème en olie?',
+            a: 'Breng na het reinigen eerst een dun serum op waterbasis aan en daarna je crème. Bij het MAUYI-olieserum met bakuchiol komen drie tot vier druppels als laatste. Je kunt ook één serum kiezen. Kijk op het etiket waar het in je routine past.',
+            link: ['Bekijk het gebruik van het olieserum met bakuchiol', '/products/olieserum-retinol-alternatief#vraag-hoe-verschilt-dit-van-een-serum-op-waterbasis'],
           },
           {
             id: 'vraag-serum-moment',
@@ -1000,7 +1010,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Volgorde van skincare in de ochtend en avond',
+      title: 'Volgorde skincare: 4 stappen in de ochtend, 3 in de avond',
       description:
         'Wat komt eerst, serum of dagcrème? Bekijk de volgorde in vier ochtendstappen en drie avondstappen, van reinigen tot SPF of nachtcrème.',
     },
