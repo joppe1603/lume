@@ -43,3 +43,5 @@
  .faq h2{margin:6px 0 12px}
  .method{padding:22px 17px}
 }
+
+.answers .choice { display:flex; align-items:center; min-height:44px; margin-top:8px; color:inherit; font-weight:550; text-decoration:underline; text-underline-offset:.22em; }

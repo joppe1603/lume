@@ -24,9 +24,9 @@ export function ProductFaq({ slug, back = 'product-heading' }: { slug: string; b
       <a href={'#' + back}>Terug naar het product</a>
     </div>
     <div className={css.answers}>
-      {questions(p).map(({ id, name, text }) => <details key={id} id={id}>
+      {questions(p).map(({ id, name, text, related }) => <details key={id} id={id}>
         <summary>{name}</summary>
-        <p>{text}</p>
+        <p>{text}{related && <Link className={css.choice} prefetch={false} href={related.href}>Bekijk {related.label}</Link>}</p>
       </details>)}
       {reading && <Link className={css.large} prefetch={false} href={reading[0]}>{reading[1]}</Link>}
     </div>

@@ -1,3 +1,4 @@
+import { choiceQuestions } from '@/lib/collectie/keuzevragen'
 import { catalogueSections } from '@/lib/collectie/advies'
 import { productUrl } from '@/lib/collectie'
 import { shelves, collectionDecember, selectionFor } from '@/lib/collectie/themas'
@@ -33,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/shop/gezicht', '/shop/haar', '/shop/make-up', '/shop/lichaam',
   ])
   const december22 = new Set([
+    ...Object.keys(choiceQuestions).map(slug => `/products/${slug}`),
     '/', '/waarom-mauyi', '/faq', '/hyaluronzuur-serum',
     '/shop/gezicht', '/shop/haar', '/shop/lichaam', '/shop/make-up', '/shop/minis',
     '/journal', '/sitemap', '/shop/gezicht/retinol-alternatieven', '/products/retinol-alternatief-serum',

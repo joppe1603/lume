@@ -1,5 +1,6 @@
+import { choiceQuestions } from './keuzevragen'
 import { SITE_URL } from '@/lib/site-metadata'
-import { productUrl, readyChoices, type Product } from './index'
+import { bySlug, productUrl, readyChoices, type Product } from './index'
 import { guidance } from './advies'
 import { buyerQuestion } from './vragen'
 import info from './gebruik.json'
@@ -50,9 +51,13 @@ export function questions(p: Product) {
     const other = guidance(p)?.other
     if (other && answers.length < 5) answers.push(['Waarin verschilt ' + other.name + '?', other.intro])
   }
+  const choice = choiceQuestions[p.slug]
+  const target = choice && bySlug.get(choice[2])
+  if (choice && target) answers.push([choice[0], choice[1]])
   // The text, rather than the list position, keeps links intact when questions move.
   return answers.map(([name, text]) => ({
     name, text,
+    related: target && name === choice?.[0] ? { href: productUrl(target), label: target.name } : undefined,
     id: 'vraag-' + name.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
   }))
