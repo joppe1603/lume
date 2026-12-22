@@ -1,7 +1,9 @@
-'use client'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
+import { liveCatalog } from '@/lib/live-catalog'
+import { bySlug } from '@/lib/collectie'
+import { designFile } from '@/lib/collectie/beeld'
+import RoutineSwitch from './RoutineSwitch'
 import css from './ArticlePick.module.css'
 
 const picks = {
@@ -11,65 +13,29 @@ const picks = {
 } as const
 
 export function RoutinePick() {
-  const [evening, setEvening] = useState(false)
-  useEffect(() => {
-    const syncMoment = () => {
-      if (['#avondstappen', '#sectie-5'].includes(location.hash)) setEvening(true)
-      if (['#ochtendstappen', '#sectie-0'].includes(location.hash)) setEvening(false)
-    }
-    syncMoment()
-    window.addEventListener('hashchange', syncMoment)
-    return () => window.removeEventListener('hashchange', syncMoment)
-  }, [])
-  return <section className={css.routine} aria-label="Volgorde van je skincare">
-    <div role="group" aria-label="Kies een moment">
-      <button type="button" aria-pressed={!evening} onClick={() => setEvening(false)}>Ochtend</button>
-      <button type="button" aria-pressed={evening} onClick={() => setEvening(true)}>Avond</button>
-    </div>
-    <div aria-live="polite">
-      <ol>
-        <li>{evening ? 'Verwijder make-up en SPF. Reinig je gezicht.' : 'Reinig je gezicht.'}</li>
-        <li>{evening ? 'Gebruik eventueel een serum op waterbasis.' : 'Breng eventueel een dunne laag gel of serum aan.'}</li>
-        <li>{evening ? 'Sluit af met je gezichtscrème.' : 'Breng je dagcrème aan.'}</li>
-        {!evening && <li>Eindig met zonnebrand. Daarna kan je make-up op.</li>}
-      </ol>
-      <ArticlePick kind={evening ? 'evening' : 'gel'} />
-    </div>
-    <div className="action-row reading-quick">
-      <a className="action" href={evening ? '#avondstappen' : '#ochtendstappen'}>
-        {evening ? 'Bekijk de 3 avondstappen' : 'Bekijk de 4 ochtendstappen'}
-      </a>
-      <Link className="text-link" href={evening ? '/routine/avond' : '/routine/ochtend'}>
-        {evening ? 'Kies je avondroutine' : 'Kies je ochtendroutine'}
-      </Link>
-    </div>
-  </section>
+  return <RoutineSwitch morningCard={<ArticlePick kind="gel" />} eveningCard={<ArticlePick kind="evening" />} />
 }
 
-export default function ArticlePick({kind}: { kind: keyof typeof picks }) {
+export default async function ArticlePick({ kind }: { kind: keyof typeof picks }) {
   const [slug, variant, name, note] = picks[kind]
-  const [offers, setOffers] = useState<Record<string, {amount:number; size:string}>>({})
-  const offer = offers[variant]
-  useEffect(() => {
-    const controller = new AbortController()
-    fetch('/api/collection', {cache:'no-store',signal:controller.signal})
-      .then(r=>r.ok ? r.json() : null)
-      .then(data=>{
-        if (controller.signal.aborted) return
-        const current: Record<string, {amount:number; size:string}> = {}
-        for (const [, id] of Object.values(picks)) {
-          const item = data?.preview?.[id]
-          if (item && Number.isFinite(item.price) && item.price > 0 && item.price === data?.prices?.[id])
-            current[id] = {amount:item.price, size:item.size}
-        }
-        setOffers(current)
-      }).catch(()=>{})
-    return ()=>controller.abort()
-  },[])
-  return <Link className={css.pick} prefetch={false} href={'/products/'+slug+(kind==='hydration'?'?variant='+variant:'')}>
-    <Image src={'/ontwerpen/'+slug+'.webp'} width={72} height={92} alt="" unoptimized />
-    <span><strong>{name}</strong><small>{note}</small>
-      <b>Bekijk {kind==='gel'?'gel':'serum'}{offer ? ' · '+offer.size+' · €'+offer.amount.toLocaleString('nl-NL') : ''}</b>
-    </span>
-  </Link>
+  const product = bySlug.get(slug)
+  if (!product?.options.some(option => option.id === variant && !option.incomplete)) return null
+
+  // Share the server's WooCommerce snapshot. Never show a preview-only price.
+  const { preview, prices } = await liveCatalog()
+  const item = preview[variant]
+  const details = item && prices[variant] === item.price
+    ? ' · ' + item.size + ' · €' + item.price.toLocaleString('nl-NL')
+    : ''
+  const href = '/products/' + slug + (product.options.length > 1 ? '?variant=' + encodeURIComponent(variant) : '')
+  return (
+    <Link className={css.pick} prefetch={false} href={href}>
+      <Image src={designFile(product, variant)} width={72} height={92} alt="" unoptimized />
+      <span>
+        <strong>{name}</strong>
+        <small>{note}</small>
+        <b>Bekijk {kind === 'gel' ? 'gel' : 'serum'}{details}</b>
+      </span>
+    </Link>
+  )
 }
