@@ -25,16 +25,19 @@ const euro = (cents: number) => '€' + (cents / 100).toLocaleString('nl-NL', { 
 const countItems = (cart?: Cart) => cart?.items.reduce((sum, item) => sum + item.units, 0) || 0
 const address = (item: Cart['items'][number]) => '/products/' + item.slug + '?variant=' + encodeURIComponent(item.id)
 
-async function request(fields: Record<string, string>, cart?: Cart): Promise<Cart> {
+function request(fields: Record<string, string>, cart?: Cart): Promise<Cart>
+function request(fields: { ma_bag: 'read' }, cart: undefined, direct: true): Promise<Cart | null>
+async function request(fields: Record<string, string>, cart?: Cart, direct = false): Promise<Cart | null> {
   const response = await fetch('/kassa/start', {
     method: 'POST',
     credentials: 'same-origin',
-    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    headers: { 'X-Requested-With': 'XMLHttpRequest', ...(direct ? { 'X-Mauyi-Direct': '1' } : {}) },
     body: new URLSearchParams({ ...fields, ...(cart && { nonce: cart.nonce, revision: cart.revision }) }),
     redirect: 'error',
     cache: 'no-store',
     signal: AbortSignal.timeout(24000),
   })
+  if (direct && response.status === 204 && response.headers.get('X-Mauyi-Cart') === 'no-session') return null
   const data = await response.json()
   if (!response.ok || !Array.isArray(data.items) || !data.nonce || !data.revision || !Number.isInteger(data.cents))
     throw new Error(typeof data.message === 'string' ? data.message : '')
@@ -75,8 +78,10 @@ export default function Winkelmand() {
     }
     if (!action.direct) display()
     try {
-      const current = await request({ ma_bag: 'read' })
-      if (action.direct && !current.items.length) {
+      const current = action.direct && action.item && 'ma_variant' in action.item
+        ? await request({ ma_bag: 'read' }, undefined, true)
+        : await request({ ma_bag: 'read' })
+      if (action.direct && !current?.items.length) {
         // With an empty cart the original checkout supports inline edits to the offer.
         try { sessionStorage.setItem(hint, '1') } catch {}
         if (!action.direct.isConnected) return
@@ -85,6 +90,7 @@ export default function Winkelmand() {
         countStep('checkout')
         return
       }
+      if (!current) throw new Error()
       let next = current
       if (action.item) next = await request(fields(action.item), current)
       else if (remove) next = await request({ ma_bag: 'remove', ma_variant: remove }, current)

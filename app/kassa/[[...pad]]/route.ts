@@ -73,10 +73,27 @@ async function proxy(request: NextRequest, { params }: Context) {
   const cookies = request.cookies.getAll().filter((cookie) => shopCookie.test(cookie.name))
   if (!asset && cookies.length)
     headers.set('Cookie', cookies.map((cookie) => cookie.name + '=' + cookie.value).join('; '))
+  const body = request.method === 'POST' ? await request.arrayBuffer() : undefined
+  // Only a direct checkout probe can skip initializing a brand new session.
+  // Normal cart reads still need a real Woo nonce and revision for the next edit.
+  if (
+    path === 'start' && !query.size && body?.byteLength === 11 &&
+    request.headers.get('x-mauyi-direct') === '1' &&
+    headers.get('x-requested-with') === 'XMLHttpRequest' &&
+    headers.get('content-type')?.split(';')[0] === 'application/x-www-form-urlencoded' &&
+    !cookies.length && !headers.has('cart-token') && !headers.has('nonce') &&
+    new TextDecoder().decode(body) === 'ma_bag=read'
+  ) {
+    return new Response(null, { status: 204, headers: {
+      'X-Mauyi-Cart': 'no-session',
+      'Cache-Control': 'private, no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    } })
+  }
   const response = await fetch(url, {
     method: request.method,
     headers,
-    body: request.method === 'POST' ? await request.arrayBuffer() : undefined,
+    body,
     redirect: 'manual',
     cache: 'no-store',
     signal: AbortSignal.timeout(25000),
