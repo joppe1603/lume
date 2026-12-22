@@ -136,3 +136,13 @@
 .price-compare fieldset legend { font-weight:550; margin-bottom:10px; }
 .price-compare fieldset .text-link { white-space:normal; line-height:1.6; min-height:44px; }
 .price-compare { scroll-margin-top:calc(var(--header,90px) + 24px); }
+
+.sx-kinds { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+.sx-kinds button { padding:9px 18px; min-height:44px; border:1px solid var(--line); border-radius:24px; background:transparent; color:inherit; font:inherit; font-size:15px; cursor:pointer; }
+.sx-kinds button:hover { border-color:currentColor; }
+.sx-kinds button[aria-pressed=true] { background:#25251f; color:white; }
+.sx-kinds button:focus-visible { outline:2px solid #554838; outline-offset:3px; }
+@media (max-width:540px) {
+  .sx-kinds { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sx-kinds button { padding-inline:4px; font-size:14px; }
+}

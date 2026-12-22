@@ -1,3 +1,4 @@
+import { comparisonModified } from '@/lib/seo-pages'
 import { december22Pages } from '@/lib/sitemap-december22'
 import { catalogueSections } from '@/lib/collectie/advies'
 import { productUrl } from '@/lib/collectie'
@@ -43,7 +44,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...Array.from(new Set([...paths, ...catalogPaths, '/journal', '/sitemap'])).map((path) => ({
       url: new URL(path, SITE_URL).href,
-      ...(december22.has(path) ? { lastModified: '2026-12-22' } : (updated.has(path) || revised.has(path)) && { lastModified: revised.has(path) ? '2026-12-20' : '2026-12-19' }),
+      lastModified: comparisonModified(path) ?? (
+        december22.has(path) ? '2026-12-22' : revised.has(path) ? '2026-12-20' : updated.has(path) ? '2026-12-19' : undefined
+      ),
     })),
     ...articles.map((post) => ({
       url: `${SITE_URL}/journal/${encodeURIComponent(post.slug)}`,

@@ -5,19 +5,26 @@ import Link from 'next/link'
 import { useState } from 'react'
 import type { Competitor } from '@/lib/seo-pages'
 
-type Choice = Pick<Competitor, 'slug' | 'brand' | 'product' | 'type' | 'fragrance'>
+type Choice = Pick<Competitor, 'kind' | 'slug' | 'brand' | 'product' | 'type' | 'fragrance'>
 
 export function ProductTable({ products, choices }: { products: Choice[]; choices: PricedChoice[] }) {
   const [clean, setClean] = useState(false)
-  const items = clean ? products.filter((p) => p.fragrance === 'Parfumvrij') : products
+  const [kind, setKind] = useState<Choice['kind'] | 'all'>('all')
+  const groups = [['all', 'Alles'], ['serum', 'Serums en gels'], ['booster', 'Boosters'], ['cream', 'Crèmes']] as const
+  const items = products.filter(p => (kind === 'all' || p.kind === kind) && (!clean || p.fragrance === 'Parfumvrij'))
 
   return (
     <section id="vergelijken" className="compare-table">
-      <h2>Vergelijk de producten</h2>
+      <h2>Vergelijk producten met hyaluronzuur</h2>
+      <div role="group" aria-label="Productsoort" className="sx-kinds">
+        {groups.map(([key, label]) => (
+          <button type="button" key={key} aria-pressed={kind === key} onClick={() => setKind(key)}>{label}</button>
+        ))}
+      </div>
       <div className="compare-tools">
         <label>
           <input type="checkbox" checked={clean} onChange={(event) => setClean(event.target.checked)} />
-          Alleen door het merk als parfumvrij aangeduid
+          Alleen parfumvrij volgens het merk
         </label>
         <span role="status">
           {items.length} van {products.length}

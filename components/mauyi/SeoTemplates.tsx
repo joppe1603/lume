@@ -5,7 +5,7 @@ import { Frame } from '@/components/jelly/Store'
 import { SITE_URL } from '@/lib/site-metadata'
 import VraagAnker from '@/components/VraagAnker'
 import RelatedQuestions from '@/components/RelatedQuestions'
-import { HUB_URL, questionsForBrand, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
+import { HUB_URL, hubFaq, comparisonModified, questionsForBrand, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
 import { Plus } from './icons'
 import { ProductTable, PriceCompare } from './Compare'
 import ArticlePick from './ArticlePick'
@@ -39,6 +39,7 @@ function TrailHead({
       mainEntity: faq.map((f) => ({
         '@type': 'Question',
         name: f.q,
+        ...(f.id && { url: SITE_URL + crumbs[crumbs.length - 1][1] + '#' + f.id }),
         acceptedAnswer: { '@type': 'Answer', text: f.a },
       })),
     },
@@ -48,7 +49,7 @@ function TrailHead({
       description,
       url: SITE_URL + crumbs[crumbs.length - 1][1],
       inLanguage: 'nl-NL',
-      dateModified: '2026-12-15',
+      dateModified: comparisonModified(crumbs[crumbs.length - 1][1]),
       author: { '@type': 'Organization', name: 'MAUYI' },
       publisher: { '@type': 'Organization', name: 'MAUYI' },
     },
@@ -84,7 +85,7 @@ function TrailHead({
 
 const options = {
   serum: {
-    slug: 'hydraterend-serum',
+    slug: 'hydraterend-serum', kind: 'serum' as const,
     product: 'Hydraterend serum',
     type: 'Vloeibaar serum met onder meer glycerine, betaïne en natriumhyaluronaat.',
     fragrance: 'Controleer etiket',
@@ -92,7 +93,7 @@ const options = {
     category: '/shop/gezicht/serums#vergelijk-hyaluronzuur', label: 'Vergelijk gel en serum',
   },
   gel: {
-    slug: 'hyaluron-gel',
+    slug: 'hyaluron-gel', kind: 'serum' as const,
     product: 'Hyalurongel',
     type: 'Dunne gel met natriumhyaluronaat, aloë vera en witte thee.',
     fragrance: 'Controleer etiket',
@@ -100,7 +101,7 @@ const options = {
     category: '/shop/gezicht/serums#vergelijk-hyaluronzuur', label: 'Vergelijk gel en serum',
   },
   cream: {
-    slug: 'gezichtscreme-zonder-parfum',
+    slug: 'gezichtscreme-zonder-parfum', kind: 'cream' as const,
     product: 'Gezichtscrème zonder parfum',
     type: 'Crème voor overdag met natriumhyaluronaat en glycerine.',
     fragrance: 'Parfumvrij',
@@ -369,36 +370,21 @@ export async function CompetitorPage({ c }: { c: Competitor }) {
   )
 }
 
-const hubFaq = [
-  {
-    q: 'Waarom staat er ook een gelcrème in de vergelijking?',
-    a: 'Een gelcrème en een gelserum kunnen erg op elkaar lijken in de verpakking. Bij gebruik is het verschil belangrijk. Een gelcrème gebruik je als crème, een serum komt er doorgaans onder.',
-  },
-  {
-    q: 'Hoe herken ik hyaluronzuur op het etiket?',
-    a: 'Kijk onder meer naar Hyaluronic Acid, Sodium Hyaluronate en Hydrolyzed Hyaluronic Acid.',
-  },
-  {
-    q: 'Hoe vind ik een serum zonder parfum?',
-    a: 'Gebruik het filter voor producten die het merk als parfumvrij beschrijft. Controleer ook het volledige etiket van je eigen uitvoering.',
-  },
-]
-
 export async function HubPage() {
   const choices = await comparisonPrices([options.gel.slug, options.serum.slug, options.cream.slug])
   const crumbs: Trail = [
     ['Home', '/'],
     ['Hyaluronzuur', HUB_URL],
   ]
-  const title = 'Een serum met hyaluronzuur kiezen'
+  const title = 'Welk hyaluronzuurserum past bij jou?'
   const intro =
-    'Zoek je een lichte gel, een parfumvrije booster of een crème? Vergelijk tien producten op textuur, ingrediënten en geur.'
+    'Al een dagcrème in huis? Vergelijk de serums en gels voor eronder. Liever één hydraterende stap? Bekijk dan de crèmes.'
   const products = [
-    ...Object.values(options).map(({ slug, product, type, fragrance }) => ({
-      slug, brand: 'MAUYI', product, type, fragrance,
+    ...Object.values(options).map(({ slug, product, type, fragrance, kind }) => ({
+      slug, brand: 'MAUYI', product, type, fragrance, kind,
     })),
-    ...competitors.map(({ slug, brand, product, type, fragrance }) => ({
-      slug, brand, product, type, fragrance,
+    ...competitors.map(({ slug, brand, product, type, fragrance, kind }) => ({
+      slug, brand, product, type, fragrance, kind,
     })),
   ].sort((a, b) => a.brand.localeCompare(b.brand, 'nl') || a.product.localeCompare(b.product, 'nl'))
   return (
@@ -411,7 +397,7 @@ export async function HubPage() {
             <p className="lead">{intro}</p>
             <div className="action-row">
               <a href="#vergelijken" className="action">
-                Vergelijk producten
+                Vergelijk 10 producten
               </a>
               <a className="text-link" href="#prijs">Vergelijk per ml</a>
               <a className="text-link" href="#gidsen">

@@ -535,6 +535,7 @@ export const guides: SeoGuide[] = [
 ]
 
 export type Competitor = {
+  kind: 'serum' | 'booster' | 'cream'
   slug: string
   brand: string
   product: string
@@ -550,7 +551,7 @@ export type Competitor = {
 // Each entry describes one identified variant. Keep the product link in sync with its INCI.
 export const competitors: Competitor[] = [
   {
-    slug: 'the-ordinary',
+    slug: 'the-ordinary', kind: 'serum',
     brand: 'The Ordinary',
     product: 'Hyaluronic Acid 2% + B5 (with Ceramides)',
     type: 'Waterig serum met hyaluronzuur, ceramiden en provitamine B5.',
@@ -563,7 +564,7 @@ export const competitors: Competitor[] = [
     inci: 'https://www.douglas.nl/nl/p/5011256017',
   },
   {
-    slug: 'cerave',
+    slug: 'cerave', kind: 'serum',
     brand: 'CeraVe',
     product: 'Hydrating Hyaluronic Acid Serum',
     type: 'Hydraterend serum met ceramiden, hyaluronzuur en vitamine B5.',
@@ -575,7 +576,7 @@ export const competitors: Competitor[] = [
     source: 'https://www.cerave.nl/huidverzorging/serum-hydratant-acide-hyaluronique',
   },
   {
-    slug: 'la-roche-posay',
+    slug: 'la-roche-posay', kind: 'serum',
     brand: 'La Roche-Posay',
     product: 'Hyalu B5 Suractivated Serum',
     type: 'Serum met hyaluronzuur, panthenol en madecassoside.',
@@ -587,7 +588,7 @@ export const competitors: Competitor[] = [
     source: 'https://www.laroche-posay.nl/hyalu-b5/hyalu-b5-suractivated-serum',
   },
   {
-    slug: 'vichy',
+    slug: 'vichy', kind: 'booster',
     brand: 'Vichy',
     product: 'Minéral 89 Booster',
     type: 'Booster met vulkanisch water, glycerine en Sodium Hyaluronate.',
@@ -599,7 +600,7 @@ export const competitors: Competitor[] = [
     source: 'https://www.vichy.nl/alle-producten/huidverzorging/gezichtsserums/droge-huid/mineral-89-booster',
   },
   {
-    slug: 'neutrogena',
+    slug: 'neutrogena', kind: 'cream',
     brand: 'Neutrogena',
     product: 'Hydro Boost Water Gel',
     type: 'Hydraterende gelcrème met glycerine, dimethicone en hyaluronzuur.',
@@ -611,7 +612,7 @@ export const competitors: Competitor[] = [
     source: 'https://www.neutrogena.co.uk/skincare/moisturisers/hydro-boost-water-gel',
   },
   {
-    slug: 'paulas-choice',
+    slug: 'paulas-choice', kind: 'booster',
     brand: 'Paula’s Choice',
     product: 'Hyaluronic Acid Booster',
     type: 'Booster met onder meer hyaluronzuur, glycerine en ceramiden.',
@@ -623,7 +624,7 @@ export const competitors: Competitor[] = [
     source: 'https://www.paulaschoice.nl/nl/hyaluronic-acid-booster/m7860.html',
   },
   {
-    slug: 'indeed-labs',
+    slug: 'indeed-labs', kind: 'serum',
     brand: 'Indeed Labs',
     product: 'Hydraluron Moisture Serum',
     type: 'Serum op waterbasis met Sodium Hyaluronate en een extract van rode alg.',
@@ -680,9 +681,41 @@ export function questionsForBrand(slug: string): SeoFaq[] {
   return slug === 'paulas-choice' ? [overview, retinolProducts] : [overview]
 }
 
+export const hubFaq: SeoFaq[] = [
+  {
+    id: 'vraag-beste-hyaluronzuur-serum',
+    q: 'Welk hyaluronzuurserum past het beste bij mijn routine?',
+    a: 'Gebruik je al een fijne dagcrème? Kies dan een vloeibaar serum of een dunne gel voor eronder. Wil je één hydraterende stap, kijk dan bij de crèmes. Wil je een parfumvrij serum, vergelijk dan bijvoorbeeld CeraVe en Indeed Labs met het parfumfilter aan.',
+    link: ['Filter op productsoort en parfum', '#vergelijken'],
+  },
+  {
+    id: 'vraag-gelcreme-vergelijken',
+    q: 'Waarom staat er ook een gelcrème in de vergelijking?',
+    a: 'Een gelcrème en een gelserum kunnen erg op elkaar lijken in de verpakking. Bij gebruik is het verschil belangrijk. Een gelcrème gebruik je als crème, een serum komt er doorgaans onder.',
+  },
+  {
+    id: 'vraag-hyaluron-etiket',
+    q: 'Hoe herken ik hyaluronzuur op het etiket?',
+    a: 'Kijk onder meer naar Hyaluronic Acid, Sodium Hyaluronate en Hydrolyzed Hyaluronic Acid.',
+  },
+  {
+    id: 'vraag-serum-parfumvrij',
+    q: 'Hoe vind ik een serum zonder parfum?',
+    a: 'Gebruik het filter voor producten die het merk als parfumvrij beschrijft. Controleer ook het volledige etiket van je eigen uitvoering.',
+  },
+]
+
+// Fixed publication dates shared by the article graph and the XML sitemap.
+export function comparisonModified(path: string) {
+  if (path === HUB_URL || path === HUB_URL + '/ochtend-of-avond' || competitors.some(c => path === '/alternatives/' + c.slug)) return '2026-12-22'
+  if (path === HUB_URL + '/onder-make-up') return '2026-12-20'
+  if (guides.some(g => path === HUB_URL + '/' + g.slug)) return '2026-12-19'
+}
+
 export function comparisonQuestions() {
   const searchable = (faq: SeoFaq[]) => faq.flatMap(({ q, id }) => id ? [{ q, id }] : [])
   return [
+    { slug: 'hyaluronzuur-serum', title: 'Hyaluronzuur vergelijken', path: HUB_URL, questions: searchable(hubFaq) },
     ...guides.map(({ slug, metaTitle, faq }) => ({
       slug, title: metaTitle, path: HUB_URL + '/' + slug, questions: searchable(faq),
     })),
