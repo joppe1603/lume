@@ -64,11 +64,12 @@ export default function Winkelmand() {
   }, [])
 
   const open = useCallback(async (action: CartAction, remove?: string) => {
-    if (running.current || !sheet.current) return
+    if (running.current || !sheet.current) return action.onReturn?.()
+    let navigating = false
     running.current = true
     setBusy(true)
     setIssue('')
-    setMessage('')
+    setMessage(action.summary ? action.summary + ' toevoegen…' : 'Winkelmand bijwerken…')
     const display = () => {
       if (sheet.current && !sheet.current.open) sheet.current.showModal()
     }
@@ -78,7 +79,9 @@ export default function Winkelmand() {
       if (action.direct && !current.items.length) {
         // With an empty cart the original checkout supports inline edits to the offer.
         try { sessionStorage.setItem(hint, '1') } catch {}
+        if (!action.direct.isConnected) return
         action.direct.submit()
+        navigating = true
         countStep('checkout')
         return
       }
@@ -91,9 +94,11 @@ export default function Winkelmand() {
       setMessage(next.message || (remove ? 'Artikel verwijderd.' : action.item ? 'Toegevoegd aan je winkelmand.' : ''))
     } catch (e) {
       if (action.direct) display()
+      setMessage('')
       setIssue(e instanceof Error && /^([A-Z][a-z]+ )/.test(e.message) && !/fetch|load|JSON|network|timeout|operation/i.test(e.message)
         ? e.message : 'De winkelmand kon niet worden bijgewerkt. Controleer je keuze.')
     } finally {
+      if (!navigating) action.onReturn?.()
       running.current = false
       setBusy(false)
     }
@@ -106,11 +111,17 @@ export default function Winkelmand() {
       e.preventDefault()
       void open((e as CustomEvent<CartAction>).detail)
     }
+    let restoring = false
     const restore = () => {
-      if (running.current) return
+      if (running.current || restoring) return
       let active = false
       try { active = sessionStorage.getItem(hint) === '1' } catch {}
-      if (active) request({ ma_bag: 'read' }).then(data => { if (!running.current) save(data) }).catch(() => {})
+      if (!active) return
+      restoring = true
+      request({ ma_bag: 'read' })
+        .then(data => { if (!running.current) save(data) })
+        .catch(() => {})
+        .finally(() => { restoring = false })
     }
     window.addEventListener(cartEvent, receive)
     window.addEventListener('pageshow', restore)
@@ -139,7 +150,7 @@ export default function Winkelmand() {
             <button type="button" aria-label="Winkelmand sluiten" onClick={() => sheet.current?.close()}><Close /></button>
           </div>
           <div className={css.body}>
-            <div className={css.note} role="status">{busy ? 'Winkelmand bijwerken…' : message || (!issue && count ? 'Gratis bezorging in Nederland' : '')}</div>
+            <div className={css.note} role="status">{busy ? message : message || (!issue && count ? 'Gratis bezorging in Nederland' : '')}</div>
             {issue && <div role="alert" className={css.problem}>
               <p>{issue}</p>
               <button type="button" onClick={() => void open({})}>Opnieuw laden</button>

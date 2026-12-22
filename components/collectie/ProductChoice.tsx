@@ -89,7 +89,7 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   const total = p.price + (selected ? extra.price : 0)
   const item = { ma_variant: variant, ...(selected && { ma_add: id }) }
   const add = () => {
-    if (live && !showCart({ item })) mainBuy.current?.form?.requestSubmit()
+    if (live && !locked.current && !showCart({ item, summary: p.name + (selected ? ' + ' + extra.name : '') })) mainBuy.current?.form?.requestSubmit()
   }
   const originals: Record<string,string> = {
     'bioactive-prebiotics-jelly-serum': '/jelly/flacon-en-doos.webp',
@@ -100,9 +100,12 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   return (
     <form className={css.choice} action="/kassa/start" method="post" id={formId} onSubmit={event => {
       if (!live || locked.current) return event.preventDefault()
-      if (showCart({ item, direct: event.currentTarget })) return event.preventDefault()
       locked.current = true
       setLeaving(true)
+      if (showCart({ item, direct: event.currentTarget, onReturn: () => {
+        locked.current = false
+        setLeaving(false)
+      } })) event.preventDefault()
     }}>
       {p.size.startsWith('5 ×') && <p>Set van 5 zakjes · €5 per zakje. Bezorging inbegrepen.</p>}
       <input type="hidden" name="ma_variant" value={variant} />
@@ -111,24 +114,24 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
           <Image src={studioViews(photo, extra.name)[0]?.src || photo} alt="" width={68} height={84} sizes="(max-width: 540px) 50px, 64px" />
           <span><small>Past erbij</small><strong>{extra.name}</strong><span>{extra.size} · €{extra.price}</span></span>
         </a>
-        <button type="button" aria-pressed={selected} aria-label={(selected ? 'Verwijder ' : 'Voeg toe · ') + extra.name} onClick={() => setAdded(selected ? '' : id)}>
+        <button type="button" disabled={leaving} aria-pressed={selected} aria-label={(selected ? 'Verwijder ' : 'Voeg toe · ') + extra.name} onClick={() => setAdded(selected ? '' : id)}>
           {selected ? 'Verwijder' : 'Voeg toe'}
         </button>
         {selected && <input type="hidden" name="ma_add" value={id}/>}
       </div>}
       {live ? <>
-        <button ref={mainBuy} type="button" onClick={add}>
+        <button ref={mainBuy} type="button" disabled={leaving} onClick={add}>
           <Bag size={20} /> In winkelmand <b aria-live="polite">€{total}</b>
         </button>
         <div className={css.after}>
-          <button type="submit" aria-busy={leaving}>{leaving ? 'Kassa openen…' : 'Direct afrekenen'}</button>
+          <button type="submit" disabled={leaving} aria-live="polite" aria-busy={leaving}>{leaving ? 'Kassa openen…' : 'Direct afrekenen'}</button>
           <span className={css.delivery}>Gratis bezorging in NL</span>
         </div>
         {sticky && createPortal(
           <aside className={css.dock} aria-label="Je productkeuze">
             <div>
               <span><strong>{p.name}</strong><small>{selected ? 'Inclusief ' + extra.name : p.size} · €{total}</small></span>
-              <button type="button" form={formId} onClick={add}><Bag size={18} /> In winkelmand</button>
+              <button type="button" form={formId} disabled={leaving} onClick={add}><Bag size={18} /> {leaving ? 'Kassa openen…' : 'In winkelmand'}</button>
             </div>
           </aside>, document.body)}
       </> : !settled ? <span className={css.wait} role="status">Beschikbaarheid controleren…</span> :

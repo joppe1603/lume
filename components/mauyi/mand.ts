@@ -1,5 +1,5 @@
 export type RequestItem = { ma_variant: string; ma_add?: string } | { pack: string; extras: string }
-export type CartAction = { item?: RequestItem; direct?: HTMLFormElement }
+export type CartAction = { item?: RequestItem; direct?: HTMLFormElement; onReturn?: () => void; summary?: string }
 export const cartEvent = 'ma:open-cart'
 
 export function showCart(detail: CartAction = {}) {
