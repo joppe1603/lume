@@ -1,3 +1,5 @@
+import { studioViews } from './atelier'
+import { designFile } from './beeld'
 import { bySlug, productUrl } from './index'
 import { packageMeasure } from '../eenheidsprijs'
 import { liveCatalog } from '../live-catalog'
@@ -9,6 +11,7 @@ export type PricedChoice = {
   href: string
   price: number
   ml: number
+  photo?: string
 }
 
 export async function comparisonPrices(slugs: string[]): Promise<PricedChoice[]> {
@@ -24,6 +27,7 @@ export async function comparisonPrices(slugs: string[]): Promise<PricedChoice[]>
     const variant = p.options.length > 1 ? p.options.find(o => o.id === initialId) : undefined
     return [{
       slug,
+      photo: studioViews(designFile(p, initialId), p.name)[0]?.src,
       name: p.name + (variant ? ' · ' + variant.label : ''),
       href: productUrl(p) + (variant ? '?variant=' + encodeURIComponent(variant.id) : ''),
       price,

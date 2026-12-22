@@ -13,7 +13,7 @@ export function generateMetadata({ params }: { params: { brand: string } }) {
   return c
     ? pageMetadataOwnImage(
         `/alternatives/${c.slug}`,
-        `${c.brand} of MAUYI? Vergelijk textuur en geur`,
+        c.headline,
         `${c.brand} ${c.product} en MAUYI vergelijken? Bekijk gebruik en ingrediënten en bereken de prijs per ml.`,
       )
     : {}

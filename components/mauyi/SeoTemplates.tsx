@@ -1,4 +1,5 @@
-import { comparisonPrices } from '@/lib/collectie/vergelijkprijzen'
+import pickStyle from './ArticlePick.module.css'
+import { comparisonPrices, type PricedChoice } from '@/lib/collectie/vergelijkprijzen'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
@@ -18,11 +19,13 @@ function TrailHead({
   faq,
   headline,
   description,
+  sources,
 }: {
   crumbs: Trail
   faq: SeoFaq[]
   headline: string
   description: string
+  sources?: string[]
 }) {
   const graph = [
     {
@@ -49,6 +52,7 @@ function TrailHead({
       description,
       url: SITE_URL + crumbs[crumbs.length - 1][1],
       inLanguage: 'nl-NL',
+      ...(sources?.length && { citation: sources }),
       dateModified: comparisonModified(crumbs[crumbs.length - 1][1]),
       author: { '@type': 'Organization', name: 'MAUYI' },
       publisher: { '@type': 'Organization', name: 'MAUYI' },
@@ -144,15 +148,15 @@ const nextStep: Record<string, [string, string]> = {
   'gel-serum': ['/routine/serum-of-olie', 'Vergelijk serum en olie'],
 }
 
-function ProductCard({ topic }: { topic: string }) {
+function ProductCard({ topic, choice }: { topic: string; choice?: PricedChoice }) {
   const match = options[matchFor[topic] || 'serum']
-  const path = '/products/' + match.slug
+  const path = choice?.href ?? '/products/' + match.slug
   const next = nextStep[topic]
   return (
     <aside className="sx-product" aria-label="Passend bij dit onderwerp">
       <Link href={path} aria-label={'Bekijk ' + match.product}>
         <figure>
-          <Image src={'/ontwerpen/' + match.slug + '.webp'} alt="" fill sizes="(max-width: 760px) 90vw, 29vw" />
+          <Image src={choice?.photo ?? '/ontwerpen/' + match.slug + '.webp'} style={choice?.photo ? { objectFit: 'contain' } : undefined} alt="" fill sizes="(max-width: 760px) 90vw, 29vw" />
         </figure>
       </Link>
       <div>
@@ -272,9 +276,10 @@ export function GuidePage({ guide }: { guide: SeoGuide }) {
 
 export async function CompetitorPage({ c }: { c: Competitor }) {
   const via = 'vs-' + c.slug
-  const title = c.brand + ' of MAUYI?'
+  const title = c.headline
   const match = options[matchFor[c.slug] || 'serum']
   const choices = await comparisonPrices([match.slug])
+  const choice = choices[0]
   const crumbs: Trail = [
     ['Home', '/'],
     ['Serums vergelijken', '/alternatives'],
@@ -291,14 +296,21 @@ export async function CompetitorPage({ c }: { c: Competitor }) {
   return (
     <Frame>
       <main className="sx">
-        <TrailHead crumbs={crumbs} faq={faq} headline={title} description={c.summary} />
+        <TrailHead crumbs={crumbs} faq={faq} headline={title} description={c.decision} sources={c.inci ? [c.source, c.inci] : [c.source]} />
         <header className="sx-head sx-compare" data-sticky-start>
           <div>
             <h1>{title}</h1>
-            <p className="lead">
-              Vergelijk {c.product} van {c.brand} met {match.product} van MAUYI. Bekijk de samenstelling en de plaats in je routine.
-            </p>
-            {c.slug === 'paulas-choice' && <ArticlePick kind="hydration" />}
+            <p className="lead">{c.decision}</p>
+            {choice && (
+              <Link className={pickStyle.pick} prefetch={false} href={choice.href}>
+                {choice.photo && <Image src={choice.photo} width={72} height={92} sizes="(max-width: 415px) 54px, 72px" alt="" />}
+                <span>
+                  <strong>MAUYI {match.product}</strong>
+                  <small>{match.fragrance === 'Parfumvrij' ? 'Parfumvrij · ' : ''}Gratis bezorging in Nederland</small>
+                  <b>Bekijk {match === options.cream ? 'crème' : match === options.gel ? 'gel' : 'serum'} · {choice.ml} ml · €{choice.price.toLocaleString('nl-NL')}</b>
+                </span>
+              </Link>
+            )}
             <nav aria-label="In deze vergelijking">
               <a className="text-link" href="#verschil">
                 Formule en geur
@@ -334,7 +346,7 @@ export async function CompetitorPage({ c }: { c: Competitor }) {
                   <strong>{match.product}</strong>
                   <p>{match.type}</p>
                   <p>{match.fragrance}</p>
-                  <Link className="text-link" href={'/products/' + match.slug}>Bekijk product en gebruik</Link>
+                  <Link className="text-link" href={choice?.href ?? '/products/' + match.slug}>Bekijk product en gebruik</Link>
                 </section>
               </div>
               <p>{c.tip}</p>
@@ -342,7 +354,7 @@ export async function CompetitorPage({ c }: { c: Competitor }) {
             <PriceCompare label={c.brand} choices={choices} />
             <GuideFaq items={faq} />
           </article>
-          <ProductCard topic={c.slug} />
+          <ProductCard topic={c.slug} choice={choice} />
         </div>
         <nav className="sx-related" aria-label="Andere vergelijkingen">
           <h2>Verder vergelijken</h2>
