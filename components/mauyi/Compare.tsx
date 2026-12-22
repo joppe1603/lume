@@ -1,12 +1,13 @@
 'use client'
 
+import type { PricedChoice } from '@/lib/collectie/vergelijkprijzen'
 import Link from 'next/link'
 import { useState } from 'react'
 import type { Competitor } from '@/lib/seo-pages'
 
 type Choice = Pick<Competitor, 'slug' | 'brand' | 'product' | 'type' | 'fragrance'>
 
-export function ProductTable({ products }: { products: Choice[] }) {
+export function ProductTable({ products, choices }: { products: Choice[]; choices: PricedChoice[] }) {
   const [clean, setClean] = useState(false)
   const items = clean ? products.filter((p) => p.fragrance === 'Parfumvrij') : products
 
@@ -34,21 +35,25 @@ export function ProductTable({ products }: { products: Choice[] }) {
           </tr>
         </thead>
         <tbody>
-          {items.map((p) => (
+          {items.map((p) => {
+            const choice = p.brand === 'MAUYI' ? choices.find(row => row.slug === p.slug) : undefined
+            return (
             <tr key={p.slug}>
               <th scope="row">
                 <strong>{p.brand}</strong>
                 {p.product}
+                {choice && <small className="sx-amount">€{decimals.format(choice.price)} voor {choice.ml} ml · €{decimals.format(choice.price / choice.ml)} per ml</small>}
               </th>
               <td>{p.type}</td>
               <td>{p.fragrance}</td>
               <td>
-                <Link className="text-link" href={(p.brand === 'MAUYI' ? '/products/' : '/alternatives/') + p.slug}>
+                <Link className="text-link" href={choice?.href ?? ((p.brand === 'MAUYI' ? '/products/' : '/alternatives/') + p.slug)}>
                   {p.brand === 'MAUYI' ? 'Bekijk' : 'Vergelijk'}<span className="sr-only"> {p.brand} {p.product}</span>
                 </Link>
               </td>
             </tr>
-          ))}
+            )
+          })}
         </tbody>
       </table>
       <p className="reference">
@@ -77,21 +82,42 @@ function perHundred({ price, size, delivery }: Amounts) {
   return Math.round((product + shipping) * 10000 / ml) / 100
 }
 
-export function PriceCompare({ label }: { label?: string }) {
+export function PriceCompare({ label, choices }: { label?: string; choices: PricedChoice[] }) {
   const [values, setValues] = useState<Amounts[]>([blank, blank])
-  const [first, second] = values.map(perHundred)
-  const names = [label || 'Product 1', label ? 'Andere flacon' : 'Product 2']
+  const [slugs, select] = useState(() => label
+    ? ['', choices[0]?.slug ?? '']
+    : [choices[0]?.slug ?? '', choices[1]?.slug ?? ''])
+  const selected = slugs.map(slug => choices.find(item => item.slug === slug))
+  const [first, second] = values.map((value, i) => {
+    const item = selected[i]
+    return item ? perHundred({ price: String(item.price), size: String(item.ml), delivery: '0' }) : perHundred(value)
+  })
+  const names = selected.map((item, i) => item?.name ?? (i === 0 && label ? label : 'Product ' + (i + 1)))
   const fields = [['price', 'Prijs (€)'], ['size', 'Inhoud (ml)'], ['delivery', 'Bezorging (€)']] as const
   const difference = first !== null && second !== null ? Math.round((first - second) * 100) / 100 : null
 
   return (
     <section className="price-compare" id="prijs">
       <h2>Wat kost een milliliter?</h2>
-      <p>Vul de prijzen en inhoud van twee flacons in. Laat de bezorgkosten leeg als ze inbegrepen zijn.</p>
+      <p>{choices.length ? 'De MAUYI-prijzen zijn inclusief standaardbezorging in Nederland. ' : ''}Vul voor een eigen product de prijs en inhoud in. Tel eventuele bezorgkosten één keer mee.</p>
       {values.map((row, i) => (
         <fieldset key={i}>
-          <legend>{names[i]}</legend>
-          {fields.map(([name, text]) => (
+          <legend>{i === 0 && label ? label : 'Product ' + (i + 1)}</legend>
+          {choices.length > 0 && !(label && i === 0) && (
+            <select aria-label={'Kies product ' + (i + 1)} value={selected[i]?.slug ?? ''}
+              onChange={event => {
+                const slug = event.currentTarget.value
+                select(old => old.map((x, index) => index === i ? slug : x))
+              }}>
+              <option value="">Zelf invullen</option>
+              {choices.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+            </select>
+          )}
+          {selected[i] ? (
+            <Link className="text-link" prefetch={false} href={selected[i].href}>
+              Bekijk {selected[i].name} · {selected[i].ml} ml · €{decimals.format(selected[i].price)}
+            </Link>
+          ) : fields.map(([name, text]) => (
             <label key={name}>
               {text}
               <input
@@ -122,7 +148,7 @@ export function PriceCompare({ label }: { label?: string }) {
           <p>Gebruik voor prijs en inhoud een getal groter dan nul met maximaal twee decimalen.</p>
         )}
       </div>
-      <button type="button" className="text-link" onClick={() => setValues([blank, blank])}>Wis bedragen en inhoud</button>
+      <button type="button" className="text-link" onClick={() => { select(['', '']); setValues([blank, blank]) }}>Wis bedragen en inhoud</button>
     </section>
   )
 }

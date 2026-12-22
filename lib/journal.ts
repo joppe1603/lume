@@ -772,7 +772,7 @@ const POSTS: JournalPost[] = [
       {
         type: 'comparison',
         content: {
-          text: 'Vergelijk je twee flacons met een andere inhoud? Vul de prijs, het aantal milliliters en de bezorgkosten in.',
+          text: 'Een voordeligere flacon kan minder serum bevatten. Vergelijk de hyalurongel en het hydraterende serum per milliliter of vul de prijs van je eigen flacon in.',
           href: '/hyaluronzuur-serum#prijs',
           label: 'Bereken de prijs per ml',
         },

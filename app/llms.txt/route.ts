@@ -72,6 +72,7 @@ export function GET() {
     '- [Ingrediënten en je etiket lezen](' + SITE_URL + '/ingredients)',
     '- [Formules en texturen vergelijken](' + SITE_URL + '/science)',
     '- [Routines voor gezicht, haar, lichaam en make-up](' + SITE_URL + '/routine)',
+    '- [Wat kost een gel of serum per ml inclusief bezorging?](' + SITE_URL + HUB_URL + '#prijs)',
     '- [Hyaluronzuurserums vergelijken](' + SITE_URL + HUB_URL + ')',
     '- [Volgorde van je huidverzorging in de ochtend en avond](' +
       SITE_URL +

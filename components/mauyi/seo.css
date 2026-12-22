@@ -129,3 +129,10 @@
 .sx-faq details[id] { scroll-margin-top: calc(var(--header,86px) + 22px); }
 .sx-faq details:target > summary { font-weight: 580; }
 .sx-faq details:target .text-link { white-space: normal; }
+
+.compare-table .sx-amount { display:block; font-size:14px; margin-top:6px; color:var(--muted); line-height:1.45; }
+.price-compare fieldset { min-width:0; flex-wrap:wrap; }
+.price-compare fieldset select { width:100%; min-width:0; padding:12px; font-size:16px; border:1px solid #879ba4; background:white; color:inherit; border-radius:6px; min-height:48px; }
+.price-compare fieldset legend { font-weight:550; margin-bottom:10px; }
+.price-compare fieldset .text-link { white-space:normal; line-height:1.6; min-height:44px; }
+.price-compare { scroll-margin-top:calc(var(--header,90px) + 24px); }

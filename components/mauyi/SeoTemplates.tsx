@@ -1,3 +1,4 @@
+import { comparisonPrices } from '@/lib/collectie/vergelijkprijzen'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Store'
@@ -268,10 +269,11 @@ export function GuidePage({ guide }: { guide: SeoGuide }) {
   )
 }
 
-export function CompetitorPage({ c }: { c: Competitor }) {
+export async function CompetitorPage({ c }: { c: Competitor }) {
   const via = 'vs-' + c.slug
   const title = c.brand + ' of MAUYI?'
   const match = options[matchFor[c.slug] || 'serum']
+  const choices = await comparisonPrices([match.slug])
   const crumbs: Trail = [
     ['Home', '/'],
     ['Serums vergelijken', '/alternatives'],
@@ -336,7 +338,7 @@ export function CompetitorPage({ c }: { c: Competitor }) {
               </div>
               <p>{c.tip}</p>
             </section>
-            <PriceCompare label={c.brand} />
+            <PriceCompare label={c.brand} choices={choices} />
             <GuideFaq items={faq} />
           </article>
           <ProductCard topic={c.slug} />
@@ -382,7 +384,8 @@ const hubFaq = [
   },
 ]
 
-export function HubPage() {
+export async function HubPage() {
+  const choices = await comparisonPrices([options.gel.slug, options.serum.slug, options.cream.slug])
   const crumbs: Trail = [
     ['Home', '/'],
     ['Hyaluronzuur', HUB_URL],
@@ -410,6 +413,7 @@ export function HubPage() {
               <a href="#vergelijken" className="action">
                 Vergelijk producten
               </a>
+              <a className="text-link" href="#prijs">Vergelijk per ml</a>
               <a className="text-link" href="#gidsen">
                 Lees de gidsen
               </a>
@@ -426,11 +430,11 @@ export function HubPage() {
           </figure>
         </header>
         <div className="sx-table-area">
-          <ProductTable products={products} />
+          <ProductTable products={products} choices={choices} />
         </div>
         <div className="sx-body">
           <article>
-            <PriceCompare />
+            <PriceCompare choices={choices} />
             <section>
               <h2>Verder met je eigen flacon</h2>
               <p>
