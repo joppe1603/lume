@@ -773,3 +773,8 @@
   .mc-page .ma-sort .mc-count button{min-height:44px}
   .mc-page .mc-help-links{row-gap:0}
 }
+.mc-meta .mc-share{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:-8px 0 -8px auto;padding:0 3px;background:transparent;color:inherit;font:inherit;border:0;cursor:pointer}
+.mc-meta .mc-share:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.mc-meta .mc-shared:empty{display:none}
+.mc-meta .mc-shared,.mc-meta .mc-share-url{flex:1 0 100%;min-width:0;text-align:right}
+.mc-meta .mc-share-url{padding:10px;font:inherit;font-size:16px;text-align:left}

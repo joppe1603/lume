@@ -1,5 +1,7 @@
 'use client'
 
+import { SITE_URL } from '@/lib/site-metadata'
+import { countStep } from '@/lib/jelly-flow'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
 import { unitPriceText } from '@/lib/eenheidsprijs'
 import { Choice as ProductChoice, useOfferList } from './ProductChoice'
@@ -60,6 +62,47 @@ function MatchLine({ item: x }: { item: MatchingLink }) {
     </Link>
   )
 }
+function ProductShare({ path, name }: { path: string; name: string }) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle')
+  useEffect(() => {
+    if (status !== 'copied') return
+    const timer = window.setTimeout(() => setStatus('idle'), 3000)
+    return () => window.clearTimeout(timer)
+  }, [status])
+  // Only share the catalog path and selected variant, never the incoming query.
+  const link = new URL(path, SITE_URL)
+  link.searchParams.set('via', 'gedeeld')
+  async function share() {
+    setStatus('idle')
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: name + ' · MAUYI', url: link.href })
+        countStep('share')
+        return
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(link.href)
+      setStatus('copied')
+      countStep('share')
+    } catch {
+      setStatus('manual')
+    }
+  }
+  return <>
+    <button className="mc-share" type="button" onClick={share} aria-label={'Deel ' + name}>
+      <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7">
+        <path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2" />
+      </svg>
+      Delen
+    </button>
+    <output className="mc-shared">{status === 'copied' ? 'Link gekopieerd' : ''}</output>
+    {status === 'manual' && <input className="mc-share-url" aria-label="Kopieer de productlink" readOnly value={link.href} onFocus={e => e.currentTarget.select()} onClick={e => e.currentTarget.select()} />}
+  </>
+}
+
 type Item = MatchedChoice & { picture: string }
 type DetailProps = {
   initialId?: string
@@ -145,6 +188,7 @@ export function VariantSelection({
         <div className="mc-meta">
           <Link href={sectionUrl}>{sectionName}</Link>
           <span>{option?.size || v.size}{perUnit && ' · ' + perUnit}</span>
+          {option && <ProductShare key={chosenPath} path={chosenPath} name={name} />}
         </div>
         <div className="ma-title-row"><h1 id="product-heading">{name}</h1>
           {option && <strong>€{option.price}</strong>}
