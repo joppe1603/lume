@@ -105,6 +105,7 @@ function ProductShare({ path, name }: { path: string; name: string }) {
 
 type Item = MatchedChoice & { picture: string }
 type DetailProps = {
+  ingredientLinks: { href: string; question: string }[]
   initialId?: string
   items: Item[]
   name: string
@@ -126,6 +127,7 @@ const summaries: Record<string, string> = {
   'vitamine-c-serum': 'Breng het serum aan op een schoon gezicht, vóór je crème.',
 }
 export function VariantSelection({
+  ingredientLinks,
   initialId,
   items,
   name,
@@ -256,6 +258,9 @@ export function VariantSelection({
                 <small>
                   Een selectie voor deze uitvoering. Controleer voor gebruik het volledige etiket.
                 </small>
+                {ingredientLinks.map(({ href, question }) => (
+                  <Link key={href} href={href} className="text-link" prefetch={false}>{question}</Link>
+                ))}
               </details>
             )}
           </div>

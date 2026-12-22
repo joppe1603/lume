@@ -1,3 +1,4 @@
+import { ingredientChoices } from '@/lib/collectie/ingredientkeuze'
 import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { unstable_noStore as noStore } from 'next/cache'
 import { pairs, pairFor } from '@/lib/collectie/duos'
@@ -594,6 +595,9 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
         }}
       />
       <VariantSelection
+        ingredientLinks={ingredientChoices
+          .filter(({ items }) => items.some(item => item.href === productUrl(p) + '#ingredienten'))
+          .map(({ id, question }) => ({ href: '/ingredients#' + id, question }))}
         key={initialId}
         initialId={initialId}
         items={readyChoices(p).map((v) => ({ ...v, picture: designFile(p, v.id) }))}

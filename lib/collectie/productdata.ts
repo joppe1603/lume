@@ -4,7 +4,7 @@ import { unitPriceSchema } from '@/lib/eenheidsprijs'
 import { dutchOfferPolicy } from '@/lib/offer-policy'
 import { sellerSku, type LiveCatalog } from '@/lib/live-catalog'
 import { SITE_URL } from '@/lib/site-metadata'
-import { productUrl, type Product } from './index'
+import { isInstalled, productUrl, type Product } from './index'
 import { designFile } from './beeld'
 import { studioViews } from './atelier'
 import priceMap from './keuzeprijzen.json'
@@ -39,6 +39,15 @@ export function productData(p: Product, sales: LiveCatalog, requested?: string) 
       ...(scent ? [{ '@type': 'PropertyValue', name: 'Geur', value: scent }] : []),
       ...(bottle ? [{ '@type': 'PropertyValue', name: 'Verpakking', value: bottle }] : []),
     ] : []
+    // Match the visible selection for this exact option. The three original pages
+    // have separate label sections and do not render this excerpt.
+    if (!isInstalled(p) && option.ingredients.length) {
+      details.push({
+        '@type': 'PropertyValue',
+        name: p.group === 'huis' ? 'Geurstoffen (selectie)' : 'Ingrediënten (selectie)',
+        value: option.ingredients.join(' · '),
+      })
+    }
     const product = {
       '@type': 'Product',
       '@id': url + '#product',
