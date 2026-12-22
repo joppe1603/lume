@@ -10,24 +10,49 @@ const picks = {
   gel: ['hyaluron-gel','double-hydration-boost-gel','Hyalurongel','Lichte gel met aloë vera en witte thee'],
 } as const
 
+export function RoutinePick() {
+  const [evening, setEvening] = useState(false)
+  return <section className={css.routine} aria-label="Volgorde van je skincare">
+    <div role="group" aria-label="Kies een moment">
+      <button type="button" aria-pressed={!evening} onClick={() => setEvening(false)}>Ochtend</button>
+      <button type="button" aria-pressed={evening} onClick={() => setEvening(true)}>Avond</button>
+    </div>
+    <div aria-live="polite">
+      <ol>
+        <li>{evening ? 'Verwijder make-up en SPF. Reinig je gezicht.' : 'Reinig je gezicht.'}</li>
+        <li>{evening ? 'Gebruik eventueel een serum vóór je crème.' : 'Breng eventueel een dunne laag gel of serum aan.'}</li>
+        <li>{evening ? 'Sluit af met je gezichtscrème.' : 'Breng je dagcrème aan.'}</li>
+        {!evening && <li>Eindig met zonnebrand. Daarna kan je make-up op.</li>}
+      </ol>
+      <ArticlePick kind={evening ? 'evening' : 'gel'} />
+    </div>
+  </section>
+}
+
 export default function ArticlePick({kind}: { kind: keyof typeof picks }) {
   const [slug, variant, name, note] = picks[kind]
-  const [offer, setOffer] = useState<{id:string; amount:number; size:string}|null>(null)
+  const [offers, setOffers] = useState<Record<string, {amount:number; size:string}>>({})
+  const offer = offers[variant]
   useEffect(() => {
     const controller = new AbortController()
     fetch('/api/collection', {cache:'no-store',signal:controller.signal})
       .then(r=>r.ok ? r.json() : null)
       .then(data=>{
-        const item = data?.preview?.[variant]
-        if (item && Number.isFinite(item.price) && item.price>0 && item.price===data?.prices?.[variant] && !controller.signal.aborted)
-          setOffer({id:variant, amount:item.price, size:item.size})
+        if (controller.signal.aborted) return
+        const current: Record<string, {amount:number; size:string}> = {}
+        for (const [, id] of Object.values(picks)) {
+          const item = data?.preview?.[id]
+          if (item && Number.isFinite(item.price) && item.price > 0 && item.price === data?.prices?.[id])
+            current[id] = {amount:item.price, size:item.size}
+        }
+        setOffers(current)
       }).catch(()=>{})
     return ()=>controller.abort()
-  },[variant])
+  },[])
   return <Link className={css.pick} prefetch={false} href={'/products/'+slug+(kind==='hydration'?'?variant='+variant:'')}>
     <Image src={'/ontwerpen/'+slug+'.webp'} width={72} height={92} alt="" unoptimized />
     <span><strong>{name}</strong><small>{note}</small>
-      <b>Bekijk {kind==='gel'?'gel':'serum'}{offer?.id===variant ? ' · '+offer.size+' · €'+offer.amount.toLocaleString('nl-NL') : ''}</b>
+      <b>Bekijk {kind==='gel'?'gel':'serum'}{offer ? ' · '+offer.size+' · €'+offer.amount.toLocaleString('nl-NL') : ''}</b>
     </span>
   </Link>
 }

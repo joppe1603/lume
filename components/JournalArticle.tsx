@@ -4,7 +4,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Frame } from './jelly/Frame'
 import LabelCheck from './mauyi/LabelCheck'
-import ArticlePick from './mauyi/ArticlePick'
+import ArticlePick, { RoutinePick } from './mauyi/ArticlePick'
 import GuideBridge from './mauyi/GuideBridge'
 import type { getAllPosts } from '@/lib/journal'
 import { guideList, guideUrl } from '@/lib/collectie'
@@ -143,10 +143,10 @@ export default function JournalArticle({
             <div className="reading-title">
               <p className="reading-label">{category}</p>
               <h1>{title}</h1>
-              <p className="lead">{excerpt}</p>
+              <p className="lead">{morning ? 'Serum komt vóór je crème. Kies een moment voor de volgorde van alle stappen.' : excerpt}</p>
               {['bidens-pilosa-of-bakuchiol', 'retinol-beginners-gids', 'bakuchiol-vs-retinol', 'retinol-niacinamide-samen-gebruiken'].includes(slug) && <ArticlePick kind="evening" />}
               {hyaluron && <ArticlePick kind="hydration" />}
-              {morning && <ArticlePick kind="gel" />}
+              {morning && <RoutinePick />}
               {quick && (
                 <div className="action-row reading-quick">
                   <Link className="action" href={quick[0]} prefetch={false}>{quick[1]}</Link>
@@ -156,7 +156,7 @@ export default function JournalArticle({
               )}
               {morning && (
                 <div className="action-row reading-quick">
-                  <a className="action" href="#ochtendstappen">Bekijk de vier stappen</a>
+                  <a className="action" href="#ochtendstappen">Lees de uitleg per stap</a>
                   <Link className="text-link" href="/routine/avond">Kies je avondroutine</Link>
                 </div>
               )}

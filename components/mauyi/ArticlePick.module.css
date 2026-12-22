@@ -5,3 +5,11 @@ a.pick strong{font-size:16px;font-weight:600}
 a.pick small{font-size:13px;color:#455952}
 a.pick b{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin:4px 0}
 a.pick:hover,a.pick:focus-visible{border-color:currentColor;box-shadow:0 3px 14px #18372e12}
+.routine{width:min(100%,430px);margin-top:20px}
+.routine [role=group]{display:flex;border-bottom:1px solid #bec9c6}
+.routine button{flex:1;min-height:46px;color:#405650;background:transparent;border:0;border-bottom:3px solid transparent;font:inherit;cursor:pointer}
+.routine button[aria-pressed=true]{border-bottom-color:#18372e;color:#132d28;font-weight:600}
+.routine button:focus-visible{outline:2px solid #18372e;outline-offset:2px}
+.routine ol{list-style:decimal;padding-left:1.5em;margin-block:16px;font-size:15px;line-height:1.45}
+.routine li{padding-left:4px;margin-bottom:6px}
+.routine li::marker{font-weight:600;color:#365650}

@@ -845,7 +845,7 @@ const POSTS: JournalPost[] = [
   },
   {
     slug: 'huidverzorging-routine-ochtend-avond',
-    title: 'In welke volgorde gebruik je skincare ’s ochtends en ’s avonds?',
+    title: 'In welke volgorde gebruik je skincare?',
     date: 'Juni 2026',
     dateISO: '2026-06-10',
     category: 'Routine',
@@ -868,7 +868,7 @@ const POSTS: JournalPost[] = [
     body: [
       {
         type: 'h2',
-        content: 'Een ochtend met vier stappen',
+        content: 'De volgorde van je skincare in de ochtend',
       },
       {
         type: 'ul',
@@ -898,7 +898,7 @@ const POSTS: JournalPost[] = [
       },
       {
         type: 'h2',
-        content: 'Wanneer je ’s avonds thuiskomt',
+        content: 'De volgorde van je skincare in de avond',
       },
       {
         type: 'p',
@@ -906,9 +906,12 @@ const POSTS: JournalPost[] = [
           'Haal je make-up eraf en verwijder de zonnebrand van die dag. Na het reinigen kun je dezelfde gel gebruiken als in de ochtend. Breng je crème aan op de plekken die dat nodig hebben.',
       },
       {
-        type: 'p',
-        content:
-          'Heb je na het reinigen liever alleen een volle crème op je gezicht, laat het serum dan voor de ochtend staan. Je hoeft geen tweede routine te kopen omdat het avond is.',
+        type: 'comparison',
+        content: {
+          text: 'Liever een serum zonder retinol in de avond? Breng het serum met Bidens pilosa na het reinigen aan, vóór je eigen crème. Gebruik je liever alleen crème, dan kun je deze stap overslaan.',
+          href: '/products/retinol-alternatief-serum',
+          label: 'Bekijk het serum met Bidens pilosa',
+        },
       },
       {
         type: 'h2',
@@ -991,9 +994,9 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Volgorde van je skincare in de ochtend en avond',
+      title: 'Volgorde van skincare in de ochtend en avond',
       description:
-        'Welke stappen horen bij de ochtend en wat doe je ’s avonds anders? Twee korte routines met reiniging, serum, crème, zonnebrand en make-up.',
+        'Wat komt eerst, serum of dagcrème? Bekijk de volgorde in vier ochtendstappen en drie avondstappen, van reinigen tot SPF of nachtcrème.',
     },
   },
   {
