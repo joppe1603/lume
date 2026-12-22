@@ -14,6 +14,39 @@ function photo(slug: string, label: string) {
 
 export const shoppingGuides: JournalPost[] = [
   {
+    slug: 'bidens-pilosa-of-bakuchiol',
+    title: 'Bidens pilosa of bakuchiol? Zo kies je een serum zonder retinol',
+    date: '22 december 2026',
+    dateISO: '2026-12-22',
+    category: 'Ingrediënten',
+    readTime: '2 min',
+    ...photo('retinol-alternatief-serum', 'Serum met retinolalternatief'),
+    excerpt: 'Wil je een serum onder je eigen crème? In de MAUYI-pompflacon zit Bidens pilosa. Zoek je juist een olie voor de laatste stap van je avondroutine? In ons olieserum zit bakuchiol.',
+    body: [
+      { type: 'h2', content: 'Wat bedoelt een merk met een retinolalternatief?' },
+      { type: 'p', content: 'Op twee flacons kan hetzelfde woord staan terwijl de ingrediënten verschillen. Bij MAUYI gaat het om twee producten zonder retinol. De naam zegt niets over een vergelijkbare sterkte of eenzelfde resultaat. Begin daarom met de achterkant van de flacon.' },
+      { type: 'h2', content: 'Zo lees je beide etiketten' },
+      { type: 'ul', content: [
+        'Zoek je Bidens pilosa? Kijk naar de naam van dit plantenextract in de ingrediëntenlijst. In het gezichtsserum van 30 ml vind je ook jojobaolie en hyaluronzuur.',
+        'Zoek je bakuchiol? Controleer of Bakuchiol letterlijk op de lijst staat. Bij MAUYI hoort die naam bij het olieserum met rozenbottelolie.',
+        'Heb je liever geen geparfumeerde verzorging? Het gezichtsserum heeft een geur van roos en geranium. Controleer de volledige ingrediëntenlijst voordat je kiest.',
+      ] },
+      { type: 'comparison', content: {
+        text: 'Heb je al een crème die goed bevalt? Het serum met Bidens pilosa past in de stap daarvoor. Je kunt je eigen crème blijven gebruiken.',
+        href: '/products/retinol-alternatief-serum', label: 'Bekijk het serum van 30 ml',
+      } },
+      { type: 'h2', content: 'Welke stap heb je nog vrij?' },
+      { type: 'p', content: 'Stel, je reinigt je gezicht en gebruikt daarna een nachtcrème. Voor het serum maak je ruimte tussen die twee stappen. Verdeel een dun laagje en wacht tot je gezicht niet meer nat aanvoelt. Daarna breng je je crème aan.' },
+      { type: 'p', content: 'Sluit je de avond juist graag af met een olie? Dan kun je voor het olieserum kiezen. Je hebt voor die keuze geen tweede serum nodig.' },
+      { type: 'faq', content: [
+        { id: 'vraag-verschil', q: 'Is Bidens pilosa hetzelfde als bakuchiol?', a: 'Nee. Bidens pilosa is de naam van een plant waarvan een extract in ons serum zit. Bakuchiol is een ander ingrediënt. Bij ons vind je het in het olieserum.', link: ['Bekijk het olieserum met bakuchiol', '/products/olieserum-retinol-alternatief'] },
+        { id: 'vraag-percentage', q: 'Met welk percentage retinol komt dit serum overeen?', a: 'Er is geen omrekening. Het serum bevat geen retinol. Wil je specifiek een product met retinol, dan is deze flacon niet de juiste keuze.', link: ['Hoe lees je een retinolpercentage?', '/journal/retinol-beginners-gids#vraag-retinol-concentratie'] },
+        { id: 'vraag-creme', q: 'Heb ik naast het serum ook een crème met Bidens pilosa nodig?', a: 'Nee. Als je al een crème gebruikt, kun je het serum daaronder aanbrengen. Wil je juist één stap, vergelijk dan de crème en het serum.', link: ['Vergelijk de vier formules zonder retinol', '/shop/gezicht/retinol-alternatieven#vergelijken'] },
+      ] },
+    ],
+    seo: { title: 'Bidens pilosa of bakuchiol? Serum zonder retinol', description: 'Wat is het verschil tussen Bidens pilosa en bakuchiol? Vergelijk de ingrediënten, de textuur en de volgorde van serum, crème en olie.' },
+  },
+  {
     slug: 'parfumvrij-of-geurloos',
     title: 'Waarom ruikt mijn parfumvrije crème toch?',
     date: '20 december 2026',

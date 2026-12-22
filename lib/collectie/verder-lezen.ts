@@ -27,8 +27,8 @@ recommend(
 )
 recommend(
   'retinol-alternatief-creme retinol-alternatief-serum olieserum-retinol-alternatief',
-  '/journal/bakuchiol-vs-retinol#vraag-alternatief',
-  'Hoe herken je bakuchiol op het etiket?',
+  '/journal/bidens-pilosa-of-bakuchiol',
+  'Bidens pilosa of bakuchiol? Vergelijk beide serums',
 )
 recommend(
   'rijke-dagverzorging rijke-creme-zonder-parfum',

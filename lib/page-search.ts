@@ -62,6 +62,7 @@ const topics: Record<string, string> = {
   '/routine/toilettas': 'mini reis vakantie meenemen',
   '/routine/avond': 'makeup verwijderen afhalen',
   '/routine/tint-kiezen': 'kleuradvies ondertoon tint vinden',
+  '/products/retinol-alternatief-serum': 'gezichtsserum zonder retinol alternatief bidens pilosa jojobaolie serum kopen',
   '/products/jelly-serum': 'gelserum hyaluronzuur prebiotica flacon duo trio',
   '/products/reinigingsmelk':
     'reinigings melk cleanser cleansing milk gezichtsreiniger gezicht make up reinigen verwijderen ingredienten pompflacon 32',

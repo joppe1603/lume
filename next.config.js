@@ -129,6 +129,21 @@ const nextConfig = {
         destination: 'https://mauyi.nl/:page',
         permanent: true,
       },
+      {
+        source: '/',
+        has: [
+          { type: 'query', key: 'utm_source', value: 'ig' },
+          { type: 'query', key: 'utm_medium', value: 'social' },
+          { type: 'query', key: 'utm_content', value: 'link_in_bio' },
+        ],
+        destination: '/products/retinol-alternatief-serum?via=instagram-gezicht',
+        permanent: false,
+      },
+      {
+        source: '/bidens',
+        destination: '/products/retinol-alternatief-serum?via=instagram-etiket',
+        permanent: false,
+      },
       ...Object.entries({
         'hoe-te-gebruiken': 'retinol-beginners-gids',
         'voor-beginners': 'retinol-beginners-gids',

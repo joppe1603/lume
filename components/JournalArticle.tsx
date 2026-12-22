@@ -144,7 +144,7 @@ export default function JournalArticle({
               <p className="reading-label">{category}</p>
               <h1>{title}</h1>
               <p className="lead">{excerpt}</p>
-              {['retinol-beginners-gids', 'bakuchiol-vs-retinol', 'retinol-niacinamide-samen-gebruiken'].includes(slug) && <ArticlePick kind="evening" />}
+              {['bidens-pilosa-of-bakuchiol', 'retinol-beginners-gids', 'bakuchiol-vs-retinol', 'retinol-niacinamide-samen-gebruiken'].includes(slug) && <ArticlePick kind="evening" />}
               {hyaluron && <ArticlePick kind="hydration" />}
               {morning && <ArticlePick kind="gel" />}
               {quick && (

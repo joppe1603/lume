@@ -42,7 +42,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Bruin pipetflesje op een vierkant blok natuursteen naast een gedroogde grasspriet',
     excerpt:
       'Bakuchiol is een plantaardig ingrediënt. Retinol is een vorm van vitamine A. Wat weten we van het effect op fijne lijntjes en hoe kies je tussen de twee?',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -110,7 +110,7 @@ const POSTS: JournalPost[] = [
             id: 'vraag-alternatief',
             q: 'Hoe kies ik een bakuchiolserum als alternatief voor retinol?',
             a: 'Zoek naar Bakuchiol in de ingrediëntenlijst. Ook een serum met bijvoorbeeld Bidens pilosa kan als retinolalternatief worden verkocht. Wil je specifiek bakuchiol, controleer dan die naam en kies daarna of je een olie of een lichtere textuur wilt.',
-            link: ['Vergelijk een serum met een olie', '/routine/serum-of-olie'],
+            link: ['Bidens pilosa of bakuchiol? Zo lees je het etiket', '/journal/bidens-pilosa-of-bakuchiol'],
           },
           {
             q: 'Is bakuchiol een vorm van retinol?',
@@ -124,7 +124,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Bakuchiol of retinol? Verschil in werking en gebruik',
+      title: 'Bakuchiol vs. retinol: wat is het verschil?',
       description:
         'Twee crèmes, 44 deelnemers en twaalf weken smeren. Hoe verschilden gebruik en verdraagbaarheid in het onderzoek naar bakuchiol en retinol?',
     },
@@ -244,7 +244,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Bruine pipetflacon naast een brandende kaars op donker marmer',
     excerpt:
       'Begin met een milde formule in de avond. Laat tussen de eerste keren tijd om te zien hoe je huid reageert. Je crème komt meestal na retinol. Bij een gevoelige huid kan een dun laagje vooraf prettig zijn.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -309,7 +309,7 @@ const POSTS: JournalPost[] = [
             id: 'vraag-retinol-concentratie',
             q: 'Welke concentratie retinol kies ik als beginner?',
             a: 'Begin met de mildste formule. Zie je binnen één serie verschillende percentages van dezelfde vorm van retinol, kies dan de laagste sterkte. Er is geen vast startpercentage voor iedereen. Check of het getal op de verpakking over retinol zelf gaat of over een mengsel van ingrediënten.',
-            link: ['Zo herken je het verschil met een retinolalternatief', '/journal/bakuchiol-vs-retinol'],
+            link: ['Liever een serum zonder retinol? Vergelijk de ingrediënten', '/journal/bidens-pilosa-of-bakuchiol'],
             source: ['American Academy of Dermatology over retinoïden', 'https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol'],
           },
           {
@@ -348,7 +348,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Retinol voor beginners. Welke sterkte en hoe vaak?',
+      title: 'Retinol voor beginners: welke sterkte kies je?',
       description:
         'Welke concentratie retinol kies je als beginner? Lees wanneer je crème voor of na je serum aanbrengt en wanneer je beter eerst advies vraagt.',
     },
@@ -718,7 +718,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Transparante pipetflacon met belletjes in een blauw serum',
     excerpt:
       'Hyaluronzuur bindt water. Een dun serum gebruik je meestal vóór je crème. Staat er al Sodium Hyaluronate op je potje? Dan kun je die extra stap vaak overslaan.',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -853,7 +853,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Detail van een wang in warm daglicht',
     excerpt:
       'Begin ’s ochtends met reinigen, gebruik eventueel een dun serum en breng daarna je crème en zonnebrand aan. Make-up komt als laatste. Haal ’s avonds je make-up en zonnebrand weg en sluit af met crème.',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '3 min',
     sources: [
       {
@@ -1006,7 +1006,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Witte pompflacon en pipetflesje naast elkaar op travertijn',
     excerpt:
       'Je kunt de producten over de dag verdelen. Gebruik bijvoorbeeld niacinamide in de ochtend en retinol in de avond. Lees eerst de aanwijzingen van beide producten.',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -1101,7 +1101,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Welke volgorde kies je voor niacinamide en retinol?',
+      title: 'Niacinamide en retinol samen gebruiken: welke volgorde?',
       description:
         'Niacinamide in de ochtend en retinol in de avond? Bekijk een voorbeeld en controleer of je crème al een van beide ingrediënten bevat.',
     },

@@ -32,10 +32,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/routine/duos', '/routine', '/shop', '/journal', '/sitemap',
     '/shop/gezicht', '/shop/haar', '/shop/make-up', '/shop/lichaam',
   ])
+  const serumUpdate = new Set([
+    '/journal', '/sitemap', '/shop/gezicht/retinol-alternatieven', '/products/retinol-alternatief-serum',
+    '/products/olieserum-retinol-alternatief', '/products/retinol-alternatief-creme',
+    '/alternatives/paulas-choice', '/hyaluronzuur-serum/ochtend-of-avond',
+  ])
   return [
     ...Array.from(new Set([...paths, ...catalogPaths, '/journal', '/sitemap'])).map((path) => ({
       url: new URL(path, SITE_URL).href,
-      ...((updated.has(path) || revised.has(path)) && { lastModified: revised.has(path) ? '2026-12-20' : '2026-12-19' }),
+      ...(serumUpdate.has(path) ? { lastModified: '2026-12-22' } : (updated.has(path) || revised.has(path)) && { lastModified: revised.has(path) ? '2026-12-20' : '2026-12-19' }),
     })),
     ...articles.map((post) => ({
       url: `${SITE_URL}/journal/${encodeURIComponent(post.slug)}`,

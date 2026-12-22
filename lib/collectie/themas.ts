@@ -73,7 +73,7 @@ const additions: Shelf[] = [
       ['Kan ik het serum overslaan als ik de crème kies?', 'Ja. Zowel het serum als de crème met Bidens pilosa bevat dit plantenextract. Kies het serum als je al een fijne crème hebt. De crème kun je ’s ochtends en ’s avonds gebruiken.'],
       ['Hoeveel procent retinol zit er in deze producten?', 'Deze vier producten bevatten geen retinol. Bakuchiol en Bidens pilosa zijn andere ingrediënten. Je kunt de hoeveelheid daarvan niet omrekenen naar een percentage retinol.'],
     ],
-    links: [['/journal/bakuchiol-vs-retinol', 'Wat is onderzocht bij bakuchiol?'], ['/journal/wat-is-bakuchiol', 'Bakuchiol herkennen op je etiket'], ['/shop/gezicht/gezichtsolie', 'Gezichtsoliën vergelijken']],
+    links: [['/journal/bakuchiol-vs-retinol', 'Wat is onderzocht bij bakuchiol?'], ['/journal/bidens-pilosa-of-bakuchiol', 'Bidens pilosa en bakuchiol op het etiket'], ['/shop/gezicht/gezichtsolie', 'Gezichtsoliën vergelijken']],
   },
   {
     group: 'gezicht', slug: 'peptiden', label: 'Peptiden',

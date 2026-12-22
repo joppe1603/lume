@@ -82,3 +82,8 @@ test('Exact numbers, one variant at a time, ambiguous choices stay open', () => 
     assert.ok(!productsIndex.some((p) => matchesPage(p, searchTerms(q))), q)
   }
 })
+
+test('Serum without retinol and ingredient-specific purchase intent', () => {
+  for (const q of ['serum zonder retinol', 'bidens pilosa serum kopen', 'retinol alternatief serum'])
+    assert.equal(search(q)[0]?.path, '/products/retinol-alternatief-serum', q)
+})
