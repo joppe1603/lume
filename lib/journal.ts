@@ -139,7 +139,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Witte pompflacon op licht gemarmerde steen',
     excerpt:
       'Leg je reiniger, crème en zonnebrand op een rij. Kijk daarna welke extra stap je zou missen als je de rest van de week met alleen die drie producten op pad ging.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -1456,7 +1456,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Een pompflacon, potje en klein flesje op een lichte rand',
     excerpt:
       'Een dun, hydraterend serum komt meestal na je reiniger en vóór je crème. Gebruik je overdag zonnebrand, breng die dan als laatste aan vóór je make-up.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -1579,7 +1579,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Weerkaatsing van daglicht op een jukbeen',
     excerpt:
       'Een crème kan je huid soepel laten aanvoelen. Of je huid meer collageen aanmaakt, kun je in de spiegel niet zien. Daarvoor maakt het uit wat onderzoekers precies hebben gemeten.',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -1668,7 +1668,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Bruin pipetflesje tussen plooien van een beige doek',
     excerpt:
       'Pak eerst de crème die je al goed verdraagt. Staat er Niacinamide tussen de ingrediënten? Dan gebruik je deze vorm van vitamine B3 misschien al langer dan je denkt.',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -1872,7 +1872,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Crème en goudkleurige vloeistof naast rode bessen en blaadjes',
     excerpt:
       'Bakuchiol is een plantaardig ingrediënt dat je in serums en crèmes tegenkomt. Je herkent het aan de naam Bakuchiol in de ingrediëntenlijst.',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -2070,7 +2070,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Vingertop bij een toefje witte crème op de huid',
     excerpt:
       'Gebruik een aparte zonnebrand na je dagcrème. Breng je make-up daarna aan, zodat je de zonnebrand als een gelijkmatige laag kunt verdelen.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {

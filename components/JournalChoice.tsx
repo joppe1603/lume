@@ -16,6 +16,45 @@ type Choice = {
 
 // Leave optional makeup and comparisons after the full article, including sources.
 const choices: Record<string, Choice> = {
+  'waarom-minder-beter-werkt': {
+    slug: 'gezicht-lichaam-reiniger',
+    label: 'Eén fles voor twee stappen',
+    copy: 'Wil je minder flessen in je sporttas? Deze reiniger kun je onder de douche voor je gezicht en je lichaam gebruiken.',
+    action: 'Bekijk de reiniger',
+    before: 'Herken de overlap',
+  },
+  'skincare-routine-volgorde': {
+    slug: 'olie-naar-melk',
+    label: 'De eerste stap in de avond',
+    copy: 'Deze reinigingsolie wordt melkachtig zodra je water toevoegt. Je spoelt haar af voordat je een serum of crème aanbrengt.',
+    action: 'Bekijk de reinigingsolie',
+    before: 'Kijk naar de producten met een eigen instructie',
+  },
+  'niacinamide-gevoelige-huid': {
+    slug: 'gelcreme-niacinamide',
+    label: 'Niacinamide op het etiket',
+    copy: 'Gebruik je liever één crème dan een apart serum? Bekijk de volledige ingrediëntenlijst van deze gelcrème en vergelijk die met je eigen crème.',
+    action: 'Bekijk de gelcrème',
+  },
+  'zonnebescherming-skincare-routine': {
+    slug: 'lichte-dagcreme',
+    label: 'Onder je zonnebrand',
+    copy: 'Zoek je een lichte crème voor onder je make-up? Breng deze dagcrème aan vóór je aparte zonnebrand.',
+    action: 'Bekijk de lichte dagcrème',
+  },
+  'wat-is-bakuchiol': {
+    slug: 'olieserum-retinol-alternatief',
+    label: 'Bakuchiol op het etiket',
+    copy: 'Bij dit olieserum staat Bakuchiol op de ingrediëntenlijst. Je vindt er ook jojobaolie en teunisbloemolie.',
+    action: 'Bekijk het etiket van het olieserum',
+  },
+  'collageen-stimuleren-huid': {
+    slug: 'gezichtscreme-hyaluronzuur',
+    label: 'Een voorbeeld van hydratatie',
+    copy: 'Deze crème bevat glycerine en natriumhyaluronaat. Beide binden vocht. Dat vertelt je niets over de aanmaak van collageen.',
+    action: 'Bekijk de ingrediënten van de crème',
+    before: 'Hoe lees je een claim op de verpakking?',
+  },
   'hyaluronzuur-serum-gids': {
     slug: 'hydraterend-serum',
     label: 'Serum onder je crème',
@@ -97,7 +136,7 @@ export async function journalChoice(slug: string, sections: Section[]) {
   const href = productUrl(product)
   const before = choice.before ? sections.findIndex((s) => s.type === 'h2' && s.content === choice.before) : -1
   const amount = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 2 }).format(price)
-  return { ...choice, title: product.name, photo, href, before, details: size + ' · €' + amount }
+  return { ...choice, entityId: schema['@id'], title: product.name, photo, href, before, details: size + ' · €' + amount }
 }
 
 export type JournalPick = NonNullable<Awaited<ReturnType<typeof journalChoice>>>

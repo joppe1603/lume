@@ -387,6 +387,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
     '@type': 'Article',
     '@id': `${BASE_URL}/journal/${slug}#artikel`,
     headline: post.title,
+    ...(pick?.entityId && { mentions: { '@id': pick.entityId, name: pick.title, url: BASE_URL + pick.href } }),
     ...(post.sources?.length && {
       citation: post.sources.map(({ label, url }) => ({ '@type': 'CreativeWork', name: label, url })),
     }),
