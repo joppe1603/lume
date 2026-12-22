@@ -142,6 +142,7 @@ export const jumpTo = (slug: string, { q, id }: JournalQuestion, path = '/journa
 const active = new Set(['vitaminec', 'niacinamide', 'bakuchiol', 'acne', 'litteken', 'retinol', 'hyaluronzuur', 'huidbarriere', 'collageen', 'geur', 'zon', 'zwangerschap', 'panthenol', 'salicylzuur'])
 function answerIntent(value: string, terms: string[]) {
   const has = (term: string) => terms.includes(term)
+  if (has('vitaminec') && has('ochtend') && has('avond') && !has('hyaluronzuur') && !has('retinol') && !has('niacinamide')) return 'vitamine-c-ochtend-avond'
   if (has('huidbarriere') && terms.every(t => t === 'huidbarriere' || t === 'gezicht')) return 'barriere-herstel'
   if (has('gezicht') && has('routine') && terms.length === 2) return 'volgorde-basis'
   if (has('niacinamide') && has('pigmentvlekken') && !has('retinol')) return 'niacinamide-pigment'
@@ -197,9 +198,14 @@ export function findAnswers(posts: SearchArticle[], query: string, limit = 4) {
   const result: (Jump & { score: number })[] = []
   const focus = terms.filter((t) => active.has(t))
   const intent = answerIntent(query, terms)
+  const phrase = query.trim().toLocaleLowerCase('nl-NL').replace(/[?!.]+$/, '')
   for (const post of posts) {
     const title = topicTerms(post.title)
     for (const item of post.questions) {
+      if (item.q.toLocaleLowerCase('nl-NL').replace(/[?!.]+$/, '') === phrase) {
+        result.push({ ...jumpTo(post.slug, item, post.path), score: total + 4 })
+        continue
+      }
       const topics = topicTerms(item.q)
       const aliases = topicTerms(extra[item.id.slice(6)] || '')
       if (focus.some((term) => !topics.includes(term) && !aliases.includes(term) && !title.includes(term))) continue

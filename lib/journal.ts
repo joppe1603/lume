@@ -123,8 +123,11 @@ const POSTS: JournalPost[] = [
             a: 'Nee. Het zijn verschillende stoffen. Op de ingrediëntenlijst heten ze Bakuchiol en Retinol.',
           },
           {
-            q: 'Kan een plantaardig ingrediënt irriteren?',
+            id: 'vraag-bakuchiol-irritatie',
+            q: 'Kan bakuchiol mijn huid irriteren?',
             a: 'Ja. Ook bij een plantaardige stof kun je een reactie krijgen. Stop met het gebruik als je huid geïrriteerd raakt.',
+            link: ['Wat doe ik bij een reactie op een nieuw product?', '/journal/niacinamide-gevoelige-huid#vraag-nieuw-product-irritatie'],
+            source: ['Cleveland Clinic over bakuchiol', 'https://health.clevelandclinic.org/bakuchiol'],
           },
         ],
       },
@@ -224,12 +227,17 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over de volgorde van verzorging', 'https://health.clevelandclinic.org/proper-skin-care-product-order'],
           },
           {
-            q: 'Hoort een serum altijd bij de basis?',
-            a: 'Een serum is optioneel. Begin bij wat je met je huidige producten nog mist.',
+            id: 'vraag-serum-basis',
+            q: 'Heb ik elke dag een serum nodig?',
+            a: 'Nee. Begin met een reiniger, een crème en overdag zonbescherming. Voeg pas een serum toe als je weet welke stap je mist.',
+            link: ['Zo houd je je routine kort', '/journal/skincare-routine-volgorde#vraag-volgorde-basis'],
+            source: ['American Academy of Dermatology over een eenvoudige routine', 'https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-budget'],
           },
           {
-            q: 'Wat als ik een product op recept gebruik?',
+            id: 'vraag-verzorging-recept',
+            q: 'Hoe combineer ik huidverzorging met een middel op recept?',
             a: 'Verander voorgeschreven verzorging in overleg met je arts of apotheker.',
+            link: ['Wat bespreek je bij een acnebehandeling?', '/journal/skincare-routine-volgorde#vraag-volgorde-acne'],
           },
         ],
       },
@@ -347,8 +355,10 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over het aanbrengen van verzorging', 'https://health.clevelandclinic.org/proper-skin-care-product-order'],
           },
           {
-            q: 'Kan ik overdag een hydraterend serum gebruiken?',
-            a: 'Dat kan een praktische manier zijn om producten te verdelen. Kies wat je huid verdraagt en houd de aanwijzingen op je retinol aan.',
+            id: 'vraag-retinol-hydratatie',
+            q: 'Kan ik overdag een hydraterend serum gebruiken als ik ’s avonds retinol gebruik?',
+            a: 'Ja. Gebruik het hydraterende serum bijvoorbeeld na het reinigen in de ochtend. Houd je aan de aanwijzingen op beide verpakkingen en gebruik overdag zonbescherming.',
+            link: ['Kies tussen een gel en een serum', '/journal/hyaluronzuur-serum-gids#vraag-gel-of-serum'],
           },
         ],
       },
@@ -527,7 +537,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Doorzichtige pipetflacon in koelblauw licht',
     excerpt:
       'Niacinamide is een vorm van vitamine B3. Je vindt het in serums en crèmes. Kijk eerst op de achterkant van je dagcrème. Staat daar al Niacinamide, dan heb je misschien genoeg aan die ene stap.',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -608,9 +618,10 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over niacinamide', 'https://health.clevelandclinic.org/niacinamide'],
           },
           {
+            id: 'vraag-niacinamide-hyaluronzuur',
             q: 'Zijn niacinamide en hyaluronzuur hetzelfde?',
-            link: ['Hoe vaak past niacinamide bij een gevoelige huid?', '/journal/niacinamide-gevoelige-huid#vraag-niacinamide-frequentie'],
-            a: 'Niacinamide is een vorm van vitamine B3. Hyaluronzuur is een vochtbinder. Je kunt beide namen op hetzelfde etiket tegenkomen.',
+            a: 'Nee. Niacinamide is een vorm van vitamine B3. Hyaluronzuur is een vochtbinder. Je kunt beide namen op hetzelfde etiket tegenkomen.',
+            link: ['Hoe herken je hyaluronzuur op een etiket?', '/journal/hyaluronzuur-serum-gids#vraag-hyaluronic-acid'],
           },
         ],
       },
@@ -632,7 +643,7 @@ const POSTS: JournalPost[] = [
     excerpt:
       'Een vitamine C-serum kan helpen bij donkere vlekjes. Let bij de keuze op de vorm van vitamine C in het flesje. Op het etiket kun je bijvoorbeeld Ascorbic Acid of Ascorbyl Glucoside tegenkomen.',
     featured: true,
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -732,8 +743,11 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over vitamine C', 'https://health.clevelandclinic.org/vitamin-c-serum'],
           },
           {
-            q: 'Kan mijn zonnebrand daarna achterwege blijven?',
-            a: 'Nee. Vitamine C biedt geen bescherming met een SPF. Gebruik overdag een geschikte zonnebrand en breng die buiten regelmatig opnieuw aan.',
+            id: 'vraag-vitamine-c-zonnebrand',
+            q: 'Heb ik na een vitamine C-serum nog zonnebrand nodig?',
+            a: 'Ja. Je vitamine C-serum vervangt je zonnebrand niet. Breng overdag zonnebrand aan na je serum en crème en smeer buiten regelmatig opnieuw.',
+            link: ['Wanneer breng ik zonnebrand aan?', '/journal/zonnebescherming-skincare-routine#vraag-spf-volgorde'],
+            source: ['Cleveland Clinic over vitamine C en zonnebrand', 'https://health.clevelandclinic.org/vitamin-c-serum'],
           },
         ],
       },
@@ -860,9 +874,10 @@ const POSTS: JournalPost[] = [
             link: ['Vergelijk de formules naast elkaar', '/hyaluronzuur-serum#vergelijken'],
           },
           {
+            id: 'vraag-parfumvrij-serum',
             q: 'Hoe herken ik een serum zonder parfum?',
-            link: ['Wat is een serum en waar past het in je routine?', '/hyaluronzuur-serum/serum-of-creme#vraag-serum-betekenis'],
             a: 'Controleer de ingrediëntenlijst op Parfum en Fragrance. In onze vergelijking kun je de producten filteren die de fabrikant als parfumvrij beschrijft.',
+            link: ['Vergelijk serums met het parfumfilter', '/hyaluronzuur-serum#vergelijken'],
           },
           {
             id: 'vraag-hyaluron-concentratie',
@@ -995,6 +1010,13 @@ const POSTS: JournalPost[] = [
             link: ['Bekijk het gebruik van het olieserum met bakuchiol', '/products/olieserum-retinol-alternatief#vraag-hoe-verschilt-dit-van-een-serum-op-waterbasis'],
           },
           {
+            id: 'vraag-vitamine-c-ochtend-avond',
+            q: 'Gebruik ik vitamine C-serum in de ochtend of avond?',
+            a: 'De ochtend is een praktisch moment. Breng je vitamine C-serum na het reinigen aan, gevolgd door crème en zonnebrand. Gebruik je het liever in de avond, kijk dan of de gebruiksaanwijzing van je serum dat toelaat.',
+            link: ['Hoe vaak gebruik ik vitamine C-serum?', '/journal/vitamine-c-serum-gids#vraag-vitamine-c-hoe-vaak'],
+            source: ['Cleveland Clinic over vitamine C in je routine', 'https://health.clevelandclinic.org/vitamin-c-serum'],
+          },
+          {
             id: 'vraag-serum-moment',
             q: 'Gebruik je een serum in de ochtend of de avond?',
             a: 'Een hydraterend serum past op beide momenten. Draag je overdag al meerdere lagen onder je make-up, probeer het dan ’s avonds. Vitamine C past vaak in de ochtend. Gebruik je retinol, kies dan de avond en volg het etiket.',
@@ -1036,12 +1058,17 @@ const POSTS: JournalPost[] = [
             link: ['Beantwoord vier vragen over je routine', '/serumtest'],
           },
           {
-            q: 'Wat kan ik ’s ochtends overslaan als ik haast heb?',
+            id: 'vraag-ochtend-haast',
+            q: 'Wat kan ik in mijn ochtendroutine overslaan als ik haast heb?',
             a: 'Gebruik het serum alleen in de avond als je overdag liever een kortere routine hebt.',
+            link: ['Welke producten horen bij de basis?', '/journal/skincare-routine-volgorde#vraag-volgorde-basis'],
+            source: ['American Academy of Dermatology over een eenvoudige routine', 'https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-budget'],
           },
           {
-            q: 'Hoe lang wacht ik met mijn crème?',
+            id: 'vraag-wachttijd-serum',
+            q: 'Hoe lang wacht ik tussen mijn serum en crème?',
             a: 'Je kunt verder als het serum niet meer over je gezicht schuift. Kijk op het etiket of er voor jouw product een wachttijd geldt.',
+            link: ['Wat als mijn verzorging gaat rollen?', '/hyaluronzuur-serum/onder-make-up#vraag-serum-rolletjes'],
           },
         ],
       },
@@ -1146,12 +1173,17 @@ const POSTS: JournalPost[] = [
             source: ['American Academy of Dermatology over retinoïden', 'https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol'],
           },
           {
-            q: 'Kan ik de twee flacons mengen?',
-            a: 'Breng de producten apart aan volgens hun eigen gebruiksaanwijzing. Het kan ook handig zijn om ze op verschillende momenten te gebruiken.',
+            id: 'vraag-retinol-niacinamide-mengen',
+            q: 'Kan ik retinol en niacinamide in mijn hand mengen?',
+            a: 'Breng retinol en niacinamide apart aan volgens de aanwijzingen op de verpakking. Je kunt niacinamide ook in de ochtend gebruiken en retinol in de avond.',
+            link: ['Zo verdeel je beide producten over de dag', '/journal/retinol-niacinamide-samen-gebruiken#vraag-niacinamide-moment'],
           },
           {
+            id: 'vraag-retinol-etiket',
             q: 'Hoe herken ik retinol in een crème?',
             a: 'Kijk naar Retinol in de ingrediëntenlijst. Twijfel je over verwante namen of een product op recept, laat het etiket dan aan je apotheker zien.',
+            link: ['Zo lees je het percentage retinol', '/journal/retinol-beginners-gids#vraag-retinol-concentratie'],
+            source: ['American Academy of Dermatology over retinol en vitamine A', 'https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol'],
           },
         ],
       },
@@ -1271,8 +1303,10 @@ const POSTS: JournalPost[] = [
             source: ['American Academy of Dermatology over de duur van verkleuringen', 'https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots'],
           },
           {
+            id: 'vraag-hydratatie-pigment',
             q: 'Helpt een hydraterend serum tegen pigment?',
             a: 'Een serum met vochtbinders is bedoeld voor hydratatie. Voor een specifieke verkleuring kan een arts beoordelen wat zinvol is.',
+            link: ['Hoe lang blijft een donker vlekje zichtbaar?', '/journal/pigmentvlekken-verminderen-serum#vraag-duur-donkere-vlek'],
           },
         ],
       },
@@ -1293,7 +1327,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Witte tulp op licht linnen tegen een roze achtergrond',
     excerpt:
       'Retinol kan je huid uitdrogen en laten jeuken. Pauzeer een irriterend cosmetisch serum. Gebruik je een middel op recept, overleg dan met je arts of apotheker.',
-    updatedISO: '2026-12-19',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -1379,12 +1413,18 @@ const POSTS: JournalPost[] = [
             source: ['Thuisarts over acne', 'https://www.thuisarts.nl/acne/ik-heb-puistjes-acne-wat-kan-ik-doen'],
           },
           {
+            id: 'vraag-retinol-prikken',
             q: 'Moet een retinolproduct prikken?',
             a: 'Nee. Prikken is geen maat voor de werking van verzorging.',
+            link: ['Wat kun je doen als retinol irriteert?', '/journal/retinol-bijwerkingen-gevoelige-huid#vraag-retinol-reactie'],
+            source: ['Cleveland Clinic over retinol en irritatie', 'https://my.clevelandclinic.org/health/treatments/23293-retinol'],
           },
           {
-            q: 'Kan een hydraterende gel de irritatie opheffen?',
+            id: 'vraag-gel-irritatie',
+            q: 'Helpt een hydraterende gel bij irritatie door retinol?',
             a: 'Een gel kan prettig aanvoelen, maar lost de oorzaak van irritatie niet op. Pauzeer de irriterende cosmetica en gebruik verzorging die je al goed verdraagt.',
+            link: ['Wat doe ik bij jeuk of schilfers?', '/journal/retinol-bijwerkingen-gevoelige-huid#vraag-retinol-jeuk'],
+            source: ['Cleveland Clinic over retinol en irritatie', 'https://my.clevelandclinic.org/health/treatments/23293-retinol'],
           },
         ],
       },
@@ -1405,7 +1445,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'De huid van neus en wang van dichtbij, naast de bovenlip',
     excerpt:
       'Hoe zichtbaar je poriën zijn, kan per dag verschillen. Een glimmende neus onder een felle badkamerlamp valt bijvoorbeeld extra op. Hard scrubben kan je huid irriteren.',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -1486,12 +1526,18 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over niacinamide', 'https://health.clevelandclinic.org/niacinamide'],
           },
           {
+            id: 'vraag-porien-verdwijnen',
             q: 'Kan ik poriën helemaal laten verdwijnen?',
             a: 'Poriën horen bij de huid. Je kunt soms beïnvloeden hoe zichtbaar ze zijn, bijvoorbeeld door irritatie en verstopping te beperken.',
+            link: ['Hoe reinig ik mijn gezicht?', '/journal/porieen-verkleinen-tips#vraag-porien-reinigen'],
+            source: ['American Academy of Dermatology over zichtbare poriën', 'https://www.aad.org/public/everyday-care/skin-care-secrets/face/treat-large-pores'],
           },
           {
-            q: 'Is uitknijpen een goed idee?',
-            a: 'Daarmee kun je de huid beschadigen en irriteren. Vraag bij hardnekkige verstoppingen of acne advies aan je huisarts.',
+            id: 'vraag-porien-uitknijpen',
+            q: 'Kan ik verstopte poriën uitknijpen?',
+            a: 'Knijp je poriën liever niet uit. Dat kan je huid irriteren en poriën juist meer laten opvallen. Vraag bij hardnekkige verstoppingen of acne advies aan je huisarts.',
+            link: ['Wat kun je doen bij verstopte poriën?', '/journal/porieen-verkleinen-tips#vraag-verstopte-porien'],
+            source: ['American Academy of Dermatology over zichtbare poriën', 'https://www.aad.org/public/everyday-care/skin-care-secrets/face/treat-large-pores'],
           },
         ],
       },
@@ -1609,12 +1655,17 @@ const POSTS: JournalPost[] = [
             source: ['American Academy of Dermatology over de volgorde', 'https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order'],
           },
           {
-            q: 'Is een toner verplicht?',
+            id: 'vraag-toner-nodig',
+            q: 'Heb ik een toner nodig na het reinigen?',
             a: 'Nee. Gebruik je er een die je prettig vindt, volg dan het etiket. Veel toners komen na de reiniging.',
+            link: ['Waar past een toner in mijn routine?', '/journal/skincare-routine-volgorde#vraag-toner-volgorde'],
+            source: ['American Academy of Dermatology over een eenvoudige routine', 'https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-budget'],
           },
           {
-            q: 'Wat als twee producten allebei een serum zijn?',
+            id: 'vraag-twee-serums',
+            q: 'Hoe gebruik ik twee serums in één routine?',
             a: 'Controleer voor beide de gebruiksaanwijzing. Je kunt ze ook verdelen over de ochtend en de avond.',
+            link: ['Welke volgorde werkt met een olieserum?', '/journal/huidverzorging-routine-ochtend-avond#vraag-volgorde-avond'],
           },
         ],
       },
@@ -1798,12 +1849,17 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over niacinamide', 'https://health.clevelandclinic.org/niacinamide'],
           },
           {
-            q: 'Is een hoger percentage altijd beter?',
+            id: 'vraag-niacinamide-percentage',
+            q: 'Is een hoger percentage niacinamide altijd beter?',
             a: 'Het percentage alleen voorspelt niet hoe je huid erop reageert. Kijk ook naar de andere bestanddelen en de gebruiksaanwijzing.',
+            link: ['Hoe vaak gebruik ik niacinamide?', '/journal/niacinamide-gevoelige-huid#vraag-niacinamide-frequentie'],
           },
           {
+            id: 'vraag-nieuw-product-irritatie',
             q: 'Wat moet ik doen als een nieuw product irriteert?',
             a: 'Spoel het product voorzichtig af en gebruik het niet opnieuw. Neem bij een hevige of aanhoudende reactie contact op met je huisarts.',
+            link: ['Hoe herken ik een reactie op niacinamide?', '/journal/niacinamide-gevoelige-huid#vraag-niacinamide-reactie'],
+            source: ['American Academy of Dermatology over een huidreactie', 'https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products'],
           },
         ],
       },
@@ -2016,8 +2072,11 @@ const POSTS: JournalPost[] = [
             link: ['Hoe verschilt het olieserum van een serum op waterbasis?', '/products/olieserum-retinol-alternatief#vraag-hoe-verschilt-dit-van-een-serum-op-waterbasis'],
           },
           {
+            id: 'vraag-bakuchiol-vitamine-a',
             q: 'Is bakuchiol hetzelfde als vitamine A?',
-            a: 'Bakuchiol is een andere stof. Retinol is een vorm van vitamine A.',
+            a: 'Nee. Bakuchiol is een andere stof. Retinol is een vorm van vitamine A.',
+            link: ['Wat is het verschil tussen bakuchiol en retinol?', '/journal/bakuchiol-vs-retinol#vraag-bakuchiol-retinol-verschil'],
+            source: ['Cleveland Clinic over bakuchiol', 'https://health.clevelandclinic.org/bakuchiol'],
           },
         ],
       },
@@ -2217,8 +2276,10 @@ const POSTS: JournalPost[] = [
             source: ['American Academy of Dermatology over de volgorde', 'https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order'],
           },
           {
-            q: 'Wat als mijn verzorging gaat rollen?',
+            id: 'vraag-zonnebrand-rolletjes',
+            q: 'Wat kan ik doen als mijn zonnebrand over mijn serum gaat rollen?',
             a: 'Probeer wat minder gel of gebruik je serum in de avond. Bespaar niet op de hoeveelheid zonnebrand.',
+            link: ['Zo controleer je de lagen onder je make-up', '/hyaluronzuur-serum/onder-make-up#vraag-serum-rolletjes'],
           },
         ],
       },
@@ -2375,8 +2436,11 @@ const POSTS: JournalPost[] = [
             source: ['American Academy of Dermatology over een droge huid', 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin'],
           },
           {
+            id: 'vraag-droge-huid-zomer',
             q: 'Kan ik ook in de zomer een droge huid hebben?',
             a: 'Ja. De lucht in huis, je manier van wassen en je verzorgingsproducten spelen ook een rol.',
+            link: ['Kies een textuur voor je droge huid', '/journal/droge-huid-routine-verzorging#vraag-moisturizer'],
+            source: ['Thuisarts over oorzaken van een droge huid', 'https://www.thuisarts.nl/droge-huid/ik-heb-droge-huid'],
           },
           {
             id: 'vraag-droge-huid-parfum',
