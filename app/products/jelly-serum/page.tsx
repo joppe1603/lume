@@ -24,7 +24,8 @@ export function generateMetadata({ searchParams }: Props) {
           ' voor €' +
           offer.total +
           ' inclusief bezorging in Nederland.'
-    const meta = pageMetadata(JELLY_URL, title, text, offer.image)
+    const meta = pageMetadata(JELLY_URL, title, text, offer.image,
+      extras === 'both' && pack === 'single' ? 'MAUYI ' + offer.contents : 'MAUYI Jelly Serum · ' + offer.volume)
     return { ...meta, openGraph: { ...meta.openGraph, url: SITE_URL + selectionPath(pack, extras) } }
   }
   if (pack === 'duo') {
@@ -33,6 +34,7 @@ export function generateMetadata({ searchParams }: Props) {
       'Jelly Serum voor twee · 2 × 30 ml · €70',
       'Ieder een flacon voor €35. Twee apart verpakte Jelly Serums, samen €70 inclusief bezorging op één Nederlands adres.',
       '/jelly/duo.webp',
+      'MAUYI Jelly Serum · twee flacons van 30 ml',
     )
     return { ...meta, openGraph: { ...meta.openGraph, url: SITE_URL + JELLY_URL + '?set=duo' } }
   }
@@ -40,6 +42,8 @@ export function generateMetadata({ searchParams }: Props) {
     JELLY_URL,
     'Jelly Serum met hyaluronzuur en prebiotica · 30 ml',
     'Licht gelserum met twee vormen van hyaluronzuur, glycerine en prebiotica. Bevat parfum. Bekijk de flacon van 30 ml, de duo- en de trioset.',
+    offer.image,
+    'MAUYI Jelly Serum · flacon van 30 ml met doosje',
   )
 }
 export default async function Product({ searchParams }: Props) {

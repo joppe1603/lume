@@ -1,6 +1,8 @@
 import profiles from './zoekprofielen.json'
 import priceMap from './keuzeprijzen.json'
 import { categoryImage } from './themas'
+import { studioViews } from './atelier'
+import { designFile } from './beeld'
 import face from './advies/gezicht.json'
 import care from './advies/verzorging.json'
 import sets from './advies/sets.json'
@@ -81,7 +83,18 @@ const giftType: Record<string, string> = {
   Haar: 'haarverzorging',
 }
 
-export function productGuideMeta(p: Product) {
+export function packPreview(p: Product, requested?: string) {
+  const options = p.options.filter(o => !o.incomplete && Object.hasOwn(priceMap, o.id))
+  const option = options.find(o => o.id === requested) ?? options[0]
+  if (!option) return
+  const label = options.length > 1 ? option.label : ''
+  const detail = [label, option.size && !label.includes(option.size) && option.size].filter(Boolean).join(' · ')
+  const name = [p.name, detail].filter(Boolean).join(' · ')
+  return studioViews(designFile(p, option.id), name)[0]
+}
+
+export function productGuideMeta(p: Product, requested?: string) {
+  const preview = packPreview(p, requested)
   const a = guidance(p)
   const detail = p.group === 'sets' ? 'Cadeauset ' + (giftType[p.section] || 'verzorging') : detailLabel(p)
   const profile = profiles[p.slug as keyof typeof profiles]
@@ -96,7 +109,7 @@ export function productGuideMeta(p: Product) {
     ? 'Cadeau-idee. ' + p.intro + ' Bekijk de afzonderlijke producten in deze gids.'
     : 'Productgids. ' + p.intro + ' Vergelijk met andere producten uit de collectie.'
   return {
-    ...pageMetadata(productUrl(p), heading, description, sale ? categoryImage(p) : '/collectie/kaart/' + p.slug),
+    ...pageMetadata(productUrl(p), heading, description, preview?.src ?? (sale ? categoryImage(p) : '/collectie/kaart/' + p.slug), preview?.alt),
     robots: { index: hasGuide(p), follow: true },
   }
 }

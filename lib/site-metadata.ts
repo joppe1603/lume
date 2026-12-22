@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 export const SITE_URL = 'https://mauyi.nl'
 export const PRODUCT_IMAGE = '/collectie/ritueel.webp'
 
-export function pageMetadata(path: string, title: string, description: string, image = PRODUCT_IMAGE): Metadata {
+export function pageMetadata(path: string, title: string, description: string, image = PRODUCT_IMAGE, imageAlt?: string): Metadata {
   const url = new URL(path, SITE_URL).href
+  const images = imageAlt ? [{ url: new URL(image, SITE_URL).href, alt: imageAlt }] : [image]
   const brandedTitle = /\bMAUYI\b/i.test(title) ? title : `${title} | MAUYI`
 
   return {
@@ -13,9 +14,9 @@ export function pageMetadata(path: string, title: string, description: string, i
     alternates: { canonical: url },
     openGraph: {
       type: 'website', locale: 'nl_NL', siteName: 'MAUYI', url,
-      title: brandedTitle, description, images: [image],
+      title: brandedTitle, description, images,
     },
-    twitter: { card: 'summary_large_image', title: brandedTitle, description, images: [image] },
+    twitter: { card: 'summary_large_image', title: brandedTitle, description, images },
   }
 }
 

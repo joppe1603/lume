@@ -18,7 +18,7 @@ import { productData } from '@/lib/collectie/productdata'
 import { SITE_URL, pageMetadata } from '@/lib/site-metadata'
 import { bySlug, collectionPreview, productUrl } from '@/lib/collectie'
 import { designFile } from '@/lib/collectie/beeld'
-import { guidance } from '@/lib/collectie/advies'
+import { guidance, packPreview } from '@/lib/collectie/advies'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
 import { studioViews } from '@/lib/collectie/atelier'
 import { campaignViews } from '@/lib/collectie/campaign'
@@ -162,12 +162,15 @@ function configuration(id: Companion, values: CompanionProps['searchParams']) {
 
 export function companionMetadata(id: Companion, { searchParams }: CompanionProps) {
   const copy = detail[id]
-  const { url, photo, description, price } = configuration(id, searchParams)
+  const { url, photo, description, price, selected } = configuration(id, searchParams)
+  const item = bySlug.get(copy.slug)
+  const pack = item && packPreview(item, selected?.id)
   const meta = pageMetadata(
     PRODUCTS[id].path,
     copy.title + ' · ' + description,
     copy.intro + ' ' + description + ' voor €' + price + ' incl. bezorging in Nederland.',
-    photo,
+    pack?.src ?? photo,
+    pack?.alt,
   )
   return { ...meta, openGraph: { ...meta.openGraph, url } }
 }

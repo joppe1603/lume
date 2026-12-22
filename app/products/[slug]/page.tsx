@@ -22,8 +22,10 @@ async function findFamily(params: Props['params']) {
   return family
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return productGuideMeta(await findFamily(params))
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const family = await findFamily(params)
+  const variant = family.options.length > 1 ? searchParams?.variant : undefined
+  return productGuideMeta(family, Array.isArray(variant) ? variant[0] : variant)
 }
 
 export default async function ProductPage({ params, searchParams }: Props) {
