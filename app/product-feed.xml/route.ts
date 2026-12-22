@@ -10,8 +10,10 @@ export async function GET() {
   // a successful upload declaring every product discontinued.
   if (!catalog.ok)
     return new Response(null, { status: 503, headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' } })
-  return new Response(merchantFeed(sales, offers, catalog), {
+  const xml = merchantFeed(sales, offers, catalog)
+  return new Response(xml, {
     headers: {
+      'Content-Length': String(Buffer.byteLength(xml, 'utf8')),
       'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, max-age=0, s-maxage=60',
     },

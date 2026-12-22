@@ -38,6 +38,42 @@ function copy(key: 'title' | 'description', value: string) {
     '>'
   )
 }
+// Keep variants identifiable and only mention ingredients listed for this exact option.
+const shoppingNames: Partial<Record<string, readonly [ingredient: string, title: string]>> = {
+  'glow-face-wash': ['Melkzuur', 'Glow Face Wash met melkzuur'],
+  'hydraterende-toner': ['Natriumhyaluronaat', 'Hydraterende toner met hyaluronzuur'],
+  'zuiverende-toner': ['Salicylzuur', 'Zuiverende toner met salicylzuur'],
+  peptidenserum: ['Natriumhyaluronaat', 'Peptidenserum met hyaluronzuur'],
+  'glow-serum': ['Natriumhyaluronaat', 'Glow Serum met hyaluronzuur'],
+  'hyaluron-gel': ['Natriumhyaluronaat', 'Gel met hyaluronzuur voor het gezicht'],
+  'hydraterend-serum': ['Natriumhyaluronaat', 'Hydraterend serum met hyaluronzuur'],
+  'lichte-gezichtscreme': ['Zink PCA', 'Lichte gezichtscrème met zink PCA'],
+  'gezichtscreme-zonder-parfum': ['Natriumhyaluronaat', 'Parfumvrije dagcrème met hyaluronzuur'],
+  'lichte-dagcreme': ['Squalaan', 'Lichte dagcrème met squalaan'],
+  'oogcreme-peptiden': ['Tocoferol', 'Oogcrème met peptiden en vitamine E'],
+  'hydrogel-oogpatches': ['Niacinamide', 'Hydrogel oogpatches met niacinamide'],
+  'frisse-oogpatches': ['Panthenol', 'Verfrissende oogpatches met panthenol'],
+  kleimasker: ['Kaolien', 'Kleimasker voor het gezicht met kaolien'],
+  'aha-peeling': ['Melkzuur', 'AHA-peeling voor het gezicht met melkzuur'],
+  krullenshampoo: ['Aloëverasap', 'Krullenshampoo met aloë vera'],
+  krullenmist: ['Aloëverasap', 'Krullenmist met aloë vera'],
+  'keratine-shampoo': ['Cafeïne', 'Keratineshampoo met cafeïne'],
+  'keratine-conditioner': ['Cafeïne', 'Keratineconditioner met cafeïne'],
+  'citrus-conditioner': ['Panthenol', 'Citrusconditioner met panthenol'],
+  'leave-in-conditioner': ['Inuline', 'Leave-in conditioner met inuline'],
+  lichaamsserum: ['Natriumhyaluronaat', 'Silk Skin lichaamsserum met hyaluronzuur'],
+  handcreme: ['Natriumhyaluronaat', 'Silk Skin handcrème met hyaluronzuur'],
+  'foundation-peptiden': ['Natriumhyaluronaat', 'Foundation met peptiden en hyaluronzuur'],
+}
+
+function shoppingTitle(product: Product, option: Choice, name: string, size: string) {
+  const match = shoppingNames[product.slug]
+  const [base, ...details] = name.split(' · ')
+  const heading = match && option.ingredients.includes(match[0]) ? match[1] : base
+  if (size && !name.includes(size)) details.push(size)
+  return 'MAUYI ' + [heading, ...details].join(' · ')
+}
+
 function unitFields(size: string) {
   const m = packageMeasure(size)
   if (!m) return ''
@@ -153,7 +189,7 @@ export function merchantFeed(sales: boolean, offers: Offers, catalog: LiveCatalo
           ? 'MAUYI Serum met retinolalternatief · Bidens pilosa en hyaluronzuur · ' + size
           : opt.id === 'natural-retinol-alternative-oil-serum'
             ? 'MAUYI Olieserum met bakuchiol en rozenbottelolie · ' + size
-            : 'MAUYI ' + name + (name.includes(size) ? '' : ' · ' + size)
+            : shoppingTitle(product, opt, name, size)
         const target =
           productUrl(product) + (product.options.length > 1 ? '?variant=' + encodeURIComponent(opt.id) : '')
         const category =
