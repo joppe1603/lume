@@ -1,4 +1,4 @@
-import { choiceQuestions } from '@/lib/collectie/keuzevragen'
+import { december22Pages } from '@/lib/sitemap-december22'
 import { catalogueSections } from '@/lib/collectie/advies'
 import { productUrl } from '@/lib/collectie'
 import { shelves, collectionDecember, selectionFor } from '@/lib/collectie/themas'
@@ -34,12 +34,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/shop/gezicht', '/shop/haar', '/shop/make-up', '/shop/lichaam',
   ])
   const december22 = new Set([
-    ...Object.keys(choiceQuestions).map(slug => `/products/${slug}`),
-    '/', '/waarom-mauyi', '/faq', '/products/ceramiden-nachtcreme', '/hyaluronzuur-serum',
+    ...december22Pages,
+    '/', '/waarom-mauyi', '/faq', '/hyaluronzuur-serum',
     '/shop/gezicht', '/shop/haar', '/shop/lichaam', '/shop/make-up', '/shop/minis',
-    '/journal', '/sitemap', '/shop/gezicht/retinol-alternatieven', '/products/retinol-alternatief-serum',
-    '/products/olieserum-retinol-alternatief', '/products/retinol-alternatief-creme',
-    '/alternatives/paulas-choice', '/hyaluronzuur-serum/ochtend-of-avond',
+    '/journal', '/sitemap', '/shop/gezicht/retinol-alternatieven',
+    '/hyaluronzuur-serum/ochtend-of-avond',
   ])
   return [
     ...Array.from(new Set([...paths, ...catalogPaths, '/journal', '/sitemap'])).map((path) => ({
