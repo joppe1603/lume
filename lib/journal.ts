@@ -1158,7 +1158,7 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Zonlicht valt schuin over een wang en de neusbrug',
     excerpt:
       'De huid kan na een ontsteking donkerder blijven. Let op de kleur én op het oppervlak van de plek. Bij twijfel kan je huisarts meekijken.',
-    updatedISO: '2026-12-20',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -1250,8 +1250,11 @@ const POSTS: JournalPost[] = [
             source: ['American Academy of Dermatology over pigmentvlekken', 'https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots'],
           },
           {
-            q: 'Hoe lang blijft een vlek zichtbaar?',
-            a: 'Dat verschilt. Een oppervlakkige verkleuring kan maanden nodig hebben om vanzelf te vervagen.',
+            id: 'vraag-duur-donkere-vlek',
+            q: 'Hoe lang blijft een donkere vlek na een puistje zichtbaar?',
+            a: 'Als de ontsteking voorbij is, duurt het vaak zes tot twaalf maanden voordat een vlakke vlek die enkele tinten donkerder is dan je eigen huid vervaagt. Dieper gelegen pigment kan langer zichtbaar blijven. Laat een veranderend plekje bij twijfel beoordelen door je huisarts.',
+            link: ['Wat als je ook een putje voelt?', '/journal/acne-littekens-verminderen#vraag-littekens-verdwijnen'],
+            source: ['American Academy of Dermatology over de duur van verkleuringen', 'https://www.aad.org/public/everyday-care/skin-care-secrets/routine/fade-dark-spots'],
           },
           {
             q: 'Helpt een hydraterend serum tegen pigment?',
@@ -2009,8 +2012,8 @@ const POSTS: JournalPost[] = [
     image: '/journal-acne-littekens.jpg',
     imageAlt: 'Wang, neus en lippen in zijaanzicht',
     excerpt:
-      'Een vlak vlekje na een puistje kan geleidelijk vervagen. Bij een putje of een verdikking is ook het huidoppervlak veranderd. Bespreek nieuwe littekens met je huisarts, zeker als je nog puistjes krijgt.',
-    updatedISO: '2026-12-20',
+      'Acnelittekens verdwijnen zelden helemaal vanzelf. Voel je een putje of verdikking, dan kan die zichtbaar blijven. Is de huid glad en zie je alleen een kleurverschil? Zo’n vlekje vervaagt vaak vanzelf.',
+    updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
@@ -2048,7 +2051,7 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content:
-          'Het is verleidelijk om in een sterk vergrotende spiegel elk plekje na te lopen. Een foto in gewoon daglicht kan handiger zijn als je veranderingen over een langere tijd wilt bespreken.',
+          'Wil je acnelittekens verminderen? Een dermatoloog kijkt onder meer naar de diepte en de vorm van de littekens. Een behandeling die een ondiep putje minder zichtbaar maakt, kan voor een verdikt litteken ongeschikt zijn.',
       },
       {
         type: 'h2',
@@ -2057,7 +2060,7 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content:
-          'Ga voorzichtig met je huid om. Knijpen, krabben en hard scrubben kunnen voor meer beschadiging zorgen. Bescherm de huid tegen de zon en voorkom dat nieuwe puistjes ongemerkt blijven terugkomen.',
+          'Laat puistjes met rust en vermijd hard scrubben. Bescherm je huid tegen de zon. Krijg je nog steeds ontstoken puistjes en ontstaan er littekens? Maak dan een afspraak met de huisarts. Door de acne te behandelen kun je de kans op nieuwe littekens verkleinen.',
       },
       {
         type: 'h2',
@@ -2071,6 +2074,13 @@ const POSTS: JournalPost[] = [
       {
         type: 'faq',
         content: [
+          {
+            id: 'vraag-littekens-verdwijnen',
+            q: 'Gaan acnelittekens vanzelf weg?',
+            a: 'Een litteken kan na verloop van tijd minder opvallen, maar verdwijnt zelden helemaal vanzelf. Een gladde, donkere vlek na een puistje is vaak een verkleuring. Die kan wel wegtrekken.',
+            link: ['Hoe lang blijft een donkere vlek zichtbaar?', '/journal/pigmentvlekken-verminderen-serum#vraag-duur-donkere-vlek'],
+            source: ['American Academy of Dermatology over acnelittekens', 'https://www.aad.org/public/diseases/acne/derm-treat/scars'],
+          },
           {
             id: 'vraag-littekens-puistjes',
             q: 'Wat kan ik zelf doen tegen littekens van puistjes?',
@@ -2086,15 +2096,10 @@ const POSTS: JournalPost[] = [
             source: ['American Academy of Dermatology over acnelittekens', 'https://www.aad.org/public/diseases/acne/derm-treat/scars/symptoms'],
           },
           {
-            id: 'vraag-littekens-verdwijnen',
-            q: 'Gaan acnelittekens vanzelf weg?',
-            a: 'Een vlak rood of bruin plekje kan geleidelijk lichter worden. Een putje of een verdikte plek kan zichtbaar blijven. Een huisarts of dermatoloog kan beoordelen welk type litteken je hebt en met je bespreken wat je van een behandeling kunt verwachten.',
-            link: ['Hoe breng je zonnebrand aan?', '/journal/zonnebescherming-skincare-routine'],
-            source: ['American Academy of Dermatology over acnelittekens', 'https://www.aad.org/public/diseases/acne/derm-treat/scars'],
-          },
-          {
-            q: 'Kan een hydraterend serum een putje opvullen?',
-            a: 'Een hydraterend serum helpt vocht vast te houden aan het huidoppervlak. Voor een verandering in het reliëf van een litteken is een medische beoordeling zinvoller.',
+            id: 'vraag-creme-acnelittekens',
+            q: 'Kan een crème of serum putjes na acne opvullen?',
+            a: 'Van een gewone vochtinbrengende crème of een hydraterend serum mag je geen blijvende opvulling van een putje verwachten. Bespreek met een dermatoloog welke behandeling bij het type litteken past en hoeveel verbetering haalbaar is.',
+            source: ['American Academy of Dermatology over behandeling van acnelittekens', 'https://www.aad.org/public/diseases/acne/derm-treat/scars/treatment'],
           },
         ],
       },

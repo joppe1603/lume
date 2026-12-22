@@ -35,6 +35,7 @@ export function GET() {
     'vraag-bakuchiol-rimpels', 'vraag-bakuchiol-serum-gebruik', 'vraag-alternatief', 'vraag-niacinamide-werking',
     'vraag-vitamine-c-werking', 'vraag-vitamine-c-hoe-vaak', 'vraag-retinol-creme',
     'vraag-ochtend-hydratatie', 'vraag-volgorde-avond', 'vraag-serum-moment',
+    'vraag-littekens-verdwijnen', 'vraag-duur-donkere-vlek', 'vraag-creme-acnelittekens',
     'vraag-retinol-concentratie', 'vraag-barriere-herstel', 'vraag-barriere-creme', 'vraag-ceramiden',
   ])
   const answers = getAllPosts().flatMap((post) =>
