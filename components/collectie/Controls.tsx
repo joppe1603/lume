@@ -312,6 +312,9 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
     if (!left || !right) return Number(!left) - Number(!right)
     return sort === 'low' ? left - right : right - left
   })
+  // Keep the photo grid short. The text view is also usable before hydration.
+  const list = all ? matches.slice() : []
+  if (!sort) list.sort((a, b) => a.row.label.localeCompare(b.row.label, 'nl'))
   const filtered = matches.flatMap<ReactNode>(({ card, row, result, exact, offer }) => {
     // A precise colour, scent or size goes straight to the matching package.
     if (result.path !== row.path && result.photo?.startsWith('/ontwerpen/')) {
@@ -402,6 +405,28 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
       )}
       {filtered.length ? (
         <>
+          {all && (
+            <details className="mc-catalogue">
+              <summary>
+                <span>{sort ? 'Bekijk als prijslijst' : 'Bekijk als lijst van A tot Z'}</span>
+                <span>Terug naar foto’s</span>
+              </summary>
+              <ul>
+                {list.map(({ row, result, exact, amount }) => {
+                  const first = exact ?? row.options?.find(o => Object.hasOwn(priceMap, o.id))
+                  const detail = [row.section, first?.label, first?.size || row.size].filter(Boolean).join(' · ')
+                  return (
+                    <li key={row.path}>
+                      <Link href={result.path} prefetch={false}>
+                        <span>{row.label}<small>{detail}</small></span>
+                        {amount && <strong>€{amount.toLocaleString('nl-NL')}</strong>}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </details>
+          )}
           <div className="mc-grid">{all ? filtered.slice(0, limit) : filtered}</div>
           {all && limit < filtered.length && (
             <div className="mc-continue">
