@@ -1810,9 +1810,13 @@ const POSTS: JournalPost[] = [
     imageAlt: 'Amberkleurig pipetflesje naast droogbloemen',
     excerpt:
       'Er is te weinig onderzoek om te zeggen dat bakuchiol veilig is tijdens de zwangerschap. Bespreek de ingrediënten van je product met je arts, verloskundige of apotheker.',
-    updatedISO: '2026-12-19',
-    readTime: '2 min',
+    updatedISO: '2026-12-22',
+    readTime: '3 min',
     sources: [
+      {
+        url: 'https://www.mdpi.com/2077-0383/15/23/9573',
+        label: 'Journal of Clinical Medicine over niacinamide en hyaluronzuur tijdens de zwangerschap, paragrafen 5.2.1 en 5.2.2',
+      },
       {
         url: 'https://health.clevelandclinic.org/bakuchiol',
         label: 'Cleveland Clinic over bakuchiol',
@@ -1868,6 +1872,13 @@ const POSTS: JournalPost[] = [
         type: 'faq',
         content: [
           {
+            id: 'vraag-zwangerschap-niacinamide',
+            q: 'Kan ik een serum met niacinamide gebruiken als ik zwanger ben?',
+            a: 'Onderzoekers schatten het risico van niacinamide in huidverzorging tijdens de zwangerschap laag in. Specifiek onderzoek bij zwangeren ontbreekt. Een serum kan ook retinol bevatten. Vermijd producten met retinol tijdens de zwangerschap en bespreek bij twijfel de volledige ingrediëntenlijst met je verloskundige, arts of apotheker.',
+            link: ['Waarom wordt retinol afgeraden?', '#vraag-zwangerschap-retinol'],
+            source: ['Journal of Clinical Medicine over niacinamide, paragraaf 5.2.1', 'https://www.mdpi.com/2077-0383/15/23/9573'],
+          },
+          {
             id: 'vraag-zwangerschap-gevoelig',
             q: 'Welke milde verzorging kan ik bespreken tijdens de zwangerschap?',
             a: 'Neem de etiketten van je milde reiniger, parfumvrije crème en zonbescherming mee naar je verloskundige, apotheker of arts. Vermijd retinoïden tijdens de zwangerschap. Ook voor een plantaardig alternatief zoals bakuchiol is het verstandig om de volledige formule te laten controleren.',
@@ -1890,10 +1901,10 @@ const POSTS: JournalPost[] = [
           },
           {
             id: 'vraag-zwangerschap-hyaluronzuur',
-            q: 'Waar let ik op bij hyaluronzuur tijdens de zwangerschap?',
-            a: 'Controleer de hele formule, ook als op de voorkant alleen hyaluronzuur staat. Maak een foto van de ingrediëntenlijst en bespreek die met je verloskundige, apotheker of arts. Vermijd producten met retinoïden zoals retinol tijdens de zwangerschap.',
-            link: ['Welke namen controleer ik op mijn etiket?', '/journal/bakuchiol-zwangerschap#vraag-zwangerschap-etiket'],
-            source: ['American Academy of Dermatology over zwangerschap', 'https://www.aad.org/public/everyday-care/skin-care-secrets/routine/pregnancy-skin-care'],
+            q: 'Kan ik hyaluronzuur op mijn huid gebruiken tijdens de zwangerschap?',
+            a: 'Bij een crème of serum met hyaluronzuur op een intacte huid verwachten onderzoekers dat er nauwelijks hyaluronzuur in de bloedbaan terechtkomt. Specifiek onderzoek bij zwangeren ontbreekt. Laat bij twijfel ook de overige ingrediënten controleren. Deze uitleg geldt alleen voor producten die je op je huid smeert.',
+            link: ['Welke namen controleer ik op mijn etiket?', '#vraag-zwangerschap-etiket'],
+            source: ['Journal of Clinical Medicine over hyaluronzuur, paragraaf 5.2.2', 'https://www.mdpi.com/2077-0383/15/23/9573'],
           },
         ],
       },

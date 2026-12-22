@@ -5,5 +5,5 @@ export const dynamic = 'force-dynamic'
 
 // Gebruik een schone bestemming zonder oude e-mailadressen of campagnetokens.
 export default function Launch() {
-  permanentRedirect('/shop')
+  permanentRedirect('https://mauyi.nl/shop')
 }

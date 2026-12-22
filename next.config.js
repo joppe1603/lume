@@ -20,7 +20,7 @@ const retiredArticles = {
   '/journal/bakuchiol-zwangerschap': [
     'bakuchiol-zwangerschap-rustige-huidverzorging',
   ],
-  '/journal/bakuchiol-zwangerschap#vraag-zwangerschap-gevoelig': [
+  '/journal/bakuchiol-zwangerschap#vraag-zwangerschap-niacinamide': [
     'niacinamide-zwanger-veilige-huidvriendelijke-aanpak',
   ],
   '/journal/bakuchiol-zwangerschap#vraag-zwangerschap-retinol': [
@@ -121,10 +121,16 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // Keep public pages on one host. Payment, API and admin requests must
+      // Old product and comparison links land on the canonical host in one hop.
+      { source: '/products/reset-serum', destination: 'https://mauyi.nl/shop/gezicht/serums', permanent: true },
+      { source: '/vs', destination: 'https://mauyi.nl/alternatives', permanent: true },
+      ...['the-ordinary','cerave','la-roche-posay','neutrogena','vichy','paulas-choice','indeed-labs'].map(brand =>
+        ({ source: '/vs/' + brand, destination: 'https://mauyi.nl/alternatives/' + brand, permanent: true })
+      ),
+      // Keep public pages on one host. /launch drops all legacy parameters itself. Payment, API and admin requests must
       // retain their original host, body and first-party session cookies.
       {
-        source: '/:page((?!api(?:/|$)|kassa(?:/|$)|admin(?:/|$)|_next(?:/|$)|\\.well-known(?:/|$)).*)',
+        source: '/:page((?!launch$|api(?:/|$)|kassa(?:/|$)|admin(?:/|$)|_next(?:/|$)|\\.well-known(?:/|$)).*)',
         has: [{ type: 'host', value: 'www\\.mauyi\\.nl' }],
         destination: 'https://mauyi.nl/:page',
         permanent: true,
@@ -167,7 +173,6 @@ const nextConfig = {
       }).map(([topic, slug]) => ({
         source: `/products/reset-serum/${topic}`, destination: `/journal/${slug}`, permanent: true,
       })),
-      { source: '/products/reset-serum', destination: '/shop/gezicht/serums', permanent: true },
       { source: '/packaging-mockup.html', destination: '/waarom-mauyi', permanent: true },
       // Retire cached links to the old packaging too. Keep neutral editorial imagery at the destination.
       ...[
@@ -189,11 +194,6 @@ const nextConfig = {
       ),
       { source: '/winkel', destination: '/shop', permanent: true },
       { source:'/jelly/bestellen',destination:'/products/jelly-serum#verkrijgbaar',permanent:true },
-      // Brand comparisons live on /alternatives/[brand]; the older /vs/ URLs point there.
-      { source: '/vs', destination: '/alternatives', permanent: true },
-      ...['the-ordinary','cerave','la-roche-posay','neutrogena','vichy','paulas-choice','indeed-labs'].map(brand=>
-        ({source:'/vs/'+brand,destination:'/alternatives/'+brand,permanent:true})
-      ),
       ...Object.entries({retinol:'retinol-beginners-gids',bakuchiol:'wat-is-bakuchiol',niacinamide:'niacinamide-serum-gids'}).map(([ingredient,slug])=>({
         source:'/ingredients/'+ingredient,destination:'/journal/'+slug,permanent:true,
       })),

@@ -122,6 +122,13 @@ export const guides: SeoGuide[] = [
         a: 'Zoek op het volledige etiket naar Niacinamide en naar Hyaluronic Acid of Sodium Hyaluronate. Staan beide erop, dan zitten ze al in één formule.',
       },
       {
+        id: 'vraag-combinatieserum-zwangerschap',
+        q: 'Hoe controleer ik een combinatieserum als ik zwanger ben?',
+        a: 'Bekijk de hele ingrediëntenlijst van het serum, ook als de voorkant alleen niacinamide en hyaluronzuur noemt. Vermijd retinoïden zoals retinol tijdens de zwangerschap. Neem bij twijfel een foto van het etiket mee naar je verloskundige, apotheker of arts.',
+        link: ['Wat weten we over niacinamide tijdens de zwangerschap?', '/journal/bakuchiol-zwangerschap#vraag-zwangerschap-niacinamide'],
+        sources: [['American Academy of Dermatology over zwangerschap', 'https://www.aad.org/public/everyday-care/skin-care-secrets/routine/pregnancy-skin-care']],
+      },
+      {
         q: 'Kan ik de twee serums in mijn hand mengen?',
         a: 'Gebruik ze afzonderlijk, tenzij de fabrikant expliciet beschrijft dat je ze kunt mengen. Zo kun je de hoeveelheid van elk product apart bepalen.',
       },
@@ -707,7 +714,7 @@ export const hubFaq: SeoFaq[] = [
 
 // Fixed publication dates shared by the article graph and the XML sitemap.
 export function comparisonModified(path: string) {
-  if (path === HUB_URL || path === HUB_URL + '/ochtend-of-avond' || competitors.some(c => path === '/alternatives/' + c.slug)) return '2026-12-22'
+  if (path === HUB_URL || path === HUB_URL + '/ochtend-of-avond' || path === HUB_URL + '/met-niacinamide' || competitors.some(c => path === '/alternatives/' + c.slug)) return '2026-12-22'
   if (path === HUB_URL + '/onder-make-up') return '2026-12-20'
   if (guides.some(g => path === HUB_URL + '/' + g.slug)) return '2026-12-19'
 }
