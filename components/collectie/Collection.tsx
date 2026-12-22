@@ -400,6 +400,32 @@ function CatalogueSchema({ path, name, description, list }: {
   )
 }
 
+function SharedProducts({ page }: { page: Selection }) {
+  // A format link into another comparison already lets the visitor reach that page.
+  const linked = new Set(page.links.map(([href]) => href.split(/[?#]/)[0]))
+  const matches = shelves.flatMap(other => {
+    if (other.path === page.path || linked.has(other.path)) return []
+    const common = page.items.filter(item => other.items.includes(item))
+    return common.length ? [{ other, common }] : []
+  })
+  if (!matches.length) return null
+  return (
+    <nav className={shelfStyle.shared} aria-labelledby="meer-vergelijkingen">
+      <h2 id="meer-vergelijkingen">Verder vergelijken</h2>
+      <ul>
+        {matches.map(({ other, common }) => (
+          <li key={other.path}>
+            <Link href={other.path} prefetch={false}>
+              <span>{other.heading}</span>
+              <small>{common[0].name}</small>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
 export async function SelectionPage({ page }: { page: Selection }) {
   const g = page.parent
   const stock = await liveCatalog()
@@ -435,6 +461,7 @@ export async function SelectionPage({ page }: { page: Selection }) {
           </nav>
         </div>
       </section>
+      <SharedProducts page={page} />
       <Link href={groupUrl(g)} className="text-link">Alle {g.title.toLocaleLowerCase('nl-NL')}</Link>
     </Page>
   )
