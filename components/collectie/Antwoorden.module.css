@@ -1,0 +1,7 @@
+.block {margin:clamp(40px,6vw,84px) 0}
+.block h2 {font:400 clamp(32px,3vw,48px)/1.1 var(--display);letter-spacing:-.02em}
+.block ul {list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:26px 0 16px;padding:0}
+.block li a {display:block;border-top:1px solid var(--line);padding:17px 0;font-size:18px;line-height:1.45;overflow-wrap:anywhere}
+.block li a:hover {text-decoration:underline;text-underline-offset:4px}
+.block li span {display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+@media(max-width:740px){.block ul{grid-template-columns:1fr;gap:0}.block li a{font-size:16px}}

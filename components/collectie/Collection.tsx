@@ -47,7 +47,9 @@ import { Advice } from './Advice'
 import { Frame } from '@/components/jelly/Frame'
 import { Filter, VariantSelection } from './Controls'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
-import { ProductFaq, ProductMethod, productQuestions } from './ProductDetails'
+import { ProductFaq, ProductMethod } from './ProductDetails'
+import { productQuestions, questions } from '@/lib/collectie/productvragen'
+import answerStyle from './Antwoorden.module.css'
 import { detailLabel } from '@/lib/collectie/advies'
 import './collectie.css'
 import './advies.css'
@@ -436,6 +438,38 @@ export async function SelectionPage({ page }: { page: Selection }) {
   )
 }
 
+const categoryQuestions: Record<string, string[]> = {
+  gezicht: ['micellair-water', 'gezichtsmist-prebiotica', 'kleimasker'],
+  haar: ['shampoo-gevoelige-hoofdhuid', 'rozemarijn-haarolie', 'haarspray'],
+  lichaam: ['handcreme', 'deodorant-roller', 'baby-wasschuim'],
+  'make-up': ['foundation-peptiden', 'concealer', 'matte-lippenstift'],
+  minis: ['mini-olie-naar-melk', 'mini-keratine-conditioner', 'mini-glow-serum'],
+}
+
+function CategoryAnswers({ group, items }: { group: Group; items: Product[] }) {
+  const links = (categoryQuestions[group.slug] ?? []).flatMap(slug => {
+    const product = items.find(p => p.slug === slug)
+    const question = product && questions(product)[0]
+    return product && question ? [{ product, question }] : []
+  })
+  if (!links.length) return null
+  return (
+    <section className={answerStyle.block} aria-labelledby="vragen-over-producten">
+      <h2 id="vragen-over-producten">Vragen over {group.name.toLowerCase()}</h2>
+      <ul>
+        {links.map(({ product, question }) => (
+          <li key={product.slug}>
+            <a href={productUrl(product) + '#' + question.id}>
+              <span>{product.name}</span>{question.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a className="text-link" href="/faq#zoeken">Zoek in alle vragen</a>
+    </section>
+  )
+}
+
 export async function Category({ group: g }: { group: Group }) {
   const guides = groupItems(g)
   const products = guides.filter(hasOffer)
@@ -494,6 +528,7 @@ export async function Category({ group: g }: { group: Group }) {
           </section>
         )}
         <Guides guides={editorial} title="Hulp bij het kiezen" />
+        <CategoryAnswers group={g} items={products} />
       </div>
       <GroupLinks except={g.slug} />
     </Page>

@@ -4,6 +4,9 @@ import { Plus } from '@/components/mauyi/icons'
 import { merchant } from '@/lib/merchant'
 import { pageMetadata } from '@/lib/site-metadata'
 import { helpTopics } from './vragen'
+import VraagAnker from '@/components/VraagAnker'
+import { Zoeken } from './Zoeken'
+import { getAllPosts, journalQuestions } from '@/lib/journal'
 import './vragen.css'
 
 export const metadata = pageMetadata(
@@ -15,6 +18,10 @@ export const metadata = pageMetadata(
 
 export default function FAQPage() {
   const topics = helpTopics()
+  const highlights = new Set(['vraag-droog-veroudering', 'vraag-retinol-concentratie', 'vraag-hyaluronic-acid'])
+  const guides = getAllPosts().flatMap(post => journalQuestions(post.body)
+    .filter(({ id }) => highlights.has(id))
+    .map(({ id, q }) => ({ q, href: '/journal/' + post.slug + '#' + id })))
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -40,6 +47,8 @@ export default function FAQPage() {
             Stel je vraag
           </a>
         </header>
+        <VraagAnker article="faq" />
+        <Zoeken guides={guides} />
         <div className="ma-help-content">
           <nav aria-label="Kies een onderwerp">
             {topics.map(({ id, nav }) => (
@@ -53,7 +62,7 @@ export default function FAQPage() {
               <section key={id} id={id} aria-labelledby={id + '-titel'}>
                 <h2 id={id + '-titel'}>{title}</h2>
                 {questions.map(({ q, a, href, label }, i) => (
-                  <details key={q} open={i === 0 && index === 0}>
+                  <details id={'vraag-' + id + '-' + i} key={q} open={i === 0 && index === 0}>
                     <summary>
                       {q}
                       <Plus size={19} />
