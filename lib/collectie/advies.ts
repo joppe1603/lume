@@ -7,7 +7,7 @@ import face from './advies/gezicht.json'
 import care from './advies/verzorging.json'
 import sets from './advies/sets.json'
 import { bySlug, departments, previews, products, isInstalled, productUrl, shortSize, type Product } from './index'
-import { pageMetadata } from '@/lib/site-metadata'
+import { pageMetadata, SITE_URL } from '@/lib/site-metadata'
 
 export type Advice = {
   question: string
@@ -108,8 +108,19 @@ export function productGuideMeta(p: Product, requested?: string) {
   const description = sale ? copy : p.group === 'sets'
     ? 'Cadeau-idee. ' + p.intro + ' Bekijk de afzonderlijke producten in deze gids.'
     : 'Productgids. ' + p.intro + ' Vergelijk met andere producten uit de collectie.'
+  // Only an explicit, listed choice gets a distinct preview. Never echo tracking
+  // parameters or an unknown variant. Search indexing stays on the family URL.
+  const choice = p.options.find(o => o.id === requested && !o.incomplete && Object.hasOwn(priceMap, o.id))
+  const offers: Record<string, { size: string }> = priceMap
+  const size = choice && offers[choice.id].size
+  const variantTitle = choice && [p.name, choice.label, size && !choice.label.includes(size) && size]
+    .filter(Boolean).join(' · ')
+  const path = productUrl(p)
+  const meta = pageMetadata(path, variantTitle || heading, description,
+    preview?.src ?? (sale ? categoryImage(p) : '/collectie/kaart/' + p.slug), preview?.alt)
   return {
-    ...pageMetadata(productUrl(p), heading, description, preview?.src ?? (sale ? categoryImage(p) : '/collectie/kaart/' + p.slug), preview?.alt),
+    ...meta,
+    ...(choice && { openGraph: { ...meta.openGraph, url: SITE_URL + path + '?variant=' + encodeURIComponent(choice.id) } }),
     robots: { index: hasGuide(p), follow: true },
   }
 }
