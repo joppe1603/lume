@@ -183,13 +183,13 @@ export function VariantSelection({
         key={v.picture}
         photo={v.picture}
         name={name}
-        label={multiple ? v.label : v.size}
+        label={multiple ? v.label : v.packSize ? 'zakje van ' + v.size + ' uit set van ' + v.packSize : v.size}
         inside={v.inside}
       />
       <div className="mc-sheet">
         <div className="mc-meta">
           <Link prefetch={false} href={sectionUrl}>{sectionName}</Link>
-          <span>{option?.size || v.size}{perUnit && ' · ' + perUnit}</span>
+          <span>{option?.size || v.packSize || v.size}{perUnit && ' · ' + perUnit}</span>
           {option && <ProductShare key={chosenPath} path={chosenPath} name={name} />}
         </div>
         <div className="ma-title-row"><h1 id="product-heading">{name}</h1>

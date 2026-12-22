@@ -1,10 +1,12 @@
 import { designFile } from './beeld'
 import items from './artikelen.json'
+import packs from './keuzeprijzen.json'
 import routines from './routines.json'
 export type Choice = {
   id: string
   label: string
   size: string
+  packSize?: string
   ingredients: string[]
   incomplete?: boolean
   swatch?: string
@@ -109,7 +111,13 @@ export const installed: Record<string, { image: string; detail: string; price: s
   reinigingsmelk: { image: 'reinigingsmelk', detail: '190 ml', price: '€32' },
 }
 export const isInstalled = (p: Product) => Object.hasOwn(installed, p.slug)
+// Keep the sachet size for the physical label and the whole sellable pack for shopping.
+const sizes: Record<string, { size: string }> = packs
 export const products: Product[] = items.filter((p) => isInstalled(p) || collectionPreview)
+  .map(p => p.group !== 'minis' ? p : {
+    ...p,
+    options: p.options.map(o => ({ ...o, packSize: sizes[o.id]?.size })),
+  })
 export const departments = groups.filter((g) => products.some((p) => p.group === g.slug))
 export const previews = products.filter((p) => !isInstalled(p))
 export const bySlug = new Map(products.map((p) => [p.slug, p]))
@@ -162,7 +170,7 @@ function optionLink(id: string, style: MatchingLink['style']): MatchingLink | un
       ? option.label.split(' · ')[0]
       : multi
         ? option.label
-        : option.size
+        : option.packSize || option.size
   return {
     href,
     name: product.name,

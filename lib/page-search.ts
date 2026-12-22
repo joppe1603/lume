@@ -89,6 +89,7 @@ function normalize(value: string) {
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/(\d)[.,](\d)/g, '$1d$2')
+    .replace(/(\d)\s*[x×]\s*(?=\d+\s*(?:ml|milliliters?)\b)/g, '$1 ')
     .replace(/(\d)\s*(?:milliliters?|ml)\b/g, '$1ml')
     .replace(/(\d)\s*(?:gram|gr|g)\b/g, '$1g')
     .replace(/[^a-z0-9]+/g, ' ')
@@ -125,11 +126,15 @@ const applications: Record<string, string> = {
 export function productSearchPage(p: Product, showOptions = true): SearchPage {
   const options = p.options.filter((o) => !o.incomplete)
   const size = (o: Product['options'][number]) =>
-    o.size ||
+    o.packSize || o.size ||
     (o.parts?.length ? o.parts.length + ' producten' : p.slug === 'bruisballen-trio' ? '3 bruisballen' : '')
   const keywords = [p.section, applications[p.group]]
   if (p.group === 'haar' && p.section !== 'Baard') keywords.push('haar')
-  const details = options.map((o) => [o.size, ...o.ingredients].join(' '))
+  const details = options.map((o) => {
+    const sachets = o.packSize?.match(/^(\d+) × (\d+) ml$/)
+    const pack = sachets ? [o.packSize, sachets[1] + ' zakjes sachets', Number(sachets[1]) * Number(sachets[2]) + ' ml'] : []
+    return [o.size, ...pack, ...o.ingredients].join(' ')
+  })
   const shared = details.every((text) => text === details[0])
   if (shared && details.length) keywords.push(details[0])
   if (options.length === 1) keywords.push(options[0].label)

@@ -224,3 +224,8 @@
     left: 40px;
   }
 }
+
+.mf-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.mf-inline button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.mf-inline button:is(:hover,:focus-visible), .mf-inline button + button { text-decoration: underline; text-underline-offset: 4px; }
+.mf-inline svg { width: 18px; height: 18px; }

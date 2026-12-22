@@ -1,3 +1,4 @@
+import { pictureSrc } from './beeld'
 import store from './studio-store.json'
 import manifest from './atelier.json'
 import studio from './studio.json'
@@ -72,4 +73,9 @@ export function designViews(photo: string, product: string, group = false) {
       alt: 'Ontwerp voor de voorzijde van het etiket van ' + product,
     })
   return images
+}
+
+// Search and saved items use the same selected pack as the product gallery.
+export function catalogPicture(photo: string) {
+  return studioViews(photo, '')[0]?.src ?? pictureSrc(photo)
 }

@@ -88,7 +88,7 @@ export function packPreview(p: Product, requested?: string) {
   const option = options.find(o => o.id === requested) ?? options[0]
   if (!option) return
   const label = options.length > 1 ? option.label : ''
-  const detail = [label, option.size && !label.includes(option.size) && option.size].filter(Boolean).join(' · ')
+  const detail = option.packSize || [label, option.size && !label.includes(option.size) && option.size].filter(Boolean).join(' · ')
   const name = [p.name, detail].filter(Boolean).join(' · ')
   return studioViews(designFile(p, option.id), name)[0]
 }

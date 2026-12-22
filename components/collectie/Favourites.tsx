@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { useState, useEffect, useRef } from 'react'
 import { jellyOffer, selectionPath } from '@/lib/jelly'
-import { pictureSrc } from '@/lib/collectie/beeld'
+import Image from 'next/image'
+import { catalogPicture } from '@/lib/collectie/atelier'
 import { useSaved } from '@/components/jelly/KeepChoice'
 import type { SearchPage } from '@/lib/page-search'
 import { sheetControl } from '@/components/mauyi/sheetControl'
@@ -108,9 +109,22 @@ export function SaveSelection({ paths, total }: { paths: string[]; total: number
     {failed && <small role="alert">Je browser blokkeert het bewaren.</small>}
   </>
 }
-export function SaveFavourite({ path, name }: { path: string; name: string }) {
+export function SaveFavourite({ path, name, compact = false }: { path: string; name: string; compact?: boolean }) {
   const { list, toggle, error } = useList()
   const active = list.some((x) => x.path === path)
+  if (compact) return (
+    <div className="mf-inline">
+      <button type="button" aria-pressed={active} onClick={() => toggle(path, active)}>
+        <Heart filled={active} />
+        {active ? 'Bewaard' : 'Bewaar favoriet'}
+        <span className="sr-only"> · {name}</span>
+      </button>
+      {active && <button type="button" onClick={() => window.dispatchEvent(new Event('mauyi:open'))}>
+        Bekijk favorieten
+      </button>}
+      {error && <span role="alert">{error}</span>}
+    </div>
+  )
   return (
     <div className="mf-save">
       <button className="action" type="button" aria-pressed={active} onClick={() => toggle(path, active)}>
@@ -144,13 +158,15 @@ const originals: Record<string, [string,string,string]> = {
 function resolve(page: SearchPage | undefined, path: string) {
   if (originals[path]) {
     const [name,size,photo] = originals[path]
-    return {path,name,size,image: pictureSrc(photo),detail:size,variant:'',swatch:undefined}
+    return {path,name,size,image: catalogPicture(photo),detail:size,variant:'',swatch:undefined}
   }
-  if (!page?.photo || !page.photo.startsWith('/ontwerpen/')) return
+  if (!page?.photo) return
+  const base = page.path === '/products/dagcreme' ? '/ontwerpen/dagcreme.webp' : page.photo
+  if (!base.startsWith('/ontwerpen/')) return
   const option = path.split('?variant=')[1]
   const n = option ? (page.options?.findIndex((o) => o.id === option) ?? -1) : 0
   if (n < 0) return
-  const image = n > 0 ? page.photo.replace('.webp', '-v' + (n + 1) + '.webp') : page.photo
+  const image = n > 0 ? base.replace('.webp', '-v' + (n + 1) + '.webp') : base
   const name = page.label.split(' · ')[0]
   const choice = page.options?.[n]
   const size = choice?.size || page.size
@@ -159,7 +175,7 @@ function resolve(page: SearchPage | undefined, path: string) {
     .filter((part) => part !== size)
     .join(' · ')
   const detail = [variant, size].filter(Boolean).join(' · ') || 'Productgids'
-  return { path, image: pictureSrc(image), name, detail, size, variant, swatch: choice?.swatch }
+  return { path, image: catalogPicture(image), name, detail, size, variant, swatch: choice?.swatch }
 }
 
 export function Favourites({ pages }: { pages: SearchPage[] }) {
@@ -281,7 +297,7 @@ export function Favourites({ pages }: { pages: SearchPage[] }) {
                       </select>
                     )}
                     <a href={x.path} onClick={close}>
-                      <img src={x.image} alt="" width={180} height={225} loading="lazy" />
+                      <Image src={x.image} alt="" width={180} height={225} loading="lazy" />
                       <span>{x.name}</span>
                       <small>
                         {x.variant && (
@@ -309,7 +325,7 @@ export function Favourites({ pages }: { pages: SearchPage[] }) {
           {rest.map((x) => (
             <div className="mf-kept" key={x.path}>
               <a href={x.path} onClick={close}>
-                <img src={x.image} alt="" width={90} height={105} loading="lazy" />
+                <Image src={x.image} alt="" width={90} height={105} loading="lazy" />
                 <span>
                   {x.name}
                   <small>{x.detail}</small>

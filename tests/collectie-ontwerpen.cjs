@@ -19,6 +19,8 @@ const before = process.env.MAUYI_COLLECTION_PREVIEW
 process.env.MAUYI_COLLECTION_PREVIEW = '1'
 const { previews, installed, readyChoices, bySlug } = require('../lib/collectie/index.ts')
 const { designFile, pictureSrc } = require('../lib/collectie/beeld.ts')
+const { catalogPicture, studioViews } = require('../lib/collectie/atelier.ts')
+const prices = require('../lib/collectie/keuzeprijzen.json')
 const { buyerQuestion } = require('../lib/collectie/vragen.ts')
 const { productSearchPage, searchPages, searchTerms } = require('../lib/page-search.ts')
 if (before === undefined) delete process.env.MAUYI_COLLECTION_PREVIEW
@@ -39,7 +41,7 @@ const creams = {
   ],
   'moisturising-day-cream': [
     'dagcreme-v3.webp',
-    '50 ml · zwarte verpakking',
+    '50 ml · zwarte pomp',
     '50 ml',
     '5a1126d1f46eb18a22be4909067259585a57e564e1d254522cad8f7a47266dec',
   ],
@@ -197,11 +199,27 @@ test('Alleen de 179 volledige uitvoeringen hebben hun eigen etiket, inhoud en ve
     // The mini sachet shows the base name. A gift box shows its product count.
     const expected = p.group === 'minis' ? p.name.replace(/^Mini (.)/, (_, c) => c.toUpperCase()) : p.name
     assert.equal(name, expected, message)
-    assert.equal(variant, o.label, message)
+    // The archived concept artwork used a weight for these four packs.
+    // Keep checking those exact files, but require the actual Selfnamed pack for display.
+    const countLabel = {
+      'oogpatches-cafeine-vitamine-c': '7 paar',
+      'frisse-oogpatches': '7 paar',
+      'hydrogel-oogpatches': '7 paar',
+      'lipmasker-hyaluronzuur': '7 maskers',
+    }[p.slug]
+    if (countLabel) {
+      assert.equal(o.label, countLabel)
+      assert.equal(o.size, countLabel)
+      assert.equal(prices[o.id].size, countLabel)
+      assert.equal(catalogPicture(path), '/productfotos/' + p.slug + '/0.jpg')
+      assert.equal(studioViews(path, name)[1].src, '/productfotos/' + p.slug + '/1.jpg')
+      assert.ok(require('../lib/collectie/campaign-catalog.json')[p.slug]?.length)
+    }
+    assert.equal(variant, countLabel ? '7 g' : o.label, message)
     const count = o.parts?.length || Number(/^(\d+) stuks$/.exec(o.size)?.[1])
     const content = p.group === 'sets' ? count + ' producten' : o.size
     assert.ok(p.group === 'sets' ? count > 0 : o.size.trim(), message)
-    assert.equal(size, content, message)
+    assert.equal(size, countLabel ? '7 g' : content, message)
     assert.ok(!files.has(key + '.webp'), 'Dubbele bestandsnaam voor ' + message)
     files.add(key + '.webp')
     assert.equal(webpHash(path, message), hash, 'Afwijkende SHA-256 voor ' + message)
@@ -214,4 +232,23 @@ test('Alleen de 179 volledige uitvoeringen hebben hun eigen etiket, inhoud en ve
       .sort(),
     [...files].sort(),
   )
+})
+
+test('Mini links, search and pack counts agree for each published sachet set', () => {
+  const minis = previews.filter(p => p.group === 'minis')
+  assert.equal(minis.length, 10)
+  const index = previews.map(p => productSearchPage(p))
+  for (const p of minis) {
+    const [option] = choices(p)
+    const expected = '5 × ' + option.size
+    const reference = readyChoices(bySlug.get(p.larger)).flatMap(o => o.also).find(x => x.style === 'mini')
+    assert.equal(reference.href, '/products/' + p.slug)
+    assert.equal(reference.detail, expected)
+    assert.equal(prices[option.id].size, expected)
+    const total = parseInt(option.size, 10) * 5
+    for (const term of [option.size, expected, '5x' + option.size, total + ' ml', '5 zakjes']) {
+      const match = searchPages(index, searchTerms(p.name + ' ' + term)).find(x => x.path === reference.href)
+      assert.equal(match?.size, expected, p.slug + ' ' + term)
+    }
+  }
 })

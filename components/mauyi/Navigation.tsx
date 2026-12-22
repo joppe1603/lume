@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { searchPages, searchTerms, type SearchPage, type SearchResult } from '@/lib/page-search'
 import { findAnswers, wantsAnswer, type SearchArticle } from '@/lib/journal-zoeken'
 import './catalog-nav.css'
-import { pictureSrc } from '@/lib/collectie/beeld'
+import Image from 'next/image'
+import { catalogPicture } from '@/lib/collectie/atelier'
 import { sheetControl } from './sheetControl'
 import { Favourites } from '@/components/collectie/Favourites'
 import { usePathname } from 'next/navigation'
@@ -33,7 +34,7 @@ const serviceLinks = [
   ['/retourbeleid', 'Verzending en retour'],
 ]
 function ProductThumb({ photo }: { photo: string }) {
-  return <img alt="" className="cn-thumb" src={pictureSrc(photo)} loading="lazy" width={54} height={54} />
+  return <Image alt="" className="cn-thumb" src={catalogPicture(photo)} loading="lazy" width={54} height={54} />
 }
 function CategoryThumb({ index }: { index: number }) {
   if (index === 6) return <span aria-hidden="true" className="cn-thumb cn-minis" />
@@ -384,7 +385,7 @@ export default function Navigation({
           </p>
           <nav aria-label="Zoekresultaten" className="search-results">
             {matches.length
-              ? matches.map(({ label, path, photo, variant }) => {
+              ? matches.map(({ label, path, photo, variant, size }) => {
                   const [name, detail] = label.split(' · ')
                   if (path.includes('#vraag-')) {
                     return (
@@ -393,7 +394,7 @@ export default function Navigation({
                       </a>
                     )
                   }
-                  const hint = path.startsWith('/routine/')
+                  const hint = size?.includes(' × ') ? size : path.startsWith('/routine/')
                     ? 'Keuzehulp'
                     : path.startsWith('/shop/')
                       ? 'Collectie'

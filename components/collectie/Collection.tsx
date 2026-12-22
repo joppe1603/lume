@@ -185,7 +185,7 @@ export function ProductCard({ item: p, leading = false }: { item: Product; leadi
       leading={leading}
       href={productUrl(p)}
       photo={live?.image ?? designFile(p, first?.id)}
-      label={[p.name, first?.label === 'Standaard' ? first.size : first?.label].filter(Boolean).join(' · ')}
+      label={[p.name, first?.packSize || (first?.label === 'Standaard' ? first.size : first?.label)].filter(Boolean).join(' · ')}
     >
       <div className="mc-line-name">
         <strong>{p.name}</strong>

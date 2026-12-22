@@ -8,7 +8,7 @@ import { Bag } from '../mauyi/icons'
 import initial from '@/lib/collectie/keuzeprijzen.json'
 import photos from '@/lib/collectie/keuzebeeld.json'
 import { studioViews } from '@/lib/collectie/atelier'
-import { SaveSelection } from './Favourites'
+import { SaveFavourite, SaveSelection } from './Favourites'
 import css from './ProductChoice.module.css'
 
 type Choices = Record<string, { name: string; size: string; price: number; extra: string | null }>
@@ -114,6 +114,8 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
   }, [variant, prices])
   const p = choices[variant]
   if (!p || !visuals[variant]) return null
+  const pack = /^(\d+) × (\d+) ml$/.exec(p.size)
+  const count = pack ? Number(pack[1]) : 0
   const live = settled && Number.isFinite(p.price) && p.price > 0 && prices[variant] === p.price
   const id = p.extra || ''
   const extra = choices[id]
@@ -140,7 +142,9 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
         setLeaving(false)
       } })) event.preventDefault()
     }}>
-      {p.size.startsWith('5 ×') && <p>Set van 5 zakjes · €5 per zakje. Bezorging inbegrepen.</p>}
+      {pack && count > 1 && (
+        <p>{count} zakjes · {count * Number(pack[2])} ml in totaal · €{(p.price / count).toLocaleString('nl-NL', { maximumFractionDigits: 2 })} per zakje. Bezorging inbegrepen.</p>
+      )}
       <input type="hidden" name="ma_variant" value={variant} />
       {show && <div className={css.pair} data-added={selected}>
         <a href={link(id)}>
@@ -160,6 +164,7 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
           <button type="submit" disabled={leaving} aria-live="polite" aria-busy={leaving}>{leaving ? 'Kassa openen…' : 'Direct afrekenen'}</button>
           <span className={css.delivery}>Gratis bezorging in NL</span>
         </div>
+        <SaveFavourite compact path={link(variant)} name={p.name} />
         {sticky && createPortal(
           <aside className={css.dock} aria-label="Je productkeuze">
             <div>
