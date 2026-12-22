@@ -265,3 +265,60 @@ test('Cart counts only once per consenting tab and keeps the original guide chan
   countStep('checkout')
   assert.deepEqual(sent.map(x=>x.body.stage),['checkout'])
 })
+
+test('Search referral counters require new opt-in and retain only the coarse channel', () => {
+  const sources = {
+    'www.google.nl':'ref-google', 'google.com':'ref-google', 'www.bing.com':'ref-bing',
+    'duckduckgo.com':'ref-ddg', 'chatgpt.com':'ref-chatgpt', 'chat.openai.com':'ref-chatgpt',
+    'www.perplexity.ai':'ref-perplex', 'gemini.google.com':'ref-gemini',
+    'claude.ai':'ref-claude', 'copilot.microsoft.com':'ref-copilot',
+  }
+  for (const [host, channel] of Object.entries(sources)) {
+    reset('')
+    global.document = {referrer:'https://' + host + '/private-path?q=private-query'}
+    countStep('visit')
+    document.referrer = ''
+    countStep('product')
+    countStep('cart')
+    countStep('cart')
+    countStep('checkout')
+    assert.deepEqual(sent.map(x=>x.body), ['visit','product','cart','checkout'].map(stage=>({analytics:true,stage,channel})))
+    assert.equal(entryVia(), null)
+    assert.doesNotMatch(JSON.stringify([sent,localStorage,sessionStorage]), /private-path|private-query/)
+    assert.equal(allowedEntry(channel),false)
+    assert.ok(channel.length<=12)
+    for (const file of ['app/api/jelly/[action]/route.ts','woocommerce/mu/mauyi-flow.php']) {
+      assert.ok(readFileSync(resolve(root,file),'utf8').includes("'"+channel+"'"))
+    }
+    clearOptionalStorage()
+    assert.deepEqual(Object.keys(sessionStorage),[])
+  }
+  delete global.document
+})
+
+test('Untrusted referrers, old choices, private pages and explicit campaigns', () => {
+  global.document = {referrer:'https://chatgpt.com/'}
+  reset('',false)
+  countStep('visit')
+  assert.equal(sent.length,0)
+  reset('')
+  location.pathname='/checkout'
+  countStep('visit')
+  assert.equal(sent.length,0)
+  reset('')
+  const legacy=fullConsent()
+  delete legacy.referralChannels
+  localStorage.setItem('mauyi-cookie-consent',JSON.stringify(legacy))
+  countStep('visit')
+  assert.equal(sent[0].body.channel,'store')
+  reset('google-etiket')
+  countStep('visit')
+  assert.equal(sent[0].body.channel,'google')
+  for (const referrer of ['https://chatgpt.com.invalid/', 'http://google.nl/', 'https://google.nl:8443/', 'https://example.net/?via=google','https://mauyi.nl/', '']) {
+    reset('')
+    document.referrer=referrer
+    countStep('visit')
+    assert.equal(sent[0].body.channel,'store')
+  }
+  delete global.document
+})

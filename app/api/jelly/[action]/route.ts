@@ -7,6 +7,8 @@ const channels = new Set([
   'tiktok',
   'meta',
   'google',
+  'ref-google', 'ref-bing', 'ref-ddg', 'ref-chatgpt',
+  'ref-perplex', 'ref-gemini', 'ref-claude', 'ref-copilot',
   'ads',
   'shared',
   'launch',

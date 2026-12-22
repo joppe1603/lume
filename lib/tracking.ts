@@ -3,6 +3,7 @@
 export type ConsentState = {
   necessary: true
   analytics: boolean
+  referralChannels?: boolean
   marketing: boolean
   fingerprinting: boolean
   version: string
@@ -60,7 +61,7 @@ export function defaultConsent(): ConsentState {
 }
 
 export function fullConsent(): ConsentState {
-  return { ...defaultConsent(), analytics: true }
+  return { ...defaultConsent(), analytics: true, referralChannels: true }
 }
 
 function localChoice(): ConsentState | null {
@@ -77,7 +78,9 @@ function localChoice(): ConsentState | null {
       age >= 180 * 86400000
     )
       return null
-    return { ...defaultConsent(), analytics: saved.analytics, updatedAt: saved.updatedAt }
+    // Older consent records did not mention search referrals. Keep their original scope.
+    return { ...defaultConsent(), analytics: saved.analytics, updatedAt: saved.updatedAt,
+      referralChannels: saved.analytics && saved.referralChannels === true }
   } catch {
     return null
   }
@@ -103,7 +106,9 @@ export function clearOptionalStorage() {
   } catch {}
 }
 export function setConsent(consent: ConsentState) {
-  const clean = consent.analytics ? fullConsent() : defaultConsent()
+  const clean = consent.analytics
+    ? { ...fullConsent(), referralChannels: consent.referralChannels === true }
+    : defaultConsent()
   writeStorage(CONSENT_KEY, JSON.stringify(clean))
   if (!clean.analytics) clearOptionalStorage()
   window.dispatchEvent(new CustomEvent('mauyi:consent-updated', { detail: clean }))

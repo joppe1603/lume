@@ -95,7 +95,10 @@ export default function Privacy() {
             <p>
               Alleen als je statistieken toestaat, tellen wij in WooCommerce stappen zoals een
               productweergave, een toevoeging aan de winkelmand of een klik naar de kassa. De telling bevat een datum, kanaal en
-              stap. Het tabblad onthoudt tijdelijk de eerste campagnelink en welke stappen al zijn geteld. De
+              stap. Als je toestemming geeft voor kanaalstatistieken, herkent je browser waar mogelijk een
+              verwijzing van een zoekmachine of AI-dienst, zoals Google of ChatGPT. Alleen de kanaalnaam
+              gaat mee in de telling. De verwijzende URL en zoekopdracht worden hiervoor niet bewaard of
+              doorgestuurd. Het tabblad onthoudt tijdelijk het kanaal, de eerste campagnelink en welke stappen al zijn geteld. De
               winkelmand kan dan tijdelijk de campagnenaam bevatten. We controleren je keuze bij het plaatsen
               van de bestelling opnieuw. Als je nog toestemming geeft, kan de campagnenaam bij je bestelling
               staan. De telling bevat geen antwoorden, e-mailadressen of ingeplakte tekst. We gebruiken in

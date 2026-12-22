@@ -1,3 +1,4 @@
+import { AvailableOffer } from '@/components/ConsentAnalytics'
 import { brand, seller } from '@/lib/brand-identity'
 import { unitPriceSchema } from '@/lib/eenheidsprijs'
 import { dutchOfferPolicy } from '@/lib/offer-policy'
@@ -100,6 +101,7 @@ export default async function Product({ searchParams }: Props) {
   }
   return (
     <>
+      {available && <AvailableOffer />}
       {available && <script data-ma-offer="available" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product).replace(/</g, '\\u003c') }} />}
       <JellyStore
         sales={sales}

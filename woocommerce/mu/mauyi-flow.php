@@ -5,6 +5,9 @@ defined('ABSPATH') || exit;
 function mauyi_flow_channels() {
     return [
         'instagram'=>'Instagram', 'tiktok'=>'TikTok', 'meta'=>'Meta Ads', 'google'=>'Google-campagne',
+        'ref-google'=>'Via Google', 'ref-bing'=>'Via Bing', 'ref-ddg'=>'Via DuckDuckGo',
+        'ref-chatgpt'=>'Via ChatGPT', 'ref-perplex'=>'Via Perplexity', 'ref-gemini'=>'Via Gemini',
+        'ref-claude'=>'Via Claude', 'ref-copilot'=>'Via Copilot',
         'ads'=>'Overige advertenties', 'shared'=>'Gedeelde link', 'launch'=>'Oud mailkanaal',
         'launch-a'=>'Archief · A', 'launch-b'=>'Archief · B',
         'saved'=>'Bewaard op apparaat','mail-keuze'=>'Bewaarde keuze','mail-mandje'=>'Winkelmandmail','mail-herhaal'=>'Herhaalmail',
@@ -106,7 +109,7 @@ function mauyi_flow_report($range) {
                 </table>
             </div>
         <?php endif; ?>
-        <p>Alleen met toestemming. Elke stap telt per tabblad en per dag maximaal één keer. Een klik naar de kassa kan ook zonder betaling eindigen. De productteller omvat vanaf 19 december 2026 de hele verkoopcollectie. Eerdere tellingen gingen alleen over één artikel.</p>
+        <p>‘Via’ betekent dat de browser een verwijzende dienst herkende. Google kan bijvoorbeeld zoeken, Shopping of een advertentie zijn. Een bekende campagnelink krijgt voorrang. Zonder herkenbare bron kan het bezoek onder de gids of winkel vallen.</p>
     </section>
     <?php
 }

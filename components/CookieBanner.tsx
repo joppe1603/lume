@@ -39,7 +39,7 @@ export default function CookieBanner() {
       tabIndex={-1}
     >
       <p>
-        Mogen we tellen welke pagina’s en stappen worden gebruikt? Je keuze blijft 180 dagen geldig.{' '}
+        Mogen we tellen via welk kanaal je komt, zoals Google of ChatGPT, en welke winkelstappen je zet? Je keuze geldt 180 dagen.{' '}
         <Link href="/privacy#cookies">Over cookies</Link>
       </p>
       <div>

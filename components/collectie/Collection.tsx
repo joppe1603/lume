@@ -1,3 +1,4 @@
+import { AvailableOffer } from '@/components/ConsentAnalytics'
 import { ingredientChoices } from '@/lib/collectie/ingredientkeuze'
 import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { unstable_noStore as noStore } from 'next/cache'
@@ -550,6 +551,7 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
   const mainPhoto = designFile(p, initialId)
   return (
     <Page offer={!!schema}>
+      {schema && <AvailableOffer />}
       <Crumbs trail={productTrail(p, g, shelf)} />
       {schema && <Schema data={schema} />}
       <Schema
