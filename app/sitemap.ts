@@ -32,7 +32,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/routine/duos', '/routine', '/shop', '/journal', '/sitemap',
     '/shop/gezicht', '/shop/haar', '/shop/make-up', '/shop/lichaam',
   ])
-  const serumUpdate = new Set([
+  const december22 = new Set([
+    '/', '/waarom-mauyi', '/faq', '/hyaluronzuur-serum',
+    '/shop/gezicht', '/shop/haar', '/shop/lichaam', '/shop/make-up', '/shop/minis',
     '/journal', '/sitemap', '/shop/gezicht/retinol-alternatieven', '/products/retinol-alternatief-serum',
     '/products/olieserum-retinol-alternatief', '/products/retinol-alternatief-creme',
     '/alternatives/paulas-choice', '/hyaluronzuur-serum/ochtend-of-avond',
@@ -40,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...Array.from(new Set([...paths, ...catalogPaths, '/journal', '/sitemap'])).map((path) => ({
       url: new URL(path, SITE_URL).href,
-      ...(serumUpdate.has(path) ? { lastModified: '2026-12-22' } : (updated.has(path) || revised.has(path)) && { lastModified: revised.has(path) ? '2026-12-20' : '2026-12-19' }),
+      ...(december22.has(path) ? { lastModified: '2026-12-22' } : (updated.has(path) || revised.has(path)) && { lastModified: revised.has(path) ? '2026-12-20' : '2026-12-19' }),
     })),
     ...articles.map((post) => ({
       url: `${SITE_URL}/journal/${encodeURIComponent(post.slug)}`,

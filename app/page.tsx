@@ -1,3 +1,4 @@
+import { brandPage } from '@/lib/brand-identity'
 import { storeDepartments } from '@/lib/collectie/store'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -52,6 +53,7 @@ export default function Home() {
   return (
     <Frame>
       <main className="ma-start">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandPage('WebPage', '/', 'MAUYI | Huidverzorging, haarverzorging en make-up')) }} />
         <Hero />
         {collectionPreview && (
           <section aria-labelledby="genres" className="ma-groups">
@@ -105,6 +107,13 @@ export default function Home() {
             </div>
           </section>
         )}
+        <aside className="ma-brand-note" aria-label="Over MAUYI">
+          <p>MAUYI is een Nederlands merk voor gezichtsverzorging, haarverzorging, lichaamsverzorging en make-up.</p>
+          <div>
+            <Link href="/waarom-mauyi" className="text-link">Over MAUYI</Link>
+            <Link href="/faq#zoeken" className="text-link">Zoek een antwoord</Link>
+          </div>
+        </aside>
       </main>
     </Frame>
   )

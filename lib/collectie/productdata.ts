@@ -1,3 +1,4 @@
+import { brand, seller } from '@/lib/brand-identity'
 import { unitPriceSchema } from '@/lib/eenheidsprijs'
 import { dutchOfferPolicy } from '@/lib/offer-policy'
 import { sellerSku, type LiveCatalog } from '@/lib/live-catalog'
@@ -8,8 +9,6 @@ import { studioViews } from './atelier'
 import priceMap from './keuzeprijzen.json'
 
 const registered: Record<string, { price: number; size: string }> = priceMap
-const brand = { '@type': 'Brand', name: 'MAUYI' }
-const seller = { '@type': 'Organization', name: 'Clamz', url: SITE_URL + '/voorwaarden' }
 
 export function productData(p: Product, sales: LiveCatalog, requested?: string) {
   const page = SITE_URL + productUrl(p)

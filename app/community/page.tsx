@@ -1,3 +1,4 @@
+import { brandPage } from '@/lib/brand-identity'
 import Link from 'next/link'
 import { Seller } from '@/components/jelly/Merchant'
 import { returnNotice } from '@/lib/merchant'
@@ -20,6 +21,7 @@ export default function ContactPage() {
       }
       next={{ href: '/faq', label: 'Bekijk alle veelgestelde vragen' }}
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandPage('ContactPage', '/community', 'Contact met MAUYI')) }} />
       <section>
         <h2>Hulp bij je keuze</h2>
         <p>

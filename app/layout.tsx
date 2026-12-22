@@ -1,3 +1,6 @@
+import { brand, seller, shopId } from '@/lib/brand-identity'
+import { merchant } from '@/lib/merchant'
+import { dutchOfferPolicy } from '@/lib/offer-policy'
 import type { Metadata } from 'next'
 import { DM_Sans, Instrument_Serif } from 'next/font/google'
 import { SITE_URL as BASE_URL } from '@/lib/site-metadata'
@@ -55,8 +58,12 @@ export const metadata: Metadata = {
 
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': BASE_URL + '/#organisatie',
+  '@type': 'OnlineStore',
+  '@id': shopId,
+  parentOrganization: seller,
+  brand,
+  areaServed: { '@type': 'Country', name: 'Nederland' },
+  hasMerchantReturnPolicy: dutchOfferPolicy.hasMerchantReturnPolicy,
   name: 'MAUYI',
   url: BASE_URL,
   logo: {
@@ -67,8 +74,8 @@ const organizationSchema = {
   },
   description: 'Gezichtsverzorging, haarverzorging, lichaamsverzorging, make-up en cadeaus van MAUYI.',
   knowsAbout: ['huidverzorging','haarverzorging','make-up','lichaamsverzorging'],
-  contactPoint: { '@type': 'ContactPoint', email: 'hallo@mauyi.nl', contactType: 'customer service' },
-  sameAs: ['https://www.instagram.com/mauyiskincare', 'https://www.tiktok.com/@mauyi'],
+  contactPoint: { '@type': 'ContactPoint', email: merchant.contact, contactType: 'customer service', url: BASE_URL + '/community', availableLanguage: 'nl' },
+  sameAs: ['https://www.instagram.com/mauyiskincare/'],
 }
 
 const websiteSchema = {

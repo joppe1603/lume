@@ -464,3 +464,8 @@
  .ma-start .ma-intro .action {padding:0 14px;font-size:14px}
  .ma-start .brand-cover picture:after {background:linear-gradient(0deg,#071e28ee,#071e2899 29%,transparent 62%)}
 }
+
+.ma-brand-note {margin:var(--ma-space) var(--ma-side);display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.ma-brand-note p {max-width:51ch;font:400 clamp(24px,2.1vw,36px)/1.22 var(--display);text-wrap:balance}
+.ma-brand-note div {display:flex;flex-wrap:wrap;gap:6px 24px}
+.ma-brand-note a {min-height:44px;display:inline-flex;align-items:center}

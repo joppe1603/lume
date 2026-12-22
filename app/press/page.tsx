@@ -1,3 +1,4 @@
+import { brandPage } from '@/lib/brand-identity'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Frame'
 import { merchant } from '@/lib/merchant'
@@ -15,6 +16,7 @@ export default function Page() {
   return (
     <Frame>
       <main className="brand-story brand-press">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandPage('WebPage', '/press', 'Pers en beeld van MAUYI')) }} />
         <header>
           <p className="brand-rubric">Voor redacties</p>
           <h1>Pers &amp; beeld</h1>

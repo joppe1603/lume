@@ -1,3 +1,4 @@
+import { brand, seller } from '@/lib/brand-identity'
 import { unitPriceSchema } from '@/lib/eenheidsprijs'
 import { dutchOfferPolicy } from '@/lib/offer-policy'
 import { JellyStore } from '@/components/jelly/Store'
@@ -79,7 +80,7 @@ export default async function Product({ searchParams }: Props) {
     ),
     category: mixed ? 'Gezichtsverzorging' : 'Gezichtsserum',
     countryOfOrigin: 'LV',
-    brand: { '@type': 'Brand', name: 'MAUYI' },
+    brand,
     url,
     offers: {
       '@type': 'Offer',
@@ -88,7 +89,7 @@ export default async function Product({ searchParams }: Props) {
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@type': 'Organization', name: 'Clamz', url: SITE_URL + '/voorwaarden' },
+      seller,
       ...dutchOfferPolicy,
       ...(!mixed && unitPriceSchema(offer.total, offer.volume)),
     },

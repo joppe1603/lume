@@ -1,3 +1,4 @@
+import { brandPage } from '@/lib/brand-identity'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Frame } from '@/components/jelly/Frame'
@@ -17,13 +18,14 @@ export default function Page() {
   return (
     <Frame>
       <main className="brand-story">
-        <header className="brand-spread">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandPage('AboutPage', '/waarom-mauyi', 'Over MAUYI')) }} />
+        <header className="brand-spread" id="merk">
           <div>
             <p className="brand-rubric">Over MAUYI</p>
-            <h1>Wat staat er op jouw plank?</h1>
+            <h1>Wat is MAUYI?</h1>
             <p>
               {collectionPreview
-                ? 'Van de crème die je al jaren gebruikt tot een nieuwe mist voor je krullen. MAUYI is een Nederlands merk voor verzorging en make-up. In onze gidsen vergelijk je geuren, tinten en texturen.'
+                ? 'MAUYI is een Nederlands merk van Clamz voor gezichtsverzorging, haarverzorging, lichaamsverzorging en make-up. Vergelijk bijvoorbeeld twee crèmes op textuur of kies een tint die bij je foundation past.'
                 : 'Misschien gebruik je al jaren dezelfde crème en zoek je alleen een andere reiniger. Bij MAUYI kun je per stap uitzoeken wat bij je past.'}
             </p>
             <Link href="/shop" className="action">
@@ -96,7 +98,7 @@ export default function Page() {
             <h2>Wie maakt je pakket klaar?</h2>
             <div>
               <p>
-                MAUYI is een Nederlands merk van Clamz. Clamz is de verkoper en je aanspreekpunt voor vragen,
+                Clamz is de verkoper en je aanspreekpunt voor vragen,
                 klachten en retouren. Onze partner Selfnamed verzorgt de productie, verpakking en verzending
                 vanuit Letland naar je adres in Nederland.
               </p>
