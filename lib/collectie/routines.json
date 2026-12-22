@@ -106,19 +106,24 @@
   {
     "slug": "lichaam",
     "group": "lichaam",
-    "title": "Bodyserum, crème of olie kiezen",
-    "query": "Wat past bij jouw huid na het douchen?",
-    "lead": "Denk aan wat je na het douchen gaat doen. Voor je je aankleedt wil je misschien een dunne laag. Op een rustige avond is er ruimte voor olie.",
+    "title": "Lichaamsverzorging na het douchen",
+    "query": "Kies je bodyserum, crème of olie?",
+    "lead": "Kies een bodyserum voor een dunne laag, een crème voor droge plekken of olie voor glans. Eén product kan al genoeg zijn.",
     "steps": [
       {
         "title": "Voor een lichte laag",
-        "copy": "Een serum is makkelijk te verdelen. Kies een geur die je ook prettig vindt als je er later parfum naast draagt.",
+        "copy": "Het vloeibare Silk Skin serum verdeel je makkelijk over armen en benen. Kies tussen amber en leer of kruiden en sandelhout.",
         "product": "lichaamsserum"
       },
       {
-        "title": "Voor een vollere textuur",
-        "copy": "Een crème kun je plaatselijk gebruiken. Verdeel wat extra op je ellebogen of schenen als de huid daar droger aanvoelt.",
+        "title": "Voor wie van jasmijn houdt",
+        "copy": "Deze crème van 190 ml bevat glycerine en heeft een jasmijngeur. Let op als je parfum vermijdt. Ook al staat er ‘voor de gevoelige huid’ op de productpagina, de formule bevat parfum.",
         "product": "bodycreme-gevoelige-huid"
+      },
+      {
+        "title": "Voor droge ellebogen en schenen",
+        "copy": "De crème van 280 ml bevat hydroxyethylureum en panthenol en ruikt naar komkommer. Je vindt beide ingrediënten in de groene en de amberkleurige fles.",
+        "product": "bodycreme-ureum-panthenol"
       },
       {
         "title": "Voor een glanzende finish",

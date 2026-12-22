@@ -474,6 +474,13 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over ceramiden in de huid', 'https://health.clevelandclinic.org/ceramides'],
           },
           {
+            id: 'vraag-douche-ingredienten',
+            q: 'Welke ingrediënten kies ik voor mijn huidbarrière tijdens en na het douchen?',
+            a: 'Houd het onder de douche bij lauw water en waar nodig een milde, parfumvrije reiniger. Kijk voor de verzorging erna naar de ingrediënten van je crème. De Amerikaanse dermatologenvereniging noemt voor een droge huid onder meer glycerine, dimethicone en jojobaolie. Je hoeft ze niet alle drie in één crème te zoeken.',
+            link: ['Zo herken je parfum op het etiket', '/journal/parfumvrij-of-geurloos'],
+            source: ['American Academy of Dermatology over ingrediënten voor een droge huid', 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin'],
+          },
+          {
             id: 'vraag-barriere-douche',
             q: 'Hoe voorkom ik een trekkende huid na het douchen?',
             a: 'Douche vijf tot tien minuten met lauw water. Gebruik een milde, parfumvrije wasemulsie waar je die nodig hebt en dep je huid droog. Smeer meteen daarna een crème op de nog iets vochtige huid.',
@@ -1002,10 +1009,17 @@ const POSTS: JournalPost[] = [
             source: ['American Academy of Dermatology over de volgorde', 'https://www.aad.org/public/everyday-care/skin-care-basics/care/apply-skin-care-certain-order'],
           },
           {
+            id: 'vraag-lichaamsverzorgingsroutine',
+            q: 'Hoe ziet een eenvoudige lichaamsverzorgingsroutine eruit?',
+            a: 'Douche kort met lauw water en dep je huid droog. Breng op droge plekken meteen een crème aan. Heb je al een crème die goed bevalt, dan hoef je daar geen bodyserum of olie aan toe te voegen.',
+            link: ['Vergelijk vier texturen en geuren voor na het douchen', '/routine/lichaam'],
+            source: ['Thuisarts over douchen en insmeren bij een droge huid', 'https://www.thuisarts.nl/droge-huid/ik-heb-droge-huid'],
+          },
+          {
             id: 'vraag-bodylotion',
             q: 'Wanneer gebruik je bodylotion, in de ochtend of de avond?',
             a: 'Neem je douche als uitgangspunt. Dep je huid droog en smeer direct daarna, als je huid nog iets vochtig is. Douche je ’s avonds, dan is dat dus een goed moment. Op droge plekken kun je later opnieuw smeren.',
-            link: ['Van douche tot bodycrème', '/routine/lichaam'],
+            link: ['Bekijk de bodycrème met panthenol en komkommergeur', '/products/bodycreme-ureum-panthenol'],
             source: ['American Academy of Dermatology over een droge huid', 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin'],
           },
           {

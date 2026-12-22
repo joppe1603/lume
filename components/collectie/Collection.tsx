@@ -692,9 +692,20 @@ export function RoutinePage({ guide }: { guide: Routine }) {
               )
             })}
           </ol>
-          <Link href={isMorning ? '#ochtendset' : groupUrl(g)} className="action">
-            {isMorning ? 'Kies je producten' : 'Bekijk ' + g.name.toLowerCase()}
-          </Link>
+          {guide.slug === 'lichaam' ? (
+            <>
+              <Link className="action" href="/shop/lichaam/bodycreme-en-olie#vergelijken">
+                Vergelijk per 100 ml
+              </Link>
+              <p><Link className="text-link" href="/journal/huidbarriere-herstellen#vraag-barriere-douche">
+                Waarom trekt mijn huid na het douchen?
+              </Link></p>
+            </>
+          ) : (
+            <Link href={isMorning ? '#ochtendset' : groupUrl(g)} className="action">
+              {isMorning ? 'Kies je producten' : 'Bekijk ' + g.name.toLowerCase()}
+            </Link>
+          )}
           {guide.slug === 'toilettas' && (
             <p><Link className="text-link" href="/shop/minis#mini-of-groot" prefetch={false}>Wat kost een mini naast het grote formaat?</Link></p>
           )}

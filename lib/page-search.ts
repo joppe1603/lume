@@ -30,6 +30,7 @@ const topics: Record<string, string> = {
   '/shop/haar/hoofdhuid': 'hoofdhuid rozemarijn scrub olie vergelijken',
   '/keuzehulp': 'product kiezen keuze advies zoek hulp routine vinden',
   '/shop/gezicht': 'gezicht skincare huidverzorging gezichtsverzorging',
+  '/routine/lichaam': 'lichaamsverzorgingsroutine bodyserum bodycreme lichaamsolie na douchen vergelijken',
   '/shop/lichaam': 'lichaam body bad douche lichaamsverzorging',
   '/shop/haar': 'haar haarproducten hair haarverzorging',
   '/shop/make-up': 'makeup cosmetica make up',

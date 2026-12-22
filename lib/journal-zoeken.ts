@@ -95,7 +95,7 @@ const extra: Record<string, string> = {
   'korte-routine': 'weinig minimaal eenvoudige huidverzorging producten',
   'creme-ochtend-avond': 'huidverzorging producten',
   'volgorde-hydratatie': 'huidverzorging skincare',
-  'barriere-douche': 'huidbarriere producten ingredienten',
+  'barriere-douche': 'trekt trekkerig wassen',
   'vochtverlies': 'huidbarriere vocht verliest',
   'collageen-aanmaak': 'aanmaken productie collageenproductie collageenaanmaak stimuleren huidverzorging ondersteunen',
   'zon-routine': 'huidverzorging routine zonbescherming spf beschermt beschermen',
