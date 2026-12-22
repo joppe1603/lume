@@ -113,7 +113,6 @@ export default function JournalArticle({
     'hyaluronzuur-serum-gids': ['/shop/gezicht/serums#vergelijk-hyaluronzuur', 'Vergelijk gel en serum'],
     'niacinamide-serum-gids': ['/shop/gezicht/niacinamide#vergelijken', 'Vergelijk de formules'],
 
-    'huidbarriere-herstellen': ['/shop/gezicht/zonder-parfum#vergelijken', 'Crèmes zonder parfum'],
     'parfumvrij-of-geurloos': ['/shop/gezicht/zonder-parfum#vergelijken', 'Vergelijk de crèmes'],
     'leave-in-of-conditioner': ['/shop/haar/keratine#vergelijken', 'Vergelijk conditioner en mist'],
     'vitamine-c-serum-gids': ['/shop/gezicht/serums#vergelijk-mini-vitamine-c', 'Vergelijk mini en flacon'],
@@ -156,11 +155,16 @@ export default function JournalArticle({
                   <a className="text-link" href="#cremekeuze">Kies een crème</a>
                 </div>
               )}
+              {barrier && (
+                <div className="action-row reading-quick">
+                  <a className="action" href="#wassen">Bekijk de 3 stappen</a>
+                  <a className="text-link" href="#creme-of-zalf">Crème of zalf kiezen</a>
+                </div>
+              )}
               {quick && (
                 <div className="action-row reading-quick">
                   <Link className="action" href={quick[0]} prefetch={false}>{quick[1]}</Link>
                   {hyaluron && <a href="#etiketcheck" className="text-link">Check mijn etiket</a>}
-                  {barrier && <Link className="text-link" href="/ingredients#etiketcheck">Herken parfum op je etiket</Link>}
                 </div>
               )}
               <p className="reading-meta">
@@ -217,6 +221,7 @@ export default function JournalArticle({
                     <Link className="action action-outline" href="/shop/gezicht/zonder-parfum#vergelijken">
                       Vergelijk de crèmes
                     </Link>
+                    <Link className="text-link" href="/ingredients#etiketcheck">Herken parfum op je etiket</Link>
                   </div>
                 </aside>
               ) : morning || hyaluron || slug === 'droge-huid-routine-verzorging' ? null : (

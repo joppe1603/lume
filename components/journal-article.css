@@ -111,7 +111,7 @@
 
 .reading-prose > ol {list-style:decimal}
 .reading-prose > ol li::marker {font-weight:550}
-#dagroutine, #cremekeuze {scroll-margin-top:calc(var(--header,90px) + 32px)}
+#wassen, #creme-of-zalf, #dagroutine, #cremekeuze {scroll-margin-top:calc(var(--header,90px) + 32px)}
 .reading-creams {margin-block:28px;line-height:1.45}
 .reading-prose .reading-creams a {display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:22px;border-top:1px solid var(--line);padding-block:20px;text-decoration:none}
 .reading-creams img {width:100%;height:auto;object-fit:contain}

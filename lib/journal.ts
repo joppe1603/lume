@@ -361,17 +361,25 @@ const POSTS: JournalPost[] = [
   },
   {
     slug: 'huidbarriere-herstellen',
-    title: 'Hoe help je je huidbarrière herstellen?',
+    title: 'Huidbarrière herstellen: wat kun je zelf doen?',
     date: 'Mei 2026',
     dateISO: '2026-05-20',
     category: 'Huidverzorging',
     image: '/journal-barriere.jpg',
     imageAlt: 'Detail van een wang in zacht zijlicht',
     excerpt:
-      'Begin bij het wassen. Gebruik lauw water, dep je gezicht droog en smeer een crème zonder parfum die je goed verdraagt. Ook de tijd die je onder de douche staat telt mee.',
-    updatedISO: '2026-12-20',
-    readTime: '2 min',
+      'Trekt je gezicht na het wassen? Was kort met lauw water, dep je huid voorzichtig droog en smeer meteen een crème zonder parfum die je goed verdraagt. Laat de scrub voorlopig staan.',
+    updatedISO: '2026-12-22',
+    readTime: '3 min',
     sources: [
+      {
+        url: 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin',
+        label: 'American Academy of Dermatology over wassen en de keuze tussen lotion, crème en zalf',
+      },
+      {
+        url: 'https://health.clevelandclinic.org/skin-barrier',
+        label: 'Cleveland Clinic over de functie van de huidbarrière en overmatig scrubben',
+      },
       {
         url: 'https://www.thuisarts.nl/droge-huid/ik-heb-droge-huid',
         label: 'Thuisarts over de verzorging van een droge huid',
@@ -384,7 +392,7 @@ const POSTS: JournalPost[] = [
     body: [
       {
         type: 'h2',
-        content: 'De buitenste huidlaag',
+        content: 'Hoe herken je een verstoorde huidbarrière?',
       },
       {
         type: 'p',
@@ -398,20 +406,28 @@ const POSTS: JournalPost[] = [
       },
       {
         type: 'h2',
-        content: 'Wat gebeurt er aan de wastafel?',
+        anchor: 'wassen',
+        content: 'Wat kun je vandaag veranderen aan je routine?',
       },
       {
-        type: 'p',
-        content:
-          'Hoe heet staat de kraan? Hoeveel zeep of reiniger gebruik je? En hoe vaak was je je gezicht? Lang en heet douchen, veel zeep en droge lucht kunnen allemaal bijdragen aan een droge huid.',
-      },
-      {
-        type: 'p',
-        content:
-          'Gebruik lauw water en een milde reiniger. Dep voorzichtig droog en smeer een crème of zalf die je goed verdraagt. Bij een droge huid adviseert Thuisarts een product zonder parfum.',
+        type: 'ol',
+        content: [
+          'Was kort en lauw. Kies een milde, parfumvrije reiniger en gebruik alleen wat je nodig hebt om vuil en make-up te verwijderen.',
+          'Dep met een zachte handdoek. Breng je crème aan terwijl de huid nog een beetje vochtig is. Smeer opnieuw als je huid later op de dag droog aanvoelt.',
+          'Geef je huid rust. Laat scrubs en sterk reinigende producten staan als je huid al gevoelig aanvoelt.',
+        ],
       },
       {
         type: 'h2',
+        anchor: 'creme-of-zalf',
+        content: 'Welke crème kies je bij een droge huid?',
+      },
+      {
+        type: 'p',
+        content: 'Een lichte lotion trekt snel in. Bij een erg droge huid kan een vettere crème prettiger zijn. Een zalf is nog vetter en laat vaak een glanzend laagje achter. Vraag bij de apotheek naar een basiszalf als je twijfelt over de textuur.',
+      },
+      {
+        type: 'h3',
         content: 'Wat vertelt het etiket?',
       },
       {
@@ -422,7 +438,7 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content:
-          'Wil je bewust parfum vermijden, let dan op Parfum en Fragrance. Ook geurende plantenoliën kunnen voor een gevoelige huid onprettig zijn.',
+          'Zoek je een crème zonder parfum? Lees ook de ingrediënten achterop. De MAUYI-nachtcrème met ceramiden bevat bijvoorbeeld Parfum/Fragrance. De nachtcrème zonder parfum is een andere formule, met onder meer jojobaolie en mangoboter.',
       },
       {
         type: 'h2',
@@ -431,7 +447,7 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content:
-          'Houden je klachten aan, wordt het erger of krijg je last van pijnlijke kloven of ontstoken plekken? Bespreek het met je huisarts.',
+          'Maak een afspraak met je huisarts als de klachten ondanks deze verzorging niet afnemen of als ze erger worden. Aan een foto of een droog gevoel alleen kun je de oorzaak niet vaststellen.',
       },
       {
         type: 'faq',
@@ -444,10 +460,17 @@ const POSTS: JournalPost[] = [
             source: ['Cleveland Clinic over de huidbarrière', 'https://health.clevelandclinic.org/skin-barrier'],
           },
           {
+            id: 'vraag-barriere-creme',
+            q: 'Welke crème kan ik gebruiken als mijn gezicht droog en trekkerig aanvoelt?',
+            a: 'Kies een parfumvrije crème die je goed verdraagt en breng die direct na het wassen aan. Een crème of zalf houdt bij een erg droge huid meer vocht vast dan een dunne lotion. Je hoeft geen apart serum te kopen.',
+            link: ['Vergelijk een lichte en een volle crème zonder parfum', '/shop/gezicht/zonder-parfum#vergelijken'],
+            source: ['American Academy of Dermatology over crèmes en zalven', 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin'],
+          },
+          {
             id: 'vraag-ceramiden',
             q: 'Wat doen ceramiden voor de huidbarrière?',
             a: 'Ceramiden zijn vetten in het buitenste laagje van je huid. Ze helpen daar om vocht vast te houden. Op een crème kun je namen als Ceramide NP of Ceramide AP tegenkomen. Bekijk de hele ingrediëntenlijst als je ook parfum wilt vermijden.',
-            link: ['Lees het etiket van de nachtcrème met ceramiden', '/products/ceramiden-nachtcreme#ingredienten'],
+            link: ['Bekijk de geselecteerde ingrediënten van de nachtcrème met ceramiden', '/products/ceramiden-nachtcreme#ingredienten'],
             source: ['Cleveland Clinic over ceramiden in de huid', 'https://health.clevelandclinic.org/ceramides'],
           },
           {
@@ -482,9 +505,9 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Huidbarrière herstellen bij een droge huid',
+      title: 'Huidbarrière herstellen: welke crème en routine passen?',
       description:
-        'Trekt je huid na het wassen? Lees hoe je milder reinigt, een crème zonder parfum herkent en wanneer je een droge huid met je huisarts bespreekt.',
+        'Zo verzorg je een droge, trekkerige huid in drie stappen. Lees het verschil tussen lotion, crème en zalf en wanneer je de huisarts belt.',
     },
   },
   {

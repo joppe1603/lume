@@ -66,7 +66,8 @@ const choices: Record<string, Choice> = {
   'huidbarriere-herstellen': {
     slug: 'nachtcreme-zonder-parfum',
     label: 'Voor de avond',
-    copy: 'Zoek je een crème zonder parfum? Op de ingrediëntenlijst van deze nachtcrème vind je onder meer glycerine.',
+    copy: 'De parfumvrije nachtcrème bevat onder meer jojobaolie en mangoboter.',
+    before: 'Wanneer vraag je hulp?',
     action: 'Bekijk de nachtcrème',
   },
   'acne-littekens-verminderen': {

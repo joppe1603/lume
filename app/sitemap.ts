@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ])
   const december22 = new Set([
     ...Object.keys(choiceQuestions).map(slug => `/products/${slug}`),
-    '/', '/waarom-mauyi', '/faq', '/hyaluronzuur-serum',
+    '/', '/waarom-mauyi', '/faq', '/products/ceramiden-nachtcreme', '/hyaluronzuur-serum',
     '/shop/gezicht', '/shop/haar', '/shop/lichaam', '/shop/make-up', '/shop/minis',
     '/journal', '/sitemap', '/shop/gezicht/retinol-alternatieven', '/products/retinol-alternatief-serum',
     '/products/olieserum-retinol-alternatief', '/products/retinol-alternatief-creme',

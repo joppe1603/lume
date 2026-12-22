@@ -753,7 +753,7 @@
   {
     "slug": "ceramiden-nachtcreme",
     "name": "Nachtcrème met ceramiden",
-    "intro": "Een crème met ceramiden voor de avond, als laatste laag over je serum.",
+    "intro": "Nachtcrème met ceramiden, cacaoboter en jojobaolie. Deze crème heeft een lichte lavendelgeur en bevat parfum.",
     "group": "gezicht",
     "section": "Crèmes",
     "photo": 1,
@@ -762,7 +762,7 @@
         "id": "ceramide-hydrating-night-cream",
         "label": "50 ml",
         "size": "50 ml",
-        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine"]
+        "ingredients": ["Natriumhyaluronaat", "Melkzuur", "Tocoferol", "Glycerine", "Parfum/Fragrance"]
       }
     ],
     "links": ["reinigingsmelk", "olie-naar-melk"],
