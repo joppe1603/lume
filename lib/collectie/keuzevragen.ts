@@ -61,4 +61,54 @@ export const choiceQuestions: Partial<Record<string, Choice>> = {
     'De bodycrème in de groene of amberkleurige fles bevat beide ingrediënten. Op de ingrediëntenlijst herken je ze aan Hydroxyethyl Urea en Panthenol.',
     'bodycreme-ureum-panthenol',
   ],
+  'jelly-serum': [
+    'Welke gel met hyaluronzuur bevat ook aloë vera en witte thee?',
+    'Dat is de Hyalurongel van 30 ml. Net als bij Jelly Serum gebruik je een dun laagje vóór je crème. Kies één van beide gels voor die stap.',
+    'hyaluron-gel',
+  ],
+  'reinigingsmelk': [
+    'Welke reiniger spoel ik af nadat ik mijn oogmake-up heb verwijderd?',
+    'Als je graag een face wash gebruikt, maak dan je handen en gezicht vochtig. Verdeel Glow Face Wash met je vingertoppen, spoel met lauw water en dep je huid droog.',
+    'glow-face-wash',
+  ],
+  'cafeine-gel': [
+    'Kan ik cafeïne onder mijn ogen gebruiken zonder eerst te mengen?',
+    'De cafeïnegel meng je door je crème. Wil je liever iets kant-en-klaars, dan kun je de oogpatches met cafeïne en vitamine C direct op de gereinigde huid onder je ogen leggen. In de verpakking zitten zeven paar.',
+    'oogpatches-cafeine-vitamine-c',
+  ],
+  'dagcreme': [
+    'Hoe voeg ik ginkgo toe aan mijn dagcrème?',
+    'Neem in je handpalm de hoeveelheid dagcrème die je voor één keer gebruikt. Meng er één tot drie druppels ginkgogel door en verdeel het mengsel over je gezicht.',
+    'ginkgo-gel',
+  ],
+  'nachtcreme-zonder-parfum': [
+    'Is de nachtcrème met ceramiden ook parfumvrij?',
+    'De nachtcrème met ceramiden, cacaoboter en jojobaolie bevat parfum en heeft een lichte lavendelgeur. Wil je parfum vermijden, blijf dan bij de parfumvrije nachtcrème op deze pagina.',
+    'ceramiden-nachtcreme',
+  ],
+  'keratine-shampoo': [
+    'Welke stap uit de keratinelijn kan ik na het wassen in mijn haar laten?',
+    'Spoel de shampoo helemaal uit. De Keratine leave-in mist van 100 ml verdeel je daarna over de lengtes en punten. Die mist laat je in je haar zitten.',
+    'keratine-leave-in',
+  ],
+  'krullenshampoo': [
+    'Welke conditioner kan ik na mijn krullenshampoo laten zitten?',
+    'Na het uitspoelen van de shampoo kun je de leave-in conditioner met inuline en glycerine gebruiken. Verdeel een kleine hoeveelheid over je lengtes en punten, per pluk als je veel haar hebt.',
+    'leave-in-conditioner',
+  ],
+  'vitamine-c-serum': [
+    'Welke toner kan ik vóór mijn vitamine C-serum verstuiven?',
+    'Gebruik je graag een spray, dan past de gezichtsmist met prebiotica tussen het reinigen en je serum. Laat de mist even intrekken. Je kunt deze stap ook overslaan.',
+    'gezichtsmist-prebiotica',
+  ],
+  'niacinamide-exosomen-serum': [
+    'Welke lichte gel met zink kan ik na mijn serum gebruiken?',
+    'De gezichtsgel met hyaluronaat bevat Zinc PCA. Verdeel de gel na je serum. De witte en de zwarte pompflacon bevatten allebei 50 ml en hebben dezelfde ingrediëntenlijst.',
+    'olievrije-gezichtsgel',
+  ],
+  'zachte-oogcreme': [
+    'Waar vind ik de oogcrème uit de peptidenlijn?',
+    'De oogcrème met peptiden is een aparte keuze voor dezelfde stap. Kies één oogcrème en dep een kleine hoeveelheid langs het bot onder je oog.',
+    'oogcreme-peptiden',
+  ],
 }
