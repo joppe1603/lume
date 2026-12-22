@@ -22,7 +22,7 @@
 .faq h2{margin:10px 0 22px}
 .label{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:550}
 .answers{border-bottom:1px solid #ccd5d5}
-.answers details{border-top:1px solid #ccd5d5;margin:0}
+.answers details{scroll-margin-top:135px;border-top:1px solid #ccd5d5;margin:0}
 .answers details summary{display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;list-style:none;padding:22px 0;font-size:clamp(16px,1.35vw,21px);line-height:1.4;font-weight:500}
 .answers details summary::-webkit-details-marker{display:none}
 .answers details summary:after{content:'';flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}

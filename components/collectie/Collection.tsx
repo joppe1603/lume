@@ -47,7 +47,7 @@ import { Advice } from './Advice'
 import { Frame } from '@/components/jelly/Frame'
 import { Filter, VariantSelection } from './Controls'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
-import { ProductFaq, ProductMethod, questions } from './ProductDetails'
+import { ProductFaq, ProductMethod, productQuestions } from './ProductDetails'
 import { detailLabel } from '@/lib/collectie/advies'
 import './collectie.css'
 import './advies.css'
@@ -544,14 +544,7 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
               name: advice.question,
               text: advice.answer,
             }] : []),
-            {
-              '@type': 'WebPageElement',
-              '@id': root + productUrl(p) + '#productvragen',
-              name: 'Veelgestelde vragen over ' + p.name,
-              hasPart: questions(p).map(([name, text]) => ({
-                '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
-              })),
-            },
+            productQuestions(p),
           ],
           isPartOf: {
             '@type': 'CollectionPage',

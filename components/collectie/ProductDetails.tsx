@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import VraagAnker from '@/components/VraagAnker'
+import { SITE_URL } from '@/lib/site-metadata'
 import { bySlug, guideUrl, primaryGuide, productUrl, readyChoices, type Product } from '@/lib/collectie'
 import { guidance } from '@/lib/collectie/advies'
 import { furtherReading } from '@/lib/collectie/verder-lezen'
@@ -25,7 +27,7 @@ const original: Record<string, string[][]> = {
   ],
 }
 
-export function questions(p: Product) {
+function questions(p: Product) {
   const product = info[p.slug as keyof typeof info]
   const buyer = buyerQuestion(p.slug)
   const answers = [...product.faq, ...(original[p.slug] ?? [])]
@@ -53,7 +55,25 @@ export function questions(p: Product) {
     const other = guidance(p)?.other
     if (other && answers.length < 5) answers.push(['Waarin verschilt ' + other.name + '?', other.intro])
   }
-  return answers
+  // The text, rather than the list position, keeps links intact when questions move.
+  return answers.map(([name, text]) => ({
+    name, text,
+    id: 'vraag-' + name.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  }))
+}
+
+export function productQuestions(p: Product) {
+  const page = SITE_URL + productUrl(p)
+  return {
+    '@type': 'WebPageElement',
+    '@id': page + '#productvragen',
+    name: 'Veelgestelde vragen over ' + p.name,
+    hasPart: questions(p).map(({ id, name, text }) => ({
+      '@type': 'Question', '@id': page + '#' + id, url: page + '#' + id, name,
+      acceptedAnswer: { '@type': 'Answer', text },
+    })),
+  }
 }
 
 export function ProductFaq({ slug, back = 'product-heading' }: { slug: string; back?: string }) {
@@ -61,15 +81,21 @@ export function ProductFaq({ slug, back = 'product-heading' }: { slug: string; b
   if (!p) return null
   const reading = furtherReading(slug)
   return <section className={css.faq} id="productvragen" aria-labelledby="vragen-titel">
+    <VraagAnker article={slug} />
+    {Object.hasOwn(original, slug) && (
+      <script type="application/ld+json" dangerouslySetInnerHTML={{
+        __html: JSON.stringify({ '@context': 'https://schema.org', ...productQuestions(p) }).replace(/</g, '\\u003c'),
+      }} />
+    )}
     <div>
       <span className={css.label}>{p.name}</span>
       <h2 id="vragen-titel">Veelgestelde vragen</h2>
       <a href={'#' + back}>Terug naar het product</a>
     </div>
     <div className={css.answers}>
-      {questions(p).map(([q, a]) => <details key={q}>
-        <summary>{q}</summary>
-        <p>{a}</p>
+      {questions(p).map(({ id, name, text }) => <details key={id} id={id}>
+        <summary>{name}</summary>
+        <p>{text}</p>
       </details>)}
       {reading && <Link className={css.large} prefetch={false} href={reading[0]}>{reading[1]}</Link>}
     </div>

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { bySlug, productUrl } from '@/lib/collectie'
 import { designFile } from '@/lib/collectie/beeld'
 import { studioViews } from '@/lib/collectie/atelier'
@@ -144,7 +145,8 @@ export type JournalPick = NonNullable<Awaited<ReturnType<typeof journalChoice>>>
 export default function JournalChoice({ pick }: { pick: JournalPick }) {
   return (
     <aside className="reading-serum" aria-label={'MAUYI · ' + pick.title}>
-      <img src={pick.photo} loading="lazy" decoding="async" width="144" height="164" alt={`Verpakking van MAUYI ${pick.title}`} />
+      <Image src={pick.photo} loading="lazy" width={144} height={164}
+        sizes="(max-width: 580px) 86px, (max-width: 853px) 128px, (max-width: 1226px) 15vw, 184px" alt={`Verpakking van MAUYI ${pick.title}`} />
       <div>
         <span>{pick.label}</span>
         <strong>{pick.title}</strong>
