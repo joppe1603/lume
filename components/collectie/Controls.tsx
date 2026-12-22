@@ -414,7 +414,9 @@ export function Filter({ rows, children, all = false }: { rows: Row[]; children:
               <ul>
                 {list.map(({ row, result, exact, amount }) => {
                   const first = exact ?? row.options?.find(o => Object.hasOwn(priceMap, o.id))
-                  const detail = [row.section, first?.label, first?.size || row.size].filter(Boolean).join(' · ')
+                  const detail = Array.from(new Set([
+                    row.section, ...(first?.label.split(' · ') ?? []), first?.size || row.size,
+                  ].filter(Boolean))).join(' · ')
                   return (
                     <li key={row.path}>
                       <Link href={result.path} prefetch={false}>
