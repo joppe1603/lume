@@ -150,7 +150,9 @@ export function merchantFeed(sales: boolean, offers: Offers, catalog: LiveCatalo
         const { name, size } = current
         const title = opt.id === 'retinol-alternative-serum'
           ? 'MAUYI Serum met retinolalternatief · Bidens pilosa en hyaluronzuur · ' + size
-          : 'MAUYI ' + name + (name.includes(size) ? '' : ' · ' + size)
+          : opt.id === 'natural-retinol-alternative-oil-serum'
+            ? 'MAUYI Olieserum met bakuchiol en rozenbottelolie · ' + size
+            : 'MAUYI ' + name + (name.includes(size) ? '' : ' · ' + size)
         const target =
           productUrl(product) + (product.options.length > 1 ? '?variant=' + encodeURIComponent(opt.id) : '')
         const category =

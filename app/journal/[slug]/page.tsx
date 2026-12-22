@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { unified } from 'unified'
@@ -366,6 +367,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
 
   const related = getRelatedPosts(slug, post.category)
   const pick = await journalChoice(slug, post.body)
+  const showOil = slug === 'bakuchiol-vs-retinol' || slug === 'wat-is-bakuchiol'
   const creams = slug === 'droge-huid-routine-verzorging' ? await drySkinOptions() : []
 
   const faqItems = post.body.filter((s) => s.type === 'faq').flatMap((s) => s.content as FaqItem[])
@@ -460,6 +462,16 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
         image={post.image}
         imageAlt={post.imageAlt}
         related={related}
+        featuredProduct={showOil && pick ? (
+          <Link className="reading-oil" href={pick.href} prefetch={false}>
+            <Image src={pick.photo} width={70} height={90} sizes="70px" alt="" />
+            <span>
+              <strong>Olieserum met bakuchiol</strong>
+              <span>{pick.details}</span>
+              <b>Bekijk het olieserum</b>
+            </span>
+          </Link>
+        ) : null}
         questions={faqItems.filter((q) => q.id).slice(0, 2).map((q) => ({ id: q.id!, label: q.q }))}
         headings={post.body.flatMap((section, i) =>
           section.type === 'h2' || section.type === 'faq'
@@ -486,6 +498,17 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
                 </nav>
               )}
               {renderSection(section, i)}
+              {slug === 'bakuchiol-vs-retinol' && section.anchor === 'onderzoek' && (
+                <table className="reading-study">
+                  <caption>De twee crèmes in het <a href="https://pubmed.ncbi.nlm.nih.gov/29947134/">onderzoek met 44 deelnemers</a></caption>
+                  <thead><tr><th scope="col">Crème</th><th scope="col">Gebruik</th><th scope="col">Duur</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">0,5% bakuchiol</th><td>Tweemaal per dag</td><td>12 weken</td></tr>
+                    <tr><th scope="row">0,5% retinol</th><td>Eenmaal per dag</td><td>12 weken</td></tr>
+                  </tbody>
+                  <tfoot><tr><td colSpan={3}>Dit zijn de doseringen uit de studie. Het MAUYI-olieserum is hierin niet onderzocht.</td></tr></tfoot>
+                </table>
+              )}
               {creams.length > 0 && post.body[i - 1]?.anchor === 'cremekeuze' && <CreamList items={creams} />}
             </Fragment>
           ))}
@@ -503,7 +526,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
             </ul>
           </aside>
         ) : null}
-        {pick && pick.before < 0 && (
+        {pick && !showOil && pick.before < 0 && (
           <div className="reading-prose"><JournalChoice pick={pick} /></div>
         )}
       </JournalArticle>

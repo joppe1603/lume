@@ -42,13 +42,17 @@ const POSTS: JournalPost[] = [
     image: '/journal-serum.jpg',
     imageAlt: 'Bruin pipetflesje op een vierkant blok natuursteen naast een gedroogde grasspriet',
     excerpt:
-      'Bakuchiol is een plantaardig ingrediënt. Retinol is een vorm van vitamine A. Wat weten we van het effect op fijne lijntjes en hoe kies je tussen de twee?',
+      'Retinol is een vorm van vitamine A. Bakuchiol is een plantaardig ingrediënt. In een kleine studie meldden gebruikers van de retinolcrème vaker schilfers en een prikkend gevoel. Wat zegt dat over je eigen serum?',
     updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
       {
         url: 'https://pubmed.ncbi.nlm.nih.gov/29947134/',
         label: 'Dhaliwal en collega’s over bakuchiol en retinol, British Journal of Dermatology',
+      },
+      {
+        url: 'https://pubmed.ncbi.nlm.nih.gov/38564402/',
+        label: 'Systematisch overzicht van vijftien klinische onderzoeken naar bakuchiol',
       },
       {
         url: 'https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol',
@@ -71,17 +75,17 @@ const POSTS: JournalPost[] = [
       },
       {
         type: 'h2',
-        content: 'Wat onderzochten de wetenschappers?',
+        anchor: 'onderzoek',
+        content: 'Wat bleek na twaalf weken?',
       },
       {
         type: 'p',
         content:
-          'In een onderzoek van Dhaliwal en collega’s gebruikten 44 deelnemers twaalf weken lang een crème met bakuchiol of met retinol. De onderzoekers keken onder andere naar fijne lijntjes en pigmentatie.',
+          'Dhaliwal en collega’s vergeleken twee crèmes bij 44 deelnemers. In beide groepen namen het gemeten rimpeloppervlak en de hyperpigmentatie af. Het verschil tussen de groepen was niet statistisch significant. Daarmee is nog niet bewezen dat de twee ingrediënten even goed werken.',
       },
       {
         type: 'p',
-        content:
-          'Beide crèmes bevatten 0,5% van het onderzochte ingrediënt. Er was wel een verschil in het gebruik. De bakuchiolgroep smeerde twee keer per dag, de retinolgroep één keer. In de retinolgroep kwamen schilfering en een prikkend gevoel vaker voor.',
+        content: 'Een overzicht van vijftien onderzoeken naar bakuchiol laat zien waarom vergelijken lastig is. Twaalf studies hadden geen controlegroep. In tien studies werd bakuchiol gecombineerd met andere stoffen.',
       },
       {
         type: 'h2',
@@ -114,6 +118,7 @@ const POSTS: JournalPost[] = [
             link: ['Bidens pilosa of bakuchiol? Zo lees je het etiket', '/journal/bidens-pilosa-of-bakuchiol'],
           },
           {
+            id: 'vraag-bakuchiol-retinol-verschil',
             q: 'Is bakuchiol een vorm van retinol?',
             a: 'Nee. Het zijn verschillende stoffen. Op de ingrediëntenlijst heten ze Bakuchiol en Retinol.',
           },
@@ -1865,14 +1870,14 @@ const POSTS: JournalPost[] = [
   },
   {
     slug: 'wat-is-bakuchiol',
-    title: 'Wat is bakuchiol en waarom zit het in een serum?',
+    title: 'Wat is bakuchiol en hoe kies je een serum?',
     date: 'Juni 2026',
     dateISO: '2026-06-05',
     category: 'Ingrediënten',
     image: '/journal-wat-is-bakuchiol.jpg',
     imageAlt: 'Crème en goudkleurige vloeistof naast rode bessen en blaadjes',
     excerpt:
-      'Bakuchiol is een plantaardig ingrediënt dat je in serums en crèmes tegenkomt. Je herkent het aan de naam Bakuchiol in de ingrediëntenlijst.',
+      'Bakuchiol is een plantaardig ingrediënt. Zoek op het etiket naar het woord Bakuchiol. De aanduiding ‘retinolalternatief’ alleen zegt te weinig, want die kan ook verwijzen naar Bidens pilosa.',
     updatedISO: '2026-12-22',
     readTime: '2 min',
     sources: [
@@ -1944,6 +1949,12 @@ const POSTS: JournalPost[] = [
             link: ['Wat laat onderzoek naar bakuchiol zien?', '/journal/bakuchiol-vs-retinol#vraag-bakuchiol-rimpels'],
           },
           {
+            id: 'vraag-bakuchiol-serum-gebruik',
+            q: 'Gebruik je een bakuchiolserum vóór of na je crème?',
+            a: 'Kijk eerst of je een olie of een dun, waterig serum hebt. Bij het MAUYI-olieserum met bakuchiol gebruik je drie tot vier druppels als laatste stap in de avond, dus na een eventuele crème. Volg voor andere formules de aanwijzingen op de verpakking.',
+            link: ['Hoe verschilt het olieserum van een serum op waterbasis?', '/products/olieserum-retinol-alternatief#vraag-hoe-verschilt-dit-van-een-serum-op-waterbasis'],
+          },
+          {
             q: 'Is bakuchiol hetzelfde als vitamine A?',
             a: 'Bakuchiol is een andere stof. Retinol is een vorm van vitamine A.',
           },
@@ -1951,9 +1962,9 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Wat is bakuchiol en hoe herken je het in een serum?',
+      title: 'Bakuchiol serum: wat is het en wanneer gebruik je het?',
       description:
-        'Bakuchiol komt uit de babchi-plant. Lees hoe je het op een etiket vindt en waar je bij de keuze tussen een crème en een serum op let.',
+        'Zo herken je bakuchiol op het etiket, zie je het verschil met Bidens pilosa en bepaal je of je het serum vóór of na je crème aanbrengt.',
     },
   },
   {

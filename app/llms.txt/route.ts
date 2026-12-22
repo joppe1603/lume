@@ -31,7 +31,7 @@ export function GET() {
   // Keep the index tied to published answers and their real fragment identifiers.
   const selected = new Set([
     'vraag-hyaluronic-acid', 'vraag-hyaluron-concentratie', 'vraag-hyaluron-serum-creme',
-    'vraag-bakuchiol-rimpels', 'vraag-alternatief', 'vraag-niacinamide-werking',
+    'vraag-bakuchiol-rimpels', 'vraag-bakuchiol-serum-gebruik', 'vraag-alternatief', 'vraag-niacinamide-werking',
     'vraag-vitamine-c-werking', 'vraag-vitamine-c-hoe-vaak', 'vraag-retinol-creme',
     'vraag-retinol-concentratie', 'vraag-barriere-herstel',
   ])

@@ -22,6 +22,7 @@ type ArticleProps = {
   headings?: { id: string; label: string }[]
   questions?: { id: string; label: string }[]
   related: ReturnType<typeof getAllPosts>
+  featuredProduct?: ReactNode
   children: ReactNode
 }
 
@@ -105,12 +106,13 @@ export default function JournalArticle({
   headings,
   questions,
   related,
+  featuredProduct,
   children,
 }: ArticleProps) {
   const quickCompare: Record<string, Route> = {
     'hyaluronzuur-serum-gids': ['/shop/gezicht/serums#vergelijk-hyaluronzuur', 'Vergelijk gel en serum'],
     'niacinamide-serum-gids': ['/shop/gezicht/niacinamide#vergelijken', 'Vergelijk de formules'],
-    'bakuchiol-vs-retinol': ['/shop/gezicht/retinol-alternatieven#vergelijken', 'Vergelijk twee alternatieven'],
+
     'huidbarriere-herstellen': ['/shop/gezicht/zonder-parfum#vergelijken', 'Crèmes zonder parfum'],
     'parfumvrij-of-geurloos': ['/shop/gezicht/zonder-parfum#vergelijken', 'Vergelijk de crèmes'],
     'leave-in-of-conditioner': ['/shop/haar/keratine#vergelijken', 'Vergelijk conditioner en mist'],
@@ -144,7 +146,8 @@ export default function JournalArticle({
               <p className="reading-label">{category}</p>
               <h1>{title}</h1>
               <p className="lead">{morning ? 'Serum komt vóór je crème. Kies een moment voor de volgorde van alle stappen.' : excerpt}</p>
-              {['bidens-pilosa-of-bakuchiol', 'retinol-beginners-gids', 'bakuchiol-vs-retinol', 'retinol-niacinamide-samen-gebruiken'].includes(slug) && <ArticlePick kind="evening" />}
+              {['bidens-pilosa-of-bakuchiol', 'retinol-beginners-gids', 'retinol-niacinamide-samen-gebruiken'].includes(slug) && <ArticlePick kind="evening" />}
+              {featuredProduct}
               {hyaluron && <ArticlePick kind="hydration" />}
               {morning && <RoutinePick />}
               {slug === 'droge-huid-routine-verzorging' && (

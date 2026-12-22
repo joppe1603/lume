@@ -122,3 +122,44 @@
 .reading-creams small {font-size:14px;color:var(--muted)}
 .reading-creams>small {display:block;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:540px){.reading-prose .reading-creams a{grid-template-columns:68px minmax(0,1fr);gap:14px}}
+
+.reading-title .reading-oil {
+  display: flex;
+  gap: 16px;
+  max-width: 430px;
+  align-items: center;
+  padding: 12px 16px;
+  margin-top: 22px;
+  background: #fffdf9;
+  border: 1px solid #d5dad3;
+  color: #19332f;
+  text-decoration: none;
+  text-align: left;
+  border-radius: 12px;
+}
+.reading-oil img { width: clamp(54px,13vw,70px); height: 90px; object-fit: contain; flex: none; }
+.reading-oil > span { display: grid; gap: 4px; line-height: 1.35; font-size: 14px; }
+.reading-oil strong { font-size: 16px; }
+.reading-oil b { text-decoration: underline; text-underline-offset: 4px; }
+.reading-title .reading-oil:hover { border-color: currentColor; }
+.reading-study {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(14px,1.4vw,17px);
+  line-height: 1.45;
+  margin-bottom: 20px;
+}
+.reading-study caption { text-align: left; padding-block: 12px; }
+.reading-study :is(th,td) {
+  text-align: left;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  padding: 12px 6px;
+  border-bottom: 1px solid #d5dad3;
+  vertical-align: top;
+}
+.reading-study th { background: #f5f5ee; font-weight: 600; }
+.reading-study thead th:first-child { width: 34%; }
+.reading-study thead th:last-child { width: 26%; }
+.reading-study tfoot td { font-size: 14px; }
