@@ -94,7 +94,7 @@ export default function Privacy() {
             </p>
             <p>
               Alleen als je statistieken toestaat, tellen wij in WooCommerce stappen zoals een
-              productweergave, de etiketcheck of een klik naar de kassa. De telling bevat een datum, kanaal en
+              productweergave, een toevoeging aan de winkelmand of een klik naar de kassa. De telling bevat een datum, kanaal en
               stap. Het tabblad onthoudt tijdelijk de eerste campagnelink en welke stappen al zijn geteld. De
               winkelmand kan dan tijdelijk de campagnenaam bevatten. We controleren je keuze bij het plaatsen
               van de bestelling opnieuw. Als je nog toestemming geeft, kan de campagnenaam bij je bestelling

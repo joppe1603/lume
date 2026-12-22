@@ -85,6 +85,7 @@ export default function Winkelmand() {
       let next = current
       if (action.item) next = await request(fields(action.item), current)
       else if (remove) next = await request({ ma_bag: 'remove', ma_variant: remove }, current)
+      if (action.item && countItems(next) > countItems(current)) countStep('cart')
       save(next)
       if (action.direct) display()
       setMessage(next.message || (remove ? 'Artikel verwijderd.' : action.item ? 'Toegevoegd aan je winkelmand.' : ''))

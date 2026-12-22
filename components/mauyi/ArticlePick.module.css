@@ -1,0 +1,7 @@
+a.pick{display:flex;align-items:center;gap:14px;width:min(100%,430px);box-sizing:border-box;padding:12px;margin:18px 0;background:#fffdf9;border:1px solid #d5dad3;color:#19332f;text-decoration:none;text-align:left;border-radius:12px}
+a.pick img{width:clamp(54px,13vw,72px);height:92px;object-fit:contain;flex:none;border-radius:7px}
+a.pick span{display:grid;gap:4px;line-height:1.35}
+a.pick strong{font-size:16px;font-weight:600}
+a.pick small{font-size:13px;color:#455952}
+a.pick b{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin:4px 0}
+a.pick:hover,a.pick:focus-visible{border-color:currentColor;box-shadow:0 3px 14px #18372e12}

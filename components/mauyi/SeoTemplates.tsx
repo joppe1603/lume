@@ -7,6 +7,7 @@ import RelatedQuestions from '@/components/RelatedQuestions'
 import { HUB_URL, questionsForBrand, competitors, guides, type Competitor, type SeoFaq, type SeoGuide } from '@/lib/seo-pages'
 import { Plus } from './icons'
 import { ProductTable, PriceCompare } from './Compare'
+import ArticlePick from './ArticlePick'
 import './seo.css'
 
 type Trail = [string, string][]
@@ -228,6 +229,7 @@ export function GuidePage({ guide }: { guide: SeoGuide }) {
           <div>
             <h1>{title}</h1>
             <p className="lead">{guide.answer}</p>
+            {guide.slug === 'ochtend-of-avond' && <ArticlePick kind="hydration" />}
             <Link className="text-link" href={'/serumtest?via=' + via}>
               Kies je serum en bewaar je routinekaart
             </Link>
@@ -293,6 +295,7 @@ export function CompetitorPage({ c }: { c: Competitor }) {
             <p className="lead">
               Vergelijk {c.product} van {c.brand} met {match.product} van MAUYI. Bekijk de samenstelling en de plaats in je routine.
             </p>
+            {c.slug === 'paulas-choice' && <ArticlePick kind="hydration" />}
             <nav aria-label="In deze vergelijking">
               <a className="text-link" href="#verschil">
                 Formule en geur

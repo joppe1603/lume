@@ -17,6 +17,7 @@ type Stage =
   | 'label'
   | 'save'
   | 'form'
+  | 'cart'
   | 'checkout'
 
 function channel() {
@@ -32,7 +33,7 @@ function channel() {
   if (first === 'ig') return 'instagram'
   if (['instagram', 'tiktok', 'meta', 'google', 'ads'].includes(first)) return first
   if (location.pathname === '/serumtest') return 'quiz'
-  if (/^\/(journal|gids|vs|hyaluronzuur-serum)(\/|$)/.test(location.pathname)) return 'guide'
+  if (/^\/(journal|gids|vs|alternatives|hyaluronzuur-serum)(\/|$)/.test(location.pathname)) return 'guide'
   return 'store'
 }
 

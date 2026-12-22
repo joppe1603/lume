@@ -246,3 +246,22 @@ test('All admin campaigns and six prepared ads use neutral counters and no third
     assert.ok(allowedEntry(tag))
   }
 })
+
+test('Cart counts only once per consenting tab and keeps the original guide channel', () => {
+  reset('', false)
+  countStep('cart')
+  assert.equal(sent.length, 0)
+  reset('')
+  location.pathname = '/alternatives/paulas-choice'
+  countStep('visit')
+  location.pathname = '/products/hydraterend-serum'
+  countStep('product')
+  countStep('cart')
+  countStep('cart')
+  countStep('checkout')
+  assert.deepEqual(sent.map(x=>x.body.stage), ['visit','product','cart','checkout'])
+  assert.deepEqual(sent[2].body, {analytics:true,stage:'cart',channel:'guide'})
+  reset('')
+  countStep('checkout')
+  assert.deepEqual(sent.map(x=>x.body.stage),['checkout'])
+})

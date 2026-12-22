@@ -17,7 +17,7 @@ function mauyi_flow_stages() {
         'visit'=>'Bezoek', 'quiz'=>'Test afgerond', 'routine'=>'Routinekaart opgevraagd',
         'product'=>'Product bekeken', 'duo'=>'Duo bekeken', 'trio'=>'Trio bekeken',
         'milk'=>'Met melk', 'cream'=>'Met crème', 'both'=>'Beide erbij', 'share'=>'Deellink gebruikt',
-        'label'=>'Etiket gecheckt','save'=>'Keuze lokaal bewaard','form'=>'Aanmelding bevestigd', 'checkout'=>'Door naar kassa',
+        'label'=>'Etiket gecheckt','save'=>'Keuze lokaal bewaard','form'=>'Aanmelding bevestigd', 'cart'=>'Toegevoegd aan winkelmand', 'checkout'=>'Door naar kassa',
     ];
 }
 
@@ -87,6 +87,7 @@ function mauyi_flow_report($range) {
     ?>
     <section class="ma-flow" aria-labelledby="ma-flow-title">
         <h2 id="ma-flow-title">Van bezoek naar kassa</h2>
+        <p>Alleen met toestemming. Direct afrekenen kan de winkelmand overslaan. Elke stap telt eenmaal per tabblad per dag. Vergelijk kassaklikken met betaalde klantorders zonder tests. Een verschil is geen exact aantal afhakers.</p>
         <?php if ($wpdb->last_error) : ?>
             <p>De tellingen konden niet worden geladen.</p>
         <?php elseif (!$totals) : ?>

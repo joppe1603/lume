@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Frame } from './jelly/Frame'
 import LabelCheck from './mauyi/LabelCheck'
+import ArticlePick from './mauyi/ArticlePick'
 import GuideBridge from './mauyi/GuideBridge'
 import type { getAllPosts } from '@/lib/journal'
 import { guideList, guideUrl } from '@/lib/collectie'
@@ -143,6 +144,9 @@ export default function JournalArticle({
               <p className="reading-label">{category}</p>
               <h1>{title}</h1>
               <p className="lead">{excerpt}</p>
+              {['retinol-beginners-gids', 'bakuchiol-vs-retinol', 'retinol-niacinamide-samen-gebruiken'].includes(slug) && <ArticlePick kind="evening" />}
+              {hyaluron && <ArticlePick kind="hydration" />}
+              {morning && <ArticlePick kind="gel" />}
               {quick && (
                 <div className="action-row reading-quick">
                   <Link className="action" href={quick[0]} prefetch={false}>{quick[1]}</Link>

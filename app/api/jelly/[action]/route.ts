@@ -34,6 +34,7 @@ const steps = new Set([
   'label',
   'save',
   'form',
+  'cart',
   'checkout',
 ])
 const actions = new Set(['unsubscribe', 'flow', 'stop', 'remember', 'withdraw'])
