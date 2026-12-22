@@ -108,13 +108,6 @@ const choices: Record<string, Choice> = {
     action: 'Bekijk het niacinamideserum',
     before: 'Wat zegt een percentage?',
   },
-  'droge-huid-routine-verzorging': {
-    slug: 'rijke-creme-zonder-parfum',
-    label: 'Na het wassen',
-    copy: 'Een volle crème met glycerine voor wie liever een rijke textuur zonder toegevoegd parfum gebruikt.',
-    action: 'Bekijk de rijke crème',
-    before: 'Heb je een serum nodig?',
-  },
   'bakuchiol-vs-retinol': {
     slug: 'olieserum-retinol-alternatief',
     label: 'Bakuchiol in een olie',
@@ -126,6 +119,10 @@ const choices: Record<string, Choice> = {
 export async function journalChoice(slug: string, sections: Section[]) {
   if (!Object.hasOwn(choices, slug)) return null
   const choice = choices[slug]
+  return availablePick(choice, sections)
+}
+
+async function availablePick(choice: Choice, sections: Section[]) {
   const product = bySlug.get(choice.slug)
   if (!product) return null
   const catalog = await liveCatalog()
@@ -154,6 +151,38 @@ export default function JournalChoice({ pick }: { pick: JournalPick }) {
         <p>{pick.details} inclusief bezorging in Nederland</p>
         <Link className="action" href={pick.href} prefetch={false}>{pick.action}</Link>
       </div>
+    </aside>
+  )
+}
+
+
+const creams: Choice[] = [
+  { slug: 'gezichtscreme-zonder-parfum', label: 'Lichte laag voor overdag', copy: 'Voor onder je zonnebrand of make-up. Met glycerine en natriumhyaluronaat.', action: 'Bekijk de dagcrème' },
+  { slug: 'rijke-creme-zonder-parfum', label: 'Volle textuur', copy: 'Voor wie een vollere crème met glycerine prettig vindt op droge wangen.', action: 'Bekijk de rijke crème' },
+  { slug: 'nachtcreme-zonder-parfum', label: 'Laatste stap in de avond', copy: 'Met glycerine en natriumhyaluronaat. Breng aan na het reinigen of over je serum.', action: 'Bekijk de nachtcrème' },
+]
+
+export async function drySkinOptions() {
+  const rows = await Promise.all(creams.map(choice => availablePick(choice, [])))
+  return rows.filter((item): item is JournalPick => item !== null)
+}
+
+export function CreamList({ items }: { items: JournalPick[] }) {
+  if (!items.length) return null
+  return (
+    <aside className="reading-creams" aria-label="Crèmes zonder parfum van MAUYI">
+      {items.map(item => (
+        <Link key={item.slug} href={item.href} prefetch={false}>
+          <Image src={item.photo} alt="" width={86} height={108} sizes="86px" />
+          <span>
+            <small>{item.label}</small>
+            <strong>{item.title}</strong>
+            <span>{item.copy}</span>
+            <b>{item.details}</b>
+          </span>
+        </Link>
+      ))}
+      <small>Prijzen inclusief bezorging in Nederland</small>
     </aside>
   )
 }

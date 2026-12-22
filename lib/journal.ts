@@ -27,7 +27,8 @@ export type FaqItem = {
 export type ComparisonLink = { text: string; href: string; label: string }
 
 export type Section = {
-  type: 'h2' | 'h3' | 'p' | 'ul' | 'callout' | 'cta' | 'faq' | 'comparison'
+  anchor?: string
+  type: 'h2' | 'h3' | 'p' | 'ol' | 'ul' | 'callout' | 'cta' | 'faq' | 'comparison'
   content: string | string[] | FaqItem[] | ComparisonLink
 }
 
@@ -2156,17 +2157,25 @@ const POSTS: JournalPost[] = [
   },
   {
     slug: 'droge-huid-routine-verzorging',
-    title: 'Welke routine past bij een droge huid?',
+    title: 'Welke skincare past bij een droge huid?',
     date: 'Juni 2026',
     dateISO: '2026-06-16',
     category: 'Routine',
     image: '/journal-droge-huid.jpg',
     imageAlt: 'Een veeg witte crème op de huid',
     excerpt:
-      'Was kort met lauw water. Smeer meteen daarna een crème op je nog licht vochtige huid. Voor je gezicht en voor droge plekken op je lichaam kun je een andere textuur kiezen.',
-    updatedISO: '2026-12-20',
-    readTime: '2 min',
+      'Begin met een parfumvrije crème die je na het wassen aanbrengt. Gebruik overdag ook zonnebrand. Voelt je crème prettig op beide momenten, dan kun je ’s avonds dezelfde gebruiken.',
+    updatedISO: '2026-12-22',
+    readTime: '3 min',
     sources: [
+      {
+        url: 'https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/selecting-anti-aging-products',
+        label: 'American Academy of Dermatology over fijne lijntjes, hydrateren en zonbescherming',
+      },
+      {
+        url: 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin',
+        label: 'American Academy of Dermatology over een droge huid en parfumvrije verzorging',
+      },
       {
         url: 'https://www.thuisarts.nl/droge-huid/ik-heb-droge-huid',
         label: 'Thuisarts over de verzorging van een droge huid',
@@ -2183,21 +2192,56 @@ const POSTS: JournalPost[] = [
     body: [
       {
         type: 'h2',
-        content: 'Maak het wassen korter',
+        anchor: 'dagroutine',
+        content: 'Een routine voor ochtend en avond',
       },
       {
-        type: 'p',
-        content:
-          'Heet water en veel zeep kunnen je huid droger maken. Douche kort met lauw water en kijk waar je echt een reiniger nodig hebt. Dep je gezicht met een zachte handdoek droog.',
+        type: 'h3',
+        content: 'Ochtend',
+      },
+      {
+        type: 'ol',
+        content: [
+          'Was je gezicht kort met lauw water en dep het voorzichtig droog.',
+          'Breng een parfumvrije crème aan terwijl je huid nog een beetje vochtig is.',
+          'Gebruik vóór je naar buiten gaat een breedspectrumzonnebrand met minimaal SPF 30. Make-up komt daarna.',
+        ],
+      },
+      {
+        type: 'h3',
+        content: 'Avond',
+      },
+      {
+        type: 'ol',
+        content: [
+          'Verwijder make-up en zonnebrand met een milde reiniger. Spoel af met lauw water.',
+          'Breng opnieuw crème aan. Trekken vooral je wangen? Verdeel daar iets meer dan op je voorhoofd.',
+        ],
       },
       {
         type: 'h2',
-        content: 'Leg je crème naast de wastafel',
+        content: 'Wat als je ook fijne lijntjes ziet?',
       },
       {
         type: 'p',
-        content:
-          'Door je crème direct na het wassen te gebruiken, help je het vocht in de huid vast te houden. Thuisarts adviseert bij een droge huid een vette crème of zalf zonder parfum. Welke textuur voor jou prettig is, kan per plek en per seizoen verschillen.',
+        content: 'Begin met de dagelijkse crème en zonbescherming. Een hydraterende crème kan fijne droogtelijntjes tijdelijk minder zichtbaar maken. Geef de routine een paar weken voordat je beslist of je nog een serum wilt toevoegen.',
+      },
+      {
+        type: 'h2',
+        anchor: 'cremekeuze',
+        content: 'Eén crème of twee?',
+      },
+      {
+        type: 'p',
+        content: 'Een aparte nachtcrème is optioneel. Vind je een volle crème fijn op je wangen maar te zwaar onder je make-up? Bewaar die dan voor de avond en kies overdag een lichtere textuur.',
+      },
+      {
+        type: 'h2',
+        content: 'Na het douchen',
+      },
+      {
+        type: 'p',
+        content: 'Lang en heet douchen kan je huid verder uitdrogen. Dep je huid droog en smeer direct daarna. Thuisarts adviseert bij een droge huid regelmatig een basiszalf te gebruiken. Vraag je apotheek welke zalf past als je gewone bodylotion onvoldoende helpt.',
       },
       {
         type: 'h2',
@@ -2205,13 +2249,7 @@ const POSTS: JournalPost[] = [
       },
       {
         type: 'p',
-        content:
-          'Veel crèmes combineren vochtbinders, zoals glycerine, met stoffen die verdamping helpen beperken. Een lotion is vaak vloeibaarder dan een crème. Een zalf is doorgaans vetter.',
-      },
-      {
-        type: 'p',
-        content:
-          'Breng op je wangen gerust iets meer crème aan als die droger zijn dan je voorhoofd. Voelt een volle crème onder make-up te zwaar, gebruik die dan in de avond en kijk welke crème overdag past.',
+        content: 'Glycerine staat op het etiket als Glycerin en helpt water vast te houden. Een crème voelt vaak voller dan een lotion. Wil je parfum vermijden, kijk dan ook naar de woorden Parfum en Fragrance.',
       },
       {
         type: 'h2',
@@ -2220,7 +2258,7 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content:
-          'Probeer de basis eerst. Een serum met vochtbinders is een mogelijke extra stap. Wil je geurstoffen vermijden, let dan op Parfum en Fragrance op het etiket en kies voor een parfumvrije optie.',
+          'Bevalt je crème, dan kun je het daarbij laten. Voeg je een dun hydraterend serum toe, breng het dan vóór je crème aan.',
       },
       {
         type: 'h2',
@@ -2267,16 +2305,18 @@ const POSTS: JournalPost[] = [
             a: 'Ja. De lucht in huis, je manier van wassen en je verzorgingsproducten spelen ook een rol.',
           },
           {
+            id: 'vraag-droge-huid-parfum',
             q: 'Is een crème met een fijne geur geschikt?',
             a: 'Bij een droge, snel reagerende huid is een parfumvrije crème een praktisch uitgangspunt. Kijk ook naar de ingrediënten die je al goed verdraagt.',
+            link: ['Zo lees je het etiket van een parfumvrije crème', '/journal/parfumvrij-of-geurloos'],
           },
         ],
       },
     ],
     seo: {
-      title: 'Een routine voor de droge huid van gezicht en lichaam',
+      title: 'Skincare voor een droge huid: ochtend- en avondroutine',
       description:
-        'Een routine voor een droge, gevoelige huid. Zo kies je tussen lotion, crème en zalf en weet je wat je direct na het douchen kunt doen.',
+        'Bekijk de stappen voor ochtend en avond, vergelijk drie crèmes zonder parfum en lees wat je kunt doen bij droogtelijntjes.',
     },
   },
   ...shoppingGuides,

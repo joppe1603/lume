@@ -9,7 +9,7 @@ import { Plus } from '@/components/mauyi/icons'
 import JournalArticle from '@/components/JournalArticle'
 import VraagAnker from '@/components/VraagAnker'
 import RelatedQuestions from '@/components/RelatedQuestions'
-import JournalChoice, { journalChoice } from '@/components/JournalChoice'
+import JournalChoice, { journalChoice, drySkinOptions, CreamList } from '@/components/JournalChoice'
 import { notFound } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
 
@@ -140,7 +140,7 @@ function renderSection(section: Section, i: number) {
   switch (section.type) {
     case 'h2':
       return (
-        <h2 key={i} id={'sectie-' + i}>
+        <h2 key={i} id={section.anchor ?? 'sectie-' + i}>
           {section.content as string}
         </h2>
       )
@@ -148,6 +148,8 @@ function renderSection(section: Section, i: number) {
       return <h3 key={i}>{section.content as string}</h3>
     case 'p':
       return <p key={i}>{section.content as string}</p>
+    case 'ol':
+      return <ol key={i}>{(section.content as string[]).map(text => <li key={text}>{text}</li>)}</ol>
     case 'ul':
       return (
         <ul key={i}>
@@ -364,6 +366,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
 
   const related = getRelatedPosts(slug, post.category)
   const pick = await journalChoice(slug, post.body)
+  const creams = slug === 'droge-huid-routine-verzorging' ? await drySkinOptions() : []
 
   const faqItems = post.body.filter((s) => s.type === 'faq').flatMap((s) => s.content as FaqItem[])
   const faqSchema =
@@ -387,6 +390,9 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
     '@type': 'Article',
     '@id': `${BASE_URL}/journal/${slug}#artikel`,
     headline: post.title,
+    ...(creams.length > 0 && { mentions: creams.map(item => ({
+      '@id': item.entityId, name: item.title, url: BASE_URL + item.href,
+    })) }),
     ...(pick?.entityId && { mentions: { '@id': pick.entityId, name: pick.title, url: BASE_URL + pick.href } }),
     ...(post.sources?.length && {
       citation: post.sources.map(({ label, url }) => ({ '@type': 'CreativeWork', name: label, url })),
@@ -459,7 +465,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
           section.type === 'h2' || section.type === 'faq'
             ? [
                 {
-                  id: 'sectie-' + i,
+                  id: section.anchor ?? 'sectie-' + i,
                   label: section.type === 'faq' ? 'Veelgestelde vragen' : String(section.content),
                 },
               ]
@@ -480,6 +486,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
                 </nav>
               )}
               {renderSection(section, i)}
+              {creams.length > 0 && post.body[i - 1]?.anchor === 'cremekeuze' && <CreamList items={creams} />}
             </Fragment>
           ))}
         </div>

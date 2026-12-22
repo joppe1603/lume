@@ -147,6 +147,12 @@ export default function JournalArticle({
               {['bidens-pilosa-of-bakuchiol', 'retinol-beginners-gids', 'bakuchiol-vs-retinol', 'retinol-niacinamide-samen-gebruiken'].includes(slug) && <ArticlePick kind="evening" />}
               {hyaluron && <ArticlePick kind="hydration" />}
               {morning && <RoutinePick />}
+              {slug === 'droge-huid-routine-verzorging' && (
+                <div className="action-row reading-quick">
+                  <a className="action" href="#dagroutine">Bekijk de routine</a>
+                  <a className="text-link" href="#cremekeuze">Kies een crème</a>
+                </div>
+              )}
               {quick && (
                 <div className="action-row reading-quick">
                   <Link className="action" href={quick[0]} prefetch={false}>{quick[1]}</Link>
@@ -216,7 +222,7 @@ export default function JournalArticle({
                     </Link>
                   </div>
                 </aside>
-              ) : morning || hyaluron ? null : (
+              ) : morning || hyaluron || slug === 'droge-huid-routine-verzorging' ? null : (
                 <GuideBridge slug={slug} />
               )}
             </div>

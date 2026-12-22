@@ -108,3 +108,17 @@
   .reading-questions { margin-bottom: 8px; }
   .reading-faq .reading-follow a, .reading-faq .reading-proof a { min-height: 44px; padding: 11px 0; }
 }
+
+.reading-prose > ol {list-style:decimal}
+.reading-prose > ol li::marker {font-weight:550}
+#dagroutine, #cremekeuze {scroll-margin-top:calc(var(--header,90px) + 32px)}
+.reading-creams {margin-block:28px;line-height:1.45}
+.reading-prose .reading-creams a {display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:22px;border-top:1px solid var(--line);padding-block:20px;text-decoration:none}
+.reading-creams img {width:100%;height:auto;object-fit:contain}
+.reading-creams a>span {display:grid;gap:6px;font-size:16px}
+.reading-creams strong {font:400 clamp(25px,2.1vw,34px)/1.14 var(--display);overflow-wrap:anywhere;hyphens:auto}
+.reading-creams b {font-weight:550;text-decoration:underline;text-underline-offset:4px}
+.reading-creams a:hover strong {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.reading-creams small {font-size:14px;color:var(--muted)}
+.reading-creams>small {display:block;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:540px){.reading-prose .reading-creams a{grid-template-columns:68px minmax(0,1fr);gap:14px}}
