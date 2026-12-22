@@ -1,3 +1,6 @@
+import VraagAnker from '@/components/VraagAnker'
+import styles from './keuze.module.css'
+import { ingredientChoices } from '@/lib/collectie/ingredientkeuze'
 import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
 import Editorial from '@/components/jelly/Editorial'
@@ -20,6 +23,7 @@ export default function Page() {
       actions={
         <nav className="story-nav" aria-label="Naar de etiketcheck of uitleg">
           <a href="#etiketcheck">Check je etiket</a>
+          <a href="#productkeuze">Zoek op ingrediënt</a>
           <a href="#inci">Wat is INCI?</a>
           <a href="#geur">Parfum herkennen</a>
         </nav>
@@ -27,6 +31,24 @@ export default function Page() {
       next={{ href: '/science', label: 'Vergelijk formules en texturen' }}
     >
       <LabelCheck />
+      <section id="productkeuze" className={styles.guide}>
+        <h2>In welk product zit het?</h2>
+        <p>Kies een ingrediënt en bekijk voorbeelden uit de collectie. De selectie is beperkt. Controleer bij een allergie altijd de volledige lijst op je verpakking.</p>
+        <div>
+          <VraagAnker article="ingredients" />
+          {ingredientChoices.map(({ id, question, explanation, items }) => (
+            <details key={id} id={id}>
+              <summary>{question}</summary>
+              <p>{explanation}</p>
+              <ul>
+                {items.map(item => (
+                  <li key={item.href}><Link prefetch={false} href={item.href}>{item.name}</Link></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </section>
       <section id="inci">
         <h2>Wat betekent INCI?</h2>
         <p>INCI is de internationale naamgeving voor cosmetica-ingrediënten. De namen achter ‘Ingredients’ maken het makkelijker om etiketten van verschillende merken naast elkaar te leggen.</p>

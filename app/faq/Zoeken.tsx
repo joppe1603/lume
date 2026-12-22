@@ -7,6 +7,12 @@ type Row = [title: string, question: string, href: string]
 function normalize(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/hyaluronic acid/g, 'hyaluronzuur').replace(/anti[- ]?aging/g, 'fijne lijntjes')
+    .replace(/sodium hyaluronate|hyaluronzuur/g, 'natriumhyaluronaat')
+    .replace(/hydrolyzed keratin\b/g, 'gehydrolyseerde keratine')
+    .replace(/ascorbyl glucoside/g, 'ascorbylglucoside')
+    .replace(/kojic acid/g, 'kojinezuur').replace(/caffeine/g, 'cafeine')
+    .replace(/salicylic acid/g, 'salicylzuur').replace(/glycolic acid/g, 'glycolzuur')
+    .replace(/zinc pca/g, 'zink pca').replace(/kaolin\b/g, 'kaolien').replace(/inulin\b/g, 'inuline')
     .replace(/beginners/g, 'beginner').replace(/retinol ?serum/g, 'retinol serum')
     .replace(/[^a-z0-9]+/g, ' ').trim()
 }

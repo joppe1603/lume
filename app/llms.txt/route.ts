@@ -1,3 +1,4 @@
+import { ingredientChoices } from '@/lib/collectie/ingredientkeuze'
 import { groupItems, productUrl, departments, groupUrl, guideList, guideUrl, collectionPreview } from '@/lib/collectie'
 import { hasOffer } from '@/lib/collectie/store'
 import { shelves } from '@/lib/collectie/themas'
@@ -80,6 +81,7 @@ export function GET() {
     '## Vragen over ingrediënten en gebruik',
     '',
     ...answers,
+    ...ingredientChoices.map(({ question, id }) => '- [' + question + '](' + SITE_URL + '/ingredients#' + id + ')'),
     '',
     '## Service',
     '',

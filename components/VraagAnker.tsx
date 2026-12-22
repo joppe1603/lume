@@ -9,7 +9,7 @@ export default function VraagAnker({ article }: { article: string }) {
       const hash = window.location.hash
       if (!hash.startsWith('#vraag-')) return
       const item = document.getElementById(hash.slice(1))
-      if (!(item instanceof HTMLDetailsElement) || !item.closest('.reading-faq, .sx-faq, #productvragen, .ma-help-topics')) return
+      if (!(item instanceof HTMLDetailsElement) || !item.closest('.reading-faq, .sx-faq, #productvragen, #productkeuze, .ma-help-topics')) return
       item.open = true
       item.scrollIntoView({ block: 'start', behavior: 'instant' })
       item.querySelector('summary')?.focus({ preventScroll: true })

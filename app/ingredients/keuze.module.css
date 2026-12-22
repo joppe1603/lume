@@ -1,0 +1,7 @@
+.guide, .guide details { scroll-margin-top: calc(var(--header,90px) + 32px); }
+.guide details { border-top: 1px solid var(--line); }
+.guide summary { cursor:pointer; padding: 18px 0; font-size:clamp(16px,1.3vw,20px); font-weight:550; line-height:1.45; }
+.guide p { color:var(--muted); line-height:1.6; }
+.guide ul { display:flex; flex-wrap:wrap; gap:8px; padding:16px 0 24px; list-style:none; }
+.guide li a { display:flex; align-items:center; min-height:44px; padding:9px 14px; background:var(--wash); color:inherit; border:1px solid var(--line); border-radius:9px; font-size:15px; line-height:1.4; text-decoration:none; overflow-wrap:anywhere; }
+.guide li a:hover, .guide li a:focus-visible { border-color:currentColor; }

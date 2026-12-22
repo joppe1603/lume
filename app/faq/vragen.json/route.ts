@@ -1,3 +1,4 @@
+import { ingredientChoices } from '@/lib/collectie/ingredientkeuze'
 import { products, productUrl } from '@/lib/collectie'
 import { hasOffer } from '@/lib/collectie/store'
 import { questions } from '@/lib/collectie/productvragen'
@@ -11,6 +12,8 @@ export function GET() {
   const rows = [
     ...helpTopics().flatMap(topic => topic.questions.map(({ q }, i) =>
       [topic.title, q, '#vraag-' + topic.id + '-' + i])),
+    ...ingredientChoices.map(({ question, id, term }) =>
+      ['Ingrediënten · ' + term, question, '/ingredients#' + id]),
     ...getAllPosts().flatMap(post => journalQuestions(post.body).map(({ id, q }) =>
       [post.title, q, '/journal/' + post.slug + '#' + id])),
     ...comparisonQuestions().flatMap(page => page.questions.map(({ id, q }) =>
