@@ -2,7 +2,7 @@ import { optionDetails } from './variantkenmerken'
 import { brand, seller } from '@/lib/brand-identity'
 import { unitPriceSchema } from '@/lib/eenheidsprijs'
 import { dutchOfferPolicy } from '@/lib/offer-policy'
-import { sellerSku, type LiveCatalog } from '@/lib/live-catalog'
+import { sellerSku, verifiedListing, type LiveCatalog } from '@/lib/live-catalog'
 import { SITE_URL } from '@/lib/site-metadata'
 import { isInstalled, productUrl, type Product } from './index'
 import { designFile } from './beeld'
@@ -16,12 +16,10 @@ export function productData(p: Product, sales: LiveCatalog, requested?: string) 
   const options = p.options.filter((item) => !item.incomplete)
   const variants = options.flatMap(option => {
     const { id, label, swatch } = option
-    if (!sales.ok) return []
     const sku = sellerSku(id)
-    const price = sales.prices[id]
-    const listing = sales.preview[id]
-    if (!sku || !listing || !Number.isFinite(price) || price <= 0 ||
-        registered[id]?.price !== price || listing.price !== price || registered[id].size !== listing.size) return []
+    const listing = verifiedListing(sales, id)
+    if (!sku || !listing) return []
+    const { price } = listing
 
     const url = options.length > 1 ? page + '?variant=' + encodeURIComponent(id) : page
     const image = studioViews(designFile(p, id), p.name).map((photo) => SITE_URL + photo.src)

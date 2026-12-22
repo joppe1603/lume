@@ -3,10 +3,10 @@ import { brand, seller } from '@/lib/brand-identity'
 import { unitPriceSchema } from '@/lib/eenheidsprijs'
 import { dutchOfferPolicy } from '@/lib/offer-policy'
 import { JellyStore } from '@/components/jelly/Store'
-import { JELLY_PRICE, JELLY_URL, jellyOffer, readSelection, selectionPath, PRODUCTS } from '@/lib/jelly'
+import { JELLY_URL, jellyOffer, readSelection, selectionPath, PRODUCTS } from '@/lib/jelly'
 import { canOrder } from '@/lib/offer-state'
 import { jellyStatus } from '@/lib/jelly-service'
-import { liveCatalog } from '@/lib/live-catalog'
+import { liveCatalog, verifiedJellyPack } from '@/lib/live-catalog'
 import { pageMetadata, PRODUCT_IMAGE, SITE_URL } from '@/lib/site-metadata'
 
 type Props = { searchParams: { set?: string | string[]; extra?: string | string[]; via?: string | string[] } }
@@ -51,8 +51,7 @@ export default async function Product({ searchParams }: Props) {
   const { pack, extras } = readSelection(searchParams.set, searchParams.extra)
   const offer = jellyOffer(pack, extras)
   const [{ sales, reminders, offers }, catalog] = await Promise.all([jellyStatus(), liveCatalog()])
-  const available = sales && canOrder(offers, pack, extras) && catalog.ok &&
-    catalog.prices['bioactive-prebiotics-jelly-serum'] === JELLY_PRICE &&
+  const available = sales && canOrder(offers, pack, extras) && verifiedJellyPack(catalog, extras) &&
     Number.isFinite(offer.total) && offer.total > 0
   const url = SITE_URL + selectionPath(pack, extras)
   const mixed = extras !== 'none'

@@ -3,7 +3,7 @@ import { packageMeasure } from '@/lib/eenheidsprijs'
 import { jellyOffer, selectionPath, type JellyPack, type JellyExtras } from './jelly'
 import { canOrder, type Offers } from './offer-state'
 import { SITE_URL } from './site-metadata'
-import { type LiveCatalog, sellerSku } from './live-catalog'
+import { type LiveCatalog, sellerSku, verifiedListing, verifiedJellyPack } from './live-catalog'
 import { products, productUrl, groups, type Product, type Choice } from './collectie'
 import { designFile } from './collectie/beeld'
 import { campaignViews } from './collectie/campaign'
@@ -17,7 +17,6 @@ const listings: [string, JellyPack, JellyExtras][] = [
   ['MAU-JELLY-30-TRIO', 'trio', 'none'],
   ['MAU-JELLY-ROUTINE', 'single', 'both'],
 ]
-const jellyKey = 'bioactive-prebiotics-jelly-serum'
 
 function xml(text: string) {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -147,7 +146,7 @@ export function merchantFeed(sales: boolean, offers: Offers, catalog: LiveCatalo
     if (
       !available ||
       !canOrder(offers, pack, extras) ||
-      catalog.prices[jellyKey] !== jellyOffer('single', 'none').total
+      !verifiedJellyPack(catalog, extras)
     )
       return []
     const { quantity, total, image, volume } = jellyOffer(pack, extras)
@@ -181,17 +180,16 @@ export function merchantFeed(sales: boolean, offers: Offers, catalog: LiveCatalo
       if (product.slug === 'jelly-serum') continue
       for (const opt of product.options) {
         const id = sellerSku(opt.id)
-        const current = catalog.preview[opt.id]
-        const price = catalog.prices[opt.id]
-        if (!id || !current || !price || price !== current.price || opt.incomplete) continue
-        const { name, size } = current
+        const current = verifiedListing(catalog, opt.id)
+        if (!id || !current || opt.incomplete) continue
+        const { name, size, price } = current
         const title = opt.id === 'retinol-alternative-serum'
           ? 'MAUYI Serum met retinolalternatief · Bidens pilosa en hyaluronzuur · ' + size
           : opt.id === 'natural-retinol-alternative-oil-serum'
             ? 'MAUYI Olieserum met bakuchiol en rozenbottelolie · ' + size
             : shoppingTitle(product, opt, name, size)
         const target =
-          productUrl(product) + (product.options.length > 1 ? '?variant=' + encodeURIComponent(opt.id) : '')
+          productUrl(product) + (product.options.filter(o => !o.incomplete).length > 1 ? '?variant=' + encodeURIComponent(opt.id) : '')
         const category =
           (groups.find((g) => g.slug === product.group)?.title || product.group) + ' > ' + product.section
         const multipack =

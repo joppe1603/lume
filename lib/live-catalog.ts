@@ -1,5 +1,7 @@
 import { cache } from 'react'
 import { jellySalesOpen, jellyService } from './jelly-service'
+import { JELLY_PRICE, PRODUCTS, type JellyExtras } from './jelly'
+import approved from './collectie/keuzeprijzen.json'
 import numbers from './collectie/artikelnummers.json'
 
 type Preview = { name: string; price: number; size: string; extra?: string | null }
@@ -8,6 +10,31 @@ export type LiveCatalog = { prices: Record<string, number>; preview: Record<stri
 const skuByVariant: Record<string, string> = numbers
 export function sellerSku(variant: string): string | undefined {
   return Object.hasOwn(skuByVariant, variant) ? skuByVariant[variant] : undefined
+}
+
+const registered: Record<string, { price: number; size: string }> = approved
+
+// Search listings and on-page offers must agree on the exact sellable pack.
+export function verifiedListing(catalog: LiveCatalog, id: string) {
+  if (!catalog.ok || !sellerSku(id)) return
+  const listing = catalog.preview[id]
+  const price = catalog.prices[id]
+  const expected = registered[id]
+  if (!listing || !expected || !Number.isFinite(price) || price <= 0 ||
+      price !== expected.price || price !== listing.price || listing.size !== expected.size) return
+  return listing
+}
+
+export function verifiedJellyPack(catalog: LiveCatalog, extras: JellyExtras) {
+  const jelly = verifiedListing(catalog, 'bioactive-prebiotics-jelly-serum')
+  if (jelly?.price !== JELLY_PRICE || jelly.size !== '30 ml') return false
+  const parts = { milk: 'gentle-cleansing-milk', cream: 'moisturising-day-cream-2' }
+  for (const key of ['milk', 'cream'] as const) {
+    if (extras !== 'both' && extras !== key) continue
+    const part = verifiedListing(catalog, parts[key])
+    if (part?.price !== PRODUCTS[key].price || part.size !== PRODUCTS[key].ml + ' ml') return false
+  }
+  return true
 }
 
 function dictionary(value: unknown): value is Record<string, unknown> {
