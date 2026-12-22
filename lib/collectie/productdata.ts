@@ -1,3 +1,4 @@
+import { optionDetails } from './variantkenmerken'
 import { brand, seller } from '@/lib/brand-identity'
 import { unitPriceSchema } from '@/lib/eenheidsprijs'
 import { dutchOfferPolicy } from '@/lib/offer-policy'
@@ -13,7 +14,8 @@ const registered: Record<string, { price: number; size: string }> = priceMap
 export function productData(p: Product, sales: LiveCatalog, requested?: string) {
   const page = SITE_URL + productUrl(p)
   const options = p.options.filter((item) => !item.incomplete)
-  const variants = options.flatMap(({ id, label, swatch }) => {
+  const variants = options.flatMap(option => {
+    const { id, label, swatch } = option
     if (!sales.ok) return []
     const sku = sellerSku(id)
     const price = sales.prices[id]
@@ -31,9 +33,12 @@ export function productData(p: Product, sales: LiveCatalog, requested?: string) 
       ? [label, !label.startsWith(listing.size) && listing.size].filter(Boolean).join(' · ')
       : listing.size
     const name = ['MAUYI ' + p.name, detail].filter(Boolean).join(' · ')
-    // Preserve the actual shade name or explicitly named bottle colour, never infer a scent's colour.
-    const bottle = /^(?:\d+ ml · )?((?:transparante|amberkleurige|groene|zwarte|witte) (?:fles|verpakking|pomp))$/i
-    const color = swatch ? label : bottle.exec(label)?.[1]
+    const { bottle, scent } = optionDetails(option)
+    const color = swatch ? label : bottle
+    const details = options.length > 1 ? [
+      ...(scent ? [{ '@type': 'PropertyValue', name: 'Geur', value: scent }] : []),
+      ...(bottle ? [{ '@type': 'PropertyValue', name: 'Verpakking', value: bottle }] : []),
+    ] : []
     const product = {
       '@type': 'Product',
       '@id': url + '#product',
@@ -47,9 +52,7 @@ export function productData(p: Product, sales: LiveCatalog, requested?: string) 
       ...(options.length > 1 && { inProductGroupWithID: p.slug }),
       ...(listing.size && { size: listing.size }),
       ...(color && { color }),
-      ...(!color && options.length > 1 && label !== listing.size && {
-        additionalProperty: { '@type': 'PropertyValue', name: 'Uitvoering', value: label },
-      }),
+      ...(details.length > 0 && { additionalProperty: details }),
       offers: {
         '@type': 'Offer',
         url,
@@ -74,7 +77,7 @@ export function productData(p: Product, sales: LiveCatalog, requested?: string) 
   if (variants.every(({ product }) => product.color) && new Set(variants.map(({ product }) => product.color)).size > 1)
     variesBy.push('https://schema.org/color')
   if (new Set(variants.map(({ product }) => product.size)).size > 1) variesBy.push('https://schema.org/size')
-  if (!variesBy.length) {
+  if (variants.length === 1) {
     return { initialId, schema: { '@context': 'https://schema.org', ...current.product } }
   }
   return {
@@ -88,7 +91,9 @@ export function productData(p: Product, sales: LiveCatalog, requested?: string) 
       url: page,
       description: p.intro,
       brand,
-      variesBy,
+      // Google lists color and size as supported axes. Scent stays on the
+      // individual Product as a PropertyValue, never a fictional color.
+      ...(variesBy.length > 0 && { variesBy }),
       hasVariant: [current, ...variants.filter((variant) => variant !== current)].map(({ product }) => product),
     },
   }

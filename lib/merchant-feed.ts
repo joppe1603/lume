@@ -1,3 +1,4 @@
+import { optionDetails } from './collectie/variantkenmerken'
 import { packageMeasure } from '@/lib/eenheidsprijs'
 import { jellyOffer, selectionPath, type JellyPack, type JellyExtras } from './jelly'
 import { canOrder, type Offers } from './offer-state'
@@ -51,9 +52,7 @@ function attributes(p: Product, o: Choice, size: string) {
   if (o.swatch) return group + field('color', o.label) + optionField('color', o.label)
   // Scents and bottle finishes are different dimensions. A fragrance is
   // never encoded as the colour of the cosmetic.
-  const parts = o.label.split(' · ')
-  const bottle = parts.find((v) => /fles|verpakking|pomp/i.test(v))
-  const scent = parts.find((v) => v !== bottle && !/^\d+\s*(ml|g)$/i.test(v))
+  const { bottle, scent } = optionDetails(o)
   const sized = new Set(p.options.filter((v) => !v.incomplete).map((v) => v.size)).size > 1
   const names = /^(bruisballen-trio|forest-badset)$/.test(p.slug)
   return (
