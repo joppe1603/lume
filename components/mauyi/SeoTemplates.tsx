@@ -369,7 +369,7 @@ export async function CompetitorPage({ c }: { c: Competitor }) {
               .filter((x) => x.slug !== c.slug)
               .map((x) => (
                 <li key={x.slug}>
-                  <Link href={'/alternatives/' + x.slug}>{x.brand} of MAUYI?</Link>
+                  <Link href={'/alternatives/' + x.slug} prefetch={false}>{x.brand} {x.product}</Link>
                 </li>
               ))}
             <li>

@@ -4,7 +4,7 @@ import { shelves } from '@/lib/collectie/themas'
 import { getAllPosts } from '@/lib/journal'
 import { HUB_URL, competitors, guides } from '@/lib/seo-pages'
 
-type DirectoryPage = { path: string; label: string; index?: false }
+type DirectoryPage = { path: string; label: string; keywords?: string; index?: false }
 
 export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
   {
@@ -27,7 +27,7 @@ export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
       ...(collectionPreview ? [{ path: '/routine/duos', label: 'Verzorgingsduo’s voor gezicht, haar en lichaam' }] : []),
       { path: '/ingredients', label: 'Ingrediënten en je etiket lezen' },
       { path: '/science', label: 'Formules en texturen vergelijken' },
-      { path: '/alternatives', label: 'Een serum kiezen' },
+      { path: '/alternatives', label: 'Hyaluronzuur per merk vergelijken', keywords: 'serums boosters alternatieven' },
       { path: '/serumtest', label: 'Kies je gezichtsserum' },
     ],
   },
@@ -42,7 +42,13 @@ export const directorySections: { title: string; pages: DirectoryPage[] }[] = [
     title: 'Serums vergelijken',
     pages: competitors.map((c) => ({
       path: `/alternatives/${c.slug}`,
-      label: `${c.brand} ${c.product} of MAUYI?`,
+      label: `${c.brand} ${c.product} · Vergelijk met MAUYI`,
+      keywords: [
+        'alternatief alternatieven vergelijken hyaluronzuur',
+        c.type,
+        c.fragrance === 'Parfumvrij' ? 'zonder parfum' : c.fragrance,
+        c.slug === 'paulas-choice' ? 'www.paulaschoice.nl' : '',
+      ].join(' '),
     })),
   },
   {

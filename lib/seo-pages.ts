@@ -669,8 +669,8 @@ const brandQuestions: Record<string, SeoFaq> = {
   },
   'la-roche-posay': {
     id: 'vraag-la-roche-posay',
-    q: 'Is La Roche-Posay een goede keuze voor mijn huid?',
-    a: 'Kijk naar het product dat je wilt gebruiken. Hyalu B5 Suractivated bevat panthenol en parfum. Vermijd je parfum, controleer dan het etiket van een andere formule. Zoek je juist een serum met vitamine B5, kijk dan naar de naam Panthenol.',
+    q: 'Is Hyalu B5 Suractivated Serum van La Roche-Posay parfumvrij?',
+    a: 'Nee. Op de Nederlandse ingrediëntenlijst van Hyalu B5 Suractivated Serum staat PARFUM / FRAGRANCE. Controleer ook je eigen verpakking. Voor een parfumvrij alternatief kun je in de tabel filteren op ‘Alleen parfumvrij volgens het merk’.',
     link: ['Vergelijk formules en geur', '/hyaluronzuur-serum#vergelijken'],
   },
   'paulas-choice': {

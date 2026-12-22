@@ -1,6 +1,7 @@
 // Fixed snapshot of product Q&A links and schema, comparisons, ingredient search and shop directory.
 // New products must not inherit this release date.
 export const december22Pages = [
+  '/alternatives',
   '/alternatives/cerave',
   '/alternatives/indeed-labs',
   '/alternatives/la-roche-posay',
