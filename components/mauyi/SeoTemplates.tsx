@@ -454,6 +454,9 @@ export async function HubPage() {
                 <li>
                   <a href="/journal/hyaluronzuur-serum-gids#vraag-hyaluron-concentratie">Is een hogere concentratie hyaluronzuur beter?</a>
                 </li>
+                <li>
+                  <a href="/journal/hyaluronzuur-serum-gids#vraag-hyaluron-puur">Hoeveel puur hyaluronzuur zit er in een serum?</a>
+                </li>
                 {guides.map((g) => (
                   <li key={g.slug}>
                     <Link href={HUB_URL + '/' + g.slug}>

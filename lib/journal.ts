@@ -760,7 +760,7 @@ const POSTS: JournalPost[] = [
   },
   {
     slug: 'hyaluronzuur-serum-gids',
-    title: 'Wat doet hyaluronzuur voor je huid?',
+    title: 'Wat doet een serum met hyaluronzuur voor je huid?',
     date: 'Juni 2026',
     dateISO: '2026-06-08',
     category: 'Ingrediënten',
@@ -769,7 +769,7 @@ const POSTS: JournalPost[] = [
     excerpt:
       'Hyaluronzuur bindt water. Een dun serum gebruik je meestal vóór je crème. Staat er al Sodium Hyaluronate op je potje? Dan kun je die extra stap vaak overslaan.',
     updatedISO: '2026-12-22',
-    readTime: '2 min',
+    readTime: '3 min',
     sources: [
       {
         url: 'https://health.clevelandclinic.org/how-to-choose-the-best-moisturizer-for-your-dry-skin',
@@ -788,7 +788,7 @@ const POSTS: JournalPost[] = [
       {
         type: 'p',
         content:
-          'Hyaluronzuur kan water aan zich binden. Daarom wordt het gebruikt in gezichtsverzorging, vaak samen met andere vochtbinders zoals glycerine. Je komt dezelfde combinatie ook in crèmes tegen.',
+          'Staat er “Hyaluronic Acid Serum” op je flacon? Dat is de Engelse naam voor een serum met hyaluronzuur. Het helpt water vast te houden in de bovenste huidlaag. In veel serums en crèmes zit daarnaast glycerine, ook een vochtbinder.',
       },
       {
         type: 'h2',
@@ -880,9 +880,23 @@ const POSTS: JournalPost[] = [
             link: ['Vergelijk serums met het parfumfilter', '/hyaluronzuur-serum#vergelijken'],
           },
           {
+            id: 'vraag-hyaluron-puur',
+            q: 'Hoeveel puur hyaluronzuur zit er in een serum?',
+            a: 'Zoek op de flacon naar het percentage hyaluronzuur in het eindproduct. Staat er alleen “puur” of een percentage van een mix? Dan blijft de hoeveelheid hyaluronzuur onbekend. Ook de volgorde op het etiket geeft geen exact percentage. Ingrediënten onder 1% mogen in de EU onderling van plaats wisselen na de ingrediënten boven 1%.',
+            link: ['Bekijk een rekenvoorbeeld met een complex van 2%', '/journal/hyaluronzuur-serum-gids#vraag-hyaluron-concentratie'],
+            source: ['EU-cosmeticaverordening, artikel 19, lid 1, onder g (pdf)', 'https://eur-lex.europa.eu/legal-content/NL/TXT/PDF/?uri=CELEX%3A02009R1223-20260518#page=20'],
+          },
+          {
+            id: 'vraag-hyaluron-vette-huid',
+            q: 'Kan ik hyaluronzuur gebruiken als mijn huid vet is?',
+            a: 'Ja. Ook een vette huid kan na het reinigen trekkerig aanvoelen. Hyaluronzuur helpt vocht vast te houden. Wil je vooral minder glans op je voorhoofd? Kijk dan of je product ook matteert. Probeer een dun laagje op je drogere wangen en gebruik daarna je crème.',
+            link: ['Zo verdeel je de gel over je wangen en T-zone', '/hyaluronzuur-serum/vette-huid'],
+            source: ['American Academy of Dermatology over verzorging van een vette huid', 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin'],
+          },
+          {
             id: 'vraag-hyaluron-concentratie',
             q: 'Heb ik een serum met een hoge concentratie hyaluronzuur nodig?',
-            a: 'Een percentage vertelt je hoeveel van de vermelde stof of mix erin zit. Kijk of de fabrikant puur hyaluronzuur of een mengsel bedoelt. Twee percentages zijn dan lastig te vergelijken. De dikte zegt ook weinig, want die hangt onder meer af van verdikkers in de formule.',
+            a: 'Aan het hoogste percentage alleen kun je niet zien welk serum beter bij je past. Kijk eerst wat er gemeten is. Stel dat een serum voor 2% uit een complex bestaat en dat complex voor 10% uit hyaluronzuur. Dan levert het complex 0,2% hyaluronzuur in het serum. Dit is een rekenvoorbeeld. Zonder de samenstelling van het complex kun je die berekening niet maken.',
             link: ['Vergelijk een gel met een vloeibaar serum', '/hyaluronzuur-serum/gel-serum'],
           },
         ],
@@ -891,7 +905,7 @@ const POSTS: JournalPost[] = [
     seo: {
       title: 'Hyaluronzuur serum: wat doet het en wanneer gebruik je het?',
       description:
-        'Een serum met hyaluronzuur helpt vocht vast te houden. Lees wanneer je het vóór je crème aanbrengt en hoe je herkent of je crème al hyaluronzuur bevat.',
+        'Gebruik een hyaluronzuurserum vóór je crème. Vergelijk gel en serum, check je etiket en ontdek hoeveel hyaluronzuur er in een complex van 2% kan zitten.',
     },
   },
   {

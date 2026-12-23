@@ -174,6 +174,11 @@ function answerIntent(value: string, terms: string[]) {
     const compare = /\b(?:of|or|vs|kiezen|kies|verschil|huidtint|compare|versus)\b/i.test(value)
     return sequence || !compare ? 'niacinamide-moment' : 'niacinamide-of-retinol'
   }
+  if (has('hyaluronzuur')) {
+    if (has('puur') || has('zuiver')) return 'hyaluron-puur'
+    if (has('vette') || has('vet')) return 'hyaluron-vette-huid'
+    if (has('concentratie') || has('complex')) return 'hyaluron-concentratie'
+  }
   if (has('huidbarriere') && has('versterken')) return 'barriere-versterken'
   if (has('huid') && has('herstellen') && !has('litteken')) return 'barriere-herstel'
   if (has('retinol') && terms.length === 1) return 'retinol-werking'
