@@ -522,7 +522,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Huidbarrière herstellen: welke crème en routine passen?',
+      title: 'Huidbarrière herstellen in 3 stappen',
       description:
         'Zo verzorg je een droge, trekkerige huid in drie stappen. Lees het verschil tussen lotion, crème en zalf en wanneer je de huisarts belt.',
     },
@@ -627,7 +627,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Niacinamide serum: wat doet het en welk percentage kies je?',
+      title: 'Niacinamide serum: werking en percentage',
       description:
         'Niacinamide staat ook wel bekend als vitamine B3. Bekijk wat het in je serum doet, wat een percentage zegt en of het al in je crème zit.',
     },
@@ -903,7 +903,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Hyaluronzuur serum: wat doet het en wanneer gebruik je het?',
+      title: 'Hyaluronzuur serum: werking en gebruik',
       description:
         'Gebruik een hyaluronzuurserum vóór je crème. Vergelijk gel en serum, check je etiket en ontdek hoeveel hyaluronzuur er in een complex van 2% kan zitten.',
     },
@@ -1088,7 +1088,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Volgorde skincare: 4 stappen in de ochtend, 3 in de avond',
+      title: 'Volgorde skincare in de ochtend en avond',
       description:
         'Wat komt eerst, serum of dagcrème? Bekijk de volgorde in vier ochtendstappen en drie avondstappen, van reinigen tot SPF of nachtcrème.',
     },
@@ -1203,7 +1203,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Niacinamide en retinol samen gebruiken: welke volgorde?',
+      title: 'Niacinamide en retinol samen: wat eerst?',
       description:
         'Niacinamide in de ochtend en retinol in de avond? Bekijk een voorbeeld en controleer of je crème al een van beide ingrediënten bevat.',
     },
@@ -1774,7 +1774,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Kun je met crème de aanmaak van collageen stimuleren?',
+      title: 'Stimuleert crème de aanmaak van collageen?',
       description:
         'Je huid voelt na het smeren gladder aan. Wat zegt dat over collageen? Zo beoordeel je de onderbouwing van een claim op een crème.',
     },
@@ -2096,7 +2096,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Bakuchiol serum: wat is het en wanneer gebruik je het?',
+      title: 'Bakuchiol serum: werking en gebruik',
       description:
         'Zo herken je bakuchiol op het etiket, zie je het verschil met Bidens pilosa en bepaal je of je het serum vóór of na je crème aanbrengt.',
     },
@@ -2203,9 +2203,9 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Kunnen acnelittekens verdwijnen? Wat je zelf kunt doen',
+      title: 'Kunnen acnelittekens verdwijnen?',
       description:
-        'Wat helpt bij littekens van puistjes? Herken het verschil tussen een vlak vlekje en een putje, lees wat je zelf kunt doen en wanneer je naar de huisarts gaat.',
+        'Herken het verschil tussen een vlak vlekje en een putje na acne. Lees wat je zelf kunt doen en wanneer je naar de huisarts gaat.',
     },
   },
   {
@@ -2466,7 +2466,7 @@ const POSTS: JournalPost[] = [
       },
     ],
     seo: {
-      title: 'Skincare voor een droge huid: ochtend- en avondroutine',
+      title: 'Droge huid: ochtend- en avondroutine',
       description:
         'Bekijk de stappen voor ochtend en avond, vergelijk drie crèmes zonder parfum en lees wat je kunt doen bij droogtelijntjes.',
     },

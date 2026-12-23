@@ -158,7 +158,7 @@ export default function JournalArticle({
               {barrier && (
                 <div className="action-row reading-quick">
                   <a className="action" href="#wassen">Bekijk de 3 stappen</a>
-                  <a className="text-link" href="#creme-of-zalf">Crème of zalf kiezen</a>
+                  <Link className="text-link" href="/shop/gezicht/zonder-parfum#vergelijken" prefetch={false}>Vergelijk parfumvrije crèmes</Link>
                 </div>
               )}
               {quick && (

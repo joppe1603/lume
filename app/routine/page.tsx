@@ -4,7 +4,7 @@ import Editorial from '@/components/jelly/Editorial'
 
 export const metadata = pageMetadata(
   '/routine',
-  'Verzorgingsroutine voor gezicht, haar, lichaam en make-up',
+  'Routines voor huid, haar en make-up',
   'Wat gebruik je eerst? Stel je ochtend- of avondroutine samen, kies de volgorde voor krullen of vergelijk make-up, bodycrème en olie.',
   '/collectie/ritueel.webp',
 )

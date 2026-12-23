@@ -106,8 +106,8 @@ export function productGuideMeta(p: Product, requested?: string) {
   const about = a ? [p.intro, a.question].join(' ') : p.intro
   const copy = profile?.description ?? about
   const description = sale ? copy : p.group === 'sets'
-    ? 'Cadeau-idee. ' + p.intro + ' Bekijk de afzonderlijke producten in deze gids.'
-    : 'Productgids. ' + p.intro + ' Vergelijk met andere producten uit de collectie.'
+    ? 'Cadeau-idee. ' + p.intro + ' Bekijk de producten los.'
+    : 'Productgids. ' + p.intro + ' Vergelijk de opties.'
   // Only an explicit, listed choice gets a distinct preview. Never echo tracking
   // parameters or an unknown variant. Search indexing stays on the family URL.
   const choice = p.options.find(o => o.id === requested && !o.incomplete && Object.hasOwn(priceMap, o.id))

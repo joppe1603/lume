@@ -4,8 +4,8 @@ import { competitors, HUB_URL } from '@/lib/seo-pages'
 import Editorial from '@/components/jelly/Editorial'
 export const metadata = pageMetadata(
   '/alternatives',
-  'Hyaluronzuur vergelijken per merk | Serum, booster of gel?',
-  'Vergelijk hydraterende serums van onder meer CeraVe, The Ordinary en Vichy. Bekijk het verschil in textuur, parfum en ingrediënten en bereken de prijs per ml.',
+  'Hyaluronzuur per merk: gel, booster of serum?',
+  'Vergelijk serums van CeraVe, The Ordinary, Vichy en andere merken op textuur, parfum en ingrediënten. Bereken ook de prijs per ml.',
   '/editorial-texture.jpg',
 )
 

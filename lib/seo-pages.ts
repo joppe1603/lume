@@ -353,7 +353,7 @@ export const guides: SeoGuide[] = [
     slug: 'vochtarme-huid',
     title: 'Als je huid',
     accent: 'trekkerig aanvoelt',
-    metaTitle: 'Vochtarme huid herkennen en verzorgen na het wassen',
+    metaTitle: 'Vochtarme huid herkennen en verzorgen',
     description:
       'Een trekkerig gevoel na het wassen kan verschillende oorzaken hebben. Kijk eerst naar je reiniger en crème voordat je een nieuw serum toevoegt.',
     answer:
@@ -560,7 +560,7 @@ export type Competitor = {
 // Each entry describes one identified variant. Keep the product link in sync with its INCI.
 export const competitors: Competitor[] = [
   {
-    headline: 'Alternatief voor The Ordinary Hyaluronic Acid 2% + B5?',
+    headline: 'The Ordinary Hyaluronic Acid 2% + B5 alternatief',
     decision: 'Zoek je ceramiden en vitamine B5 in één serum? The Ordinary combineert die in de versie met ceramiden. Het hydraterende serum van MAUYI combineert hyaluronzuur met betaïne en jojobaolie.',
     slug: 'the-ordinary', kind: 'serum',
     brand: 'The Ordinary',
@@ -575,7 +575,7 @@ export const competitors: Competitor[] = [
     inci: 'https://www.douglas.nl/nl/p/5011256017',
   },
   {
-    headline: 'CeraVe hyaluronzuurserum of een parfumvrije dagcrème?',
+    headline: 'CeraVe hyaluronzuurserum of dagcrème?',
     decision: 'Beide zijn parfumvrij. Kies het serum van CeraVe als je al een crème gebruikt en ceramiden wilt toevoegen. De MAUYI dagcrème met hyaluronzuur kun je ook als enige verzorgende laag gebruiken.',
     slug: 'cerave', kind: 'serum',
     brand: 'CeraVe',
@@ -617,7 +617,7 @@ export const competitors: Competitor[] = [
     source: 'https://www.vichy.nl/alle-producten/huidverzorging/gezichtsserums/droge-huid/mineral-89-booster',
   },
   {
-    headline: 'Neutrogena Hydro Boost of een gel voor onder je crème?',
+    headline: 'Neutrogena Hydro Boost of hyalurongel?',
     decision: 'De Britse Hydro Boost Water Gel van Neutrogena is een gelcrème. De Hyalurongel van MAUYI is een dunne gel met aloë vera en witte thee die je vóór je crème aanbrengt.',
     slug: 'neutrogena', kind: 'cream',
     brand: 'Neutrogena',
@@ -631,7 +631,7 @@ export const competitors: Competitor[] = [
     source: 'https://www.neutrogena.co.uk/skincare/moisturisers/hydro-boost-water-gel',
   },
   {
-    headline: 'Alternatief voor de Paula’s Choice Hyaluronic Acid Booster?',
+    headline: 'Paula’s Choice HA Booster: alternatieven',
     decision: 'Wil je de booster door je nachtcrème mengen? Paula’s Choice geeft hiervoor instructies. Het hydraterende serum van MAUYI gebruik je als aparte laag vóór je crème.',
     slug: 'paulas-choice', kind: 'booster',
     brand: 'Paula’s Choice',

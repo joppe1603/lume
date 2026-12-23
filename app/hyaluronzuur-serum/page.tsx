@@ -4,7 +4,7 @@ import { HubPage } from '@/components/mauyi/SeoTemplates'
 
 export const metadata = pageMetadata(
   HUB_URL,
-  'Serum met hyaluronzuur kiezen? Vergelijk 10 producten',
+  'Hyaluronzuur serum kiezen: 10 opties',
   'Vergelijk tien producten met hyaluronzuur op ingrediënten, geur en textuur. Filter op parfumvrije producten en bereken de prijs per ml.',
   '/editorial-texture.jpg',
 )

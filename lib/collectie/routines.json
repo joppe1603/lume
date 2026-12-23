@@ -82,7 +82,7 @@
     "group": "haar",
     "title": "Conditioner, haarmasker of leave-in?",
     "query": "Wanneer kies je welke haarverzorging?",
-    "lead": "Een conditioner spoel je uit, een leave-in blijft in je haar. Een masker kies je als je een extra inwerkmoment wilt. Zo bepaal je zelf hoeveel stappen je nodig hebt.",
+    "lead": "Een conditioner spoel je uit, een leave-in blijft in je haar. Vergelijk beide met een haarmasker en kies wat bij je wasdag past.",
     "steps": [
       {
         "title": "Voor een gewone wasdag",
@@ -347,7 +347,7 @@
     "group": "gezicht",
     "title": "Kleimasker, scrub of peeling?",
     "query": "Hoe kies je één extra stap voor je gezicht?",
-    "lead": "Bepaal eerst of je een masker wilt laten zitten of een exfoliant zoekt. Bij een exfoliant kun je kiezen tussen een korrelige scrub en een vloeibare peeling.",
+    "lead": "Kies tussen een gezichtsmasker, een scrub met korrels en een vloeibare peeling. Vergelijk de textuur en gebruiksduur.",
     "steps": [
       {
         "title": "Een masker met klei",

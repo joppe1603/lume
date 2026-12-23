@@ -49,7 +49,7 @@ const additions: Shelf[] = [
   },
   {
     group: 'gezicht', slug: 'niacinamide', label: 'Niacinamide',
-    title: 'Niacinamide kopen als serum, gelcrème of oogpatches',
+    title: 'Niacinamide als serum, gelcrème of oogpatch',
     heading: 'Verzorging met niacinamide',
     intro: 'Wil je je eigen dagcrème houden? Kies een los niacinamideserum. Vergelijk het met een lichte gelcrème en met patches voor onder de ogen.',
     compare: 'Niacinamide als serum of crème?',
@@ -63,7 +63,7 @@ const additions: Shelf[] = [
   },
   {
     group: 'gezicht', slug: 'retinol-alternatieven', label: 'Alternatieven voor retinol',
-    title: 'Alternatieven voor retinol met bakuchiol of Bidens pilosa',
+    title: 'Retinolalternatieven: bakuchiol en Bidens',
     heading: 'Alternatieven voor retinol',
     intro: 'Zoek je bakuchiol? Dat vind je hier in het olieserum. Het gewone serum, de crème en het oogserum bevatten extract van Bidens pilosa.',
     compare: 'Bakuchiol in olie of Bidens pilosa in serum?',
@@ -77,7 +77,7 @@ const additions: Shelf[] = [
   },
   {
     group: 'gezicht', slug: 'peptiden', label: 'Peptiden',
-    title: 'Peptidenserum, dag- en nachtcrème of oogcrème kiezen',
+    title: 'Peptiden in serum, dagcrème of oogcrème',
     heading: 'Gezichtsverzorging met peptiden',
     intro: 'Vergelijk een serum met hexapeptide-11, een crème voor dag en nacht en een oogcrème. Van de eerste twee kun je ook vijf zakjes van 2 ml kiezen.',
     compare: 'Peptiden in een serum of in je crème?',
@@ -91,7 +91,7 @@ const additions: Shelf[] = [
   },
   {
     group: 'haar', slug: 'krullen', label: 'Voor krullen',
-    title: 'Krullenproducten voor je wasdag en de dagen ertussen',
+    title: 'Krullen verzorgen op en na je wasdag',
     heading: 'Verzorging voor krullen',
     intro: 'Was je haar met krullenshampoo, kies hoe je de 3-in-1 gebruikt of fris droge krullen op met een mist. Je kunt elke stap los kiezen.',
     compare: 'Uitspoelen of laten zitten?',
@@ -151,7 +151,7 @@ export const collectionDecember = additions.map(s => '/shop/' + s.group + '/' + 
 const editorial: Shelf[] = [
   {
     group: 'gezicht', slug: 'serums', label: 'Serums',
-    title: 'Gezichtsserums met hyaluronzuur, vitamine C of peptiden',
+    title: 'Gezichtsserums vergelijken per ingrediënt',
     heading: 'Gezichtsserums',
     intro: 'Gel of vloeibaar serum? Vergelijk hyaluronzuur, vitamine C, niacinamide en peptiden op textuur, ingrediënten en prijs per 100 ml.',
     compare: 'Twee serums voor onder je crème',
@@ -165,7 +165,7 @@ const editorial: Shelf[] = [
   },
   {
     group: 'gezicht', slug: 'gezichtscremes', label: 'Gezichtscrèmes',
-    title: 'Gezichtscrèmes voor dag en nacht, ook zonder parfum',
+    title: 'Gezichtscrèmes voor dag en nacht',
     heading: 'Gezichtscrèmes',
     intro: 'Van een lichte gelcrème onder make-up tot een volle nachtcrème. Vergelijk dag- en nachtverzorging op textuur, inhoud en parfum.',
     compare: 'Dag en nacht zonder parfum',
@@ -269,7 +269,7 @@ const editorial: Shelf[] = [
   },
   {
     group: 'haar', slug: 'hoofdhuid', label: 'Hoofdhuid',
-    title: 'Hoofdhuidverzorging met olie, scrub, serum of shampoo',
+    title: 'Hoofdhuidverzorging: olie, scrub of serum',
     heading: 'Hoofdhuidverzorging',
     intro: 'Vergelijk een haarolie met rozemarijn, een scrub met fijne korrels en een vloeibaar hoofdhuidserum. Bekijk ook de shampoo voor een gevoelige hoofdhuid.',
     compare: 'Met of zonder korrels?',
@@ -282,7 +282,7 @@ const editorial: Shelf[] = [
   },
   {
     group: 'haar', slug: 'styling', label: 'Haarstyling',
-    title: 'Haarstyling met gel, haarspray, krullenmist of droogshampoo',
+    title: 'Haarstyling: gel, spray of krullenmist',
     heading: 'Haarstyling',
     intro: 'Wil je één lok in model brengen of je kapsel afwerken? Vergelijk gel en haarspray met een lichte krullenmist en droogshampoo voor tussen wasdagen.',
     compare: 'Gel of spray?',

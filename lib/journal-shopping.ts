@@ -99,7 +99,7 @@ export const shoppingGuides: JournalPost[] = [
       ] },
     ],
     seo: {
-      title: 'Parfumvrij of geurloos? Zo lees je het etiket van je crème',
+      title: 'Parfumvrij of geurloos? Lees het etiket',
       description: 'Waarom een crème zonder parfum toch kan ruiken. Herken fragrance-free en unscented en vergelijk drie parfumvrije gezichtscrèmes op textuur.',
     },
   },

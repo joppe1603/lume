@@ -4,7 +4,7 @@ import Editorial from '@/components/jelly/Editorial'
 
 export const metadata = pageMetadata(
   '/science',
-  'Gel, serum, crème of olie? Texturen in verzorging vergelijken',
+  'Gel, serum, crème of olie? Kies je textuur',
   'Hoe voelt een gel of olie en welke laag komt eerst? Vergelijk gezichtsverzorging, bodycrème, reinigers en haarverzorging op textuur en gebruik.',
   '/editorial-texture.jpg',
 )

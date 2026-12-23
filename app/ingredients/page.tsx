@@ -8,7 +8,7 @@ import LabelCheck from '@/components/mauyi/LabelCheck'
 
 export const metadata = pageMetadata(
   '/ingredients',
-  'Ingrediënten in cosmetica lezen en je INCI-lijst controleren',
+  'INCI-check: ingrediënten in cosmetica',
   'Herken parfum, glycerine en hyaluronzuur op een etiket. Plak je ingrediëntenlijst in de etiketcheck en vergelijk verzorging voor huid en haar.',
   '/editorial-ingredienten.jpg',
 )

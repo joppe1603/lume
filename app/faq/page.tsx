@@ -11,7 +11,7 @@ import './vragen.css'
 
 export const metadata = pageMetadata(
   '/faq',
-  'Veelgestelde vragen over producten, bestellen en retour',
+  'Veelgestelde vragen over bestellen en retour',
   'Hulp bij je productkeuze en vragen over bewaren, bestellen, bezorging of retourneren. Bekijk de antwoorden of neem contact op met MAUYI.',
   '/collectie/sfeer.webp',
 )
