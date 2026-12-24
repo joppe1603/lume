@@ -32,6 +32,7 @@ const retiredArticles = {
     'beschadigde-huidbarriere-rustige-gids-gevoelige-huid',
     'gevoelige-huid-beschermen-externe-stress',
     'gevoelige-huid-herstellen-zonder-irritatie',
+    'herkennen-en-zacht-herstellen-verzwakte-huidbarriere',
     'herkennen-schade-huidbarriere-effectieve-zorg',
     'hoe-herken-je-een-beschadigde-huidbarriere-en-wat-kun-je-eraan-doen',
     'hoe-herstel-je-de-huidbarriere-voor-een-gezonde-stralende-huid',
