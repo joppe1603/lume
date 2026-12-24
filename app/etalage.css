@@ -509,3 +509,8 @@
  .ma-start .ma-begin-products .mc-image{aspect-ratio:1.25}
  .ma-basics,.ma-know>div{grid-template-columns:minmax(0,1fr)}
 }
+
+.ma-start .ma-basics-add{border-radius:2px;margin-top:22px}
+.ma-start .ma-basics-add:disabled{opacity:.75;cursor:progress}
+.ma-basics .ma-basics-notice{margin:14px 0 0;font-size:16px}
+@media(max-width:760px){.ma-start .ma-basics-add{width:100%;justify-content:center}}

@@ -44,7 +44,7 @@ async function request(fields: Record<string, string>, cart?: Cart, direct = fal
   return data
 }
 
-function fields(item: RequestItem) {
+function fields(item: Exclude<RequestItem, { set: string[] }>) {
   return { ma_bag: 'pack' in item ? 'routine' : 'add', ...item }
 }
 
@@ -92,12 +92,22 @@ export default function Winkelmand() {
       }
       if (!current) throw new Error()
       let next = current
-      if (action.item) next = await request(fields(action.item), current)
+      let present = false
+      if (action.item && 'set' in action.item) {
+        // One request per product: each reply carries the revision the next one needs.
+        const missing = action.item.set.filter(id => !current.items.some(item => item.id === id))
+        present = !missing.length
+        for (const id of missing) {
+          next = await request({ ma_bag: 'add', ma_variant: id }, next)
+          save(next)
+        }
+      }
+      else if (action.item) next = await request(fields(action.item), current)
       else if (remove) next = await request({ ma_bag: 'remove', ma_variant: remove }, current)
       if (action.item && countItems(next) > countItems(current)) countStep('cart')
       save(next)
       if (action.direct) display()
-      setMessage(next.message || (remove ? 'Artikel verwijderd.' : action.item ? 'Toegevoegd aan je winkelmand.' : ''))
+      setMessage(present ? action.summary + ' ligt al in je winkelmand.' : next.message || (remove ? 'Artikel verwijderd.' : action.item ? 'Toegevoegd aan je winkelmand.' : ''))
     } catch (e) {
       if (action.direct) display()
       setMessage('')

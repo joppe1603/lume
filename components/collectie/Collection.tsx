@@ -175,7 +175,10 @@ function cardVariant(p: Product) {
 }
 
 // Lowest-listed complete option, so home page totals follow the shop prices.
-export const cardPrice = (p: Product) => cardVariant(p).offer?.price
+export const cardOffer = (p: Product) => {
+  const { first, offer } = cardVariant(p)
+  return first && offer ? { id: first.id, price: offer.price } : undefined
+}
 
 export function ProductCard({ item: p, leading = false, lead }: { item: Product; leading?: boolean; lead?: { title: string; text: string } }) {
   const live = installed[p.slug]
