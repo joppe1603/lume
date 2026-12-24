@@ -5,10 +5,9 @@ import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
 import { Frame } from '@/components/jelly/Frame'
 import { shelves } from '@/lib/collectie/themas'
-import { Mood, ProductCard, ThemaLinks } from '@/components/collectie/Collection'
-import { collectionPreview, groupUrl, productLinks, guideList } from '@/lib/collectie'
+import { cardPrice, Mood, ProductCard, ThemaLinks } from '@/components/collectie/Collection'
+import { collectionPreview, groupUrl, productLinks, productUrl } from '@/lib/collectie'
 import Hero from '@/components/Hero'
-import RoutineShelf from '@/components/collectie/RoutineShelf'
 import './etalage.css'
 
 export const metadata = pageMetadata(
@@ -18,47 +17,55 @@ export const metadata = pageMetadata(
   '/merk/kust.webp',
 )
 
-const moments = [
-  {
-    title: 'Gezicht',
-    lead: 'Van reinigingsmelk tot dagcrème',
-    guide: 'ochtend',
-    label: 'Bekijk de ochtendroutine',
-    slugs: ['reinigingsmelk', 'vitamine-c-serum', 'dagcreme'],
-  },
-  {
-    title: 'Krullen',
-    lead: 'Wassen, verzorgen en in model brengen',
-    guide: 'krullen',
-    label: 'Bekijk de wasroutine',
-    slugs: ['krullenshampoo', 'krullenverzorging-3-in-1', 'krullenmist'],
-  },
-  {
-    title: 'Lichaam',
-    lead: 'Kies tussen een serum, crème of olie',
-    guide: 'lichaam',
-    label: 'Vergelijk de texturen',
-    slugs: ['lichaamsserum', 'bodycreme-ureum-panthenol', 'omega-lichaamsolie'],
-  },
-  {
-    title: 'Make-up',
-    lead: 'Van een vleugje kleur tot meer dekking',
-    guide: 'tint-kiezen',
-    label: 'Zo kies je je tint',
-    slugs: ['cc-stick-ceramiden', 'foundation-peptiden', 'concealer'],
-  },
+const starters = [
+  { slug: 'gezicht-lichaam-reiniger', title: 'Eén fles voor gezicht en lichaam', text: 'Zachte vanillegeur, schuimt licht op. Handig onder de douche en in je sporttas.' },
+  { slug: 'krullenverzorging-3-in-1', title: 'Conditioner, masker en leave-in', text: 'Voor krullen. Uitspoelen, laten intrekken of laten zitten: je kiest per wasdag.' },
+  { slug: 'peptidencreme', title: 'Eén crème voor dag en nacht', text: 'Met peptiden en hyaluronzuur, voor de rijpere huid.' },
+  { slug: 'hand-en-bodywash', title: 'Voor wastafel én douche', text: 'Vier geuren, van grapefruit tot patchoeli en vanille.' },
+  { slug: 'cc-stick-ceramiden', title: 'Kleur zonder kwast', text: 'Een stick in vier tinten die je met je vingers verdeelt.' },
 ]
+const basics = ['gezicht-lichaam-reiniger', 'peptidencreme', 'krullenverzorging-3-in-1']
 export default function Home() {
-  const tabs = moments.filter(({ guide }) => guideList.some((g) => g.slug === guide))
+  const first = starters.flatMap((lead) => productLinks([lead.slug]).map((item) => ({ item, lead })))
+  const basic = productLinks(basics).map((item) => ({ item, price: cardPrice(item) }))
+  const showBasics = basic.length === basics.length && basic.every(({ price }) => price)
   return (
     <Frame>
       <main className="ma-start">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(brandPage('WebPage', '/', 'MAUYI | Huidverzorging, haarverzorging en make-up')) }} />
         <Hero />
+        <section id="begin" aria-labelledby="begin-titel" className="ma-begin">
+          <h2 id="begin-titel">Begin met één</h2>
+          <p>Vijf producten om MAUYI te leren kennen. Kies wat je binnenkort toch moet vervangen.</p>
+          <div className="ma-begin-products">
+            {first.map(({ item, lead }) => <ProductCard key={item.slug} item={item} lead={lead} />)}
+          </div>
+        </section>
+        {showBasics && (
+          <section id="basis" aria-labelledby="basis-titel" className="ma-basics">
+            <div>
+              <h2 id="basis-titel">De Basis</h2>
+              <p>Drie producten voor je gezicht, lichaam en krullen. Je kiest ze los of neemt ze alle drie.</p>
+              <ul>
+                {basic.map(({ item, price }) => (
+                  <li key={item.slug}><Link href={productUrl(item)}>{item.name}</Link><strong>€{price}</strong></li>
+                ))}
+              </ul>
+              <p className="ma-basics-total"><span>Samen, met gratis bezorging</span><strong>€{basic.reduce((sum, { price }) => sum + (price ?? 0), 0)}</strong></p>
+            </div>
+            <div className="ma-basics-photos">
+              {basic.map(({ item }) => (
+                <Link key={item.slug} href={productUrl(item)} prefetch={false} tabIndex={-1} aria-hidden="true">
+                  <Image src={`/productfotos/${item.slug}/0.jpg`} alt="" width={600} height={796} sizes="(max-width: 760px) 30vw, 17vw" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
         {collectionPreview && (
           <section aria-labelledby="genres" className="ma-groups">
             <div className="ma-home-heading">
-              <h2 id="genres">De collectie</h2>
+              <h2 id="genres">En daarna de rest</h2>
               <Link className="text-link" href="/shop">
                 Alle producten
               </Link>
@@ -76,44 +83,31 @@ export default function Home() {
             <ThemaLinks name="Verzorging vergelijken" items={shelves.filter(s => ['serums','gezichtscremes','reiniging','shampoo','conditioners','bodycreme-en-olie'].includes(s.slug))} />
           </section>
         )}
-        <RoutineShelf tabs={tabs.map(({ slugs, ...tab }) => tab)}>
-          {tabs.map(({ guide, slugs }) => (
-            <div className="ma-moment-products" key={guide}>
-              {productLinks(slugs).map((p) => (
-                <ProductCard key={p.slug} item={p} />
-              ))}
-            </div>
-          ))}
-        </RoutineShelf>
-        {collectionPreview && (
-          <section className="ma-giving">
-            <Image
-              src="/merk/geven.webp"
-              alt=""
-              width={1562}
-              height={1007}
-              sizes="(max-width: 760px) 100vw, 53vw"
-              loading="lazy"
-              fetchPriority="low"
-            />
-            <div>
-              <h2>Een geur voor thuis</h2>
-              <p>
-                Kies een geurkaars van sojawas voor jezelf of als cadeau.
-              </p>
-              <Link href="/products/geurkaars-sojawas" className="action">
-                Ontdek de geuren
-              </Link>
-            </div>
-          </section>
-        )}
-        <aside className="ma-brand-note" aria-label="Over MAUYI">
-          <p>MAUYI is een Nederlands merk voor gezichtsverzorging, haarverzorging, lichaamsverzorging en make-up.</p>
+        <section className="ma-know" aria-labelledby="weten">
+          <h2 id="weten">Goed om te weten</h2>
           <div>
-            <Link href="/waarom-mauyi" className="text-link">Over MAUYI</Link>
-            <Link href="/faq#zoeken" className="text-link">Zoek een antwoord</Link>
+            <article>
+              <h3>Van wie is MAUYI?</h3>
+              <p>MAUYI is een Nederlands merk van Clamz. Bij ons kun je terecht met vragen, klachten en retouren.</p>
+              <Link href="/waarom-mauyi" className="text-link">Over MAUYI</Link>
+            </article>
+            <article>
+              <h3>Waar komt het vandaan?</h3>
+              <p>Onze partner Selfnamed maakt en verpakt je bestelling in Letland en stuurt die naar je toe.</p>
+              <Link href="/faq#zoeken" className="text-link">Zoek een antwoord</Link>
+            </article>
+            <article>
+              <h3>Wat zit erin?</h3>
+              <p>Bekijk per product de belangrijkste ingrediënten. De volledige lijst staat op je verpakking.</p>
+              <Link href="/ingredients" className="text-link">Bekijk ingrediënten</Link>
+            </article>
           </div>
-        </aside>
+        </section>
+        <section className="ma-help" aria-labelledby="hulp">
+          <h2 id="hulp">Weet je niet waar je moet beginnen?</h2>
+          <p>In drie stappen kies je een product of een routine die bij je past.</p>
+          <Link href="/keuzehulp" className="action">Start de keuzehulp</Link>
+        </section>
       </main>
     </Frame>
   )

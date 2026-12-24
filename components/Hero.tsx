@@ -17,13 +17,13 @@ export default function Hero() {
         />
       </picture>
       <div className="ma-intro">
-        <small>Verzorging en make-up</small>
-        <h1 id="home-title">Van huid <span>tot haar</span></h1>
+        <h1 id="home-title">Minder flessen. <span>Alles verzorgd.</span></h1>
+        <p>Eén merk voor je gezicht, haar en lichaam. Met producten die meer doen dan één ding.</p>
         <div>
-          <Link className="action" href="/shop">
-            Shop de collectie
+          <Link className="action" href="#begin">
+            Kies je eerste product
           </Link>
-          <Link className="text-link" href="/keuzehulp">Help me kiezen</Link>
+          <Link className="text-link" href="#basis">Bekijk De Basis</Link>
         </div>
       </div>
     </section>

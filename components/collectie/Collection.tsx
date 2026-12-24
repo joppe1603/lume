@@ -174,7 +174,10 @@ function cardVariant(p: Product) {
   }
 }
 
-export function ProductCard({ item: p, leading = false }: { item: Product; leading?: boolean }) {
+// Lowest-listed complete option, so home page totals follow the shop prices.
+export const cardPrice = (p: Product) => cardVariant(p).offer?.price
+
+export function ProductCard({ item: p, leading = false, lead }: { item: Product; leading?: boolean; lead?: { title: string; text: string } }) {
   const live = installed[p.slug]
   const { first, offer } = cardVariant(p)
   const perUnit = offer && unitPriceText(offer.price, offer.size)
@@ -188,9 +191,10 @@ export function ProductCard({ item: p, leading = false }: { item: Product; leadi
       label={[p.name, first?.packSize || (first?.label === 'Standaard' ? first.size : first?.label)].filter(Boolean).join(' · ')}
     >
       <div className="mc-line-name">
-        <strong>{p.name}</strong>
+        <strong>{lead?.title ?? p.name}</strong>
       </div>
-      <small>{detail}</small>
+      {lead && <span className="ma-lead">{lead.text}</span>}
+      <small>{lead ? p.name + ' · ' + detail : detail}</small>
       <span className="mc-card-info">
         {offer && <span>€{offer.price}
           {perUnit && <small style={{ display: 'block', fontWeight: 400, fontSize: '0.83em', margin: '2px 0 0' }}>{perUnit}</small>}
