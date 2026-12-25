@@ -48,6 +48,7 @@ import { Kaartbeeld } from './Kaartbeeld'
 import { Advice } from './Advice'
 import { Frame } from '@/components/jelly/Frame'
 import { Filter, VariantSelection } from './Controls'
+import { fullLists } from '@/lib/collectie/inci'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
 import { ProductFaq, ProductMethod } from './ProductDetails'
 import { productQuestions, questions } from '@/lib/collectie/productvragen'
@@ -636,7 +637,7 @@ export async function FamilyPage({ product: p, requested }: { product: Product; 
           .map(({ id, question }) => ({ href: '/ingredients#' + id, question }))}
         key={initialId}
         initialId={initialId}
-        items={readyChoices(p).map((v) => ({ ...v, picture: designFile(p, v.id) }))}
+        items={readyChoices(p).map((v) => ({ ...v, picture: designFile(p, v.id), full: fullLists(v) }))}
         name={p.name}
         path={productUrl(p)}
         group={p.group}

@@ -48,7 +48,7 @@ const shoppingNames: Partial<Record<string, readonly [ingredient: string, title:
   'hydraterend-serum': ['Natriumhyaluronaat', 'Hydraterend serum met hyaluronzuur'],
   'lichte-gezichtscreme': ['Zink PCA', 'Lichte gezichtscrème met zink PCA'],
   'gezichtscreme-zonder-parfum': ['Natriumhyaluronaat', 'Parfumvrije dagcrème met hyaluronzuur'],
-  'lichte-dagcreme': ['Squalaan', 'Lichte dagcrème met squalaan'],
+  'lichte-dagcreme': ['Natriumhyaluronaat', 'Lichte dagcrème met hyaluronzuur'],
   'oogcreme-peptiden': ['Tocoferol', 'Oogcrème met peptiden en vitamine E'],
   'hydrogel-oogpatches': ['Niacinamide', 'Hydrogel oogpatches met niacinamide'],
   'frisse-oogpatches': ['Panthenol', 'Verfrissende oogpatches met panthenol'],

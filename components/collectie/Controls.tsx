@@ -9,6 +9,7 @@ import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
 import { Children, useEffect, useState, type ReactNode } from 'react'
 import type { MatchedChoice, MatchingLink } from '@/lib/collectie'
+import type { FullList } from '@/lib/collectie/inci'
 import { PackShot } from './Pack'
 import { Kaartbeeld } from './Kaartbeeld'
 import { SaveFavourite } from './Favourites'
@@ -103,7 +104,7 @@ function ProductShare({ path, name }: { path: string; name: string }) {
   </>
 }
 
-type Item = MatchedChoice & { picture: string }
+type Item = MatchedChoice & { picture: string; full: FullList[] }
 type DetailProps = {
   ingredientLinks: { href: string; question: string }[]
   initialId?: string
@@ -248,15 +249,28 @@ export function VariantSelection({
             </>
           )}
           <div className="mc-questions">
-            {v.ingredients.length > 0 && (
+            {(v.ingredients.length > 0 || v.full.length > 0) && (
               <details id="ingredienten">
                 <summary>
                   {group === 'huis' ? 'Geurstoffen' : 'Welke ingrediënten zitten erin?'}
                   <Plus size={18} />
                 </summary>
-                <p>{v.ingredients.join(' · ')}</p>
+                {v.ingredients.length > 0 && <p>{v.full.length > 0 && 'Onder meer: '}{v.ingredients.join(' · ')}</p>}
+                {v.full.length > 0 && (
+                  <div className="mc-inci">
+                    {group !== 'huis' && <h2>{v.full.length > 1 ? 'Volledige lijst per product' : 'Volledige ingrediëntenlijst'}</h2>}
+                    {v.full.map((list) => (
+                      <div key={list.id}>
+                        {list.title && <h3>{list.title}</h3>}
+                        <p lang="en" translate="no">{list.text}.</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <small>
-                  Een selectie voor deze uitvoering. Controleer voor gebruik het volledige etiket.
+                  {v.full.length > 0
+                    ? 'Gegevens van de producent. Een formule kan wijzigen, dus het etiket op je verpakking is leidend.'
+                    : 'Een selectie voor deze uitvoering. Controleer voor gebruik het volledige etiket.'}
                 </small>
                 {ingredientLinks.map(({ href, question }) => (
                   <Link key={href} href={href} className="text-link" prefetch={false}>{question}</Link>

@@ -2,6 +2,7 @@ import { choiceQuestions } from './keuzevragen'
 import { SITE_URL } from '@/lib/site-metadata'
 import { bySlug, productUrl, readyChoices, type Product } from './index'
 import { guidance } from './advies'
+import { fullLists } from './inci'
 import { buyerQuestion } from './vragen'
 import info from './gebruik.json'
 
@@ -42,7 +43,7 @@ export function questions(p: Product) {
       answers.push([p.section === 'Kaarsen' ? 'Welke geuren zijn er?' : 'Welke uitvoeringen kan ik vergelijken?',
         new Intl.ListFormat('nl').format(labels) + '. Kies bovenaan een uitvoering om de bijbehorende verpakking te bekijken.'])
     } else if (first?.ingredients.length) {
-      answers.push(['Welke ingrediënten staan er op het etiket?', 'De formule bevat onder meer ' + new Intl.ListFormat('nl').format(first.ingredients) + '. Controleer voor de volledige lijst het etiket op je verpakking.'])
+      answers.push(['Welke ingrediënten staan er op het etiket?', 'De formule bevat onder meer ' + new Intl.ListFormat('nl').format(first.ingredients) + (fullLists(first).length ? '. De volledige lijst staat bij de productinformatie bovenaan.' : '. Controleer voor de volledige lijst het etiket op je verpakking.')])
     } else if (sizes.length) {
       answers.push(['Wat is de inhoud per verpakking?', p.name + ' bevat ' + sizes.join(' of ') + ' per verpakking.'])
     }

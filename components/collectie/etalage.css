@@ -386,6 +386,29 @@
   line-height: 1.55;
   color: #34484c;
 }
+.mc-focus .mc-inci {
+  padding-bottom: 15px;
+}
+.mc-focus .mc-inci h2,
+.mc-focus .mc-inci h3 {
+  margin: 0 0 4px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.mc-focus .mc-inci h3 {
+  margin-top: 14px;
+  font-size: 15px;
+}
+.mc-focus .mc-inci p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #34484c;
+  overflow-wrap: anywhere;
+}
 .mc-focus .mc-questions details > small,
 .mc-focus .mc-questions details > a {
   display: block;

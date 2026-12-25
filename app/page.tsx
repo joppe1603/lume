@@ -104,7 +104,7 @@ export default function Home() {
             </article>
             <article>
               <h3>Wat zit erin?</h3>
-              <p>Bekijk per product de belangrijkste ingrediënten. De volledige lijst staat op je verpakking.</p>
+              <p>Bij elk verzorgingsproduct dat je kunt bestellen staat de volledige ingrediëntenlijst. Het etiket op je verpakking is leidend.</p>
               <Link href="/ingredients" className="text-link">Bekijk ingrediënten</Link>
             </article>
           </div>
