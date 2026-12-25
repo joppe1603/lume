@@ -22,6 +22,7 @@ const checkout = '/kassa/afrekenen'
 const fallback = '/kassa/winkelmand'
 const hint = 'ma-winkelmand'
 const euro = (cents: number) => '€' + (cents / 100).toLocaleString('nl-NL', { minimumFractionDigits: cents % 100 ? 2 : 0 })
+class Reread extends Error {}
 const countItems = (cart?: Cart) => cart?.items.reduce((sum, item) => sum + item.units, 0) || 0
 const address = (item: Cart['items'][number]) => '/products/' + item.slug + '?variant=' + encodeURIComponent(item.id)
 
@@ -39,12 +40,14 @@ async function request(fields: Record<string, string>, cart?: Cart, direct = fal
   })
   if (direct && response.status === 204 && response.headers.get('X-Mauyi-Cart') === 'no-session') return null
   const data = await response.json()
+  if (!response.ok && data.reread === true) throw new Reread(data.message)
   if (!response.ok || !Array.isArray(data.items) || !data.nonce || !data.revision || !Number.isInteger(data.cents))
     throw new Error(typeof data.message === 'string' ? data.message : '')
   return data
 }
 
-function fields(item: Exclude<RequestItem, { set: string[] }>) {
+function fields(item: RequestItem): Record<string, string> {
+  if ('set' in item) return { ma_bag: 'set', ma_set: item.set.join(','), ma_cents: String(item.cents) }
   return { ma_bag: 'pack' in item ? 'routine' : 'add', ...item }
 }
 
@@ -55,11 +58,13 @@ export default function Winkelmand() {
   const [issue, setIssue] = useState('')
   const [message, setMessage] = useState('')
   const running = useRef(false)
+  const latest = useRef<Cart>()
   const [ready, setReady] = useState(false)
   const count = countItems(cart)
 
   const save = useCallback((data: Cart) => {
     setCart(data)
+    latest.current = data
     try {
       if (data.items.length) sessionStorage.setItem(hint, '1')
       else sessionStorage.removeItem(hint)
@@ -78,6 +83,20 @@ export default function Winkelmand() {
     }
     if (!action.direct) display()
     try {
+      if (action.item && !action.direct) {
+        // Add straight away: a first visit has no bag, later visits know its revision.
+        // The shop refuses without changing anything if that is out of date.
+        const before = latest.current
+        try {
+          const next = await request(fields(action.item), before)
+          if (countItems(next) > countItems(before)) countStep('cart')
+          save(next)
+          setMessage(next.message || 'Toegevoegd aan je winkelmand.')
+          return
+        } catch (e) {
+          if (!(e instanceof Reread)) throw e
+        }
+      }
       const current = action.direct && action.item && 'ma_variant' in action.item
         ? await request({ ma_bag: 'read' }, undefined, true)
         : await request({ ma_bag: 'read' })
@@ -92,22 +111,12 @@ export default function Winkelmand() {
       }
       if (!current) throw new Error()
       let next = current
-      let present = false
-      if (action.item && 'set' in action.item) {
-        // One request per product: each reply carries the revision the next one needs.
-        const missing = action.item.set.filter(id => !current.items.some(item => item.id === id))
-        present = !missing.length
-        for (const id of missing) {
-          next = await request({ ma_bag: 'add', ma_variant: id }, next)
-          save(next)
-        }
-      }
-      else if (action.item) next = await request(fields(action.item), current)
+      if (action.item) next = await request(fields(action.item), current)
       else if (remove) next = await request({ ma_bag: 'remove', ma_variant: remove }, current)
       if (action.item && countItems(next) > countItems(current)) countStep('cart')
       save(next)
       if (action.direct) display()
-      setMessage(present ? action.summary + ' ligt al in je winkelmand.' : next.message || (remove ? 'Artikel verwijderd.' : action.item ? 'Toegevoegd aan je winkelmand.' : ''))
+      setMessage(next.message || (remove ? 'Artikel verwijderd.' : action.item ? 'Toegevoegd aan je winkelmand.' : ''))
     } catch (e) {
       if (action.direct) display()
       setMessage('')

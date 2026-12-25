@@ -2,6 +2,8 @@ import { NextRequest } from 'next/server'
 import { jellySalesOpen, wooBase } from '@/lib/jelly-service'
 
 export const dynamic = 'force-dynamic'
+// The shop server is in Europe. Do not send each cart request through the US.
+export const preferredRegion = 'fra1'
 const publicBase = 'https://mauyi.nl/kassa'
 const shopCookie = /^(?:wp_woocommerce_session_[\w]+|woocommerce_[\w-]+|wc_cart_hash_[\w]+)$/
 const staticFile =
