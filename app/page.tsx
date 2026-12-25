@@ -1,3 +1,4 @@
+import { deliveryTime } from '@/lib/levertijd'
 import { brandPage } from '@/lib/brand-identity'
 import { storeDepartments } from '@/lib/collectie/store'
 import Image from 'next/image'
@@ -57,6 +58,7 @@ export default function Home() {
                 ))}
               </ul>
               <p className="ma-basics-total"><span>Samen, met gratis bezorging</span><strong>€{basicTotal}</strong></p>
+              <p className="ma-basics-term">Levertijd: {deliveryTime}</p>
               <BasisKnop items={basic.map(({ id, price }) => ({ id, price }))} total={basicTotal} />
             </div>
             <div className="ma-basics-photos">

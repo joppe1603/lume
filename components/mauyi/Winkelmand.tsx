@@ -1,5 +1,6 @@
 'use client'
 
+import { deliveryNote, deliveryTime } from '@/lib/levertijd'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -210,6 +211,7 @@ export default function Winkelmand() {
           </div>
           {cart && count > 0 && <div className={css.bottom}>
             <div><span>Bezorging in Nederland</span><strong>Gratis</strong></div>
+            <div className={css.term}><span>Levertijd</span><strong>{deliveryTime}</strong><small>{deliveryNote}</small></div>
             <div><span>Totaal <small>incl. btw</small></span><strong>{euro(cart.cents)}</strong></div>
             <a
               href={!busy && !issue ? checkout : undefined}

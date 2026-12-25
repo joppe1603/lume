@@ -34,6 +34,8 @@
 .bottom{padding-top:16px;padding-bottom:max(6px,env(safe-area-inset-bottom));border-top:1px solid #102f3626}
 .bottom>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;margin-bottom:8px}
 .bottom>div+div{font-size:20px;margin-bottom:16px}
+.bottom>div.term{flex-wrap:wrap;gap:2px 8px;font-size:14px;margin-bottom:12px}
+.bottom .term small{flex-basis:100%;line-height:1.4}
 .bottom small{font-size:13px;color:#435759}
 .bottom button{display:block;font-size:14px;min-height:46px;width:100%}
 .bottom a.pay,.empty a{display:flex;align-items:center;justify-content:center;min-height:54px;padding-inline:14px;font-weight:550;color:white;background:#10343c;border-radius:2px;cursor:pointer}
@@ -45,5 +47,5 @@
 .empty p{font-size:30px}
 .empty a{padding-inline:24px}
 @media(max-width:355px){.extra{padding:12px}.extra>div{gap:8px}.extra button{padding-inline:9px}.row{gap:10px}}
-@media(max-height:500px){.head{padding-block:3px}.head h2{font-size:27px}.bottom{padding-top:6px}.bottom>div:first-child{display:none}.bottom>div+div{margin-bottom:5px;font-size:16px}.bottom a.pay{min-height:44px}}
+@media(max-height:500px){.bottom .term small{display:none}.bottom>div.term{font-size:14px;margin-bottom:3px}.head{padding-block:3px}.head h2{font-size:27px}.bottom{padding-top:6px}.bottom>div:first-child{display:none}.bottom>div+div{margin-bottom:5px;font-size:16px}.bottom a.pay{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){.sheet[open]{animation:slideIn .27s cubic-bezier(.15,.7,.25,1) both}@keyframes slideIn{from{transform:translateX(100%)}}}

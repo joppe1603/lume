@@ -1,5 +1,6 @@
 'use client'
 
+import { deliveryTime } from '@/lib/levertijd'
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
@@ -164,6 +165,7 @@ export function Choice({ variant, offers }: {variant:string; offers: ReturnType<
           <button type="submit" disabled={leaving} aria-live="polite" aria-busy={leaving}>{leaving ? 'Kassa openen…' : 'Direct afrekenen'}</button>
           <span className={css.delivery}>Gratis bezorging in NL</span>
         </div>
+        <p className={css.term}>Levertijd: <strong>{deliveryTime}</strong> <a href="/retourbeleid#bezorging">Over de bezorging</a></p>
         <SaveFavourite compact path={link(variant)} name={p.name} />
         {sticky && createPortal(
           <aside className={css.dock} aria-label="Je productkeuze">

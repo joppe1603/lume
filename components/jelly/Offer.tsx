@@ -1,5 +1,6 @@
 'use client'
 
+import { deliveryTime } from '@/lib/levertijd'
 import { unitPriceText } from '@/lib/eenheidsprijs'
 import Pluspunten from '@/components/collectie/Pluspunten'
 import { canOrder, type Offers } from '@/lib/offer-state'
@@ -208,6 +209,7 @@ export function ProductOffer({ sales, reminders }: { sales: boolean; shared: boo
               <OrderButton sales={sales} pack={pack} extras={extras} priceInSummary />
               <p className="ma-ship">
                 <a href="#levering">Inclusief btw en bezorging in Nederland</a>
+                <span className="jelly-term" style={{ display: 'block', marginTop: 6 }}>Levertijd: <strong>{deliveryTime}</strong></span>
               </p>
               <KeepChoice pack={pack} extras={extras} reminders={reminders} />
             </>
