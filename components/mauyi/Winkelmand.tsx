@@ -13,6 +13,7 @@ type Item = { id: string; name: string; image: string; size: string; cents: numb
 type Cart = {
   items: (Item & { units: number; slug: string })[]
   cents: number
+  saved?: number
   offer: (Item & { regular: number }) | null
   revision: string
   nonce: string
@@ -48,7 +49,7 @@ async function request(fields: Record<string, string>, cart?: Cart, direct = fal
 }
 
 function fields(item: RequestItem): Record<string, string> {
-  if ('set' in item) return { ma_bag: 'set', ma_set: item.set.join(','), ma_cents: String(item.cents) }
+  if ('set' in item) return { ma_bag: 'set', ma_set: item.set.join(','), ma_cents: String(item.cents), ...(item.deal && { ma_deal: '1' }) }
   return { ma_bag: 'pack' in item ? 'routine' : 'add', ...item }
 }
 
@@ -69,6 +70,8 @@ export default function Winkelmand() {
     try {
       if (data.items.length) sessionStorage.setItem(hint, '1')
       else sessionStorage.removeItem(hint)
+      // Somebody who already has the promotion does not need the pop-up.
+      if (data.saved) localStorage.setItem('ma-startactie-gezien', String(Date.now()))
     } catch { /* Woo keeps the cart even if browser storage is disabled. */ }
   }, [])
 
@@ -211,6 +214,7 @@ export default function Winkelmand() {
           </div>
           {cart && count > 0 && <div className={css.bottom}>
             <div><span>Bezorging in Nederland</span><strong>Gratis</strong></div>
+            {!!cart.saved && <div className={css.deal}><span>Startactie De Basis</span><strong>{euro(cart.saved)} korting verwerkt</strong></div>}
             <div className={css.term}><span>Levertijd</span><strong>{deliveryTime}</strong><small>{deliveryNote}</small></div>
             <div><span>Totaal <small>incl. btw</small></span><strong>{euro(cart.cents)}</strong></div>
             <a

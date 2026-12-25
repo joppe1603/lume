@@ -89,7 +89,7 @@ export default function Privacy() {
             <h2>Cookies en je keuze</h2>
             <p>
               De winkel gebruikt noodzakelijke cookies en browseropslag voor de winkelmand, je betaalbezoek,
-              je eigen bewaarde selectie en je cookiekeuze. De winkelmand van WooCommerce heeft een sessie die
+              je eigen bewaarde selectie, je cookiekeuze en of je een actiemelding al hebt gezien. De winkelmand van WooCommerce heeft een sessie die
               in principe na twee dagen afloopt. Je kunt zelf je browsergegevens wissen.
             </p>
             <p>

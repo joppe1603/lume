@@ -1,4 +1,3 @@
-import { deliveryTime } from '@/lib/levertijd'
 import { brandPage } from '@/lib/brand-identity'
 import { storeDepartments } from '@/lib/collectie/store'
 import Image from 'next/image'
@@ -6,7 +5,7 @@ import Link from 'next/link'
 import { pageMetadata } from '@/lib/site-metadata'
 import { Frame } from '@/components/jelly/Frame'
 import { shelves } from '@/lib/collectie/themas'
-import BasisKnop from '@/components/collectie/BasisKnop'
+import BasisActie from '@/components/startactie/BasisActie'
 import { cardOffer, Mood, ProductCard, ThemaLinks } from '@/components/collectie/Collection'
 import { collectionPreview, groupUrl, productLinks, productUrl } from '@/lib/collectie'
 import Hero from '@/components/Hero'
@@ -57,9 +56,7 @@ export default function Home() {
                   <li key={item.slug}><Link href={productUrl(item)}>{item.name}</Link><strong>€{price}</strong></li>
                 ))}
               </ul>
-              <p className="ma-basics-total"><span>Samen, met gratis bezorging</span><strong>€{basicTotal}</strong></p>
-              <p className="ma-basics-term">Levertijd: {deliveryTime}</p>
-              <BasisKnop items={basic.map(({ id, price }) => ({ id, price }))} total={basicTotal} />
+              <BasisActie items={basic.map(({ id, price }) => ({ id, price }))} total={basicTotal} />
             </div>
             <div className="ma-basics-photos">
               {basic.map(({ item }) => (

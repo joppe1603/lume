@@ -3,9 +3,10 @@ import { jellySalesOpen, jellyService } from './jelly-service'
 import { JELLY_PRICE, PRODUCTS, type JellyExtras } from './jelly'
 import approved from './collectie/keuzeprijzen.json'
 import numbers from './collectie/artikelnummers.json'
+import { readDeal, type Deal } from './startactie'
 
 type Preview = { name: string; price: number; size: string; extra?: string | null }
-export type LiveCatalog = { prices: Record<string, number>; preview: Record<string, Preview>; ok: boolean }
+export type LiveCatalog = { prices: Record<string, number>; preview: Record<string, Preview>; ok: boolean; deal?: Deal | null }
 
 const skuByVariant: Record<string, string> = numbers
 export function sellerSku(variant: string): string | undefined {
@@ -73,7 +74,8 @@ export const liveCatalog = cache(async function liveCatalog(): Promise<LiveCatal
       }
       if (open && dictionary(live) && live[variant] === row.price) prices[variant] = row.price
     }
-    return { preview, prices, ok: open && dictionary(live) && Object.keys(prices).length > 0 }
+    const deal = open ? readDeal(data.deal) : null
+    return { preview, prices, deal, ok: open && dictionary(live) && Object.keys(prices).length > 0 }
   } catch {
     return empty
   }
