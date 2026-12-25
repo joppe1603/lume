@@ -50,3 +50,6 @@
 @media(max-width:355px){.extra{padding:12px}.extra>div{gap:8px}.extra button{padding-inline:9px}.row{gap:10px}}
 @media(max-height:500px){.bottom .term small{display:none}.bottom>div.term{font-size:14px;margin-bottom:3px}.head{padding-block:3px}.head h2{font-size:27px}.bottom{padding-top:6px}.bottom>div:first-child{display:none}.bottom>div+div{margin-bottom:5px;font-size:16px}.bottom a.pay{min-height:44px}}
 @media(prefers-reduced-motion:no-preference){.sheet[open]{animation:slideIn .27s cubic-bezier(.15,.7,.25,1) both}@keyframes slideIn{from{transform:translateX(100%)}}}
+.body .complete p{margin:6px 0 12px;font-size:15px;line-height:1.5}
+.body .complete button{width:100%;min-height:48px;background:#10343c;color:#fff;border-radius:2px;font-weight:550;padding:6px 12px}
+.body .complete button:hover{background:#20555c}

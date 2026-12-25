@@ -41,6 +41,7 @@ export default function ActiePopup() {
     const stop = () => {
       clearTimeout(wait)
       window.removeEventListener('scroll', scrolled)
+      document.documentElement.removeEventListener('mouseleave', leaving)
     }
     async function offer() {
       stop()
@@ -61,7 +62,13 @@ export default function ActiePopup() {
       const room = document.documentElement.scrollHeight - window.innerHeight
       if (room > 600 && window.scrollY / room > 0.6) void offer()
     }
+    // Desktop: the pointer leaves through the top, usually to close the page.
+    const from = Date.now()
+    function leaving(e: MouseEvent) {
+      if (e.clientY <= 0 && Date.now() - from > 5000) void offer()
+    }
     wait = setTimeout(offer, 20_000)
+    document.documentElement.addEventListener('mouseleave', leaving)
     window.addEventListener('scroll', scrolled, { passive: true })
     return () => {
       gone = true

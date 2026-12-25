@@ -5,6 +5,7 @@ import { countStep } from '@/lib/jelly-flow'
 import priceMap from '@/lib/collectie/keuzeprijzen.json'
 import { unitPriceText } from '@/lib/eenheidsprijs'
 import { Choice as ProductChoice, useOfferList } from './ProductChoice'
+import BasisTip from '@/components/startactie/BasisTip'
 import Pluspunten from '@/components/collectie/Pluspunten'
 import Link from 'next/link'
 import { Children, useEffect, useState, type ReactNode } from 'react'
@@ -228,7 +229,7 @@ export function VariantSelection({
               {description}
             </p>
           )}
-          {option ? <ProductChoice key={v.id} variant={v.id} offers={offers} /> : (
+          {option ? <><ProductChoice key={v.id} variant={v.id} offers={offers} />{canBuy(v.id) && <BasisTip variant={v.id} price={option.price} />}</> : (
             <>
               {v.inside.length ? (
                 <div className="mc-guide-cta">

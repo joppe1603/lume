@@ -36,3 +36,9 @@ p.small.small{font-size:13px;line-height:1.45;color:#435759;margin:8px 0 0;max-w
 .text h2{font-size:29px}
 }
 @media(prefers-reduced-motion:no-preference){.popup[open]{animation:op .25s ease-out}@keyframes op{from{opacity:0;transform:translateY(14px)}}}
+.tip{margin:16px 0;padding:16px;background:#f4efe6;color:#10343c}
+.tip p{margin:0 0 5px;max-width:none;font-size:15px;line-height:1.5}
+.tip strong{font-weight:600}
+.tip button{margin-top:8px;width:100%;min-height:48px;padding:6px 12px;border:1px solid #10343c;border-radius:2px;background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:550;cursor:pointer}
+.tip button:hover{background:#10343c;color:#fff}
+.tip button:focus-visible{outline:2px solid #926829;outline-offset:3px}

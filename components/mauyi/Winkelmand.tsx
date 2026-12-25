@@ -7,6 +7,9 @@ import { createPortal } from 'react-dom'
 import { Bag, Close } from './icons'
 import { countStep } from '@/lib/jelly-flow'
 import { cartEvent, showCart, type CartAction, type RequestItem } from './mand'
+import { loadDeal } from '@/components/startactie/actie'
+import { basisNames, names } from '@/components/startactie/basis'
+import type { Deal } from '@/lib/startactie'
 import css from './Winkelmand.module.css'
 
 type Item = { id: string; name: string; image: string; size: string; cents: number }
@@ -62,7 +65,21 @@ export default function Winkelmand() {
   const running = useRef(false)
   const latest = useRef<Cart>()
   const [ready, setReady] = useState(false)
+  const [deal, setDeal] = useState<Deal | null>(null)
   const count = countItems(cart)
+  // One or two of the three are in the bag: show what the rest costs in the promotion.
+  const inBag = deal && cart && !cart.saved ? cart.items.filter((item) => deal.set.includes(item.id)) : []
+  const missing = deal && inBag.length ? deal.set.filter((id) => !inBag.some((item) => item.id === id)) : []
+  const complete = deal && missing.length > 0 && missing.every((id) => basisNames[id])
+    ? { set: deal.set, total: deal.cents, extra: deal.cents - inBag.reduce((sum, item) => sum + item.cents, 0), saving: deal.regular - deal.cents }
+    : null
+
+  useEffect(() => {
+    if (!count) return
+    let gone = false
+    void loadDeal().then((found) => { if (!gone) setDeal(found) })
+    return () => { gone = true }
+  }, [count])
 
   const save = useCallback((data: Cart) => {
     setCart(data)
@@ -202,7 +219,12 @@ export default function Winkelmand() {
                 <strong>{euro(item.cents)}</strong>
               </div>
             ))}
-            {cart?.offer && !issue && <section className={css.extra}>
+            {complete && !issue && <section className={css.extra + ' ' + css.complete}>
+              <h3>Maak De Basis compleet</h3>
+              <p>Voeg {names(missing)} toe voor {euro(complete.extra)}. Je bespaart {euro(complete.saving)} op de drie samen.</p>
+              <button type="button" disabled={busy} onClick={() => void open({ item: { set: complete.set, cents: complete.total, deal: true } })}>Toevoegen en {euro(complete.saving)} besparen</button>
+            </section>}
+            {cart?.offer && !complete && !issue && <section className={css.extra}>
               <h3>Past bij je keuze</h3>
               <div>
                 <Image src={cart.offer.image} alt="" width={60} height={76} sizes="60px" />

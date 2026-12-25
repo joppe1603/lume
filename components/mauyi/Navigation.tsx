@@ -1,5 +1,6 @@
 'use client'
 
+import ActieBalk from '@/components/startactie/ActieBalk'
 import Link from 'next/link'
 import { searchPages, searchTerms, type SearchPage, type SearchResult } from '@/lib/page-search'
 import { findAnswers, wantsAnswer, type SearchArticle } from '@/lib/journal-zoeken'
@@ -112,7 +113,7 @@ export default function Navigation({
       </a>
       <div className="store-note">
         {sales ? (
-          <Link prefetch={false} href="/retourbeleid#bezorging">Gratis bezorging in Nederland</Link>
+          <ActieBalk><Link prefetch={false} href="/retourbeleid#bezorging">Gratis bezorging in Nederland</Link></ActieBalk>
         ) : (
           <Link prefetch={false} href="/faq#bestellen">Hulp bij bestellen en bezorgen</Link>
         )}
